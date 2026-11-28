@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "Kind": {
+      "enum": [
+        "security.assessed",
+        "security.blocked",
+        "authorization.allowed",
+        "authorization.denied",
+        "approval.requested",
+        "privacy.assessed",
+        "privacy.blocked",
+        "risk.updated",
+        "agent.started",
+        "agent.stopped",
+        "service.healthy",
+        "service.failed",
+        "research.started",
+        "research.finished"
+      ],
+      "title": "Kind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "subject_ref": {
+      "format": "uuid",
+      "title": "Subject Ref",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/Kind"
+    },
+    "producer": {
+      "enum": [
+        "gateway",
+        "security",
+        "ml",
+        "privacy",
+        "rag",
+        "runtime",
+        "twin",
+        "monitor",
+        "research"
+      ],
+      "title": "Producer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "correlation_id",
+    "event_id",
+    "kind",
+    "occurred_at",
+    "organization_id",
+    "producer",
+    "schema_version",
+    "subject_ref"
+  ],
+  "title": "Event",
+  "type": "object"
+}

@@ -1,0 +1,664 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "id": "identity",
+      "owner": "Devin",
+      "profile": "gateway",
+      "inputs": {
+        "credential": {
+          "schema": "str",
+          "value": "synthetic-invalid-outside-tests"
+        }
+      },
+      "output": {
+        "schema": "gateway.Identity",
+        "value": {
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "agent_ref": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    {
+      "id": "authorization",
+      "owner": "Devin",
+      "profile": "gateway",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "request": {
+          "schema": "interfaces.InferenceRequest",
+          "value": {
+            "model": "local",
+            "input": [
+              {
+                "role": "user",
+                "content": "Synthetic fixture"
+              }
+            ]
+          }
+        },
+        "risk": {
+          "schema": "gateway.Risk",
+          "value": {
+            "score": 0
+          }
+        }
+      },
+      "output": {
+        "schema": "gateway.Authorization",
+        "value": {
+          "outcome": "deny",
+          "policy_version": "synthetic-v1"
+        }
+      }
+    },
+    {
+      "id": "human-approval",
+      "owner": "Devin",
+      "profile": "gateway",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "request": {
+          "schema": "interfaces.InferenceRequest",
+          "value": {
+            "model": "local",
+            "input": [
+              {
+                "role": "user",
+                "content": "Synthetic fixture"
+              }
+            ]
+          }
+        },
+        "authorization": {
+          "schema": "gateway.Authorization",
+          "value": {
+            "outcome": "approval_required",
+            "policy_version": "synthetic-v1"
+          }
+        }
+      },
+      "output": {
+        "schema": "gateway.Approval",
+        "value": {
+          "approval_ref": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    {
+      "id": "mcp",
+      "owner": "Devin",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.ToolReviewRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "tool_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/mcp"
+    },
+    {
+      "id": "audit",
+      "owner": "Devin",
+      "profile": "gateway",
+      "inputs": {
+        "record": {
+          "schema": "gateway.SecurityEvent",
+          "value": {
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001",
+            "identity": {
+              "organization_id": "00000000-0000-4000-8000-000000000001",
+              "agent_ref": "00000000-0000-4000-8000-000000000001"
+            },
+            "occurred_at": "2026-11-28T00:00:00Z",
+            "stages": [
+              "identity",
+              "authorization"
+            ],
+            "result": "authorization_denied",
+            "policy_version": "synthetic-v1"
+          }
+        }
+      },
+      "output": {
+        "schema": "none",
+        "value": null
+      }
+    },
+    {
+      "id": "ml-assessment",
+      "owner": "DeepSeek",
+      "profile": "gateway",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "request": {
+          "schema": "interfaces.InferenceRequest",
+          "value": {
+            "model": "local",
+            "input": [
+              {
+                "role": "user",
+                "content": "Synthetic fixture"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "schema": "gateway.Check",
+        "value": {
+          "permitted": false
+        }
+      }
+    },
+    {
+      "id": "risk-signals",
+      "owner": "DeepSeek",
+      "profile": "collector",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "request": {
+          "schema": "interfaces.InferenceRequest",
+          "value": {
+            "model": "local",
+            "input": [
+              {
+                "role": "user",
+                "content": "Synthetic fixture"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "schema": "risk.Signals",
+        "value": {
+          "threat": {
+            "available": true,
+            "value": 75,
+            "scale": "percent",
+            "confidence": 0.8,
+            "observed_at": "2026-11-28T00:00:00Z"
+          },
+          "behavior": {
+            "available": false
+          }
+        }
+      }
+    },
+    {
+      "id": "behavior",
+      "owner": "DeepSeek",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.BehaviorRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/behavior"
+    },
+    {
+      "id": "graph",
+      "owner": "DeepSeek",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.GraphRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "graph_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/graph"
+    },
+    {
+      "id": "explainability",
+      "owner": "DeepSeek",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.ExplanationRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/explainability"
+    },
+    {
+      "id": "adaptive-review",
+      "owner": "DeepSeek",
+      "profile": "artifact",
+      "inputs": {
+        "record": {
+          "schema": "handoff.ModelReview",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "candidate_ref": "00000000-0000-4000-8000-000000000001",
+            "evaluation_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "runtime.Finding",
+        "value": {
+          "signal": "needs_review",
+          "evidence_ref": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    {
+      "id": "privacy-check",
+      "owner": "Qwen",
+      "profile": "gateway",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "request": {
+          "schema": "interfaces.InferenceRequest",
+          "value": {
+            "model": "local",
+            "input": [
+              {
+                "role": "user",
+                "content": "Synthetic fixture"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "schema": "gateway.Check",
+        "value": {
+          "permitted": false
+        }
+      }
+    },
+    {
+      "id": "rag-check",
+      "owner": "Qwen",
+      "profile": "gateway",
+      "inputs": {
+        "context": {
+          "schema": "gateway.Context",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "agent_ref": "00000000-0000-4000-8000-000000000001",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "decision_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        "references": {
+          "schema": "uuid-list",
+          "value": [
+            "00000000-0000-4000-8000-000000000001"
+          ]
+        }
+      },
+      "output": {
+        "schema": "gateway.Check",
+        "value": {
+          "permitted": false
+        }
+      }
+    },
+    {
+      "id": "rag",
+      "owner": "Qwen",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.RetrievalRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "collection_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/rag"
+    },
+    {
+      "id": "privacy",
+      "owner": "Qwen",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.PrivacyRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "policy_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/privacy"
+    },
+    {
+      "id": "multimodal",
+      "owner": "Qwen",
+      "profile": "artifact",
+      "inputs": {
+        "record": {
+          "schema": "handoff.MediaReview",
+          "value": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "asset_ref": "00000000-0000-4000-8000-000000000001",
+            "modality": "image"
+          }
+        }
+      },
+      "output": {
+        "schema": "runtime.Finding",
+        "value": {
+          "signal": "block",
+          "evidence_ref": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    {
+      "id": "research-metadata",
+      "owner": "Qwen",
+      "profile": "collection",
+      "inputs": {
+        "query": {
+          "schema": "rest.ListQuery",
+          "value": {
+            "limit": 1
+          }
+        }
+      },
+      "output": {
+        "schema": "experiment-envelope",
+        "value": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "data": {
+            "items": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-11-28T00:00:00Z",
+                "experiment_ref": "00000000-0000-4000-8000-000000000001",
+                "dataset_ref": "00000000-0000-4000-8000-000000000001"
+              }
+            ],
+            "limit": 1,
+            "offset": 0,
+            "has_more": false
+          }
+        }
+      },
+      "method": "GET",
+      "path": "/api/v1/experiments"
+    },
+    {
+      "id": "digital-twin",
+      "owner": "Cline",
+      "profile": "submission",
+      "inputs": {
+        "body": {
+          "schema": "rest.SimulationRequest",
+          "value": {
+            "evidence_ref": "00000000-0000-4000-8000-000000000001",
+            "scenario_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "rest.ServiceReceipt",
+        "value": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "status": "accepted"
+        }
+      },
+      "method": "POST",
+      "path": "/api/v1/digital-twin"
+    },
+    {
+      "id": "benchmark",
+      "owner": "Cline",
+      "profile": "collection",
+      "inputs": {
+        "query": {
+          "schema": "rest.ListQuery",
+          "value": {
+            "limit": 1
+          }
+        }
+      },
+      "output": {
+        "schema": "benchmark-envelope",
+        "value": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "data": {
+            "items": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-11-28T00:00:00Z",
+                "experiment_id": "00000000-0000-4000-8000-000000000001",
+                "metric": "latency",
+                "unit": "ms",
+                "value": 7
+              }
+            ],
+            "limit": 1,
+            "offset": 0,
+            "has_more": false
+          }
+        }
+      },
+      "method": "GET",
+      "path": "/api/v1/benchmarks"
+    },
+    {
+      "id": "infra-readiness",
+      "owner": "Cline",
+      "profile": "health",
+      "inputs": {},
+      "output": {
+        "schema": "status-envelope",
+        "value": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "data": {
+            "status": "ready"
+          }
+        }
+      },
+      "method": "GET",
+      "path": "/api/v1/health/ready"
+    },
+    {
+      "id": "dashboard",
+      "owner": "OpenCode",
+      "profile": "collection",
+      "inputs": {},
+      "output": {
+        "schema": "dashboard-envelope",
+        "value": {
+          "request_id": "00000000-0000-4000-8000-000000000001",
+          "data": {
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "events_path": "/api/v1/events",
+            "live_events_path": "/api/v1/events/ws"
+          }
+        }
+      },
+      "method": "GET",
+      "path": "/api/v1/dashboard"
+    },
+    {
+      "id": "dashboard-stream",
+      "owner": "OpenCode",
+      "profile": "websocket",
+      "inputs": {
+        "query": {
+          "schema": "event.EventFilter",
+          "value": {
+            "category": "service",
+            "min_severity": "warning"
+          }
+        }
+      },
+      "output": {
+        "schema": "event.DashboardNotification",
+        "value": {
+          "type": "dashboard.event",
+          "version": 1,
+          "category": "service",
+          "severity": "error",
+          "event": {
+            "schema_version": "1.0",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "correlation_id": "00000000-0000-4000-8000-000000000001",
+            "organization_id": "00000000-0000-4000-8000-000000000001",
+            "subject_ref": "00000000-0000-4000-8000-000000000001",
+            "occurred_at": "2026-11-28T00:00:00Z",
+            "kind": "service.failed",
+            "producer": "monitor"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify-suite",
+      "owner": "Copilot",
+      "profile": "ci",
+      "inputs": {
+        "plan": {
+          "schema": "handoff.TestPlan",
+          "value": {
+            "contract_version": "1.0.0",
+            "suite": "contracts",
+            "fixture_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "handoff.TestEvidence",
+        "value": {
+          "suite": "contracts",
+          "outcome": "skipped",
+          "evidence_ref": "00000000-0000-4000-8000-000000000001",
+          "completed_at": "2026-11-28T00:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "compatibility",
+      "owner": "Claude",
+      "profile": "integration",
+      "inputs": {
+        "probe": {
+          "schema": "handoff.CompatibilityProbe",
+          "value": {
+            "service": "security",
+            "contract_version": "1.0.0",
+            "evidence_ref": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      },
+      "output": {
+        "schema": "handoff.CompatibilityResult",
+        "value": {
+          "service": "security",
+          "state": "mock_only",
+          "evidence_ref": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    }
+  ]
+}

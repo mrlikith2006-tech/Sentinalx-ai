@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "DashboardConnected": {
+      "properties": {
+        "type": {
+          "const": "dashboard.connected",
+          "default": "dashboard.connected",
+          "title": "Type",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "version"
+      ],
+      "title": "DashboardConnected",
+      "type": "object"
+    },
+    "DashboardNotification": {
+      "properties": {
+        "type": {
+          "const": "dashboard.event",
+          "default": "dashboard.event",
+          "title": "Type",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "category": {
+          "enum": [
+            "security",
+            "authorization",
+            "approval",
+            "privacy",
+            "risk",
+            "agent",
+            "service",
+            "research"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/$defs/Event"
+        }
+      },
+      "required": [
+        "type",
+        "version",
+        "category",
+        "severity",
+        "event"
+      ],
+      "title": "DashboardNotification",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "event_id": {
+          "format": "uuid",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "subject_ref": {
+          "format": "uuid",
+          "title": "Subject Ref",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/Kind"
+        },
+        "producer": {
+          "enum": [
+            "gateway",
+            "security",
+            "ml",
+            "privacy",
+            "rag",
+            "runtime",
+            "twin",
+            "monitor",
+            "research"
+          ],
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlation_id",
+        "organization_id",
+        "subject_ref",
+        "kind",
+        "producer"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Kind": {
+      "enum": [
+        "security.assessed",
+        "security.blocked",
+        "authorization.allowed",
+        "authorization.denied",
+        "approval.requested",
+        "privacy.assessed",
+        "privacy.blocked",
+        "risk.updated",
+        "agent.started",
+        "agent.stopped",
+        "service.healthy",
+        "service.failed",
+        "research.started",
+        "research.finished"
+      ],
+      "title": "Kind",
+      "type": "string"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "dashboard.connected": "#/$defs/DashboardConnected",
+      "dashboard.event": "#/$defs/DashboardNotification"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/DashboardConnected"
+    },
+    {
+      "$ref": "#/$defs/DashboardNotification"
+    }
+  ]
+}
