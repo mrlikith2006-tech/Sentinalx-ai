@@ -1,14 +1,25 @@
 """Gateway-owned metadata. Composite keys keep every relationship within its organization."""
 from datetime import datetime
+from typing import Any, ClassVar
 from uuid import UUID, uuid4
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint,
-                        Index, String, UniqueConstraint, func, text)
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    String,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 class Base(DeclarativeBase):
-    type_annotation_map = {str: String(96), datetime: DateTime(timezone=True)}
+    type_annotation_map: ClassVar[dict[Any, Any]] = {str: String(96), datetime: DateTime(timezone=True)}
 
 
 class Record:
@@ -21,11 +32,18 @@ class Organization(Record, Base):
     organization_ref: Mapped[UUID] = mapped_column(unique=True)
 
 
-class ScopedRecord(Record):
+class ScopedRecord(Record, Base):
+    __abstract__ = True
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"))
 
 
-class User(ScopedRecord, Base):
+class AggregateRiskRecord(ScopedRecord):
+    __tablename__ = "aggregate_risk_records"
+    report: Mapped[dict] = mapped_column(JSONB)
+    __table_args__ = (Index("ix_aggregate_risk_timeline", "organization_id", "created_at", "id"),)
+
+
+class User(ScopedRecord):
     __tablename__ = "users"
     subject_ref: Mapped[UUID]
     __table_args__ = (
@@ -35,7 +53,7 @@ class User(ScopedRecord, Base):
     )
 
 
-class AgentReference(ScopedRecord, Base):
+class AgentReference(ScopedRecord):
     __tablename__ = "agent_refs"
     agent_ref: Mapped[UUID]
     __table_args__ = (
@@ -45,7 +63,7 @@ class AgentReference(ScopedRecord, Base):
     )
 
 
-class AgentSession(ScopedRecord, Base):
+class AgentSession(ScopedRecord):
     __tablename__ = "agent_sessions"
     agent_id: Mapped[UUID]
     user_id: Mapped[UUID]
@@ -63,7 +81,7 @@ class AgentSession(ScopedRecord, Base):
     )
 
 
-class PolicyReference(ScopedRecord, Base):
+class PolicyReference(ScopedRecord):
     __tablename__ = "policy_refs"
     policy_ref: Mapped[UUID]
     version: Mapped[str]
@@ -74,7 +92,7 @@ class PolicyReference(ScopedRecord, Base):
     )
 
 
-class ModelMetadata(ScopedRecord, Base):
+class ModelMetadata(ScopedRecord):
     __tablename__ = "model_metadata"
     model_ref: Mapped[UUID]
     version: Mapped[str]
@@ -85,7 +103,7 @@ class ModelMetadata(ScopedRecord, Base):
     )
 
 
-class SecurityEvent(ScopedRecord, Base):
+class SecurityEvent(ScopedRecord):
     __tablename__ = "security_events"
     session_id: Mapped[UUID]
     policy_id: Mapped[UUID]
@@ -104,7 +122,7 @@ class SecurityEvent(ScopedRecord, Base):
     )
 
 
-class RiskAssessment(ScopedRecord, Base):
+class RiskAssessment(ScopedRecord):
     __tablename__ = "risk_assessments"
     event_id: Mapped[UUID]
     model_id: Mapped[UUID]
@@ -122,7 +140,7 @@ class RiskAssessment(ScopedRecord, Base):
     )
 
 
-class ApprovalRequestReference(ScopedRecord, Base):
+class ApprovalRequestReference(ScopedRecord):
     __tablename__ = "approval_refs"
     event_id: Mapped[UUID]
     approval_ref: Mapped[UUID]
@@ -136,7 +154,7 @@ class ApprovalRequestReference(ScopedRecord, Base):
     )
 
 
-class AuditEventReference(ScopedRecord, Base):
+class AuditEventReference(ScopedRecord):
     __tablename__ = "audit_refs"
     event_id: Mapped[UUID]
     audit_ref: Mapped[UUID]
@@ -150,7 +168,7 @@ class AuditEventReference(ScopedRecord, Base):
     )
 
 
-class ServiceHealth(ScopedRecord, Base):
+class ServiceHealth(ScopedRecord):
     __tablename__ = "service_health"
     service: Mapped[str]
     status: Mapped[str]
@@ -161,7 +179,7 @@ class ServiceHealth(ScopedRecord, Base):
     )
 
 
-class ResearchExperiment(ScopedRecord, Base):
+class ResearchExperiment(ScopedRecord):
     __tablename__ = "research_experiments"
     experiment_ref: Mapped[UUID]
     dataset_ref: Mapped[UUID]
@@ -172,7 +190,7 @@ class ResearchExperiment(ScopedRecord, Base):
     )
 
 
-class BenchmarkResult(ScopedRecord, Base):
+class BenchmarkResult(ScopedRecord):
     __tablename__ = "benchmark_results"
     experiment_id: Mapped[UUID]
     metric: Mapped[str]
@@ -187,7 +205,7 @@ class BenchmarkResult(ScopedRecord, Base):
         CheckConstraint("value > '-Infinity'::float8 AND value < 'Infinity'::float8"),
     )
 
-class OutboxEvent(ScopedRecord, Base):
+class OutboxEvent(ScopedRecord):
     __tablename__ = "event_outbox"
     event_id: Mapped[UUID]
     published_at: Mapped[datetime | None]
@@ -199,3 +217,39 @@ class OutboxEvent(ScopedRecord, Base):
               postgresql_where=text("published_at IS NULL")),
     )
 
+
+
+class WorkflowStep(ScopedRecord):
+    __tablename__ = "workflow_steps"
+    workflow_id: Mapped[UUID]
+    request_id: Mapped[UUID]
+    agent_ref: Mapped[UUID]
+    evidence_ref: Mapped[UUID]
+    sequence: Mapped[int]
+    state: Mapped[str]
+    role: Mapped[str | None]
+    attempt: Mapped[int]
+    signal: Mapped[str | None]
+    __table_args__ = (
+        UniqueConstraint("organization_id", "workflow_id", "sequence"),
+        CheckConstraint("sequence > 0 AND attempt >= 0"),
+    )
+
+
+class DeliveryRecord(Base):
+    __tablename__ = "event_deliveries"
+    organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"), primary_key=True)
+    event_id: Mapped[UUID] = mapped_column(primary_key=True)
+    envelope: Mapped[dict] = mapped_column(JSONB)
+    state: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    __table_args__ = (
+        CheckConstraint("state IN ('pending', 'failed', 'delivered')"),
+        Index("ix_event_delivery_recovery", "organization_id", "created_at", "event_id",
+              postgresql_where=text("state <> 'delivered'")),
+    )
+
+
+class DecisionReceipt(ScopedRecord):
+    __tablename__ = "decision_receipts"
+    summary: Mapped[dict] = mapped_column(JSONB)

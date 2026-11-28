@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import TypeVar
 from uuid import UUID
 
@@ -37,7 +37,7 @@ class OrganizationRepository:
     async def expire_metrics(self, retention_days: int) -> None:
         if retention_days < 1:
             raise ValueError("Retention must be positive")
-        cutoff = datetime.now(timezone.utc) - timedelta(days=retention_days)
+        cutoff = datetime.now(UTC) - timedelta(days=retention_days)
         for model in (ServiceHealth, BenchmarkResult):
             await self._session.execute(delete(model).where(
                 model.organization_id == self.organization_id, model.created_at < cutoff))

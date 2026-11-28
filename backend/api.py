@@ -1,11 +1,16 @@
-from asyncio import FIRST_COMPLETED, create_task, gather, wait
-import secrets
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from backend.contracts.interfaces import Decision, Envelope, Gateway, InferenceRequest, Status
+from backend.contracts.interfaces import (
+    Decision,
+    Envelope,
+    Gateway,
+    InferenceRequest,
+    Status,
+)
+from backend.core.dashboard import dashboard
 from backend.core.exceptions import ApiError
 
 health = APIRouter(tags=["health"])
@@ -35,48 +40,18 @@ async def ready(request: Request) -> Envelope[Status]:
     return Envelope(data=Status(status="ready"), request_id=request.state.request_id)
 
 
-@api.post("/inference", response_model=Envelope[Decision])
-async def inference(body: InferenceRequest, request: Request,
+@api.post("/inference", response_model=Envelope[Decision], responses={202: {"model": Envelope[Decision]}})
+async def inference(body: InferenceRequest, request: Request, response: Response,
                     service: Annotated[Gateway, Depends(gateway)],
                     auth: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> Envelope[Decision]:
     if auth is None:
         raise ApiError(401, "unauthenticated", "Bearer credential required")
-    decision = await service.evaluate(body, auth.credentials)
-    if decision.outcome != "allow":
+    decision = await service.evaluate(body, auth.credentials, request_id=request.state.request_id)
+    if decision.outcome == "approval_required":
+        response.status_code = 202
+    elif decision.outcome != "allow":
         raise ApiError(403, "authorization_denied", "Request denied")
-    request.app.state.events.publish(decision.decision_id)
     return Envelope(data=decision, request_id=request.state.request_id)
 
 
-@api.websocket("/events")
-async def dashboard(ws: WebSocket) -> None:
-    state = ws.app.state
-    token = state.settings.dashboard_token
-    supplied = ws.headers.get("authorization", "").encode()
-    if (state.settings.environment == "production" or token is None
-            or not secrets.compare_digest(supplied, ("Bearer " + token.get_secret_value()).encode())):
-        await ws.close(code=1008)
-        return
-    await ws.accept()
-    try:
-        with state.events.subscribe() as queue:
-            await ws.send_json({"type": "dashboard.connected", "version": 1})
-            receive = create_task(ws.receive())
-            try:
-                while True:
-                    event = create_task(queue.get())
-                    try:
-                        done, _ = await wait((receive, event), return_when=FIRST_COMPLETED)
-                        if receive in done or event.result() is None:
-                            break
-                        await ws.send_json({"type": "decision.recorded", "decision_id": str(event.result())})
-                    finally:
-                        event.cancel()
-                        await gather(event, return_exceptions=True)
-            finally:
-                receive.cancel()
-                await gather(receive, return_exceptions=True)
-        if ws.client_state.name != "DISCONNECTED":
-            await ws.close()
-    except WebSocketDisconnect:
-        pass
+api.add_api_websocket_route("/events", dashboard)

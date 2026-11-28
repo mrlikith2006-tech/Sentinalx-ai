@@ -2,7 +2,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 from starlette.websockets import WebSocketDisconnect
 
 from backend.config import Settings
@@ -46,11 +46,10 @@ def test_validation_and_closed_adapter():
 
 
 def test_dashboard_subscription():
-    settings = Settings(environment="testing", dashboard_token="synthetic-token-for-tests")
+    settings = Settings(environment="testing", dashboard_token=SecretStr("synthetic-token-for-tests"))
     with TestClient(create_app(settings)) as client:
-        with pytest.raises(WebSocketDisconnect):
-            with client.websocket_connect("/v1/events"):
-                pass
+        with pytest.raises(WebSocketDisconnect), client.websocket_connect("/v1/events"):
+            pass
         with client.websocket_connect("/v1/events", headers={
             "Authorization": "Bearer synthetic-token-for-tests"}) as ws:
             assert ws.receive_json()["type"] == "dashboard.connected"

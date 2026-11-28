@@ -1,0 +1,7 @@
+**
+!backend/
+!backend/**
+backend/**/__pycache__/
+backend/**/.env*
+backend/tests/
+backend/verification/
