@@ -31,15 +31,17 @@ Alembic revisions 0001–0006 cover organizations, users, agent references and s
 
 ## 7. Test execution results
 
+An independent clean checkout of commit `0005bba` reproduced **108 passed, zero skips in 16.90 s**, the 90.92% coverage result, clean Pyright output and the release contract check. A real Uvicorn process bound to a temporary loopback port returned 200 on liveness and readiness, returned 401 on an unauthenticated agents request and shut down gracefully.
+
 - Windows x64, CPython 3.12.10, local PostgreSQL 16.2. **108 passed, 0 failed, 0 skipped** in 18.36 s on the candidate working tree. One Starlette TestClient/AnyIO deprecation warning.
 - Test groups: 4 foundation, 23 REST, 15 gateway, 31 risk, 7 events, 8 orchestration, 8 providers, 11 regression and 1 multi-step database integration test. These exercise startup/shutdown, validation, failure paths, authorization boundaries, WebSockets and tenant isolation. PostgreSQL upgraded to 0006, downgraded to base, upgraded again and passed Alembic drift checking. The delivery test checks atomic rollback on an event conflict and repeat reservation.
 - Python compilation passed. Pyright reported zero errors and warnings. Full Ruff has five findings in frozen contract files (four imports and one UTC alias). The [earlier verification record](../architecture/phase1_verification.md) gives the findings and security-scan scope.
 - A fresh Python 3.12 environment installed 21 runtime packages under hash verification and imported the application. The test environment passed `pip check`.
 - Before adding this report, the original freeze validator passed 24 synthetic exchanges, three generated exports and its checksum check. Its file discovery includes every Markdown file in this directory. Adding this required report changes its membership check. The candidate provides `python -m backend.verification.release_contracts` to check the original manifest and examples and permit exactly this additional report. All original contract files, owner handoffs and AGENTS.md retain their frozen content.
 
-## 8. Actual code coverage
-
 The release contract check passed all 28 manifest entries, 24 examples and three exports. The final offline secret scan covered backend, docs and candidate root documentation/configuration. Its only 28 findings were the reviewed SHA-256 entries in the freeze manifest. Git history and online credential verification were outside this scan.
+
+## 8. Actual code coverage
 
 Coverage.py measured **90.92% combined statement/branch coverage** across all modules in `backend/core` and `backend/llm_providers` (941 statements, 61 missed; 204 branch exits, 33 partially covered branches). The 85% aggregate target passed. This denominator excludes HTTP routes, database code and migrations, which have separate functional tests.
 
