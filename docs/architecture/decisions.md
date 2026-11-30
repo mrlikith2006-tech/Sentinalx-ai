@@ -42,3 +42,10 @@
 - The provider registry accepts only a request-bound dispatch from the gateway after independent authorization. A timeout after dispatch leaves generation uncertain. A duplicate HTTP submission can invoke the provider again.
 - The lightweight typed workflow runner bounds dependency execution and cancellation without adding LangGraph. It delegates permission decisions to the independent authorization port.
 - The runtime dependency lock includes hashes. The backend development Compose configuration publishes a loopback port. Cline owns full-stack topology and deployment.
+
+## Phase 2 candidate decisions (Devin — pending owner review)
+
+- ADR-007: Security service owns identity verification, policy decisions, approvals, MCP review and audit integrity behind the frozen `GatewayServices`, `ApiAccess`, `DashboardAccess` and `DomainService` ports. Persistence uses a `SecurityStore` port; durable tables require a Codex-owned migration proposal.
+- ADR-008: Built-in deterministic YAML policy engine is the first policy implementation. OPA remains an optional adapter behind the same port if rule complexity grows; no external policy service sits in the trusted path initially.
+- ADR-009: Approval revalidation uses a fresh `authorize` evaluation that consults the approval store (no `InferenceRequest` schema change). Pending, expired, denied, self-approved or cross-tenant approvals never authorize execution.
+- ADR-010: Audit consumes `gateway.SecurityEvent` through a composite publish fan-out and stores minimized, hash-chained, deduplicated records per organization. Full design: `security/docs/phase_02_architecture.md`.

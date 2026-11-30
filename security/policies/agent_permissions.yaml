@@ -1,0 +1,48 @@
+# SentinelAI X agent permission declarations (reference pack, v1.1.0).
+# Maps agent capability declarations to canonical permission names used by
+# security.zero_trust.access_control.Permission. Declaring a capability is
+# evidence only — effective access comes from human-approved role bindings
+# in the active policy bundle.
+version: 1.1.0
+environment: development
+description: >-
+  Reference mapping of declared agent capabilities to least-privilege
+  permission classes. Privileged permissions cannot be self-declared.
+
+# Canonical permission classes (must match Permission enum values):
+#   resources.read, resources.write, tools.invoke, security.events.read,
+#   agents.manage*, approvals.request, research.read, policies.manage*,
+#   permissions.manage*   (* = privileged: two-human approval required)
+
+capability_to_permission:
+  "inference.generate": "inference.generate"   # policy-level action, not a grant
+  "rag.query": "research.read"
+  "tools.read": "tools.invoke"
+  "mcp.review": "mcp.review"
+  "audit.read": "security.events.read"
+  "approvals.request": "approvals.request"
+
+role_suggestions:
+  # Suggested (not automatic) role bindings for provisioning workflows.
+  inference.operator: ["inference.generate", "events.read"]
+  agent.operator: ["inference.generate", "research.read", "tools.invoke",
+                   "approvals.request"]
+  auditor.readonly: ["security.events.read", "audit.read"]
+  mcp.reviewer: ["mcp.review"]
+
+prohibited_self_declarations:
+  # Agents may NEVER declare or self-grant these; human approval required.
+  - "permissions.manage"
+  - "policies.manage"
+  - "agents.manage"
+  - "identity.*"
+  - "policy.*"
+  - "approval.*"
+  - "audit.*"
+  - "admin.*"
+  - "session.*"
+
+notes:
+  - Permission grants are time-bounded (MAX_GRANT_LIFETIME = 90 days) and
+    may be session-bound.
+  - Revocation and restrictions take precedence over all grants.

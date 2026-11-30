@@ -1,0 +1,65 @@
+# SentinelAI X privacy policy configuration (declarative, v1.0.0).
+#
+# INTERFACE CONTRACT for Qwen's knowledge_security privacy implementation:
+# this file declares *policy inputs* only. Enforcement lives in
+# knowledge_security/ (Qwen's ownership). The privacy engine should load
+# this file via security.policies.config.load_privacy_policy() and treat
+# every rule as a constraint, never as an authorization grant.
+version: 1.0.0
+environment: development
+description: >-
+  Data-minimization and privacy constraints for prompts, retrieval context,
+  model inputs/outputs and audit records. Fail closed: unknown data classes
+  are treated as restricted.
+
+data_classes:
+  public:
+    handling: allowed
+    retention_days: null
+  internal:
+    handling: allowed_with_minimization
+    retention_days: 90
+  confidential:
+    handling: requires_purpose_binding
+    retention_days: 30
+  restricted_pii:
+    handling: deny_by_default
+    retention_days: 7
+  credentials_secrets:
+    handling: never_store_never_log
+    retention_days: 0
+
+purposes:
+  inference:
+    allowed_classes: [public, internal]
+    requires_approval_for: [confidential]
+  retrieval:
+    allowed_classes: [public, internal]
+    max_context_items: 20
+  audit:
+    allowed_classes: [public, internal, confidential]
+    minimization: refs_and_codes_only
+  export:
+    allowed_classes: [public]
+    requires_human_approval: true
+
+minimization:
+  audit_records: refs_codes_hashes_only
+  logs: no_prompts_no_arguments_no_payloads
+  events: correlation_ids_only
+  model_io: hash_only_unless_authorized
+
+retention:
+  audit_days: 365
+  session_metadata_days: 30
+  approval_records_days: 730
+  trust_assessments_days: 180
+
+cross_border:
+  default: deny
+  allowed_regions: []   # populated by deployment policy, not this file
+
+notes:
+  - This file contains NO enforcement logic; it is data for the privacy port.
+  - Unknown/absent classifications resolve to `restricted_pii` handling.
+  - Secrets and credentials are never representable in audit schemas.

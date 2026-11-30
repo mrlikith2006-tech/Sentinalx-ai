@@ -1,0 +1,165 @@
+# SentinelAI X default Zero Trust policy pack.
+# environment: development — THIS IS NOT A PRODUCTION POLICY.
+# Production deployments must supply an explicitly approved production pack;
+# there are no unrestricted administrative defaults anywhere in this file.
+version: 1.1.0
+environment: development
+description: >-
+  Baseline deny-by-default authorization policy. Explicit denies take
+  precedence over all allows. Risk signals may raise approval requirements
+  but can never independently grant access (enforced by validate_bundle).
+  All privileged operations require human approval through the approval
+  framework; permission grants are time-bounded.
+
+roles:
+  inference.operator:
+    description: May run inference on allowlisted models at bounded risk.
+    permissions: ["inference.generate", "events.read"]
+  inference.restricted:
+    description: Inference requiring elevated review.
+    permissions: ["inference.generate"]
+  mcp.reviewer:
+    description: May submit MCP tool reviews (never executes tools).
+    permissions: ["mcp.review"]
+  auditor.readonly:
+    description: Read audit and event metadata only.
+    permissions: ["audit.read", "events.read"]
+  agent.operator:
+    description: Standard agent runtime permissions (least privilege).
+    permissions: ["inference.generate", "rag.query", "tools.invoke",
+                  "approvals.request", "research.read"]
+
+role_bindings: []  # per-organization bindings are provisioned via approved policy updates
+
+rules:
+  # --- identity & lifecycle gates (apply to every action) ---------------------
+  - id: deny-non-active-agents
+    effect: deny
+    description: Only ACTIVE agents may be authorized; suspended/revoked/expired/registered denied.
+    actions: ["*"]
+    when:
+      subject.agent_state:
+        in: ["suspended", "revoked", "expired", "registered"]
+
+  - id: deny-unverified-session
+    effect: deny
+    description: Actions require a verified session when session checking is enabled.
+    actions: ["inference.*", "mcp.*", "tools.*"]
+    when:
+      subject.session_valid: false
+
+  # --- inference ----------------------------------------------------------------
+  - id: deny-high-risk-inference
+    effect: require_approval
+    description: HIGH/CRITICAL risk inference requires human approval.
+    actions: ["inference.generate"]
+    priority: 100
+    when:
+      risk.band: ["HIGH", "CRITICAL"]
+      risk.available: true
+
+  - id: require-approval-unknown-risk
+    effect: require_approval
+    description: Missing/unavailable risk evidence escalates to human review.
+    actions: ["inference.*"]
+    priority: 90
+    when:
+      risk.available: false
+
+  - id: deny-external-model-aliases
+    effect: deny
+    description: External model aliases are never authorized in this deployment.
+    actions: ["inference.generate"]
+    priority: 200
+    resource_id_patterns: ["gpt-*", "external-*", "claude-*"]
+
+  - id: allow-operator-inference-bounded-risk
+    effect: allow
+    description: Operators may infer on standard models at LOW/MEDIUM risk only.
+    actions: ["inference.generate"]
+    priority: 10
+    when:
+      subject.roles: {contains: "inference.operator"}
+      risk.band: ["LOW", "MEDIUM"]
+      risk.available: true
+
+  - id: allow-agent-standard-model-low-risk
+    effect: allow
+    description: Agents may infer on the local model at low risk.
+    actions: ["inference.generate"]
+    priority: 5
+    when:
+      resource.id: "local"
+      resource.type: "model"
+      risk.score: {lt: 0.25}
+      risk.available: true
+
+  # --- MCP tools -----------------------------------------------------------------
+  - id: require-approval-sensitive-tools
+    effect: require_approval
+    description: High-risk MCP tool invocations require human approval.
+    actions: ["mcp.invoke", "tools.invoke"]
+    priority: 80
+    resource_types: ["mcp_tool"]
+    when:
+      resource.risk_class: ["high", "critical"]
+
+  - id: deny-unapproved-tool-names
+    effect: deny
+    description: Only registered tool names may be invoked; wildcard/unknown names denied.
+    actions: ["mcp.invoke", "tools.invoke"]
+    priority: 150
+    resource_types: ["mcp_tool"]
+    resource_id_patterns: ["*;*", "*|*", "*$(*)", "*`*"]
+
+  # --- approvals -----------------------------------------------------------------
+  - id: allow-approval-requests
+    effect: allow
+    description: Agents may request human approval for protected actions.
+    actions: ["approvals.request"]
+    priority: 1
+    when:
+      subject.principal_kind: "agent"
+
+  # --- reads ----------------------------------------------------------------------
+  - id: allow-audit-read
+    effect: allow
+    description: Auditors may read audit/event metadata.
+    actions: ["audit.read", "events.read", "security.events.read"]
+    priority: 1
+    when:
+      subject.roles: {contains: "auditor.readonly"}
+
+  - id: allow-research-read
+    effect: allow
+    description: Agents may read authorized research results in-org.
+    actions: ["research.read"]
+    priority: 1
+    when:
+      subject.principal_kind: ["agent", "service"]
+
+  # --- administration (always approval-gated; never self-service) -----------------
+  - id: require-approval-policy-admin
+    effect: require_approval
+    description: Policy management actions always require human approval.
+    actions: ["policies.manage", "policy.*"]
+    priority: 300
+
+  - id: require-approval-agent-admin
+    effect: require_approval
+    description: Agent lifecycle administration requires human approval.
+    actions: ["agents.manage", "agents.lifecycle"]
+    priority: 300
+
+  - id: require-approval-permission-admin
+    effect: require_approval
+    description: Permission grant changes require human approval.
+    actions: ["permissions.manage", "permissions.*"]
+    priority: 300
+
+# --- environment notes -----------------------------------------------------------
+# environment=development relaxations are explicit and bounded:
+#   - No real IdP/JWKS; synthetic issuers allowed in tests only.
+#   - In-memory stores acceptable for dev; production requires durable
+#     Postgres adapters and HMAC-keyed audit chains.
+#   - Approval TTLs may be shorter in dev; never longer than MAX_TTL (7d).
