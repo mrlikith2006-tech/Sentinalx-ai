@@ -2,6 +2,14 @@
 
 **Ownership:** security/. Implement identity verification, independent policy decisions, approval tracking, MCP review and audit integrity. Codex owns dispatch, transport and metadata persistence.
 
+> **Verification status (2026-11-30): Phase 2 is NOT complete.** Independent
+> review found high-severity cross-tenant lifecycle, attribute-overwrite,
+> approval-execution, audit-dedup, MCP-review-contract, and S6-composition
+> gaps. The interface descriptions below are the intended design; see
+> `PHASE_2_COMPLETION_REPORT.md` for actual results, defect IDs, and exit
+> conditions. Do not wire these adapters into production or treat them as a
+> completed security baseline.
+
 | Contract ID | Responsibility and acceptance check |
 |---|---|
 | identity | Verify issuer, audience, expiry, revocation and workload binding. Return Identity only for verified credentials. Reject a forged agent reference before assessments. |
@@ -22,12 +30,13 @@ The [exchange catalog](../../backend/contracts/v1/examples.json) pairs each ID a
 
 # Phase 2 implementation — service interface specification (Devin, S1–S7)
 
-All interfaces below are implemented under `security/` on branch
-`feature/agent-security`. They consume Phase 1 frozen contracts **without
-modification**; no breaking contract changes were introduced. In-memory
-stores are dev/test adapters — durable Postgres persistence is Codex-owned
-(contract-change request CR-1, still open). Python 3.12 target; verified on
-3.11 locally.
+The interfaces below describe the intended Phase 2 design for the modules
+implemented under `security/` on branch `feature/agent-security`. They consume
+Phase 1 frozen contracts **without modification**; no breaking contract changes
+were introduced. In-memory stores are dev/test adapters — durable Postgres
+persistence is Codex-owned (contract-change request CR-1, still open). Python
+3.12 target; verified on 3.11 locally. Items marked “Verified gap” are not
+accepted behavior; see the status block above.
 
 Shared conventions: UTC timestamps, UUID ids, `extra="forbid"` Pydantic v2
 models, org-scoped everything, fail-closed on missing/unavailable inputs,
@@ -38,16 +47,19 @@ no plaintext credentials anywhere (fingerprints/hashes only).
 - **Module**: `security.identity.authentication` — `OidcIdentityVerifier`,
   `GatewayIdentityAdapter`, `ServiceIdentityValidator`.
 - **Responsibility**: verify OIDC/JWT credentials (issuer, audience, exp/nbf,
-  signature via JWKS, kid, jti) and map to `VerifiedPrincipal`; adapt to the
-  frozen `identify` port returning `gateway.Identity`.
+  signature via JWKS, kid) and map to `VerifiedPrincipal`; adapt to the
+  frozen `identify` port returning `gateway.Identity`. **Verified gap:**
+  `jti` is parsed but is not required and has no replay/revocation check; for
+  `typ=agent`, `sub` is not required to equal `agent_ref` (see report D-12).
 - **Request**: `credential: str` (bearer token). **Response**:
   `VerifiedPrincipal{subject_ref, organization_id, agent_ref,
   principal_kind, credential_ref}` or `Identity{organization_id, agent_ref}`.
 - **Authn**: the credential itself. **Authz**: n/a (authentication only).
 - **Errors**: `AuthenticationError` taxonomy (`InvalidToken`, `ExpiredToken`,
   `UnknownKey`, `IssuerMismatch`, `AudienceMismatch`, `AgentNotActive`,
-  `CrossTenantReference`, `ServiceIdentityRejected`); adapter maps all to
-  `InvalidCredential` → 401.
+  `CrossTenantReference`, `ServiceIdentityRejected`); the adapter currently
+  maps all of them to `InvalidCredential` → 401. **Verified gap:** a JWKS
+  outage (`jwks_unavailable`) must map to 503, not 401 (report D-14).
 - **Timeouts**: JWKS fetch bounded; verification is local CPU only.
 - **Failure behavior**: any failure denies — never partially trusts claims.
 - **Dependencies**: PyJWT + `cryptography`; `StaticJwksProvider`/
@@ -388,14 +400,17 @@ no plaintext credentials anywhere (fingerprints/hashes only).
 
 ## GitHub Copilot (verification/CI) — security testing requirements
 
-- **Test suite**: `pytest security/tests` — 139 tests, all synthetic
+- **Test suite**: `pytest security/tests` — **173 tests**, all synthetic
   (generated RSA keys, `idp.synthetic.test`, UUID fixtures). Full repo:
-  280 passed, 1 skipped (DB-binary dependent).
+  280 passed, 1 skipped (DB-binary dependent). Measured 2026-11-30 on
+  Python 3.11.9; Python 3.12 is not yet verified.
 - **Commands**: `python -m pytest security/tests -q`,
   `ruff check security`, `python -m backend.contracts.v1.validate
-  --candidate` (28 frozen files verified unchanged).
+  --candidate` (24 synthetic exchanges and three wire exports validated;
+  contract files unchanged).
 - **Gates to add**: run security tests in CI; assert `ruff check security`
-  clean; verify no `backend/contracts` diffs on this branch.
+  clean; verify no `backend/contracts` diffs on this branch; add regression
+  tests for report defects D-01…D-15.
 - **Ask**: confirm CI matrix Python version (target 3.12; local verified
   3.11) and whether security tests should join the main pytest run.
 
@@ -406,6 +421,10 @@ no plaintext credentials anywhere (fingerprints/hashes only).
   registry-backed)`; `request_approval ← ApprovalRequestAdapter`;
   `ApiAccess.authorize ← RestAccessAdapter`; `mcp.submit ←
   McpGateway.submit_review`; audit via `AuditLogger` fan-out (CR-3).
+  **Verified gap:** `submit_review` returns a plain dict, not
+  `ServiceReceipt`; the audit fan-out and `security_app.py` do not exist; and
+  the MCP approval path cannot consume an approval (report D-04/D-06/D-07).
+  Do not compose production yet.
 - **Blocking dependency**: durable `SecurityStore`/`PolicyStore`/
   `PermissionStore`/`ApprovalStore`/`AuditStore`/`ToolStore`/
   `InvocationStore`/`TrustStore` Postgres adapters — Codex-owned tables
@@ -416,3 +435,35 @@ no plaintext credentials anywhere (fingerprints/hashes only).
 - **Ask**: integration order (identity→policy→permissions→approvals→
   MCP→audit), env config for JWKS issuer/audience, and approval for any
   contract deltas discovered during wiring.
+
+## Known verification gaps (2026-11-30)
+
+The interface descriptions above are the intended design. Independent review
+reproduced the following blocking behaviors; see
+`PHASE_2_COMPLETION_REPORT.md` §17 for evidence and exit conditions:
+
+- **D-01/D-02:** approval `decide/cancel/revoke` and policy
+  `approve/activate/rollback` do not check the actor’s organization against
+  the target organization.
+- **D-03:** `build_attribute_context()` lets subject/resource/request
+  attributes overwrite verified organization, roles, permissions, session,
+  action, and resource-org values.
+- **D-04:** MCP `InvocationRequest` has no `approval_ref`; the gateway never
+  consumes an approval, so an approved invocation cannot execute.
+- **D-05/D-06:** audit replay dedup and the `SecurityEvent` bridge are absent;
+  no `DashboardAccessAdapter`, composite publisher, or `security_app.py`.
+- **D-07:** `submit_review()` does not return `ServiceReceipt` and does not
+  validate `evidence_ref`.
+- **D-08:** a service with only `permissions.request` can self-grant ordinary
+  permissions and manage/revoke grants.
+- **D-09:** `ToolRegistry.register()` does not call `schema_is_safe()`;
+  unresolvable `$ref` schemas raise an uncaught exception.
+- **D-10…D-15:** `require_session` is ignored by the gateway adapter,
+  inherited permission cache invalidation is incomplete, JWT `jti`/`sub`
+  binding is weak, session scopes are dropped, JWKS outages map to 401, and
+  the policy loader lets the YAML environment override production.
+- **D-18:** `security/Dockerfile` is empty and `security/requirements.txt`
+  omits runtime/test dependencies.
+
+The previous “139 tests” and “28 frozen files verified” claims in this
+handoff were stale; the actual measurements are recorded above.
