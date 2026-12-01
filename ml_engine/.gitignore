@@ -1,0 +1,4 @@
+# Generated baseline experiment outputs and the local, mutable model registry.
+# Commit the reproducible configuration and documentation, not run artifacts.
+experiments/
+models/registry.json

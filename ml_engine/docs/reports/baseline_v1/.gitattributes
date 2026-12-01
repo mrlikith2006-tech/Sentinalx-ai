@@ -1,0 +1,4 @@
+# The selection lock binds the exact bytes of selection.json. Preserve them
+# across Git checkouts and exclude the evidence files from text diff checks.
+selection.json -text -diff
+selection.lock -text -diff

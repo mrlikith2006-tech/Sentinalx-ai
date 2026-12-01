@@ -1,7 +1,8 @@
 # Dataset ingestion and preprocessing
 
-Status: Phase 3 prototype. The pipeline prepares data for future defensive
-model work; it does not train, calibrate, promote, authorize or serve a model.
+Status: Phase 3 prototype. The pipeline prepares data for the experimental
+baseline models and later defensive model work; the pipeline itself does not
+train, calibrate, promote, authorize or serve a model.
 
 ## Scope
 

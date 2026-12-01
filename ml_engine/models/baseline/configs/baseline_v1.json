@@ -1,0 +1,427 @@
+{
+  "calibration_bins": 10,
+  "cv_folds": 4,
+  "experiment_id": "baseline-v1",
+  "features": {
+    "numeric": {
+      "allow_metadata_keys": [],
+      "character_count": true,
+      "digit_ratio": true,
+      "max_word_length": true,
+      "mean_word_length": true,
+      "metadata_count": true,
+      "punctuation_ratio": true,
+      "redactions": true,
+      "token_count": true,
+      "truncated": true,
+      "unique_word_ratio": true,
+      "uppercase_ratio": true,
+      "word_count": true
+    },
+    "scale_numeric": true,
+    "tfidf": {
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": 2000,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "norm": "l2",
+      "strip_accents": "unicode",
+      "sublinear_tf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    }
+  },
+  "latency_repeats": 20,
+  "limitations": [
+    "The approved dataset is 72 synthetic template records; results do not establish real-world detection performance.",
+    "Template overlap can make text classifiers look stronger than they will be on independently authored traffic.",
+    "The bundled metadata contains label-derived event_family and severity fields; those fields are excluded from numeric features.",
+    "Event timestamps are synthetic and category-correlated; they are excluded from features rather than treated as real temporal signal.",
+    "The test split is evaluated only after validation-based selection and calibration are frozen.",
+    "Calibration is fit on 12 validation records; temperature estimates are correspondingly uncertain.",
+    "Inference latency and memory are measured in-process on this host with tracemalloc; they are not production service benchmarks.",
+    "Models are experimental baselines, not approved production detectors, and must not grant permissions or replace gateway authorization."
+  ],
+  "models": [
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Transparent keyword/regex rules over normalized event text.",
+      "enabled": true,
+      "family": "rule_based",
+      "feature_set": "tfidf",
+      "model_id": "rule-keyword-tfidf",
+      "param_grid": {},
+      "random_state": 42,
+      "rationale": "Interpretable non-learned reference point; no test tuning.",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Multinomial logistic regression over TF-IDF text features.",
+      "enabled": true,
+      "family": "logistic_regression",
+      "feature_set": "tfidf",
+      "model_id": "logreg-tfidf",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Logistic regression over non-label-derived numeric event features.",
+      "enabled": true,
+      "family": "logistic_regression",
+      "feature_set": "metadata",
+      "model_id": "logreg-metadata",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Logistic regression over TF-IDF plus numeric event features.",
+      "enabled": true,
+      "family": "logistic_regression",
+      "feature_set": "combined",
+      "model_id": "logreg-combined",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Multinomial Naive Bayes over TF-IDF text features.",
+      "enabled": true,
+      "family": "naive_bayes",
+      "feature_set": "tfidf",
+      "model_id": "nb-tfidf",
+      "param_grid": {
+        "alpha": [
+          0.1,
+          0.5,
+          1.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Multinomial Naive Bayes over non-negative numeric event features.",
+      "enabled": true,
+      "family": "naive_bayes",
+      "feature_set": "metadata",
+      "model_id": "nb-metadata",
+      "param_grid": {
+        "alpha": [
+          0.1,
+          0.5,
+          1.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": false,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Multinomial Naive Bayes over TF-IDF plus non-negative numeric features.",
+      "enabled": true,
+      "family": "naive_bayes",
+      "feature_set": "combined",
+      "model_id": "nb-combined",
+      "param_grid": {
+        "alpha": [
+          0.1,
+          0.5,
+          1.0
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": false,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Random forest over TF-IDF text features.",
+      "enabled": true,
+      "family": "random_forest",
+      "feature_set": "tfidf",
+      "model_id": "rf-tfidf",
+      "param_grid": {
+        "max_depth": [
+          null,
+          10
+        ],
+        "min_samples_leaf": [
+          1,
+          2
+        ],
+        "n_estimators": [
+          100,
+          200
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Random forest over numeric event features.",
+      "enabled": true,
+      "family": "random_forest",
+      "feature_set": "metadata",
+      "model_id": "rf-metadata",
+      "param_grid": {
+        "max_depth": [
+          null,
+          10
+        ],
+        "min_samples_leaf": [
+          1,
+          2
+        ],
+        "n_estimators": [
+          100,
+          200
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Random forest over TF-IDF plus numeric event features.",
+      "enabled": true,
+      "family": "random_forest",
+      "feature_set": "combined",
+      "model_id": "rf-combined",
+      "param_grid": {
+        "max_depth": [
+          null,
+          10
+        ],
+        "min_samples_leaf": [
+          1,
+          2
+        ],
+        "n_estimators": [
+          100,
+          200
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Linear support vector machine over TF-IDF text features.",
+      "enabled": true,
+      "family": "svm",
+      "feature_set": "tfidf",
+      "model_id": "svm-tfidf",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "kernel": [
+          "linear"
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Support vector machine over numeric event features.",
+      "enabled": true,
+      "family": "svm",
+      "feature_set": "metadata",
+      "model_id": "svm-metadata",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "gamma": [
+          "scale"
+        ],
+        "kernel": [
+          "linear",
+          "rbf"
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Support vector machine over TF-IDF plus numeric features.",
+      "enabled": true,
+      "family": "svm",
+      "feature_set": "combined",
+      "model_id": "svm-combined",
+      "param_grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "gamma": [
+          "scale"
+        ],
+        "kernel": [
+          "linear",
+          "rbf"
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Gradient-boosted trees over numeric event features.",
+      "enabled": true,
+      "family": "gradient_boosting",
+      "feature_set": "metadata",
+      "model_id": "gb-metadata",
+      "param_grid": {
+        "learning_rate": [
+          0.1
+        ],
+        "max_depth": [
+          2,
+          3
+        ],
+        "n_estimators": [
+          30,
+          60
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    },
+    {
+      "base_version": "0.1.0",
+      "calibration": "temperature",
+      "description": "Gradient-boosted trees over TF-IDF plus numeric features.",
+      "enabled": true,
+      "family": "gradient_boosting",
+      "feature_set": "combined",
+      "model_id": "gb-combined",
+      "param_grid": {
+        "learning_rate": [
+          0.1
+        ],
+        "max_depth": [
+          2,
+          3
+        ],
+        "n_estimators": [
+          30,
+          60
+        ]
+      },
+      "random_state": 42,
+      "rationale": "",
+      "scale_numeric_override": null,
+      "weighting": "balanced"
+    }
+  ],
+  "preprocessing": {
+    "allow_group_overlap": false,
+    "allow_temporal_overlap": false,
+    "dataset_id": "synthetic-security-events",
+    "dataset_version": "1.0.0",
+    "deduplicate": true,
+    "default_group": "ungrouped",
+    "enforce_leakage_free": true,
+    "hash_dimensions": 256,
+    "invalid_label": "error",
+    "limitations": [],
+    "long_text": "truncate",
+    "max_text_chars": 8000,
+    "min_records": 6,
+    "missing_group": "default",
+    "missing_label": "unknown",
+    "missing_record_id": "generate",
+    "missing_text": "drop",
+    "missing_time": "null",
+    "name": "Synthetic security event dataset",
+    "purpose": "training",
+    "redact_sensitive": true,
+    "redistribute": false,
+    "seed": 42,
+    "split_strategy": "group_stratified",
+    "test_ratio": 0.15,
+    "token_limit": 256,
+    "train_ratio": 0.7,
+    "unknown_fields": "ignore",
+    "validation_ratio": 0.15
+  },
+  "primary_metric": "macro_f1",
+  "seed": 42
+}

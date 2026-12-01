@@ -1,12 +1,15 @@
 # SentinelAI X ML engine
 
 This package owns defensive ML inference, behaviour and graph intelligence,
-adaptive detection, explanations, and the training data boundary. Phase 3
-implements the dataset ingestion and preprocessing pipeline under
-`ml_engine/training/`; it does **not** train, promote, authorize, or serve a
-model. The other `ml_engine/` directories remain scaffolds for later phases.
+adaptive detection, explanations, and the training data boundary. It contains
+the Phase 3 dataset ingestion and preprocessing pipeline under
+`ml_engine/training/` and an experimental baseline-model package under
+`ml_engine/models/baseline/`. The baseline work trains, calibrates and evaluates
+models on the approved synthetic dataset only. It does **not** promote,
+authorize, serve, or claim production readiness for any model. The other
+`ml_engine/` directories remain scaffolds for later phases.
 
-## Phase 3 status
+## Status
 
 Implemented:
 
@@ -22,17 +25,32 @@ Implemented:
 - content-addressed manifests, per-file checksums and bundle verification;
 - a versioned JSON Schema artifact and a minimized `DatasetReference` for
   Qwen's future research-metadata handoff;
+- a pre-registered 15-model baseline matrix covering rule-based, logistic
+  regression, Naive Bayes, random forest, SVM and gradient-boosting families
+  over TF-IDF, numeric metadata and combined features;
+- training-only group-aware cross-validation, balanced class weighting and
+  temperature calibration;
+- measured accuracy, precision, recall, F1, false positive/negative rates,
+  PR-AUC, ROC-AUC, calibration error, inference latency and memory;
+- skops-based, hash-verified artifacts with model cards, a local version
+  registry and a pre-test selection lock;
+- a measured reference report snapshot under
+  [`docs/reports/baseline_v1/`](docs/reports/baseline_v1/README.md);
 - unit tests and reproducibility documentation.
 
 Not implemented or claimed:
 
-- model training, calibration, evaluation, promotion or production inference;
-  `training/train.py`, `training/evaluate.py` and
-  `training/hyperparameter_tuning.py` remain empty scaffolds;
+- production model promotion, authorization, serving or an online inference
+  service; the baseline models are experimental only;
 - downloading, bundling or approving any external benchmark dataset;
 - durable dataset storage, catalog service or backend integration;
 - legal clearance of any public benchmark licence;
 - production authorization or a Phase 3 completion gate.
+
+The measured reference run is summarized in
+[`docs/baseline_models.md`](docs/baseline_models.md). Its validation-selected
+model scored a held-out test macro-F1 of `0.3730`; this is a measured result on
+12 synthetic test records, not a production performance claim.
 
 ## Quick start
 
@@ -46,9 +64,23 @@ python -m ruff check ml_engine
 python -m ml_engine.training.preprocessing --source synthetic --output ml_engine/artifacts/synthetic-v1 --include-text
 ```
 
-The CLI writes `manifest.json`, `quality_report.json`, `quality_report.md`,
-`train.jsonl`, `validation.jsonl`, `test.jsonl` and `checksums.json` under the
-output directory.
+The preprocessing CLI writes `manifest.json`, `quality_report.json`,
+`quality_report.md`, `train.jsonl`, `validation.jsonl`, `test.jsonl` and
+`checksums.json` under the output directory.
+
+To reproduce the experimental baseline from the approved synthetic source:
+
+```powershell
+python -m ml_engine.training.train `
+  --config ml_engine/models/baseline/configs/baseline_v1.json `
+  --output ml_engine/experiments `
+  --registry ml_engine/models/registry.json
+```
+
+This writes a timestamped run with all 15 models, the validation selection and
+lock, and one held-out test evaluation. Generated `ml_engine/experiments/` data
+and the local `ml_engine/models/registry.json` are gitignored. Add `--no-test`
+to stop after selection and calibration.
 
 ## Data boundary
 
@@ -61,6 +93,7 @@ the actual availability and licence caveats.
 
 ## Documentation
 
+- [Baseline models and measured results](docs/baseline_models.md)
 - [Preprocessing design](docs/preprocessing.md)
 - [Dataset schema](docs/dataset_schema.md)
 - [Dataset statistics](docs/dataset_statistics.md)
@@ -70,12 +103,15 @@ the actual availability and licence caveats.
 - [Documentation index](docs/README.md)
 
 The versioned schema artifact is
-[`training/dataset_schema_v1.json`](training/dataset_schema_v1.json).
+[`training/dataset_schema_v1.json`](training/dataset_schema_v1.json). The
+canonical experiment configuration is
+[`models/baseline/configs/baseline_v1.json`](models/baseline/configs/baseline_v1.json).
 
 ## Tests and environment notes
 
 The repository-root `pytest.ini` currently lists only `backend/tests` and
 `security/tests`, so ML tests must be invoked with the explicit path above.
 This package targets Python 3.12; the current environment is Python 3.11.9.
-No pyright or mypy verification, Docker image build, or shared CI integration
-has been performed for this phase.
+The baseline tests are part of `ml_engine/tests`. No pyright or mypy
+verification, Docker image build, or shared CI integration has been performed
+for this phase.

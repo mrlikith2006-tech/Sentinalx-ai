@@ -1,0 +1,128 @@
+{
+  "criterion": "Highest validation macro-F1; tie-break lowest validation log loss; then lexicographic model_id. Test metrics are excluded.",
+  "locked_at": "2026-12-01T03:14:59.052936+00:00",
+  "selected_model_id": "svm-tfidf",
+  "selection_uses_test_metrics": false,
+  "validation_ranking": [
+    {
+      "accuracy": 0.5833333333333334,
+      "calibration_ece": 0.11837287817150825,
+      "f1_macro": 0.5666666666666667,
+      "log_loss": 0.8605123252873769,
+      "model_id": "svm-tfidf",
+      "rank": 1
+    },
+    {
+      "accuracy": 0.5833333333333334,
+      "calibration_ece": 0.44785141776733195,
+      "f1_macro": 0.5666666666666667,
+      "log_loss": 1.090151156698074,
+      "model_id": "nb-combined",
+      "rank": 2
+    },
+    {
+      "accuracy": 0.5833333333333334,
+      "calibration_ece": 0.2891662315496104,
+      "f1_macro": 0.5666666666666667,
+      "log_loss": 1.114917460169991,
+      "model_id": "nb-tfidf",
+      "rank": 3
+    },
+    {
+      "accuracy": 0.5833333333333334,
+      "calibration_ece": 0.2519872789675749,
+      "f1_macro": 0.5666666666666667,
+      "log_loss": 1.123131052164355,
+      "model_id": "logreg-tfidf",
+      "rank": 4
+    },
+    {
+      "accuracy": 0.5,
+      "calibration_ece": 0.22049748810766245,
+      "f1_macro": 0.4865079365079364,
+      "log_loss": 1.560512694179297,
+      "model_id": "rf-combined",
+      "rank": 5
+    },
+    {
+      "accuracy": 0.4166666666666667,
+      "calibration_ece": 0.28220453401401274,
+      "f1_macro": 0.41111111111111115,
+      "log_loss": 1.7516258700781104,
+      "model_id": "rule-keyword-tfidf",
+      "rank": 6
+    },
+    {
+      "accuracy": 0.4166666666666667,
+      "calibration_ece": 0.1638740296651444,
+      "f1_macro": 0.39999999999999997,
+      "log_loss": 1.3756866697095103,
+      "model_id": "logreg-combined",
+      "rank": 7
+    },
+    {
+      "accuracy": 0.3333333333333333,
+      "calibration_ece": 0.21524615588276286,
+      "f1_macro": 0.3444444444444444,
+      "log_loss": 1.7509044929732296,
+      "model_id": "gb-metadata",
+      "rank": 8
+    },
+    {
+      "accuracy": 0.25,
+      "calibration_ece": 0.2198491718828079,
+      "f1_macro": 0.2888888888888889,
+      "log_loss": 1.609530080738427,
+      "model_id": "logreg-metadata",
+      "rank": 9
+    },
+    {
+      "accuracy": 0.3333333333333333,
+      "calibration_ece": 0.20078304088434734,
+      "f1_macro": 0.2685185185185185,
+      "log_loss": 1.456551946230685,
+      "model_id": "rf-tfidf",
+      "rank": 10
+    },
+    {
+      "accuracy": 0.25,
+      "calibration_ece": 0.08839731679303656,
+      "f1_macro": 0.2611111111111111,
+      "log_loss": 1.7207540642633952,
+      "model_id": "rf-metadata",
+      "rank": 11
+    },
+    {
+      "accuracy": 0.25,
+      "calibration_ece": 0.04610755260944565,
+      "f1_macro": 0.16666666666666666,
+      "log_loss": 1.7433585473496247,
+      "model_id": "gb-combined",
+      "rank": 12
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "calibration_ece": 0.042941626714101705,
+      "f1_macro": 0.12222222222222223,
+      "log_loss": 1.7782572040631275,
+      "model_id": "svm-combined",
+      "rank": 13
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "calibration_ece": 0.11653013124219401,
+      "f1_macro": 0.11428571428571428,
+      "log_loss": 1.7518360898474012,
+      "model_id": "nb-metadata",
+      "rank": 14
+    },
+    {
+      "accuracy": 0.08333333333333333,
+      "calibration_ece": 0.1087059013892208,
+      "f1_macro": 0.047619047619047616,
+      "log_loss": 1.7863288514623583,
+      "model_id": "svm-metadata",
+      "rank": 15
+    }
+  ]
+}

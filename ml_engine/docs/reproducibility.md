@@ -1,18 +1,23 @@
 # Reproducibility instructions
 
-The pipeline is deterministic for a fixed source, configuration and seed. This
-document records the commands and assumptions used for the Phase 3 prototype;
-it is not a production deployment procedure.
+The preprocessing pipeline and baseline experiment are deterministic for a
+fixed source, configuration and seed. This document records the commands and
+assumptions used for the Phase 3 prototype and the experimental baseline; it is
+not a production deployment procedure.
 
 ## Environment
 
 - Project target: Python 3.12.
 - Current development runtime: Python 3.11.9.
-- Runtime dependency: Pydantic 2.7+ (`pydantic 2.12.5` was used for the
-  reference run).
+- Preprocessing runtime dependency: Pydantic 2.7+ (`pydantic 2.12.5` was used
+  for the reference run).
+- Baseline runtime dependencies: NumPy `1.26.4`, SciPy `1.15.3`,
+  scikit-learn `1.9.1` and skops `0.12.0` were used for the reference run.
+  Project ranges are declared in `ml_engine/requirements.txt`.
 - Test/development dependencies: pytest, ruff and jsonschema.
-- No pandas, NumPy, scikit-learn, GPU, database or external service is used by
-  the preprocessing pipeline.
+- The preprocessing pipeline uses Pydantic and the Python standard library.
+  Baseline training, calibration and evaluation additionally use NumPy, SciPy,
+  scikit-learn and skops. No GPU, database or external service is used.
 
 From the repository root:
 
@@ -31,7 +36,8 @@ python -m compileall -q ml_engine
 The repository-root `pytest.ini` currently lists only `backend/tests` and
 `security/tests`. Running plain `pytest` from the root will not discover the ML
 tests until the shared configuration is changed by its owner. Use the explicit
-`ml_engine/tests` path above.
+`ml_engine/tests` path above. The baseline reference verification executed 108
+tests in this suite.
 
 ## Run the default synthetic pipeline
 
@@ -73,6 +79,57 @@ True {'train': 48, 'validation': 12, 'test': 12}
 line counts with the manifest. It does not re-run the pipeline, validate model
 quality or prove that the source was lawful to use.
 
+## Run the experimental baseline
+
+The baseline experiment uses the approved synthetic dataset only. It fits
+TF-IDF vocabularies and numeric scalers on the training split, selects
+hyperparameters with group-aware cross-validation on the training split, fits
+temperature scaling on the validation split, writes a selection lock, then
+evaluates the frozen artifacts on the held-out test split once.
+
+Full run:
+
+```powershell
+python -m ml_engine.training.train `
+  --config ml_engine/models/baseline/configs/baseline_v1.json `
+  --output ml_engine/experiments `
+  --registry ml_engine/models/registry.json
+```
+
+To write validation results and the selection lock without evaluating test
+data:
+
+```powershell
+python -m ml_engine.training.train `
+  --config ml_engine/models/baseline/configs/baseline_v1.json `
+  --output ml_engine/experiments `
+  --registry ml_engine/models/registry.json `
+  --no-test
+```
+
+To evaluate one frozen artifact without retraining:
+
+```powershell
+python -m ml_engine.training.evaluate `
+  --artifact ml_engine/experiments/<run>/models/svm-tfidf `
+  --split test `
+  --output ml_engine/experiments/<run>/evaluation/svm-tfidf
+```
+
+To audit one model's training-only search:
+
+```powershell
+python -m ml_engine.training.hyperparameter_tuning `
+  --model-id svm-tfidf `
+  --config ml_engine/models/baseline/configs/baseline_v1.json `
+  --output ml_engine/experiments/tuning/svm-tfidf.json
+```
+
+Generated `ml_engine/experiments/` outputs and the local
+`ml_engine/models/registry.json` are gitignored. The committed measured
+snapshot is under
+[`docs/reports/baseline_v1/`](reports/baseline_v1/README.md).
+
 ## Determinism rules
 
 - `stable_seed(seed, operation, ...)` derives operation-specific seeds with
@@ -88,6 +145,19 @@ quality or prove that the source was lawful to use.
   same data and configuration compare equal.
 - `generated_at`/`created_at` are evidence timestamps, not part of the stable
   data identity.
+- Baseline features are fit on the training split only; validation labels are
+  used only for temperature calibration, and test labels are read only after
+  `selection.json` and `selection.lock` are written.
+- Baseline group-aware CV folds and candidate ordering are deterministic for
+  the fixed seed and configuration.
+- Model selection uses validation macro-F1, then validation log loss, then
+  model identifier. That order is part of the frozen protocol.
+- Measured classification metrics should reproduce in the same environment.
+  Latency and memory values are host-dependent and descriptive.
+- Artifact hashes cover the manifest payload and file checksums, including
+  creation timestamps. A rerun normally produces different artifact hashes even
+  when the metrics reproduce; the hash proves local integrity, not cross-run
+  identity or publisher authenticity.
 
 Changing any of the following changes the split membership and/or hashes:
 
@@ -162,6 +232,14 @@ before publication. See [dataset_schema.md](dataset_schema.md).
   elsewhere and was not modified.
 - No external benchmark dataset was downloaded or evaluated, and no licence was
   legally reviewed.
-- No model training, calibration, evaluation or promotion was performed.
+- Baseline training, calibration and evaluation were performed only on the
+  approved synthetic dataset. No model was promoted, served, authorized or
+  reviewed for production use.
+- The baseline test split has 12 synthetic records, two per class. Its measured
+  metrics are descriptive and do not establish real-world performance.
+- Baseline latency and memory were measured in-process with `tracemalloc` on
+  this host; they are not production service benchmarks.
+- Artifact hashes prove local file integrity, not publisher authenticity. The
+  artifacts are not digitally signed.
 - No git remote is configured in this workspace, so no push or merge was
   performed.
