@@ -1,0 +1,1268 @@
+{
+  "criterion": "Highest validation macro-F1; tie-break lowest UNKNOWN rate, then highest accuracy, then lexicographic candidate_id. Test metrics are excluded.",
+  "locked_at": "2026-12-01T15:25:28.794811+00:00",
+  "selected_candidate": "single:transformer",
+  "selection_uses_test_metrics": false,
+  "validation_ranking": [
+    {
+      "accuracy": 0.9166666666666666,
+      "candidate_id": "single:transformer",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 4,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 3,
+          "UNKNOWN": 1
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 1.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.9142857142857144,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.6274354984748868,
+      "mean_evidence_coverage": 0.7088874719219443,
+      "mean_risk": 0.568947140325918,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.8571428571428571,
+          "precision": 1.0,
+          "recall": 0.75,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 3,
+        "UNKNOWN": 3
+      },
+      "prediction_coverage": 0.75,
+      "rank": 1,
+      "selective_accuracy": 1.0,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.25
+    },
+    {
+      "accuracy": 0.75,
+      "candidate_id": "single:traditional_ml",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 4,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 3,
+          "SUSPICIOUS": 1,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 1.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.7818181818181817,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.41513849556349897,
+      "mean_evidence_coverage": 0.6179487564397577,
+      "mean_risk": 0.611593498406373,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.7272727272727273,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 7,
+        "SUSPICIOUS": 1,
+        "UNKNOWN": 2
+      },
+      "prediction_coverage": 0.8333333333333334,
+      "rank": 2,
+      "selective_accuracy": 0.7,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.16666666666666666
+    },
+    {
+      "accuracy": 0.8333333333333334,
+      "candidate_id": "individual:transformer",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 4,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 4,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 2,
+          "UNKNOWN": 0
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 1.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.7,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.7088874719219441,
+      "mean_evidence_coverage": null,
+      "mean_risk": 0.5632015452987581,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 6
+      },
+      "prediction_coverage": 1.0,
+      "rank": 3,
+      "selective_accuracy": 0.8333333333333334,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.0
+    },
+    {
+      "accuracy": 0.5833333333333334,
+      "candidate_id": "individual:traditional_ml",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 4,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 3,
+          "SUSPICIOUS": 1,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 2,
+          "UNKNOWN": 0
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 1.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.5032467532467533,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.6179487564397577,
+      "mean_evidence_coverage": null,
+      "mean_risk": 0.611593498406373,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.7272727272727273,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.28571428571428575,
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 7,
+        "SUSPICIOUS": 3
+      },
+      "prediction_coverage": 1.0,
+      "rank": 4,
+      "selective_accuracy": 0.5833333333333334,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.0
+    },
+    {
+      "accuracy": 0.25,
+      "candidate_id": "ablation:without_verified_context",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 1,
+          "UNKNOWN": 3
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.17692307692307693,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.1835005656236688,
+      "mean_evidence_coverage": 0.5357789544235959,
+      "mean_risk": 0.47024023149281474,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.3076923076923077,
+          "precision": 0.18181818181818182,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "SUSPICIOUS": 1,
+        "UNKNOWN": 11
+      },
+      "prediction_coverage": 0.08333333333333333,
+      "rank": 5,
+      "selective_accuracy": 1.0,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.9166666666666666
+    },
+    {
+      "accuracy": 0.25,
+      "candidate_id": "hybrid:full",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 1,
+          "UNKNOWN": 3
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.17692307692307693,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.1835005656236688,
+      "mean_evidence_coverage": 0.5357789544235959,
+      "mean_risk": 0.47024023149281474,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.3076923076923077,
+          "precision": 0.18181818181818182,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "SUSPICIOUS": 1,
+        "UNKNOWN": 11
+      },
+      "prediction_coverage": 0.08333333333333333,
+      "rank": 6,
+      "selective_accuracy": 1.0,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.9166666666666666
+    },
+    {
+      "accuracy": 0.3333333333333333,
+      "candidate_id": "individual:rule_keyword",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 2,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 4,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 4,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 2,
+          "UNKNOWN": 0
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.125,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.2378743342731731,
+      "mean_evidence_coverage": null,
+      "mean_risk": 0.5389675188090675,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.5,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "SUSPICIOUS": 12
+      },
+      "prediction_coverage": 1.0,
+      "rank": 7,
+      "selective_accuracy": 0.3333333333333333,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "individual:statistical_anomaly",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 4,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 4,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "false_benign_on_high_risk": 4,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.6500000000000001,
+      "mean_evidence_coverage": null,
+      "mean_risk": 0.06025726745266787,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 12
+      },
+      "prediction_coverage": 1.0,
+      "rank": 8,
+      "selective_accuracy": 0.16666666666666666,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "single:statistical_anomaly",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "HIGH_RISK": {
+          "BENIGN": 4,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 4,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "BENIGN": 2,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "false_benign_on_high_risk": 4,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.4225000000000001,
+      "mean_evidence_coverage": 0.6500000000000001,
+      "mean_risk": 0.06025726745266787,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "BENIGN": 12
+      },
+      "prediction_coverage": 1.0,
+      "rank": 9,
+      "selective_accuracy": 0.16666666666666666,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 0.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "ablation:without_rule_keyword",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.21042294720334706,
+      "mean_evidence_coverage": 0.50009780428262,
+      "mean_risk": 0.4593819983606913,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 10,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "ablation:without_statistical_anomaly",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.21959581417901095,
+      "mean_evidence_coverage": 0.4382789544235959,
+      "mean_risk": 0.5797332673956691,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 11,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "ablation:without_traditional_ml",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.1342314228783406,
+      "mean_evidence_coverage": 0.3812917653136565,
+      "mean_risk": 0.40987092600301867,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 12,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "ablation:without_transformer",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.08181735392524307,
+      "mean_evidence_coverage": 0.2876683392509154,
+      "mean_risk": 0.4175857020941227,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 13,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "individual:verified_context",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": null,
+      "mean_evidence_coverage": null,
+      "mean_risk": null,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 14,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "single:rule_keyword",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.061948257626945,
+      "mean_evidence_coverage": 0.2378743342731731,
+      "mean_risk": 0.5389675188090675,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 15,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    },
+    {
+      "accuracy": 0.16666666666666666,
+      "candidate_id": "single:verified_context",
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        },
+        "HIGH_RISK": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "BENIGN": 0,
+          "HIGH_RISK": 0,
+          "SUSPICIOUS": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "false_benign_on_high_risk": 0,
+      "high_risk_recall": 0.0,
+      "high_risk_support": 4,
+      "macro_f1": 0.07142857142857142,
+      "majority_class_accuracy": 0.3333333333333333,
+      "mean_confidence": 0.0,
+      "mean_evidence_coverage": 0.0,
+      "mean_risk": null,
+      "n": 12,
+      "per_label": {
+        "BENIGN": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "HIGH_RISK": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "SUSPICIOUS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4
+        },
+        "UNKNOWN": {
+          "f1": 0.2857142857142857,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "predicted_distribution": {
+        "UNKNOWN": 12
+      },
+      "prediction_coverage": 0.0,
+      "rank": 16,
+      "selective_accuracy": null,
+      "true_distribution": {
+        "BENIGN": 2,
+        "HIGH_RISK": 4,
+        "SUSPICIOUS": 4,
+        "UNKNOWN": 2
+      },
+      "unknown_rate": 1.0
+    }
+  ]
+}

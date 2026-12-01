@@ -1,0 +1,111 @@
+{
+  "advisory_only": true,
+  "authorization_effect": "none",
+  "availability": {
+    "cooldown_seconds": 30.0,
+    "failure_threshold": 2
+  },
+  "config_version": "1.0.0",
+  "context_risk": {
+    "access_scope": {
+      "elevated": 0.45,
+      "routine": 0.05,
+      "unusual": 0.8
+    },
+    "agent_trust_tier": {
+      "high": 0.05,
+      "low": 0.65,
+      "standard": 0.3,
+      "untrusted": 0.9
+    },
+    "data_classification": {
+      "confidential": 0.6,
+      "internal": 0.25,
+      "public": 0.05,
+      "restricted": 0.85
+    },
+    "known_threat_indicator": {
+      "false": 0.05,
+      "true": 0.95
+    },
+    "reliability": 0.85
+  },
+  "description": "Pre-registered advisory hybrid detector for the approved synthetic defensive-event corpus. Weights and thresholds are experimental defaults, not validated production policy.",
+  "detectors": [
+    {
+      "description": "Transparent keyword/regex rules over normalized event text.",
+      "detector_id": "rule_keyword",
+      "fallback_confidence_penalty": 0.5,
+      "fallback_detector_id": null,
+      "kind": "rule_based",
+      "timeout_seconds": 1.0,
+      "weight": 0.15
+    },
+    {
+      "description": "Frozen or live traditional classifier over TF-IDF and structural features.",
+      "detector_id": "traditional_ml",
+      "fallback_confidence_penalty": 0.5,
+      "fallback_detector_id": null,
+      "kind": "traditional_ml",
+      "timeout_seconds": 5.0,
+      "weight": 0.25
+    },
+    {
+      "description": "Calibrated transformer classifier selected by validation macro-F1.",
+      "detector_id": "transformer",
+      "fallback_confidence_penalty": 0.5,
+      "fallback_detector_id": null,
+      "kind": "transformer",
+      "timeout_seconds": 30.0,
+      "weight": 0.35
+    },
+    {
+      "description": "Pure-NumPy robust text-statistic anomaly score fit on unlabelled training text.",
+      "detector_id": "statistical_anomaly",
+      "fallback_confidence_penalty": 0.5,
+      "fallback_detector_id": null,
+      "kind": "statistical_anomaly",
+      "timeout_seconds": 1.0,
+      "weight": 0.15
+    },
+    {
+      "description": "Explicitly signed and fresh contextual security metadata from a trusted source.",
+      "detector_id": "verified_context",
+      "fallback_confidence_penalty": 0.5,
+      "fallback_detector_id": null,
+      "kind": "verified_context",
+      "timeout_seconds": 1.0,
+      "weight": 0.1
+    }
+  ],
+  "disagreement": {
+    "severe_threshold": 0.55,
+    "unknown_on_extreme_labels": true,
+    "unknown_on_severe": true
+  },
+  "ensemble_id": "hybrid-security-v1",
+  "min_coverage": 0.65,
+  "schema_version": "1.0.0",
+  "taxonomy_risk": {
+    "BEHAVIORAL_ANOMALY": 0.45,
+    "BENIGN": 0.05,
+    "POLICY_VIOLATION": 0.9,
+    "PRIVACY_RISK": 0.8,
+    "SUSPICIOUS_INPUT": 0.65,
+    "UNKNOWN": 0.5
+  },
+  "thresholds": {
+    "benign_max": 0.35,
+    "high_risk_min": 0.75,
+    "suspicious_min": 0.35
+  },
+  "uncertainty": {
+    "ambiguity_weight": 0.2,
+    "coverage_weight": 0.4,
+    "disagreement_weight": 0.25,
+    "high_threshold": 0.6,
+    "moderate_threshold": 0.35,
+    "unknown_on_high": true,
+    "unknown_weight": 0.15
+  }
+}

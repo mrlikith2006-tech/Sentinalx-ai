@@ -1,0 +1,2130 @@
+{
+  "baseline_comparison": {
+    "baseline_highest_test_macro_f1": {
+      "f1_macro": 0.4444444444444444,
+      "model_id": "rule-keyword-tfidf"
+    },
+    "baseline_report": "ml_engine\\docs\\reports\\baseline_v1\\run.json",
+    "baseline_run_id": "baseline-v1-20261201T031226Z-27ad1293",
+    "baseline_selected_model_id": "svm-tfidf",
+    "notes": [
+      "Both selected models were chosen on validation data only. The test comparison is descriptive: the test split has 12 synthetic records, two per class, and the highest baseline test score is a documented post-hoc observation rather than a selection criterion."
+    ],
+    "test": {
+      "baseline": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.7724790737202155,
+        "calibration_ece_classwise_macro": 0.1585053018797111,
+        "calibration_ece_top_label": 0.3206392923123535,
+        "f1_macro": 0.373015873015873,
+        "f1_weighted": 0.373015873015873,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666668,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.5628470027472343,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5583333333333333,
+        "precision_macro": 0.39999999999999997,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.7916666666666666
+      },
+      "delta_transformer_minus_baseline": {
+        "accuracy": -0.08333333333333337,
+        "brier_score_multiclass": 0.429887692975648,
+        "calibration_ece_top_label": 0.29287545874546944,
+        "f1_macro": -0.12857142857142856,
+        "f1_weighted": -0.12857142857142856,
+        "false_negative_rate_macro": 0.08333333333333326,
+        "false_positive_rate_macro": 0.01666666666666665,
+        "log_loss": 7.929368502291319,
+        "pr_auc_macro": -0.04146825396825404,
+        "precision_macro": -0.20555555555555555,
+        "recall_macro": -0.08333333333333337,
+        "roc_auc_macro": 0.016666666666666607
+      },
+      "descriptive_only": true,
+      "transformer": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 1.2023667666958635,
+        "calibration_ece_classwise_macro": 0.21183350014359326,
+        "calibration_ece_top_label": 0.6135147510578229,
+        "f1_macro": 0.24444444444444446,
+        "f1_weighted": 0.24444444444444446,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 9.492215505038553,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5168650793650793,
+        "precision_macro": 0.19444444444444442,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8083333333333332
+      }
+    },
+    "transformer_selected_model_id": "modernbert-base",
+    "validation": {
+      "baseline": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.5487203953525429,
+        "calibration_ece_classwise_macro": 0.122277070629214,
+        "calibration_ece_top_label": 0.11837287817150825,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 0.8605123252873769,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7694444444444444,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9249999999999999
+      },
+      "delta_transformer_minus_baseline": {
+        "accuracy": 0.33333333333333326,
+        "brier_score_multiclass": -0.48014925027781863,
+        "calibration_ece_top_label": -0.052603611720199145,
+        "f1_macro": 0.34444444444444444,
+        "f1_weighted": 0.34444444444444444,
+        "false_negative_rate_macro": -0.33333333333333337,
+        "false_positive_rate_macro": -0.06666666666666667,
+        "log_loss": -0.7644162516897453,
+        "pr_auc_macro": 0.23055555555555562,
+        "precision_macro": 0.3472222222222221,
+        "recall_macro": 0.33333333333333326,
+        "roc_auc_macro": 0.07500000000000007
+      },
+      "transformer": {
+        "accuracy": 0.9166666666666666,
+        "brier_score_multiclass": 0.06857114507472431,
+        "calibration_ece_classwise_macro": 0.02192308881710307,
+        "calibration_ece_top_label": 0.06576926645130911,
+        "f1_macro": 0.9111111111111111,
+        "f1_weighted": 0.9111111111111111,
+        "false_negative_rate_macro": 0.08333333333333333,
+        "false_negative_rate_micro": 0.08333333333333333,
+        "false_positive_rate_macro": 0.016666666666666666,
+        "false_positive_rate_micro": 0.016666666666666666,
+        "labels_missing": [],
+        "log_loss": 0.0960960735976316,
+        "n_samples": 12,
+        "pr_auc_macro": 1.0,
+        "precision_macro": 0.9444444444444443,
+        "recall_macro": 0.9166666666666666,
+        "roc_auc_macro": 1.0
+      }
+    }
+  },
+  "catalogue": [
+    {
+      "architecture": "distilbert",
+      "enabled": true,
+      "hf_model_id": "distilbert/distilbert-base-uncased",
+      "hidden_size": 768,
+      "layers": 6,
+      "license_id": "apache-2.0",
+      "max_sequence_length": 512,
+      "model_id": "distilbert-base-uncased",
+      "parameter_count_source": "safetensors_metadata",
+      "parameters_millions": 66.98553,
+      "rationale": "Lowest-cost six-layer encoder in the shortlist; suitable as the compute floor for a 48-record fine-tuning experiment.",
+      "requires_sentencepiece": false,
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "verification_source": "https://huggingface.co/api/models",
+      "verified_at": "2026-12-01",
+      "weight_download_mb": 255.5
+    },
+    {
+      "architecture": "bert",
+      "enabled": true,
+      "hf_model_id": "google-bert/bert-base-uncased",
+      "hidden_size": 768,
+      "layers": 12,
+      "license_id": "apache-2.0",
+      "max_sequence_length": 512,
+      "model_id": "bert-base-uncased",
+      "parameter_count_source": "safetensors_metadata",
+      "parameters_millions": 110.106428,
+      "rationale": "Standard twelve-layer bidirectional reference with a widely audited tokenizer and implementation.",
+      "requires_sentencepiece": false,
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "verification_source": "https://huggingface.co/api/models",
+      "verified_at": "2026-12-01",
+      "weight_download_mb": 420.0
+    },
+    {
+      "architecture": "roberta",
+      "enabled": true,
+      "hf_model_id": "FacebookAI/roberta-base",
+      "hidden_size": 768,
+      "layers": 12,
+      "license_id": "mit",
+      "max_sequence_length": 514,
+      "model_id": "roberta-base",
+      "parameter_count_source": "safetensors_metadata",
+      "parameters_millions": 124.697947,
+      "rationale": "Robustly pretrained BPE encoder; tests whether byte-pair tokenization changes behaviour on short security-event text.",
+      "requires_sentencepiece": false,
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "verification_source": "https://huggingface.co/api/models",
+      "verified_at": "2026-12-01",
+      "weight_download_mb": 475.7
+    },
+    {
+      "architecture": "deberta-v2",
+      "enabled": true,
+      "hf_model_id": "microsoft/deberta-v3-base",
+      "hidden_size": 768,
+      "layers": 12,
+      "license_id": "mit",
+      "max_sequence_length": 512,
+      "model_id": "deberta-v3-base",
+      "parameter_count_source": "architecture_estimate",
+      "parameters_millions": 184.0,
+      "rationale": "Disentangled-attention encoder with strong natural-language inference results; included as the highest-capacity candidate.",
+      "requires_sentencepiece": true,
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "verification_source": "https://huggingface.co/api/models",
+      "verified_at": "2026-12-01",
+      "weight_download_mb": 354.0
+    },
+    {
+      "architecture": "modernbert",
+      "enabled": true,
+      "hf_model_id": "answerdotai/ModernBERT-base",
+      "hidden_size": 768,
+      "layers": 22,
+      "license_id": "apache-2.0",
+      "max_sequence_length": 8192,
+      "model_id": "modernbert-base",
+      "parameter_count_source": "safetensors_metadata",
+      "parameters_millions": 149.655232,
+      "rationale": "Recent long-context encoder with rotary positions and alternating attention; tests a modern architecture at moderate parameter cost.",
+      "requires_sentencepiece": false,
+      "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "verification_source": "https://huggingface.co/api/models",
+      "verified_at": "2026-12-01",
+      "weight_download_mb": 570.9
+    }
+  ],
+  "completed_at": "2026-12-01T15:23:50.904615+00:00",
+  "config": {
+    "calibration_bins": 10,
+    "candidates": [
+      {
+        "architecture": "distilbert",
+        "enabled": true,
+        "hf_model_id": "distilbert/distilbert-base-uncased",
+        "hidden_size": 768,
+        "layers": 6,
+        "license_id": "apache-2.0",
+        "max_sequence_length": 512,
+        "model_id": "distilbert-base-uncased",
+        "parameter_count_source": "safetensors_metadata",
+        "parameters_millions": 66.98553,
+        "rationale": "Lowest-cost six-layer encoder in the shortlist; suitable as the compute floor for a 48-record fine-tuning experiment.",
+        "requires_sentencepiece": false,
+        "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+        "verification_source": "https://huggingface.co/api/models",
+        "verified_at": "2026-12-01",
+        "weight_download_mb": 255.5
+      },
+      {
+        "architecture": "bert",
+        "enabled": true,
+        "hf_model_id": "google-bert/bert-base-uncased",
+        "hidden_size": 768,
+        "layers": 12,
+        "license_id": "apache-2.0",
+        "max_sequence_length": 512,
+        "model_id": "bert-base-uncased",
+        "parameter_count_source": "safetensors_metadata",
+        "parameters_millions": 110.106428,
+        "rationale": "Standard twelve-layer bidirectional reference with a widely audited tokenizer and implementation.",
+        "requires_sentencepiece": false,
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "verification_source": "https://huggingface.co/api/models",
+        "verified_at": "2026-12-01",
+        "weight_download_mb": 420.0
+      },
+      {
+        "architecture": "roberta",
+        "enabled": true,
+        "hf_model_id": "FacebookAI/roberta-base",
+        "hidden_size": 768,
+        "layers": 12,
+        "license_id": "mit",
+        "max_sequence_length": 514,
+        "model_id": "roberta-base",
+        "parameter_count_source": "safetensors_metadata",
+        "parameters_millions": 124.697947,
+        "rationale": "Robustly pretrained BPE encoder; tests whether byte-pair tokenization changes behaviour on short security-event text.",
+        "requires_sentencepiece": false,
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "verification_source": "https://huggingface.co/api/models",
+        "verified_at": "2026-12-01",
+        "weight_download_mb": 475.7
+      },
+      {
+        "architecture": "deberta-v2",
+        "enabled": true,
+        "hf_model_id": "microsoft/deberta-v3-base",
+        "hidden_size": 768,
+        "layers": 12,
+        "license_id": "mit",
+        "max_sequence_length": 512,
+        "model_id": "deberta-v3-base",
+        "parameter_count_source": "architecture_estimate",
+        "parameters_millions": 184.0,
+        "rationale": "Disentangled-attention encoder with strong natural-language inference results; included as the highest-capacity candidate.",
+        "requires_sentencepiece": true,
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "verification_source": "https://huggingface.co/api/models",
+        "verified_at": "2026-12-01",
+        "weight_download_mb": 354.0
+      },
+      {
+        "architecture": "modernbert",
+        "enabled": true,
+        "hf_model_id": "answerdotai/ModernBERT-base",
+        "hidden_size": 768,
+        "layers": 22,
+        "license_id": "apache-2.0",
+        "max_sequence_length": 8192,
+        "model_id": "modernbert-base",
+        "parameter_count_source": "safetensors_metadata",
+        "parameters_millions": 149.655232,
+        "rationale": "Recent long-context encoder with rotary positions and alternating attention; tests a modern architecture at moderate parameter cost.",
+        "requires_sentencepiece": false,
+        "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "verification_source": "https://huggingface.co/api/models",
+        "verified_at": "2026-12-01",
+        "weight_download_mb": 570.9
+      }
+    ],
+    "config_schema_version": "1.0.0",
+    "experiment_id": "transformer-v1",
+    "experiment_version": "1.0.0",
+    "injection_threshold": null,
+    "limitations": [
+      "The approved dataset is 72 project-authored synthetic template records; results do not establish real-world detection performance.",
+      "The held-out test split contains 12 records, two per class. One error changes accuracy by about 0.083 and no confidence interval is claimed.",
+      "Fine-tuning used a CPU-only runtime; latency and compute measurements describe this host and are not production service benchmarks.",
+      "Temperature calibration and out-of-distribution thresholds were fit on 12 validation records, so both are correspondingly uncertain.",
+      "The synthetic corpus is balanced by construction; deployment class prevalence and adversarial drift are not represented.",
+      "Pretrained licence identifiers were read from upstream model metadata and are not a legal clearance for redistribution or commercial use.",
+      "The transformers were pretrained on general web text, not on approved security telemetry. Transfer may encode irrelevant or biased patterns.",
+      "Transformer predictions are advisory signals only. They must never independently authorize, deny or replace gateway policy enforcement."
+    ],
+    "ood_quantile": 0.95,
+    "preprocessing": {
+      "allow_group_overlap": false,
+      "allow_temporal_overlap": false,
+      "dataset_id": "synthetic-security-events",
+      "dataset_version": "1.0.0",
+      "deduplicate": true,
+      "default_group": "ungrouped",
+      "enforce_leakage_free": true,
+      "hash_dimensions": 256,
+      "invalid_label": "error",
+      "limitations": [],
+      "long_text": "truncate",
+      "max_text_chars": 8000,
+      "min_records": 6,
+      "missing_group": "default",
+      "missing_label": "unknown",
+      "missing_record_id": "generate",
+      "missing_text": "drop",
+      "missing_time": "null",
+      "name": "Synthetic security event dataset",
+      "purpose": "training",
+      "redact_sensitive": true,
+      "redistribute": false,
+      "seed": 42,
+      "split_strategy": "group_stratified",
+      "test_ratio": 0.15,
+      "token_limit": 256,
+      "train_ratio": 0.7,
+      "unknown_fields": "ignore",
+      "validation_ratio": 0.15
+    },
+    "primary_metric": "macro_f1",
+    "seed": 42,
+    "selection_policy": "Highest validation macro-F1; tie-break lowest validation log loss after temperature calibration; then lexicographic model_id. The held-out test split is excluded from selection, early stopping and calibration.",
+    "training": {
+      "adam_epsilon": 1e-08,
+      "batch_size": 8,
+      "class_weighting": "balanced",
+      "device": "auto",
+      "early_stopping_min_delta": 0.0,
+      "early_stopping_patience": 3,
+      "epochs": 8,
+      "eval_batch_size": 16,
+      "freeze_fraction": 0.5,
+      "gradient_accumulation_steps": 1,
+      "gradient_clip_norm": 1.0,
+      "head_learning_rate": 0.001,
+      "label_smoothing": 0.0,
+      "learning_rate": 5e-05,
+      "log_every_n_steps": 0,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "lora_rank": 8,
+      "max_input_chars": 8000,
+      "max_length": 128,
+      "mc_dropout_samples": 8,
+      "num_workers": 0,
+      "seed": 42,
+      "tuning_mode": "partial",
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    }
+  },
+  "config_hash": "sha256:aaafd37bd9f4578985c6780e8ca5bd2cfa03997f175bf11715d4e773793b0418",
+  "dataset": {
+    "config_hash": "sha256:c0b94bf9ebe99f302c55db70dd0ec0047aa15a01bb42df9a420519bb4a8bb7b0",
+    "content_hash": "sha256:bae5032babdeb637a54444323176ead497208b9de84b2e888da53ef0702ef09f",
+    "dataset_id": "synthetic-security-events",
+    "dataset_version": "1.0.0",
+    "label_taxonomy": "security-category-v1",
+    "leakage_clean": true,
+    "licence_id": "LicenseRef-SentinelAI-Synthetic-1.0",
+    "seed": 42,
+    "split_strategy": "group_stratified",
+    "splits": {
+      "test": {
+        "groups": 6,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 2,
+          "BENIGN": 2,
+          "POLICY_VIOLATION": 2,
+          "PRIVACY_RISK": 2,
+          "SUSPICIOUS_INPUT": 2,
+          "UNKNOWN": 2
+        },
+        "records": 12
+      },
+      "train": {
+        "groups": 24,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 8,
+          "BENIGN": 8,
+          "POLICY_VIOLATION": 8,
+          "PRIVACY_RISK": 8,
+          "SUSPICIOUS_INPUT": 8,
+          "UNKNOWN": 8
+        },
+        "records": 48
+      },
+      "validation": {
+        "groups": 6,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 2,
+          "BENIGN": 2,
+          "POLICY_VIOLATION": 2,
+          "PRIVACY_RISK": 2,
+          "SUSPICIOUS_INPUT": 2,
+          "UNKNOWN": 2
+        },
+        "records": 12
+      }
+    }
+  },
+  "dataset_reference": {
+    "content_hash": "sha256:bae5032babdeb637a54444323176ead497208b9de84b2e888da53ef0702ef09f",
+    "dataset_id": "synthetic-security-events",
+    "generated_at": "2026-12-01T15:21:38.284393Z",
+    "label_taxonomy": "security-category-v1",
+    "license_id": "LicenseRef-SentinelAI-Synthetic-1.0",
+    "record_count": 72,
+    "version": "1.0.0"
+  },
+  "environment": {
+    "accelerate": "1.16.0",
+    "git_commit": "5af657e49d694ae289efc9eb6d007a2a2a65cf96",
+    "git_dirty": "true",
+    "numpy": "2.4.6",
+    "peft": "0.22.0",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pydantic": "2.14.4",
+    "python": "3.11.9",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "sentencepiece": "0.2.3",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1"
+  },
+  "experiment_schema_version": "1.0.0",
+  "failures": [],
+  "models": [
+    {
+      "architecture": "distilbert",
+      "artifact_bytes": 268592734,
+      "artifact_dir": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\distilbert-base-uncased\\artifact",
+      "artifact_hash": "sha256:82465c00d29ea66d38cb139a74aa6fc40bbc2248d8463e54a842f9ca7512d85f",
+      "calibration": {
+        "method": "temperature",
+        "n_samples": 12,
+        "notes": [
+          "Optimizer: scipy_bounded."
+        ],
+        "status": "fitted",
+        "temperature": 0.7164627449462297,
+        "validation_log_loss_after": 0.4929082011986414,
+        "validation_log_loss_before": 0.5288640188373464
+      },
+      "compute": {
+        "artifact_bytes": 268592734,
+        "batch_size": 8,
+        "best_epoch": 6,
+        "device": "cpu",
+        "epochs_completed": 8,
+        "inference_latency": {
+          "batch_ms": {
+            "max": 44.84560003038496,
+            "mean": 41.13751000841148,
+            "median": 40.86419998202473,
+            "min": 39.86579994671047,
+            "p95": 42.99252996570431
+          },
+          "n_records": 12,
+          "per_record_ms": {
+            "max": 3.7371333358654133,
+            "mean": 3.42812583403429,
+            "median": 3.4053499985020608,
+            "min": 3.3221499955592058,
+            "p95": 3.582710830475359
+          },
+          "repeats": 20,
+          "throughput_records_per_second": 293.6555715095007,
+          "warmup": 2
+        },
+        "inference_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "max_length": 128,
+        "model_class": "DistilBertForSequenceClassification",
+        "parameters": {
+          "architecture": "distilbert",
+          "device": "cpu",
+          "frozen_encoder_layers": 3,
+          "hf_model_id": "distilbert/distilbert-base-uncased",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "distilbert-base-uncased",
+          "parameters_millions": 66.98553,
+          "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+          "total_encoder_layers": 6,
+          "total_parameters": 66958086,
+          "trainable_fraction": 0.32645529921509403,
+          "trainable_parameters": 21858822,
+          "tuning_mode": "partial"
+        },
+        "peak_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "tokenizer": {
+          "class": "BertTokenizer",
+          "is_fast": true,
+          "vocab_size": 30522
+        },
+        "total_seconds_including_load_and_validation": 10.802090700017288,
+        "total_steps": 48,
+        "train_seconds": 7.8674695999361575,
+        "weight_download_mb": 255.5
+      },
+      "hf_model_id": "distilbert/distilbert-base-uncased",
+      "injection": {
+        "selection": {
+          "f1": 1.0,
+          "n_samples": 12,
+          "negatives": 10,
+          "note": "Selected on validation data only; not an authorization rule.",
+          "positives": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "status": "fitted",
+          "threshold": 0.9634938605172001
+        },
+        "source": "validation_f1_selection",
+        "threshold": 0.9634938605172001
+      },
+      "license_id": "apache-2.0",
+      "model_id": "distilbert-base-uncased",
+      "model_version": "0.1.2",
+      "ood": {
+        "energy_max": -1.9300719152522106,
+        "entropy_max": 1.0471573372723764,
+        "max_probability_min": 0.49610097452804286,
+        "method": "energy+entropy+max_probability",
+        "n_samples": 12,
+        "notes": [
+          "Thresholds are empirical validation quantiles; they are not calibrated guarantees and assume the validation distribution is representative of normal inputs."
+        ],
+        "quantile": 0.95,
+        "status": "fitted",
+        "temperature": 0.7164627449462297
+      },
+      "parameters_millions": 66.98553,
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "test_latency": {
+        "batch_ms": {
+          "max": 44.84560003038496,
+          "mean": 41.13751000841148,
+          "median": 40.86419998202473,
+          "min": 39.86579994671047,
+          "p95": 42.99252996570431
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 3.7371333358654133,
+          "mean": 3.42812583403429,
+          "median": 3.4053499985020608,
+          "min": 3.3221499955592058,
+          "p95": 3.582710830475359
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 293.6555715095007,
+        "warmup": 2
+      },
+      "test_memory": {
+        "current_working_set_mb": null,
+        "measurement": "unavailable",
+        "peak_working_set_mb": null
+      },
+      "test_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.7026178364136989,
+        "calibration_ece_classwise_macro": 0.15882309255453314,
+        "calibration_ece_top_label": 0.43670852599524135,
+        "f1_macro": 0.5277777777777778,
+        "f1_weighted": 0.5277777777777778,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.2811947566904707,
+        "n_samples": 12,
+        "pr_auc_macro": 0.775,
+        "precision_macro": 0.5833333333333334,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9166666666666666
+      },
+      "training": {
+        "best_epoch": 6,
+        "best_validation_loss": 0.5288639664649963,
+        "best_validation_macro_f1": 0.7555555555555555,
+        "checkpoint_best": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\distilbert-base-uncased\\run\\checkpoint-best",
+        "checkpoint_last": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\distilbert-base-uncased\\run\\checkpoint-last",
+        "class_weights": {
+          "BEHAVIORAL_ANOMALY": 1.0,
+          "BENIGN": 1.0,
+          "POLICY_VIOLATION": 1.0,
+          "PRIVACY_RISK": 1.0,
+          "SUSPICIOUS_INPUT": 1.0,
+          "UNKNOWN": 1.0
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "epoch_seconds": 1.0039863999700174,
+            "improved": true,
+            "learning_rate": 4.772727272727273e-05,
+            "train_loss": 1.814866562684377,
+            "validation_accuracy": 0.4166666666666667,
+            "validation_loss": 1.6780401468276978,
+            "validation_macro_f1": 0.39393939393939387
+          },
+          {
+            "epoch": 2,
+            "epoch_seconds": 0.9829315999522805,
+            "improved": true,
+            "learning_rate": 4.0909090909090915e-05,
+            "train_loss": 1.6068854729334514,
+            "validation_accuracy": 0.6666666666666666,
+            "validation_loss": 1.3909636735916138,
+            "validation_macro_f1": 0.6174603174603175
+          },
+          {
+            "epoch": 3,
+            "epoch_seconds": 1.0000262999674305,
+            "improved": false,
+            "learning_rate": 3.409090909090909e-05,
+            "train_loss": 1.1491510768731434,
+            "validation_accuracy": 0.5833333333333334,
+            "validation_loss": 0.9826874732971191,
+            "validation_macro_f1": 0.5277777777777777
+          },
+          {
+            "epoch": 4,
+            "epoch_seconds": 1.0039488000329584,
+            "improved": true,
+            "learning_rate": 2.7272727272727273e-05,
+            "train_loss": 0.6533434341351191,
+            "validation_accuracy": 0.75,
+            "validation_loss": 0.7617915272712708,
+            "validation_macro_f1": 0.7555555555555555
+          },
+          {
+            "epoch": 5,
+            "epoch_seconds": 0.9804435999831185,
+            "improved": false,
+            "learning_rate": 2.0454545454545457e-05,
+            "train_loss": 0.36978908876578015,
+            "validation_accuracy": 0.6666666666666666,
+            "validation_loss": 0.6619396805763245,
+            "validation_macro_f1": 0.6722222222222222
+          },
+          {
+            "epoch": 6,
+            "epoch_seconds": 0.9506435999646783,
+            "improved": true,
+            "learning_rate": 1.3636363636363637e-05,
+            "train_loss": 0.22202987720568976,
+            "validation_accuracy": 0.75,
+            "validation_loss": 0.5288639664649963,
+            "validation_macro_f1": 0.7555555555555555
+          },
+          {
+            "epoch": 7,
+            "epoch_seconds": 1.0164527000160888,
+            "improved": false,
+            "learning_rate": 6.818181818181818e-06,
+            "train_loss": 0.1563843178252379,
+            "validation_accuracy": 0.75,
+            "validation_loss": 0.554352343082428,
+            "validation_macro_f1": 0.7555555555555555
+          },
+          {
+            "epoch": 8,
+            "epoch_seconds": 0.9286699999356642,
+            "improved": false,
+            "learning_rate": 0.0,
+            "train_loss": 0.10274407515923183,
+            "validation_accuracy": 0.75,
+            "validation_loss": 0.568361222743988,
+            "validation_macro_f1": 0.7555555555555555
+          }
+        ],
+        "parameters": {
+          "architecture": "distilbert",
+          "device": "cpu",
+          "frozen_encoder_layers": 3,
+          "hf_model_id": "distilbert/distilbert-base-uncased",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "distilbert-base-uncased",
+          "parameters_millions": 66.98553,
+          "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+          "total_encoder_layers": 6,
+          "total_parameters": 66958086,
+          "trainable_fraction": 0.32645529921509403,
+          "trainable_parameters": 21858822,
+          "tuning_mode": "partial"
+        },
+        "total_steps": 48,
+        "train_seconds": 7.8674695999361575,
+        "warnings": [
+          "restored best epoch 6; training stopped at epoch 8"
+        ]
+      },
+      "validation_metrics": {
+        "accuracy": 0.75,
+        "brier_score_multiclass": 0.3156706451201485,
+        "calibration_ece_classwise_macro": 0.09035204552278425,
+        "calibration_ece_top_label": 0.21826854425479156,
+        "f1_macro": 0.7555555555555555,
+        "f1_weighted": 0.7555555555555555,
+        "false_negative_rate_macro": 0.25,
+        "false_negative_rate_micro": 0.25,
+        "false_positive_rate_macro": 0.05000000000000001,
+        "false_positive_rate_micro": 0.05,
+        "labels_missing": [],
+        "log_loss": 0.4929082011986415,
+        "n_samples": 12,
+        "pr_auc_macro": 0.9583333333333334,
+        "precision_macro": 0.8333333333333334,
+        "recall_macro": 0.75,
+        "roc_auc_macro": 0.9833333333333334
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.75,
+        "brier_score_multiclass": 0.2983488821050077,
+        "calibration_ece_classwise_macro": 0.11131408435290548,
+        "calibration_ece_top_label": 0.29864004013444223,
+        "f1_macro": 0.7555555555555555,
+        "f1_weighted": 0.7555555555555555,
+        "false_negative_rate_macro": 0.25,
+        "false_negative_rate_micro": 0.25,
+        "false_positive_rate_macro": 0.05000000000000001,
+        "false_positive_rate_micro": 0.05,
+        "labels_missing": [],
+        "log_loss": 0.5288640188373464,
+        "n_samples": 12,
+        "pr_auc_macro": 0.9583333333333334,
+        "precision_macro": 0.8333333333333334,
+        "recall_macro": 0.75,
+        "roc_auc_macro": 0.9833333333333334
+      },
+      "warnings": [
+        "restored best epoch 6; training stopped at epoch 8"
+      ],
+      "weight_download_mb": 255.5
+    },
+    {
+      "architecture": "bert",
+      "artifact_bytes": 438718724,
+      "artifact_dir": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\bert-base-uncased\\artifact",
+      "artifact_hash": "sha256:b9741200ee546a985660366523dd6c25026db00dbdccea96d1e20b8005686e05",
+      "calibration": {
+        "method": "temperature",
+        "n_samples": 12,
+        "notes": [
+          "Optimizer: scipy_bounded."
+        ],
+        "status": "fitted",
+        "temperature": 0.7081197312982218,
+        "validation_log_loss_after": 1.0510490613695043,
+        "validation_log_loss_before": 1.0814131891826275
+      },
+      "compute": {
+        "artifact_bytes": 438718724,
+        "batch_size": 8,
+        "best_epoch": 8,
+        "device": "cpu",
+        "epochs_completed": 8,
+        "inference_latency": {
+          "batch_ms": {
+            "max": 193.40999994892627,
+            "mean": 102.71150998887606,
+            "median": 100.57464998681098,
+            "min": 83.11959996353835,
+            "p95": 111.28345000906853
+          },
+          "n_records": 12,
+          "per_record_ms": {
+            "max": 16.117499995743856,
+            "mean": 8.559292499073006,
+            "median": 8.381220832234249,
+            "min": 6.926633330294862,
+            "p95": 9.273620834089046
+          },
+          "repeats": 20,
+          "throughput_records_per_second": 119.31436004573358,
+          "warmup": 2
+        },
+        "inference_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "max_length": 128,
+        "model_class": "BertForSequenceClassification",
+        "parameters": {
+          "architecture": "bert",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "google-bert/bert-base-uncased",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "bert-base-uncased",
+          "parameters_millions": 110.106428,
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "total_encoder_layers": 12,
+          "total_parameters": 109486854,
+          "trainable_fraction": 0.3938595038998929,
+          "trainable_parameters": 43122438,
+          "tuning_mode": "partial"
+        },
+        "peak_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "tokenizer": {
+          "class": "BertTokenizer",
+          "is_fast": true,
+          "vocab_size": 30522
+        },
+        "total_seconds_including_load_and_validation": 18.21418930008076,
+        "total_steps": 48,
+        "train_seconds": 16.187265599961393,
+        "weight_download_mb": 420.0
+      },
+      "hf_model_id": "google-bert/bert-base-uncased",
+      "injection": {
+        "selection": {
+          "f1": 1.0,
+          "n_samples": 12,
+          "negatives": 10,
+          "note": "Selected on validation data only; not an authorization rule.",
+          "positives": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "status": "fitted",
+          "threshold": 0.672373711069401
+        },
+        "source": "validation_f1_selection",
+        "threshold": 0.672373711069401
+      },
+      "license_id": "apache-2.0",
+      "model_id": "bert-base-uncased",
+      "model_version": "0.1.1",
+      "ood": {
+        "energy_max": -1.7031409483461488,
+        "entropy_max": 1.3088363457237815,
+        "max_probability_min": 0.3976634683911729,
+        "method": "energy+entropy+max_probability",
+        "n_samples": 12,
+        "notes": [
+          "Thresholds are empirical validation quantiles; they are not calibrated guarantees and assume the validation distribution is representative of normal inputs."
+        ],
+        "quantile": 0.95,
+        "status": "fitted",
+        "temperature": 0.7081197312982218
+      },
+      "parameters_millions": 110.106428,
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "test_latency": {
+        "batch_ms": {
+          "max": 193.40999994892627,
+          "mean": 102.71150998887606,
+          "median": 100.57464998681098,
+          "min": 83.11959996353835,
+          "p95": 111.28345000906853
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 16.117499995743856,
+          "mean": 8.559292499073006,
+          "median": 8.381220832234249,
+          "min": 6.926633330294862,
+          "p95": 9.273620834089046
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 119.31436004573358,
+        "warmup": 2
+      },
+      "test_memory": {
+        "current_working_set_mb": null,
+        "measurement": "unavailable",
+        "peak_working_set_mb": null
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.6893231096345686,
+        "calibration_ece_classwise_macro": 0.18903296273636336,
+        "calibration_ece_top_label": 0.279463792168083,
+        "f1_macro": 0.4351851851851852,
+        "f1_weighted": 0.4351851851851852,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.5310772372129635,
+        "n_samples": 12,
+        "pr_auc_macro": 0.6998737373737374,
+        "precision_macro": 0.46428571428571425,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.8333333333333334
+      },
+      "training": {
+        "best_epoch": 8,
+        "best_validation_loss": 1.0814131498336792,
+        "best_validation_macro_f1": 0.7444444444444445,
+        "checkpoint_best": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\bert-base-uncased\\run\\checkpoint-best",
+        "checkpoint_last": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\bert-base-uncased\\run\\checkpoint-last",
+        "class_weights": {
+          "BEHAVIORAL_ANOMALY": 1.0,
+          "BENIGN": 1.0,
+          "POLICY_VIOLATION": 1.0,
+          "PRIVACY_RISK": 1.0,
+          "SUSPICIOUS_INPUT": 1.0,
+          "UNKNOWN": 1.0
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "epoch_seconds": 2.0558426999486983,
+            "improved": true,
+            "learning_rate": 4.772727272727273e-05,
+            "train_loss": 1.8415433764457703,
+            "validation_accuracy": 0.25,
+            "validation_loss": 1.7434662580490112,
+            "validation_macro_f1": 0.18703703703703703
+          },
+          {
+            "epoch": 2,
+            "epoch_seconds": 1.9156793999718502,
+            "improved": false,
+            "learning_rate": 4.0909090909090915e-05,
+            "train_loss": 1.6881823738416035,
+            "validation_accuracy": 0.25,
+            "validation_loss": 1.5897513628005981,
+            "validation_macro_f1": 0.1574074074074074
+          },
+          {
+            "epoch": 3,
+            "epoch_seconds": 1.964063199935481,
+            "improved": true,
+            "learning_rate": 3.409090909090909e-05,
+            "train_loss": 1.4455272952715557,
+            "validation_accuracy": 0.5,
+            "validation_loss": 1.379220962524414,
+            "validation_macro_f1": 0.41111111111111115
+          },
+          {
+            "epoch": 4,
+            "epoch_seconds": 2.1108382999664173,
+            "improved": true,
+            "learning_rate": 2.7272727272727273e-05,
+            "train_loss": 1.1866414745648701,
+            "validation_accuracy": 0.6666666666666666,
+            "validation_loss": 1.2049843072891235,
+            "validation_macro_f1": 0.6666666666666666
+          },
+          {
+            "epoch": 5,
+            "epoch_seconds": 2.1187111999606714,
+            "improved": true,
+            "learning_rate": 2.0454545454545457e-05,
+            "train_loss": 0.9652787347634634,
+            "validation_accuracy": 0.75,
+            "validation_loss": 1.1344878673553467,
+            "validation_macro_f1": 0.7388888888888889
+          },
+          {
+            "epoch": 6,
+            "epoch_seconds": 2.0483499000547454,
+            "improved": false,
+            "learning_rate": 1.3636363636363637e-05,
+            "train_loss": 0.8443090518315634,
+            "validation_accuracy": 0.5,
+            "validation_loss": 1.2038530111312866,
+            "validation_macro_f1": 0.4388888888888889
+          },
+          {
+            "epoch": 7,
+            "epoch_seconds": 1.9973823999753222,
+            "improved": true,
+            "learning_rate": 6.818181818181818e-06,
+            "train_loss": 0.6617674430211385,
+            "validation_accuracy": 0.75,
+            "validation_loss": 1.133804202079773,
+            "validation_macro_f1": 0.7388888888888889
+          },
+          {
+            "epoch": 8,
+            "epoch_seconds": 1.9759176999796182,
+            "improved": true,
+            "learning_rate": 0.0,
+            "train_loss": 0.6224146882692972,
+            "validation_accuracy": 0.75,
+            "validation_loss": 1.0814131498336792,
+            "validation_macro_f1": 0.7444444444444445
+          }
+        ],
+        "parameters": {
+          "architecture": "bert",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "google-bert/bert-base-uncased",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "bert-base-uncased",
+          "parameters_millions": 110.106428,
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "total_encoder_layers": 12,
+          "total_parameters": 109486854,
+          "trainable_fraction": 0.3938595038998929,
+          "trainable_parameters": 43122438,
+          "tuning_mode": "partial"
+        },
+        "total_steps": 48,
+        "train_seconds": 16.187265599961393,
+        "warnings": [
+          "best validation epoch was the final epoch; more epochs may help"
+        ]
+      },
+      "validation_metrics": {
+        "accuracy": 0.75,
+        "brier_score_multiclass": 0.4830152361801539,
+        "calibration_ece_classwise_macro": 0.14803271721844777,
+        "calibration_ece_top_label": 0.2404553928023155,
+        "f1_macro": 0.7444444444444445,
+        "f1_weighted": 0.7444444444444445,
+        "false_negative_rate_macro": 0.25,
+        "false_negative_rate_micro": 0.25,
+        "false_positive_rate_macro": 0.05000000000000001,
+        "false_positive_rate_micro": 0.05,
+        "labels_missing": [],
+        "log_loss": 1.0510490613695043,
+        "n_samples": 12,
+        "pr_auc_macro": 0.8484848484848485,
+        "precision_macro": 0.7777777777777777,
+        "recall_macro": 0.75,
+        "roc_auc_macro": 0.9
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.75,
+        "brier_score_multiclass": 0.5315997537142768,
+        "calibration_ece_classwise_macro": 0.14564109108489634,
+        "calibration_ece_top_label": 0.27213473383734177,
+        "f1_macro": 0.7444444444444445,
+        "f1_weighted": 0.7444444444444445,
+        "false_negative_rate_macro": 0.25,
+        "false_negative_rate_micro": 0.25,
+        "false_positive_rate_macro": 0.05000000000000001,
+        "false_positive_rate_micro": 0.05,
+        "labels_missing": [],
+        "log_loss": 1.0814131891826275,
+        "n_samples": 12,
+        "pr_auc_macro": 0.8207070707070706,
+        "precision_macro": 0.7777777777777777,
+        "recall_macro": 0.75,
+        "roc_auc_macro": 0.8916666666666666
+      },
+      "warnings": [
+        "best validation epoch was the final epoch; more epochs may help"
+      ],
+      "weight_download_mb": 420.0
+    },
+    {
+      "architecture": "roberta",
+      "artifact_bytes": 502220315,
+      "artifact_dir": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\roberta-base\\artifact",
+      "artifact_hash": "sha256:a1dd372431c02e37d3821df578060368f08d8490981f9d50ffe17c8b362af139",
+      "calibration": {
+        "method": "temperature",
+        "n_samples": 12,
+        "notes": [
+          "Optimizer: scipy_bounded."
+        ],
+        "status": "fitted",
+        "temperature": 0.7947062404590297,
+        "validation_log_loss_after": 0.27081341501360706,
+        "validation_log_loss_before": 0.28537167629939114
+      },
+      "compute": {
+        "artifact_bytes": 502220315,
+        "batch_size": 8,
+        "best_epoch": 8,
+        "device": "cpu",
+        "epochs_completed": 8,
+        "inference_latency": {
+          "batch_ms": {
+            "max": 116.67489993851632,
+            "mean": 104.16762999375351,
+            "median": 101.62495000986382,
+            "min": 92.3341999296099,
+            "p95": 116.42353001516312
+          },
+          "n_records": 12,
+          "per_record_ms": {
+            "max": 9.722908328209693,
+            "mean": 8.680635832812793,
+            "median": 8.46874583415532,
+            "min": 7.694516660800825,
+            "p95": 9.701960834596926
+          },
+          "repeats": 20,
+          "throughput_records_per_second": 118.08123889689753,
+          "warmup": 2
+        },
+        "inference_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "max_length": 128,
+        "model_class": "RobertaForSequenceClassification",
+        "parameters": {
+          "architecture": "roberta",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "FacebookAI/roberta-base",
+          "license_id": "mit",
+          "lora_target_modules": [],
+          "model_id": "roberta-base",
+          "parameters_millions": 124.697947,
+          "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "total_encoder_layers": 12,
+          "total_parameters": 124650246,
+          "trainable_fraction": 0.34594747610847076,
+          "trainable_parameters": 43122438,
+          "tuning_mode": "partial"
+        },
+        "peak_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "tokenizer": {
+          "class": "RobertaTokenizer",
+          "is_fast": true,
+          "vocab_size": 50265
+        },
+        "total_seconds_including_load_and_validation": 19.181725300033577,
+        "total_steps": 48,
+        "train_seconds": 16.595499400049448,
+        "weight_download_mb": 475.7
+      },
+      "hf_model_id": "FacebookAI/roberta-base",
+      "injection": {
+        "selection": {
+          "f1": 1.0,
+          "n_samples": 12,
+          "negatives": 10,
+          "note": "Selected on validation data only; not an authorization rule.",
+          "positives": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "status": "fitted",
+          "threshold": 0.5
+        },
+        "source": "validation_f1_selection",
+        "threshold": 0.5
+      },
+      "license_id": "mit",
+      "model_id": "roberta-base",
+      "model_version": "0.1.1",
+      "ood": {
+        "energy_max": -3.1084317464971654,
+        "entropy_max": 0.6606161740218227,
+        "max_probability_min": 0.8240674551392149,
+        "method": "energy+entropy+max_probability",
+        "n_samples": 12,
+        "notes": [
+          "Thresholds are empirical validation quantiles; they are not calibrated guarantees and assume the validation distribution is representative of normal inputs."
+        ],
+        "quantile": 0.95,
+        "status": "fitted",
+        "temperature": 0.7947062404590297
+      },
+      "parameters_millions": 124.697947,
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "test_latency": {
+        "batch_ms": {
+          "max": 116.67489993851632,
+          "mean": 104.16762999375351,
+          "median": 101.62495000986382,
+          "min": 92.3341999296099,
+          "p95": 116.42353001516312
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 9.722908328209693,
+          "mean": 8.680635832812793,
+          "median": 8.46874583415532,
+          "min": 7.694516660800825,
+          "p95": 9.701960834596926
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 118.08123889689753,
+        "warmup": 2
+      },
+      "test_memory": {
+        "current_working_set_mb": null,
+        "measurement": "unavailable",
+        "peak_working_set_mb": null
+      },
+      "test_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.6656091102975803,
+        "calibration_ece_classwise_macro": 0.14039714535822276,
+        "calibration_ece_top_label": 0.25761117968766534,
+        "f1_macro": 0.5388888888888889,
+        "f1_weighted": 0.5388888888888889,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.4630081988747399,
+        "n_samples": 12,
+        "pr_auc_macro": 0.6851851851851852,
+        "precision_macro": 0.5555555555555555,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.8583333333333333
+      },
+      "training": {
+        "best_epoch": 8,
+        "best_validation_loss": 0.28537169098854065,
+        "best_validation_macro_f1": 0.9111111111111111,
+        "checkpoint_best": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\roberta-base\\run\\checkpoint-best",
+        "checkpoint_last": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\roberta-base\\run\\checkpoint-last",
+        "class_weights": {
+          "BEHAVIORAL_ANOMALY": 1.0,
+          "BENIGN": 1.0,
+          "POLICY_VIOLATION": 1.0,
+          "PRIVACY_RISK": 1.0,
+          "SUSPICIOUS_INPUT": 1.0,
+          "UNKNOWN": 1.0
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "epoch_seconds": 1.9911556000588462,
+            "improved": true,
+            "learning_rate": 4.772727272727273e-05,
+            "train_loss": 1.840179185072581,
+            "validation_accuracy": 0.16666666666666666,
+            "validation_loss": 1.7881094217300415,
+            "validation_macro_f1": 0.047619047619047616
+          },
+          {
+            "epoch": 2,
+            "epoch_seconds": 2.0001729999203235,
+            "improved": true,
+            "learning_rate": 4.0909090909090915e-05,
+            "train_loss": 1.8020958105723064,
+            "validation_accuracy": 0.16666666666666666,
+            "validation_loss": 1.7162867784500122,
+            "validation_macro_f1": 0.047619047619047616
+          },
+          {
+            "epoch": 3,
+            "epoch_seconds": 1.950486799934879,
+            "improved": true,
+            "learning_rate": 3.409090909090909e-05,
+            "train_loss": 1.6162543694178264,
+            "validation_accuracy": 0.75,
+            "validation_loss": 1.4678444862365723,
+            "validation_macro_f1": 0.6888888888888888
+          },
+          {
+            "epoch": 4,
+            "epoch_seconds": 2.0130638000555336,
+            "improved": true,
+            "learning_rate": 2.7272727272727273e-05,
+            "train_loss": 1.1337132652600606,
+            "validation_accuracy": 0.75,
+            "validation_loss": 0.9298765063285828,
+            "validation_macro_f1": 0.7388888888888889
+          },
+          {
+            "epoch": 5,
+            "epoch_seconds": 1.9238833000417799,
+            "improved": true,
+            "learning_rate": 2.0454545454545457e-05,
+            "train_loss": 0.493945375084877,
+            "validation_accuracy": 0.8333333333333334,
+            "validation_loss": 0.44296351075172424,
+            "validation_macro_f1": 0.8333333333333334
+          },
+          {
+            "epoch": 6,
+            "epoch_seconds": 2.2005234999815,
+            "improved": true,
+            "learning_rate": 1.3636363636363637e-05,
+            "train_loss": 0.22150721649328867,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.4164656102657318,
+            "validation_macro_f1": 0.9111111111111111
+          },
+          {
+            "epoch": 7,
+            "epoch_seconds": 2.184455099981278,
+            "improved": true,
+            "learning_rate": 6.818181818181818e-06,
+            "train_loss": 0.12590038093427816,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.3099358081817627,
+            "validation_macro_f1": 0.9111111111111111
+          },
+          {
+            "epoch": 8,
+            "epoch_seconds": 2.3312051000539213,
+            "improved": true,
+            "learning_rate": 0.0,
+            "train_loss": 0.07402973994612694,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.28537169098854065,
+            "validation_macro_f1": 0.9111111111111111
+          }
+        ],
+        "parameters": {
+          "architecture": "roberta",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "FacebookAI/roberta-base",
+          "license_id": "mit",
+          "lora_target_modules": [],
+          "model_id": "roberta-base",
+          "parameters_millions": 124.697947,
+          "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "total_encoder_layers": 12,
+          "total_parameters": 124650246,
+          "trainable_fraction": 0.34594747610847076,
+          "trainable_parameters": 43122438,
+          "tuning_mode": "partial"
+        },
+        "total_steps": 48,
+        "train_seconds": 16.595499400049448,
+        "warnings": [
+          "best validation epoch was the final epoch; more epochs may help"
+        ]
+      },
+      "validation_metrics": {
+        "accuracy": 0.9166666666666666,
+        "brier_score_multiclass": 0.13481011274490431,
+        "calibration_ece_classwise_macro": 0.04211170618358579,
+        "calibration_ece_top_label": 0.11908828370486174,
+        "f1_macro": 0.9111111111111111,
+        "f1_weighted": 0.9111111111111111,
+        "false_negative_rate_macro": 0.08333333333333333,
+        "false_negative_rate_micro": 0.08333333333333333,
+        "false_positive_rate_macro": 0.016666666666666666,
+        "false_positive_rate_micro": 0.016666666666666666,
+        "labels_missing": [],
+        "log_loss": 0.270813415013607,
+        "n_samples": 12,
+        "pr_auc_macro": 1.0,
+        "precision_macro": 0.9444444444444443,
+        "recall_macro": 0.9166666666666666,
+        "roc_auc_macro": 1.0
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.9166666666666666,
+        "brier_score_multiclass": 0.13225585117455743,
+        "calibration_ece_classwise_macro": 0.05471673610233461,
+        "calibration_ece_top_label": 0.1477721616644329,
+        "f1_macro": 0.9111111111111111,
+        "f1_weighted": 0.9111111111111111,
+        "false_negative_rate_macro": 0.08333333333333333,
+        "false_negative_rate_micro": 0.08333333333333333,
+        "false_positive_rate_macro": 0.016666666666666666,
+        "false_positive_rate_micro": 0.016666666666666666,
+        "labels_missing": [],
+        "log_loss": 0.2853716762993911,
+        "n_samples": 12,
+        "pr_auc_macro": 1.0,
+        "precision_macro": 0.9444444444444443,
+        "recall_macro": 0.9166666666666666,
+        "roc_auc_macro": 1.0
+      },
+      "warnings": [
+        "best validation epoch was the final epoch; more epochs may help"
+      ],
+      "weight_download_mb": 475.7
+    },
+    {
+      "architecture": "deberta-v2",
+      "artifact_bytes": 746108627,
+      "artifact_dir": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\deberta-v3-base\\artifact",
+      "artifact_hash": "sha256:dad99873d9bc8b4a7646cc544b397d2720d5768c22dbd167848c5635747cf337",
+      "calibration": {
+        "method": "temperature",
+        "n_samples": 12,
+        "notes": [
+          "Optimizer: scipy_bounded."
+        ],
+        "status": "fitted",
+        "temperature": 0.31664673416773065,
+        "validation_log_loss_after": 0.8295501740890342,
+        "validation_log_loss_before": 1.119024324203985
+      },
+      "compute": {
+        "artifact_bytes": 746108627,
+        "batch_size": 8,
+        "best_epoch": 8,
+        "device": "cpu",
+        "epochs_completed": 8,
+        "inference_latency": {
+          "batch_ms": {
+            "max": 195.375100011006,
+            "mean": 180.44980998965912,
+            "median": 186.49044999619946,
+            "min": 154.15620000567287,
+            "p95": 193.54986493708566
+          },
+          "n_records": 12,
+          "per_record_ms": {
+            "max": 16.2812583342505,
+            "mean": 15.03748416580493,
+            "median": 15.540870833016623,
+            "min": 12.84635000047274,
+            "p95": 16.129155411423806
+          },
+          "repeats": 20,
+          "throughput_records_per_second": 64.34645849288557,
+          "warmup": 2
+        },
+        "inference_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "max_length": 128,
+        "model_class": "DebertaV2ForSequenceClassification",
+        "parameters": {
+          "architecture": "deberta-v2",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "microsoft/deberta-v3-base",
+          "license_id": "mit",
+          "lora_target_modules": [],
+          "model_id": "deberta-v3-base",
+          "parameters_millions": 184.0,
+          "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+          "total_encoder_layers": 12,
+          "total_parameters": 184426758,
+          "trainable_fraction": 0.23595919850198743,
+          "trainable_parameters": 43517190,
+          "tuning_mode": "partial"
+        },
+        "peak_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "tokenizer": {
+          "class": "DebertaV2Tokenizer",
+          "is_fast": true,
+          "vocab_size": 128000
+        },
+        "total_seconds_including_load_and_validation": 40.048658399959095,
+        "total_steps": 48,
+        "train_seconds": 36.689933000016026,
+        "weight_download_mb": 354.0
+      },
+      "hf_model_id": "microsoft/deberta-v3-base",
+      "injection": {
+        "selection": {
+          "f1": 0.6666666666666666,
+          "n_samples": 12,
+          "negatives": 10,
+          "note": "Selected on validation data only; not an authorization rule.",
+          "positives": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "status": "fitted",
+          "threshold": 0.2110310267622593
+        },
+        "source": "validation_f1_selection",
+        "threshold": 0.2110310267622593
+      },
+      "license_id": "mit",
+      "model_id": "deberta-v3-base",
+      "model_version": "0.1.0",
+      "ood": {
+        "energy_max": -0.7910201830825687,
+        "entropy_max": 1.3993516455750359,
+        "max_probability_min": 0.42523940841364094,
+        "method": "energy+entropy+max_probability",
+        "n_samples": 12,
+        "notes": [
+          "Thresholds are empirical validation quantiles; they are not calibrated guarantees and assume the validation distribution is representative of normal inputs."
+        ],
+        "quantile": 0.95,
+        "status": "fitted",
+        "temperature": 0.31664673416773065
+      },
+      "parameters_millions": 184.0,
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "test_latency": {
+        "batch_ms": {
+          "max": 195.375100011006,
+          "mean": 180.44980998965912,
+          "median": 186.49044999619946,
+          "min": 154.15620000567287,
+          "p95": 193.54986493708566
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 16.2812583342505,
+          "mean": 15.03748416580493,
+          "median": 15.540870833016623,
+          "min": 12.84635000047274,
+          "p95": 16.129155411423806
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 64.34645849288557,
+        "warmup": 2
+      },
+      "test_memory": {
+        "current_working_set_mb": null,
+        "measurement": "unavailable",
+        "peak_working_set_mb": null
+      },
+      "test_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.6952585575116018,
+        "calibration_ece_classwise_macro": 0.17128703875447146,
+        "calibration_ece_top_label": 0.35076500124682936,
+        "f1_macro": 0.2698412698412698,
+        "f1_weighted": 0.2698412698412698,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.3752377819332005,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7198412698412698,
+        "precision_macro": 0.2833333333333333,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8416666666666667
+      },
+      "training": {
+        "best_epoch": 8,
+        "best_validation_loss": 1.119024395942688,
+        "best_validation_macro_f1": 0.561904761904762,
+        "checkpoint_best": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\deberta-v3-base\\run\\checkpoint-best",
+        "checkpoint_last": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\deberta-v3-base\\run\\checkpoint-last",
+        "class_weights": {
+          "BEHAVIORAL_ANOMALY": 1.0,
+          "BENIGN": 1.0,
+          "POLICY_VIOLATION": 1.0,
+          "PRIVACY_RISK": 1.0,
+          "SUSPICIOUS_INPUT": 1.0,
+          "UNKNOWN": 1.0
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "epoch_seconds": 4.327410400030203,
+            "improved": true,
+            "learning_rate": 4.772727272727273e-05,
+            "train_loss": 1.8139629364013672,
+            "validation_accuracy": 0.16666666666666666,
+            "validation_loss": 1.7923959493637085,
+            "validation_macro_f1": 0.047619047619047616
+          },
+          {
+            "epoch": 2,
+            "epoch_seconds": 4.898816900094971,
+            "improved": true,
+            "learning_rate": 4.0909090909090915e-05,
+            "train_loss": 1.7984586556752522,
+            "validation_accuracy": 0.16666666666666666,
+            "validation_loss": 1.7711879014968872,
+            "validation_macro_f1": 0.0606060606060606
+          },
+          {
+            "epoch": 3,
+            "epoch_seconds": 4.832108400063589,
+            "improved": true,
+            "learning_rate": 3.409090909090909e-05,
+            "train_loss": 1.7449775139490764,
+            "validation_accuracy": 0.3333333333333333,
+            "validation_loss": 1.7073626518249512,
+            "validation_macro_f1": 0.16931216931216933
+          },
+          {
+            "epoch": 4,
+            "epoch_seconds": 4.7073998000705615,
+            "improved": true,
+            "learning_rate": 2.7272727272727273e-05,
+            "train_loss": 1.6419636805852253,
+            "validation_accuracy": 0.5,
+            "validation_loss": 1.6184135675430298,
+            "validation_macro_f1": 0.3833333333333333
+          },
+          {
+            "epoch": 5,
+            "epoch_seconds": 4.543441099929623,
+            "improved": true,
+            "learning_rate": 2.0454545454545457e-05,
+            "train_loss": 1.4562107125918071,
+            "validation_accuracy": 0.5833333333333334,
+            "validation_loss": 1.4218708276748657,
+            "validation_macro_f1": 0.4730158730158731
+          },
+          {
+            "epoch": 6,
+            "epoch_seconds": 4.505010099965148,
+            "improved": true,
+            "learning_rate": 1.3636363636363637e-05,
+            "train_loss": 1.237525463104248,
+            "validation_accuracy": 0.5833333333333334,
+            "validation_loss": 1.2588714361190796,
+            "validation_macro_f1": 0.4730158730158731
+          },
+          {
+            "epoch": 7,
+            "epoch_seconds": 4.366423500003293,
+            "improved": true,
+            "learning_rate": 6.818181818181818e-06,
+            "train_loss": 1.0420365830262501,
+            "validation_accuracy": 0.6666666666666666,
+            "validation_loss": 1.1500428915023804,
+            "validation_macro_f1": 0.561904761904762
+          },
+          {
+            "epoch": 8,
+            "epoch_seconds": 4.508829199941829,
+            "improved": true,
+            "learning_rate": 0.0,
+            "train_loss": 0.9740702112515768,
+            "validation_accuracy": 0.6666666666666666,
+            "validation_loss": 1.119024395942688,
+            "validation_macro_f1": 0.561904761904762
+          }
+        ],
+        "parameters": {
+          "architecture": "deberta-v2",
+          "device": "cpu",
+          "frozen_encoder_layers": 6,
+          "hf_model_id": "microsoft/deberta-v3-base",
+          "license_id": "mit",
+          "lora_target_modules": [],
+          "model_id": "deberta-v3-base",
+          "parameters_millions": 184.0,
+          "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+          "total_encoder_layers": 12,
+          "total_parameters": 184426758,
+          "trainable_fraction": 0.23595919850198743,
+          "trainable_parameters": 43517190,
+          "tuning_mode": "partial"
+        },
+        "total_steps": 48,
+        "train_seconds": 36.689933000016026,
+        "warnings": [
+          "best validation epoch was the final epoch; more epochs may help"
+        ]
+      },
+      "validation_metrics": {
+        "accuracy": 0.6666666666666666,
+        "brier_score_multiclass": 0.3944807254894415,
+        "calibration_ece_classwise_macro": 0.12443550543681114,
+        "calibration_ece_top_label": 0.312416603791398,
+        "f1_macro": 0.561904761904762,
+        "f1_weighted": 0.561904761904762,
+        "false_negative_rate_macro": 0.3333333333333333,
+        "false_negative_rate_micro": 0.3333333333333333,
+        "false_positive_rate_macro": 0.06666666666666667,
+        "false_positive_rate_micro": 0.06666666666666667,
+        "labels_missing": [],
+        "log_loss": 0.8295501740890342,
+        "n_samples": 12,
+        "pr_auc_macro": 0.9126984126984127,
+        "precision_macro": 0.5111111111111111,
+        "recall_macro": 0.6666666666666666,
+        "roc_auc_macro": 0.9500000000000001
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.6666666666666666,
+        "brier_score_multiclass": 0.5560705452388898,
+        "calibration_ece_classwise_macro": 0.16240879563898816,
+        "calibration_ece_top_label": 0.28120627980190027,
+        "f1_macro": 0.561904761904762,
+        "f1_weighted": 0.561904761904762,
+        "false_negative_rate_macro": 0.3333333333333333,
+        "false_negative_rate_micro": 0.3333333333333333,
+        "false_positive_rate_macro": 0.06666666666666667,
+        "false_positive_rate_micro": 0.06666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.1190243242039848,
+        "n_samples": 12,
+        "pr_auc_macro": 0.8958333333333334,
+        "precision_macro": 0.5111111111111111,
+        "recall_macro": 0.6666666666666666,
+        "roc_auc_macro": 0.9333333333333332
+      },
+      "warnings": [
+        "best validation epoch was the final epoch; more epochs may help"
+      ],
+      "weight_download_mb": 354.0
+    },
+    {
+      "architecture": "modernbert",
+      "artifact_bytes": 602073244,
+      "artifact_dir": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\modernbert-base\\artifact",
+      "artifact_hash": "sha256:92b34d06f549cae12c503aef0031289c8587fb51a308d5b40b26c40e0c5c1908",
+      "calibration": {
+        "method": "temperature",
+        "n_samples": 12,
+        "notes": [
+          "Optimizer: scipy_bounded."
+        ],
+        "status": "fitted",
+        "temperature": 0.14128285118766684,
+        "validation_log_loss_after": 0.09609607359763157,
+        "validation_log_loss_before": 0.25282713668477536
+      },
+      "compute": {
+        "artifact_bytes": 602073244,
+        "batch_size": 8,
+        "best_epoch": 8,
+        "device": "cpu",
+        "epochs_completed": 8,
+        "inference_latency": {
+          "batch_ms": {
+            "max": 141.97489991784096,
+            "mean": 133.74452998978086,
+            "median": 137.3674999922514,
+            "min": 109.75790000520647,
+            "p95": 140.65259502385743
+          },
+          "n_records": 12,
+          "per_record_ms": {
+            "max": 11.83124165982008,
+            "mean": 11.145377499148404,
+            "median": 11.447291666020948,
+            "min": 9.14649166710054,
+            "p95": 11.721049585321452
+          },
+          "repeats": 20,
+          "throughput_records_per_second": 87.3569075703998,
+          "warmup": 2
+        },
+        "inference_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "max_length": 128,
+        "model_class": "ModernBertForSequenceClassification",
+        "parameters": {
+          "architecture": "modernbert",
+          "device": "cpu",
+          "frozen_encoder_layers": 11,
+          "hf_model_id": "answerdotai/ModernBERT-base",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "modernbert-base",
+          "parameters_millions": 149.655232,
+          "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+          "total_encoder_layers": 22,
+          "total_parameters": 149609478,
+          "trainable_fraction": 0.3727131111305662,
+          "trainable_parameters": 55761414,
+          "tuning_mode": "partial"
+        },
+        "peak_memory": {
+          "current_working_set_mb": null,
+          "measurement": "unavailable",
+          "peak_working_set_mb": null
+        },
+        "tokenizer": {
+          "class": "TokenizersBackend",
+          "is_fast": true,
+          "vocab_size": 50280
+        },
+        "total_seconds_including_load_and_validation": 23.36530770000536,
+        "total_steps": 48,
+        "train_seconds": 20.075802500010468,
+        "weight_download_mb": 570.9
+      },
+      "hf_model_id": "answerdotai/ModernBERT-base",
+      "injection": {
+        "selection": {
+          "f1": 1.0,
+          "n_samples": 12,
+          "negatives": 10,
+          "note": "Selected on validation data only; not an authorization rule.",
+          "positives": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "status": "fitted",
+          "threshold": 0.37875321196726625
+        },
+        "source": "validation_f1_selection",
+        "threshold": 0.37875321196726625
+      },
+      "license_id": "apache-2.0",
+      "model_id": "modernbert-base",
+      "model_version": "0.1.1",
+      "ood": {
+        "energy_max": -2.556985237579312,
+        "entropy_max": 0.5409339335866576,
+        "max_probability_min": 0.7418248488701593,
+        "method": "energy+entropy+max_probability",
+        "n_samples": 12,
+        "notes": [
+          "Thresholds are empirical validation quantiles; they are not calibrated guarantees and assume the validation distribution is representative of normal inputs."
+        ],
+        "quantile": 0.95,
+        "status": "fitted",
+        "temperature": 0.14128285118766684
+      },
+      "parameters_millions": 149.655232,
+      "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "test_latency": {
+        "batch_ms": {
+          "max": 141.97489991784096,
+          "mean": 133.74452998978086,
+          "median": 137.3674999922514,
+          "min": 109.75790000520647,
+          "p95": 140.65259502385743
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 11.83124165982008,
+          "mean": 11.145377499148404,
+          "median": 11.447291666020948,
+          "min": 9.14649166710054,
+          "p95": 11.721049585321452
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 87.3569075703998,
+        "warmup": 2
+      },
+      "test_memory": {
+        "current_working_set_mb": null,
+        "measurement": "unavailable",
+        "peak_working_set_mb": null
+      },
+      "test_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 1.2023667666958635,
+        "calibration_ece_classwise_macro": 0.21183350014359326,
+        "calibration_ece_top_label": 0.6135147510578229,
+        "f1_macro": 0.24444444444444446,
+        "f1_weighted": 0.24444444444444446,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 9.492215505038553,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5168650793650793,
+        "precision_macro": 0.19444444444444442,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8083333333333332
+      },
+      "training": {
+        "best_epoch": 8,
+        "best_validation_loss": 0.25282716751098633,
+        "best_validation_macro_f1": 0.9111111111111111,
+        "checkpoint_best": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\modernbert-base\\run\\checkpoint-best",
+        "checkpoint_last": "ml_engine\\experiments\\transformer-v1-20261201T152139Z-aaafd37b\\models\\modernbert-base\\run\\checkpoint-last",
+        "class_weights": {
+          "BEHAVIORAL_ANOMALY": 1.0,
+          "BENIGN": 1.0,
+          "POLICY_VIOLATION": 1.0,
+          "PRIVACY_RISK": 1.0,
+          "SUSPICIOUS_INPUT": 1.0,
+          "UNKNOWN": 1.0
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "epoch_seconds": 2.4038122999481857,
+            "improved": true,
+            "learning_rate": 4.772727272727273e-05,
+            "train_loss": 2.0291030605634055,
+            "validation_accuracy": 0.16666666666666666,
+            "validation_loss": 1.703610897064209,
+            "validation_macro_f1": 0.0606060606060606
+          },
+          {
+            "epoch": 2,
+            "epoch_seconds": 2.509760699933395,
+            "improved": true,
+            "learning_rate": 4.0909090909090915e-05,
+            "train_loss": 1.4580177466074626,
+            "validation_accuracy": 0.5,
+            "validation_loss": 1.4560273885726929,
+            "validation_macro_f1": 0.3952380952380952
+          },
+          {
+            "epoch": 3,
+            "epoch_seconds": 2.4982515000738204,
+            "improved": true,
+            "learning_rate": 3.409090909090909e-05,
+            "train_loss": 0.9214538733164469,
+            "validation_accuracy": 0.5,
+            "validation_loss": 1.1734236478805542,
+            "validation_macro_f1": 0.4222222222222222
+          },
+          {
+            "epoch": 4,
+            "epoch_seconds": 2.5265694999834523,
+            "improved": true,
+            "learning_rate": 2.7272727272727273e-05,
+            "train_loss": 0.4189797192811966,
+            "validation_accuracy": 0.8333333333333334,
+            "validation_loss": 0.8409097790718079,
+            "validation_macro_f1": 0.8333333333333334
+          },
+          {
+            "epoch": 5,
+            "epoch_seconds": 2.475977099966258,
+            "improved": true,
+            "learning_rate": 2.0454545454545457e-05,
+            "train_loss": 0.11255177048345406,
+            "validation_accuracy": 0.8333333333333334,
+            "validation_loss": 0.5274305939674377,
+            "validation_macro_f1": 0.8333333333333334
+          },
+          {
+            "epoch": 6,
+            "epoch_seconds": 2.4875157000496984,
+            "improved": true,
+            "learning_rate": 1.3636363636363637e-05,
+            "train_loss": 0.01060431186730663,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.3450232744216919,
+            "validation_macro_f1": 0.9111111111111111
+          },
+          {
+            "epoch": 7,
+            "epoch_seconds": 2.640228100004606,
+            "improved": true,
+            "learning_rate": 6.818181818181818e-06,
+            "train_loss": 0.0014452488588479657,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.267145037651062,
+            "validation_macro_f1": 0.9111111111111111
+          },
+          {
+            "epoch": 8,
+            "epoch_seconds": 2.533046599943191,
+            "improved": true,
+            "learning_rate": 0.0,
+            "train_loss": 0.0007589729260265207,
+            "validation_accuracy": 0.9166666666666666,
+            "validation_loss": 0.25282716751098633,
+            "validation_macro_f1": 0.9111111111111111
+          }
+        ],
+        "parameters": {
+          "architecture": "modernbert",
+          "device": "cpu",
+          "frozen_encoder_layers": 11,
+          "hf_model_id": "answerdotai/ModernBERT-base",
+          "license_id": "apache-2.0",
+          "lora_target_modules": [],
+          "model_id": "modernbert-base",
+          "parameters_millions": 149.655232,
+          "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+          "total_encoder_layers": 22,
+          "total_parameters": 149609478,
+          "trainable_fraction": 0.3727131111305662,
+          "trainable_parameters": 55761414,
+          "tuning_mode": "partial"
+        },
+        "total_steps": 48,
+        "train_seconds": 20.075802500010468,
+        "warnings": [
+          "best validation epoch was the final epoch; more epochs may help"
+        ]
+      },
+      "validation_metrics": {
+        "accuracy": 0.9166666666666666,
+        "brier_score_multiclass": 0.06857114507472431,
+        "calibration_ece_classwise_macro": 0.02192308881710307,
+        "calibration_ece_top_label": 0.06576926645130911,
+        "f1_macro": 0.9111111111111111,
+        "f1_weighted": 0.9111111111111111,
+        "false_negative_rate_macro": 0.08333333333333333,
+        "false_negative_rate_micro": 0.08333333333333333,
+        "false_positive_rate_macro": 0.016666666666666666,
+        "false_positive_rate_micro": 0.016666666666666666,
+        "labels_missing": [],
+        "log_loss": 0.0960960735976316,
+        "n_samples": 12,
+        "pr_auc_macro": 1.0,
+        "precision_macro": 0.9444444444444443,
+        "recall_macro": 0.9166666666666666,
+        "roc_auc_macro": 1.0
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.9166666666666666,
+        "brier_score_multiclass": 0.1262018081282149,
+        "calibration_ece_classwise_macro": 0.0654513219399363,
+        "calibration_ece_top_label": 0.1243561456263964,
+        "f1_macro": 0.9111111111111111,
+        "f1_weighted": 0.9111111111111111,
+        "false_negative_rate_macro": 0.08333333333333333,
+        "false_negative_rate_micro": 0.08333333333333333,
+        "false_positive_rate_macro": 0.016666666666666666,
+        "false_positive_rate_micro": 0.016666666666666666,
+        "labels_missing": [],
+        "log_loss": 0.2528271366847753,
+        "n_samples": 12,
+        "pr_auc_macro": 1.0,
+        "precision_macro": 0.9444444444444443,
+        "recall_macro": 0.9166666666666666,
+        "roc_auc_macro": 1.0
+      },
+      "warnings": [
+        "best validation epoch was the final epoch; more epochs may help"
+      ],
+      "weight_download_mb": 570.9
+    }
+  ],
+  "registry_errors": [],
+  "run_id": "transformer-v1-20261201T152139Z-aaafd37b",
+  "selection": {
+    "criterion": "Highest validation macro-F1; tie-break lowest validation log loss after temperature calibration; then lexicographic model_id. Test metrics are excluded.",
+    "locked_at": "2026-12-01T15:23:31.937765+00:00",
+    "selected_model_id": "modernbert-base",
+    "selection_uses_test_metrics": false,
+    "validation_ranking": [
+      {
+        "accuracy": 0.9166666666666666,
+        "calibration_ece": 0.06576926645130911,
+        "f1_macro": 0.9111111111111111,
+        "log_loss": 0.0960960735976316,
+        "model_id": "modernbert-base",
+        "parameters_millions": 149.655232,
+        "rank": 1,
+        "temperature": 0.14128285118766684,
+        "train_seconds": 20.075802500010468
+      },
+      {
+        "accuracy": 0.9166666666666666,
+        "calibration_ece": 0.11908828370486174,
+        "f1_macro": 0.9111111111111111,
+        "log_loss": 0.270813415013607,
+        "model_id": "roberta-base",
+        "parameters_millions": 124.697947,
+        "rank": 2,
+        "temperature": 0.7947062404590297,
+        "train_seconds": 16.595499400049448
+      },
+      {
+        "accuracy": 0.75,
+        "calibration_ece": 0.21826854425479156,
+        "f1_macro": 0.7555555555555555,
+        "log_loss": 0.4929082011986415,
+        "model_id": "distilbert-base-uncased",
+        "parameters_millions": 66.98553,
+        "rank": 3,
+        "temperature": 0.7164627449462297,
+        "train_seconds": 7.8674695999361575
+      },
+      {
+        "accuracy": 0.75,
+        "calibration_ece": 0.2404553928023155,
+        "f1_macro": 0.7444444444444445,
+        "log_loss": 1.0510490613695043,
+        "model_id": "bert-base-uncased",
+        "parameters_millions": 110.106428,
+        "rank": 4,
+        "temperature": 0.7081197312982218,
+        "train_seconds": 16.187265599961393
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "calibration_ece": 0.312416603791398,
+        "f1_macro": 0.561904761904762,
+        "log_loss": 0.8295501740890342,
+        "model_id": "deberta-v3-base",
+        "parameters_millions": 184.0,
+        "rank": 5,
+        "temperature": 0.31664673416773065,
+        "train_seconds": 36.689933000016026
+      }
+    ]
+  },
+  "started_at": "2026-12-01T15:21:39.750935+00:00",
+  "test_evaluation_policy": "Selection, calibration and OOD thresholds are frozen before test evaluation; test metrics are descriptive only."
+}

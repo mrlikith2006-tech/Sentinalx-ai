@@ -12,6 +12,10 @@ or deployment.
 | [dataset_statistics.md](dataset_statistics.md) | Measured statistics for the bundled synthetic dataset and reference splits. |
 | [baseline_models.md](baseline_models.md) | Baseline protocol, measured validation and test results, calibration, latency, artifacts and limitations. |
 | [reports/baseline_v1/README.md](reports/baseline_v1/README.md) | Committed snapshot of the measured reference baseline run and its selection lock. |
+| [transformer_models.md](transformer_models.md) | Five-model transformer experiment: protocol, validation selection, descriptive test results and limitations. |
+| [reports/transformer_v1/README.md](reports/transformer_v1/README.md) | Committed snapshot of the measured transformer experiment and its selection lock. |
+| [hybrid_detector.md](hybrid_detector.md) | Advisory hybrid contracts, coverage/uncertainty aggregation, availability, measured comparison and selection outcome. |
+| [reports/hybrid_v1/README.md](reports/hybrid_v1/README.md) | Committed snapshot of the measured hybrid evaluation and its selection lock. |
 | [reproducibility.md](reproducibility.md) | Environment, commands, determinism rules and known limitations. |
 | [public_datasets.md](public_datasets.md) | Actual availability, licence declarations and approval status of registered public benchmarks. |
 | [qwen_schema_handoff.md](qwen_schema_handoff.md) | Minimized `DatasetReference` coordination with Qwen's future dataset preparation. |

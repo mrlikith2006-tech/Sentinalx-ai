@@ -2,3 +2,4 @@
 # Commit the reproducible configuration and documentation, not run artifacts.
 experiments/
 models/registry.json
+models/transformer_registry.json

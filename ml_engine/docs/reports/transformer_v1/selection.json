@@ -1,0 +1,63 @@
+{
+  "criterion": "Highest validation macro-F1; tie-break lowest validation log loss after temperature calibration; then lexicographic model_id. Test metrics are excluded.",
+  "locked_at": "2026-12-01T15:23:31.937765+00:00",
+  "selected_model_id": "modernbert-base",
+  "selection_uses_test_metrics": false,
+  "validation_ranking": [
+    {
+      "accuracy": 0.9166666666666666,
+      "calibration_ece": 0.06576926645130911,
+      "f1_macro": 0.9111111111111111,
+      "log_loss": 0.0960960735976316,
+      "model_id": "modernbert-base",
+      "parameters_millions": 149.655232,
+      "rank": 1,
+      "temperature": 0.14128285118766684,
+      "train_seconds": 20.075802500010468
+    },
+    {
+      "accuracy": 0.9166666666666666,
+      "calibration_ece": 0.11908828370486174,
+      "f1_macro": 0.9111111111111111,
+      "log_loss": 0.270813415013607,
+      "model_id": "roberta-base",
+      "parameters_millions": 124.697947,
+      "rank": 2,
+      "temperature": 0.7947062404590297,
+      "train_seconds": 16.595499400049448
+    },
+    {
+      "accuracy": 0.75,
+      "calibration_ece": 0.21826854425479156,
+      "f1_macro": 0.7555555555555555,
+      "log_loss": 0.4929082011986415,
+      "model_id": "distilbert-base-uncased",
+      "parameters_millions": 66.98553,
+      "rank": 3,
+      "temperature": 0.7164627449462297,
+      "train_seconds": 7.8674695999361575
+    },
+    {
+      "accuracy": 0.75,
+      "calibration_ece": 0.2404553928023155,
+      "f1_macro": 0.7444444444444445,
+      "log_loss": 1.0510490613695043,
+      "model_id": "bert-base-uncased",
+      "parameters_millions": 110.106428,
+      "rank": 4,
+      "temperature": 0.7081197312982218,
+      "train_seconds": 16.187265599961393
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "calibration_ece": 0.312416603791398,
+      "f1_macro": 0.561904761904762,
+      "log_loss": 0.8295501740890342,
+      "model_id": "deberta-v3-base",
+      "parameters_millions": 184.0,
+      "rank": 5,
+      "temperature": 0.31664673416773065,
+      "train_seconds": 36.689933000016026
+    }
+  ]
+}

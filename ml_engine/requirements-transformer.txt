@@ -1,0 +1,24 @@
+# Optional transformer fine-tuning and advisory-inference runtime.
+#
+# PyTorch is intentionally not pinned here: install the CPU wheel appropriate
+# for the host before these packages, for example:
+#
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r ml_engine/requirements-transformer.txt
+#
+# The experiment records the exact versions it ran with in every report.
+torch>=2.3
+transformers>=4.48,<6
+safetensors>=0.4
+tokenizers>=0.19
+sentencepiece>=0.2
+# DeBERTa-v3 publishes only ``spm.model``. When the sentencepiece native
+# extension cannot load on a host, transformers converts that file with a
+# pure-Python protobuf reader, which needs a runtime at least as new as the
+# bundled sentencepiece model definition.
+protobuf>=7.36
+peft>=0.13
+accelerate>=1.0
+numpy>=1.26,<3
+scipy>=1.11,<2
+pydantic>=2.7,<3

@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "ensemble_id": "hybrid-security-v1",
+  "config_version": "1.0.0",
+  "description": "Pre-registered advisory hybrid detector for the approved synthetic defensive-event corpus. Weights and thresholds are experimental defaults, not validated production policy.",
+  "detectors": [
+    {
+      "detector_id": "rule_keyword",
+      "kind": "rule_based",
+      "weight": 0.15,
+      "timeout_seconds": 1.0,
+      "fallback_detector_id": null,
+      "fallback_confidence_penalty": 0.5,
+      "description": "Transparent keyword/regex rules over normalized event text."
+    },
+    {
+      "detector_id": "traditional_ml",
+      "kind": "traditional_ml",
+      "weight": 0.25,
+      "timeout_seconds": 5.0,
+      "fallback_detector_id": null,
+      "fallback_confidence_penalty": 0.5,
+      "description": "Frozen or live traditional classifier over TF-IDF and structural features."
+    },
+    {
+      "detector_id": "transformer",
+      "kind": "transformer",
+      "weight": 0.35,
+      "timeout_seconds": 30.0,
+      "fallback_detector_id": null,
+      "fallback_confidence_penalty": 0.5,
+      "description": "Calibrated transformer classifier selected by validation macro-F1."
+    },
+    {
+      "detector_id": "statistical_anomaly",
+      "kind": "statistical_anomaly",
+      "weight": 0.15,
+      "timeout_seconds": 1.0,
+      "fallback_detector_id": null,
+      "fallback_confidence_penalty": 0.5,
+      "description": "Pure-NumPy robust text-statistic anomaly score fit on unlabelled training text."
+    },
+    {
+      "detector_id": "verified_context",
+      "kind": "verified_context",
+      "weight": 0.10,
+      "timeout_seconds": 1.0,
+      "fallback_detector_id": null,
+      "fallback_confidence_penalty": 0.5,
+      "description": "Explicitly signed and fresh contextual security metadata from a trusted source."
+    }
+  ],
+  "min_coverage": 0.65,
+  "thresholds": {
+    "benign_max": 0.35,
+    "suspicious_min": 0.35,
+    "high_risk_min": 0.75
+  },
+  "availability": {
+    "failure_threshold": 2,
+    "cooldown_seconds": 30.0
+  },
+  "disagreement": {
+    "severe_threshold": 0.55,
+    "unknown_on_severe": true,
+    "unknown_on_extreme_labels": true
+  },
+  "uncertainty": {
+    "moderate_threshold": 0.35,
+    "high_threshold": 0.60,
+    "coverage_weight": 0.40,
+    "disagreement_weight": 0.25,
+    "ambiguity_weight": 0.20,
+    "unknown_weight": 0.15,
+    "unknown_on_high": true
+  },
+  "taxonomy_risk": {
+    "BEHAVIORAL_ANOMALY": 0.45,
+    "BENIGN": 0.05,
+    "POLICY_VIOLATION": 0.90,
+    "PRIVACY_RISK": 0.80,
+    "SUSPICIOUS_INPUT": 0.65,
+    "UNKNOWN": 0.50
+  },
+  "context_risk": {
+    "data_classification": {
+      "public": 0.05,
+      "internal": 0.25,
+      "confidential": 0.60,
+      "restricted": 0.85
+    },
+    "access_scope": {
+      "routine": 0.05,
+      "elevated": 0.45,
+      "unusual": 0.80
+    },
+    "agent_trust_tier": {
+      "high": 0.05,
+      "standard": 0.30,
+      "low": 0.65,
+      "untrusted": 0.90
+    },
+    "known_threat_indicator": {
+      "false": 0.05,
+      "true": 0.95
+    },
+    "reliability": 0.85
+  },
+  "advisory_only": true,
+  "authorization_effect": "none"
+}
