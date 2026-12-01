@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelai-x:ml:dataset-record:1.0.0",
+  "$defs": {
+    "SecurityCategory": {
+      "description": "Closed defensive classification taxonomy. These are assessment outcomes, not instructions, authorization decisions, or evidence of a real incident.",
+      "enum": [
+        "BENIGN",
+        "SUSPICIOUS_INPUT",
+        "POLICY_VIOLATION",
+        "PRIVACY_RISK",
+        "BEHAVIORAL_ANOMALY",
+        "UNKNOWN"
+      ],
+      "title": "SecurityCategory",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One normalized, pre-split training or evaluation record. Text is an abstract security-event description or an approved public/synthetic sample after redaction and normalization; it must never be a credential, private conversation, or confidential organizational payload.",
+  "properties": {
+    "event_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Time"
+    },
+    "group_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Group Id",
+      "type": "string"
+    },
+    "label": {
+      "$ref": "#/$defs/SecurityCategory"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "maxLength": 512,
+        "type": "string"
+      },
+      "default": {},
+      "maxProperties": 32,
+      "propertyNames": {
+        "maxLength": 64,
+        "minLength": 1
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "record_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{1,95}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "text",
+    "label",
+    "group_id",
+    "source_id"
+  ],
+  "title": "DatasetRecord",
+  "type": "object"
+}

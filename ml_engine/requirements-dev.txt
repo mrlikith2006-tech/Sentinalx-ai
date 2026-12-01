@@ -1,0 +1,6 @@
+# Development and test dependencies for the ML preprocessing pipeline.
+-r requirements.txt
+
+pytest>=8.0,<9
+ruff>=0.6,<1
+jsonschema>=4.20,<5

@@ -1,0 +1,4 @@
+# Runtime dependency for canonical records, manifests and configuration.
+# The training pipeline intentionally uses only Pydantic plus the Python
+# standard library; it does not require pandas, NumPy or scikit-learn.
+pydantic>=2.7,<3
