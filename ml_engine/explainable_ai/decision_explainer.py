@@ -243,6 +243,18 @@ class UncertaintySummary(BaseModel):
     reasons: tuple[str, ...] = ()
     interpretation: str = Field(min_length=1, max_length=512)
 
+    @model_validator(mode="after")
+    def _consistent(self) -> UncertaintySummary:
+        if abs(self.confidence - (1.0 - self.score)) > 1e-9:
+            raise ValueError(
+                "confidence must equal one minus the uncertainty score"
+            )
+        if self.tier != _tier(self.score):
+            raise ValueError("uncertainty tier does not match the score")
+        if self.confidence_tier != _tier(self.confidence):
+            raise ValueError("confidence tier does not match the confidence")
+        return self
+
     @field_validator("components")
     @classmethod
     def _bounded_components(cls, value: dict[str, float]) -> dict[str, float]:
@@ -511,6 +523,10 @@ class AssessmentExplanation(BaseModel):
             raise ValueError("assessment explanations are advisory only")
         if self.causal_claim is not False or self.association_only is not True:
             raise ValueError("assessment explanations are associations, not causes")
+        if abs(self.overall_confidence - self.uncertainty.confidence) > 1e-9:
+            raise ValueError(
+                "overall_confidence must match the uncertainty summary"
+            )
         computed = self.digest()
         if self.assessment_hash == _UNSET_HASH:
             object.__setattr__(self, "assessment_hash", computed)

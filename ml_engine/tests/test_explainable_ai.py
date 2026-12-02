@@ -17,6 +17,7 @@ from ml_engine.explainable_ai.decision_explainer import (
     AssessmentExplanation,
     BehavioralAnomalyInput,
     BehavioralSignal,
+    ConfidenceTier,
     DecisionExplainer,
     DecisionExplainerConfig,
     DecisionExplanation,
@@ -28,6 +29,7 @@ from ml_engine.explainable_ai.decision_explainer import (
     GraphContributorInput,
     GraphNeighborInput,
     GraphNodeExplanationInput,
+    UncertaintySummary,
     advisory_boundary,
     explanation_method_guidance,
 )
@@ -680,6 +682,54 @@ def test_composite_assessment_combines_sections_and_frontend_contract():
     assert len(payload["sections"]) == 2
     assert payload["summary"]["headline"] == "Combined assessment explanation"
     assert assessment.assessment_hash == assessment.digest()
+
+
+def test_uncertainty_summary_rejects_contradictory_fields():
+    valid = UncertaintySummary(
+        score=0.2,
+        tier=ConfidenceTier.LOW,
+        confidence=0.8,
+        confidence_tier=ConfidenceTier.HIGH,
+        coverage=1.0,
+        interpretation="Synthetic confidence summary.",
+    )
+    assert valid.confidence == pytest.approx(1.0 - valid.score)
+
+    base = {
+        "score": 0.9,
+        "tier": ConfidenceTier.HIGH,
+        "confidence": 0.1,
+        "confidence_tier": ConfidenceTier.LOW,
+        "coverage": 1.0,
+        "interpretation": "Synthetic confidence summary.",
+    }
+    with pytest.raises(ValueError):
+        UncertaintySummary(**{**base, "confidence": 0.9})
+    with pytest.raises(ValueError):
+        UncertaintySummary(**{**base, "tier": ConfidenceTier.LOW})
+    with pytest.raises(ValueError):
+        UncertaintySummary(**{**base, "confidence_tier": ConfidenceTier.HIGH})
+
+
+def test_assessment_rejects_confidence_that_does_not_match_sections():
+    explainer = DecisionExplainer()
+    section = explainer.explain_behavioral_anomaly(
+        BehavioralAnomalyInput(
+            subject_id="assessment-4",
+            anomaly_score=0.8,
+            review_threshold=0.5,
+            signals=(BehavioralSignal(signal="a", deviation=2.0),),
+        )
+    )
+    assessment = explainer.compose([section], subject_id="assessment-4")
+    with pytest.raises(ValueError):
+        AssessmentExplanation(
+            subject_id=assessment.subject_id,
+            sections=assessment.sections,
+            overall_confidence=0.0,
+            uncertainty=assessment.uncertainty,
+            summary=assessment.summary,
+        )
 
 
 def test_method_guidance_and_advisory_boundary():

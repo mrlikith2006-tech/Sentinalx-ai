@@ -18,7 +18,7 @@ Nothing in this package can grant, deny or modify access.
 | [`explainable_ai/feature_importance.py`](../explainable_ai/feature_importance.py) | Global importance by permutation, mean absolute SHAP and linear coefficients; stability and deletion-fidelity measurement. |
 | [`explainable_ai/decision_explainer.py`](../explainable_ai/decision_explainer.py) | Decision-level composition: global, local, detector, behavioural, graph and composite explanations; confidence summaries, caching, timeouts, version tracking and the frontend contract. |
 | [`explainable_ai/experiment.py`](../explainable_ai/experiment.py) | Reproducible synthetic stability, fidelity, cost and usefulness study. |
-| [`tests/test_explainable_ai.py`](../tests/test_explainable_ai.py) | 23 focused tests for attribution mechanics, composition, confidentiality, caching, timeouts, version tracking, the frontend contract and experiment determinism. |
+| [`tests/test_explainable_ai.py`](../tests/test_explainable_ai.py) | 25 focused tests for attribution mechanics, composition, confidentiality, caching, timeouts, version tracking, uncertainty invariants, the frontend contract and experiment determinism. |
 | [`configs/explainable_ai_v1.json`](../configs/explainable_ai_v1.json) | Committed configuration for the measured study. |
 | [`reports/explainable_ai_v1/README.md`](reports/explainable_ai_v1/README.md) | Committed snapshot of the measured study, its reproducibility digest and limitations. |
 
@@ -89,7 +89,11 @@ review aid, not a calibrated probability that the model output or the
 explanation is correct.
 
 - `score` is uncertainty on `[0, 1]`; `confidence` is its complement after
-  method, coverage and degradation penalties.
+  method, coverage and degradation penalties. The schema rejects any summary
+  where `confidence != 1 - score`, where either tier disagrees with its
+  numeric value, or where a composite assessment's `overall_confidence`
+  differs from its uncertainty summary. A payload therefore cannot claim
+  high confidence and high uncertainty at the same time.
 - Tiers are `low` at or below 0.33, `moderate` up to 0.66, and `high` above
   0.66. `coverage` reports how much of the expected evidence was available.
 - Local confidence falls with additivity error, a small background, a degraded
@@ -269,15 +273,16 @@ Headline measurements from the committed run:
 ```bash
 python -m pytest ml_engine/tests/test_explainable_ai.py -q \
   --confcutdir=ml_engine/tests
-# 23 passed
+# 25 passed
 ```
 
 Coverage includes exact Shapley additivity and hash binding, global importance
 and decision composition, Integrated Gradients completeness, detector
 contributions with unavailable members, behavioural secret redaction, graph
 node and relationship explanations, cache hits and TTL expiration, strict and
-degraded timeout behaviour, version supersession, composite assessment,
-advisory-boundary rejection, visualization key screening, mean-|SHAP|
+degraded timeout behaviour, version supersession, composite assessment and
+confidence binding, contradictory uncertainty rejection, advisory-boundary
+rejection, visualization key screening, mean-|SHAP|
 bootstrap stability, experiment determinism, artifact writing and metric
 sanity. Ruff is clean for `ml_engine/explainable_ai/` and the test file.
 
