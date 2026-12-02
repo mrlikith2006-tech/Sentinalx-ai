@@ -1,0 +1,15 @@
+{
+  "background_size": 32,
+  "experiment_id": "explainable-ai-v1",
+  "ig_steps": 32,
+  "kernel_samples": 96,
+  "max_seconds": 5.0,
+  "n_background_resamples": 3,
+  "n_features": 6,
+  "n_instances": 32,
+  "n_perturbations": 3,
+  "perturbation_sigma": 0.05,
+  "random_subsets": 12,
+  "seed": 7,
+  "top_k": 3
+}

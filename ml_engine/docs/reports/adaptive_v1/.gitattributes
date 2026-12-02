@@ -1,0 +1,4 @@
+# The reproducibility digest binds the recorded run. Preserve the evidence files
+# byte-for-byte across checkouts and exclude them from text diff checks.
+run.json -text -diff
+config.json -text -diff

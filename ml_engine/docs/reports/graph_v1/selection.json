@@ -1,0 +1,58 @@
+{
+  "config_hash": "sha256:eabdba7ee31eb6f8e9d346c081a79c7952138eb2e0f6b15fea9be10d59dd15e1",
+  "experiment_id": "graph-v1",
+  "schema_version": "1.0.0",
+  "selected_candidate": "gcn-v1",
+  "selected_model_id": "gcn-v1",
+  "selection_uses_validation_only": true,
+  "validation_ranking": [
+    {
+      "balanced_accuracy": 0.5024120617226743,
+      "candidate_id": "gcn-v1",
+      "family": "gnn",
+      "macro_f1": 0.47883007221544266,
+      "rank": 1,
+      "unknown_rate": 0.4570637119113573
+    },
+    {
+      "balanced_accuracy": 0.4772396006691772,
+      "candidate_id": "graphsage-v1",
+      "family": "gnn",
+      "macro_f1": 0.46979204308788775,
+      "rank": 2,
+      "unknown_rate": 0.31301939058171746
+    },
+    {
+      "balanced_accuracy": 0.4981872825881231,
+      "candidate_id": "gat-v1",
+      "family": "gnn",
+      "macro_f1": 0.4585241885773801,
+      "rank": 3,
+      "unknown_rate": 0.5983379501385042
+    },
+    {
+      "balanced_accuracy": 0.4630440599648878,
+      "candidate_id": "graph_statistical",
+      "family": "graph_statistical",
+      "macro_f1": 0.4275544722182394,
+      "rank": 4,
+      "unknown_rate": 0.3462603878116344
+    },
+    {
+      "balanced_accuracy": 0.44840526552802124,
+      "candidate_id": "non_graph_mlp",
+      "family": "non_graph_mlp",
+      "macro_f1": 0.4166911992133098,
+      "rank": 5,
+      "unknown_rate": 0.5318559556786704
+    },
+    {
+      "balanced_accuracy": 0.3766204595045566,
+      "candidate_id": "degree_heuristic",
+      "family": "degree_heuristic",
+      "macro_f1": 0.34163751781318824,
+      "rank": 6,
+      "unknown_rate": 0.0
+    }
+  ]
+}

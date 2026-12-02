@@ -1,0 +1,32 @@
+{
+  "batch_size": 100,
+  "bootstrap_train_size": 900,
+  "drift_quarantine_buffer": 300,
+  "experiment_id": "adaptive-learning-v1",
+  "gradual_ramp_samples": 800,
+  "learning_rate": 0.4,
+  "max_feature_drift_share": 0.3,
+  "max_retrains": 3,
+  "min_post_drift_samples": 500,
+  "model_scenarios": [
+    "stable",
+    "covariate_abrupt",
+    "concept_abrupt",
+    "label_shift"
+  ],
+  "n_classes": 3,
+  "n_features": 8,
+  "n_samples": 3600,
+  "onset_fraction": 0.6,
+  "reference_size": 1200,
+  "retrain_evaluation_size": 200,
+  "scenarios": [
+    "stable",
+    "covariate_abrupt",
+    "covariate_gradual",
+    "concept_abrupt",
+    "label_shift"
+  ],
+  "seed": 7,
+  "train_epochs": 250
+}

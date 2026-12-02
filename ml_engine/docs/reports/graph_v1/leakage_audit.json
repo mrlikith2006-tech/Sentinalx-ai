@@ -1,0 +1,13 @@
+{
+  "edge_id_disjoint": true,
+  "issues": [],
+  "labels_outside_graph": true,
+  "no_future_records": true,
+  "node_id_disjoint": true,
+  "organization_disjoint": true,
+  "selection_uses_validation_only": true,
+  "synthetic_only": true,
+  "temporal_monotonic": true,
+  "train_only_feature_fit": true,
+  "valid": true
+}

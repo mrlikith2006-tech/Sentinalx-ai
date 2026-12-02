@@ -1,0 +1,85 @@
+{
+  "experiment_id": "graph-v1",
+  "config_version": "1.0.0",
+  "dataset": {
+    "generator_version": "1.0.0",
+    "seed": 20261201,
+    "train_organizations": 18,
+    "validation_organizations": 6,
+    "test_organizations": 6,
+    "snapshots_per_organization": 3,
+    "duration_days": 30,
+    "start_time": "2026-01-01T00:00:00Z"
+  },
+  "models": [
+    {
+      "model_id": "gcn-v1",
+      "architecture": "gcn",
+      "feature_mode": "full",
+      "hidden_channels": 64,
+      "num_layers": 2,
+      "dropout": 0.3,
+      "learning_rate": 0.005,
+      "weight_decay": 0.0005,
+      "epochs": 160,
+      "patience": 30,
+      "seed": 20261201,
+      "gat_heads": 4,
+      "balanced_class_weights": true,
+      "min_confidence": 0.45
+    },
+    {
+      "model_id": "gat-v1",
+      "architecture": "gat",
+      "feature_mode": "full",
+      "hidden_channels": 64,
+      "num_layers": 2,
+      "dropout": 0.3,
+      "learning_rate": 0.005,
+      "weight_decay": 0.0005,
+      "epochs": 160,
+      "patience": 30,
+      "seed": 20261201,
+      "gat_heads": 4,
+      "balanced_class_weights": true,
+      "min_confidence": 0.45
+    },
+    {
+      "model_id": "graphsage-v1",
+      "architecture": "graphsage",
+      "feature_mode": "full",
+      "hidden_channels": 64,
+      "num_layers": 2,
+      "dropout": 0.3,
+      "learning_rate": 0.005,
+      "weight_decay": 0.0005,
+      "epochs": 160,
+      "patience": 30,
+      "seed": 20261201,
+      "gat_heads": 4,
+      "balanced_class_weights": true,
+      "min_confidence": 0.45
+    }
+  ],
+  "non_graph_model": {
+    "model_id": "non-graph-mlp-v1",
+    "hidden_channels": 64,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "learning_rate": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 160,
+    "patience": 30,
+    "seed": 20261201,
+    "balanced_class_weights": true,
+    "min_confidence": 0.45
+  },
+  "anomaly": {
+    "clip_z": 6.0,
+    "top_k": 5,
+    "top_node_fraction": 0.1,
+    "method": "robust_zscore"
+  },
+  "min_confidence": 0.45,
+  "anomaly_weight": 0.15
+}

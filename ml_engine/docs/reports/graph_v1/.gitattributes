@@ -1,0 +1,9 @@
+# The recorded run is committed as evidence. Preserve the files byte-for-byte
+# across checkouts and exclude them from text diff checks.
+report.md -text -diff
+leaderboard.md -text -diff
+run.json -text -diff
+config.json -text -diff
+selection.json -text -diff
+dataset_summary.json -text -diff
+leakage_audit.json -text -diff

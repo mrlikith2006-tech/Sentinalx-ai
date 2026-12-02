@@ -1,0 +1,123 @@
+{
+  "experiment_id": "federated-learning-v1",
+  "seed": 17,
+  "rounds": 12,
+  "local_epochs": 8,
+  "learning_rate": 0.4,
+  "l2": 0.0001,
+  "n_samples": 2400,
+  "test_samples": 1200,
+  "n_features": 24,
+  "n_classes": 6,
+  "noise": 1.0,
+  "separation": 1.3,
+  "participation_fraction": 1.0,
+  "min_successful_clients": 1,
+  "max_client_retries": 1,
+  "min_client_samples": 10,
+  "target_accuracy": 0.73,
+  "max_abs_weight": 25.0,
+  "keep_last_checkpoints": 2,
+  "scenarios": [
+    {
+      "name": "centralized",
+      "kind": "centralized",
+      "n_clients": 1,
+      "iid": true,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_iid_4",
+      "kind": "federated_iid",
+      "n_clients": 4,
+      "iid": true,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_iid_8",
+      "kind": "federated_iid",
+      "n_clients": 8,
+      "iid": true,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_iid_16",
+      "kind": "federated_iid",
+      "n_clients": 16,
+      "iid": true,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_noniid_4_a0.3",
+      "kind": "federated_non_iid",
+      "n_clients": 4,
+      "iid": false,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_noniid_8_a0.3",
+      "kind": "federated_non_iid",
+      "n_clients": 8,
+      "iid": false,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_noniid_16_a0.3",
+      "kind": "federated_non_iid",
+      "n_clients": 16,
+      "iid": false,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_noniid_8_a0.05",
+      "kind": "federated_non_iid",
+      "n_clients": 8,
+      "iid": false,
+      "dirichlet_alpha": 0.05,
+      "participation_fraction": null,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_iid_16_partial0.5",
+      "kind": "federated_iid",
+      "n_clients": 16,
+      "iid": true,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": 0.5,
+      "failure_rate": 0.0,
+      "failure_kind": "crash"
+    },
+    {
+      "name": "federated_failure_8_rate0.1",
+      "kind": "federated_failure",
+      "n_clients": 8,
+      "iid": false,
+      "dirichlet_alpha": 0.3,
+      "participation_fraction": null,
+      "failure_rate": 0.1,
+      "failure_kind": "crash"
+    }
+  ]
+}

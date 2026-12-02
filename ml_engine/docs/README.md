@@ -15,6 +15,14 @@ or deployment.
 | [transformer_models.md](transformer_models.md) | Five-model transformer experiment: protocol, validation selection, descriptive test results and limitations. |
 | [reports/transformer_v1/README.md](reports/transformer_v1/README.md) | Committed snapshot of the measured transformer experiment and its selection lock. |
 | [hybrid_detector.md](hybrid_detector.md) | Advisory hybrid contracts, coverage/uncertainty aggregation, availability, measured comparison and selection outcome. |
+| [adaptive_learning.md](adaptive_learning.md) | Drift techniques, statistical-vs-concept distinction, guarded thresholds, controlled update/approval/rollback lifecycle and measured synthetic study. |
+| [reports/adaptive_v1/README.md](reports/adaptive_v1/README.md) | Committed snapshot of the measured adaptive-learning study, its reproducibility digest and limitations. |
+| [graph_intelligence.md](graph_intelligence.md) | Synthetic organizational graph schema, leakage-safe features, GCN/GAT/GraphSAGE training, artifact versioning, advisory risk explanations and measured comparison with non-graph baselines. |
+| [reports/graph_v1/README.md](reports/graph_v1/README.md) | Committed snapshot of the measured graph comparison, its selection lock and limitations. |
+| [explainable_ai.md](explainable_ai.md) | Advisory global/local, detector, behavioural and graph explanations; SHAP/Integrated Gradients, confidence, caching, timeouts, versioning, frontend contract and measured study. |
+| [reports/explainable_ai_v1/README.md](reports/explainable_ai_v1/README.md) | Committed snapshot of the measured explanation-quality study, its reproducibility digest and limitations. |
+| [federated_learning.md](federated_learning.md) | Optional experimental federated-learning simulation: feasibility, IID vs non-IID, client counts, failure handling, communication and privacy limitations. |
+| [reports/federated_v1/README.md](reports/federated_v1/README.md) | Committed snapshot of the simulated federated-learning study and its reproducibility digest. |
 | [reports/hybrid_v1/README.md](reports/hybrid_v1/README.md) | Committed snapshot of the measured hybrid evaluation and its selection lock. |
 | [reproducibility.md](reproducibility.md) | Environment, commands, determinism rules and known limitations. |
 | [public_datasets.md](public_datasets.md) | Actual availability, licence declarations and approval status of registered public benchmarks. |
