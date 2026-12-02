@@ -149,7 +149,10 @@ candidate id. Test metrics are computed for description only.
 - the feature schema records exactly the training split's graph, node and edge
   counts (train-only scaler fit).
 
-All eleven audit checks passed for the recorded run.
+All nine boolean audit checks passed for the recorded run. `GraphLeakageAudit`
+also validates that `valid` equals the conjunction of those checks and the
+absence of `issues`, so a record cannot claim success while reporting a
+failure.
 
 ## Risk analysis and explanations
 
@@ -303,6 +306,7 @@ python -m ml_engine.graph_intelligence.graph_risk_analyzer \
   --config ml_engine/configs/graph_v1.json \
   --output ml_engine/experiments
 python -m pytest ml_engine/tests/test_graph_intelligence.py -q
+# 25 passed
 ```
 
 Local runs write to `ml_engine/experiments/` (git-ignored). Two consecutive

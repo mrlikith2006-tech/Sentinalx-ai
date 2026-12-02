@@ -1110,6 +1110,27 @@ class GraphLeakageAudit(BaseModel):
     synthetic_only: bool = True
     issues: tuple[str, ...]
 
+    @model_validator(mode="after")
+    def _consistent(self) -> GraphLeakageAudit:
+        checks = (
+            self.organization_disjoint,
+            self.node_id_disjoint,
+            self.edge_id_disjoint,
+            self.temporal_monotonic,
+            self.no_future_records,
+            self.labels_outside_graph,
+            self.train_only_feature_fit,
+            self.selection_uses_validation_only,
+            self.synthetic_only,
+        )
+        expected = all(checks) and not self.issues
+        if self.valid != expected:
+            raise ValueError(
+                "leakage audit validity must equal the conjunction of its "
+                "checks and the absence of issues"
+            )
+        return self
+
     def raise_if_invalid(self) -> None:
         if not self.valid:
             raise GraphRiskError("; ".join(self.issues))

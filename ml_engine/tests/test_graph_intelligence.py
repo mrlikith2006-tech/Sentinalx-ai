@@ -62,6 +62,7 @@ from ml_engine.graph_intelligence.graph_risk_analyzer import (
     GraphAnomalyConfig,
     GraphAnomalyScorer,
     GraphExperimentConfig,
+    GraphLeakageAudit,
     GraphRiskAnalyzer,
     GraphRiskError,
     NodeRiskAssessment,
@@ -692,12 +693,49 @@ def test_leakage_audit_detects_evaluation_wide_feature_fitting(
     assert clean.valid, clean.issues
     assert clean.train_only_feature_fit is True
     assert clean.organization_disjoint is True
+    assert clean.selection_uses_validation_only is True
+    assert clean.synthetic_only is True
     leaky = GraphFeatureExtractor.fit(
         [snapshot.graph for snapshot in dataset.snapshots()], mode="full"
     )
     contaminated = audit_graph_dataset(dataset, leaky)
     assert contaminated.valid is False
     assert contaminated.train_only_feature_fit is False
+
+
+def test_leakage_audit_rejects_inconsistent_validity_claims() -> None:
+    clean_checks: dict[str, object] = {
+        "organization_disjoint": True,
+        "node_id_disjoint": True,
+        "edge_id_disjoint": True,
+        "temporal_monotonic": True,
+        "no_future_records": True,
+        "labels_outside_graph": True,
+        "train_only_feature_fit": True,
+        "selection_uses_validation_only": True,
+        "synthetic_only": True,
+        "issues": (),
+    }
+    clean = GraphLeakageAudit(valid=True, **clean_checks)
+    assert clean.valid is True
+
+    with pytest.raises(ValidationError):
+        GraphLeakageAudit(
+            valid=True,
+            **{**clean_checks, "issues": ("node overlap",)},
+        )
+    with pytest.raises(ValidationError):
+        GraphLeakageAudit(
+            valid=True,
+            **{**clean_checks, "synthetic_only": False},
+        )
+    with pytest.raises(ValidationError):
+        GraphLeakageAudit(
+            valid=True,
+            **{**clean_checks, "selection_uses_validation_only": False},
+        )
+    with pytest.raises(ValidationError):
+        GraphLeakageAudit(valid=False, **clean_checks)
 
 
 def test_experiment_selects_on_validation_and_records_test_descriptively(
