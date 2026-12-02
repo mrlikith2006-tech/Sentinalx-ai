@@ -17,7 +17,7 @@ device or external organization is contacted, and no real dataset is used.
 | [`federated_learning/client.py`](../federated_learning/client.py) | Synthetic dataset, IID and Dirichlet partitioning, deterministic local training, local evaluation, crash/timeout/corrupt failure injection. |
 | [`federated_learning/server.py`](../federated_learning/server.py) | Round coordination, participation, failure handling, federated evaluation, communication accounting, study runner, report and CLI. |
 | [`configs/federated_v1.json`](../configs/federated_v1.json) | Committed study configuration. |
-| [`tests/test_federated_learning.py`](../tests/test_federated_learning.py) | 22 tests for aggregation, validation, partitioning, failures, checkpoints and reproducibility. |
+| [`tests/test_federated_learning.py`](../tests/test_federated_learning.py) | 23 tests for aggregation, validation, partitioning, failures, checkpoints and reproducibility. |
 | [`reports/federated_v1/README.md`](reports/federated_v1/README.md) | Committed evidence snapshot of the measured run. |
 
 ## Feasibility assessment
@@ -54,6 +54,9 @@ Properties enforced in code:
 - Each update's `weights_hash` is recomputed on receipt, so an edited payload is
   rejected (`hash_mismatch`), as are stale rounds, schema drift, NaN/infinite
   parameters and out-of-scale weights.
+- An `UpdateDecision` cannot claim acceptance while carrying validation issues.
+  The schema requires `accepted` to be true exactly when `issues` is empty, so
+  the round audit trail cannot contradict its own reasons.
 - Clients train only from the global parameters and their own shard.
 - A round with fewer than `min_successful_clients` accepted updates fails closed:
   the global model is unchanged, no checkpoint is written, and the round is
@@ -231,7 +234,7 @@ agreements, and independent review. None of those exist here.
 
 ```bash
 python -m pytest ml_engine/tests/test_federated_learning.py -q
-# 22 passed
+# 23 passed
 python -m ruff check ml_engine/federated_learning ml_engine/tests/test_federated_learning.py
 # All checks passed!
 python -m compileall -q ml_engine/federated_learning
@@ -240,7 +243,8 @@ python -m compileall -q ml_engine/federated_learning
 
 Coverage includes parameter hashing and change detection, sample-weighted
 averaging, rejection of empty/duplicate/non-finite/tampered/stale/schema-drifted/
-out-of-scale updates, IID coverage, deterministic Dirichlet skew and minimum
+out-of-scale updates, accepted/issue consistency in the audit trail, IID coverage,
+deterministic Dirichlet skew and minimum
 shard size, local-training improvement, deterministic failure schedules, round
 checkpoints and parent chain, tamper detection when loading a checkpoint, crash
 tolerance, corrupt-update rejection, fail-closed rounds with no successful

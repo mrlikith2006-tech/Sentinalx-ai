@@ -21,8 +21,10 @@ from ml_engine.federated_learning.aggregation import (
     FedAvgAggregator,
     FederatedWeights,
     ModelUpdate,
+    UpdateDecision,
     UpdateExpectation,
     UpdateValidationPolicy,
+    ValidationIssue,
     build_update,
     validate_update,
 )
@@ -194,6 +196,18 @@ def test_validation_accepts_a_genuine_update():
     decision = validate_update(_update("a"), expectation=_expectation())
     assert decision.accepted is True
     assert decision.issues == ()
+
+
+def test_update_decision_rejects_inconsistent_acceptance():
+    issue = ValidationIssue(
+        code="hash_mismatch", detail="update content does not match its hash"
+    )
+    accepted = UpdateDecision(client_id="a", accepted=True, issues=())
+    assert accepted.accepted is True
+    with pytest.raises(ValueError):
+        UpdateDecision(client_id="a", accepted=True, issues=(issue,))
+    with pytest.raises(ValueError):
+        UpdateDecision(client_id="a", accepted=False, issues=())
 
 
 def test_validation_rejects_tampered_hash_and_stale_round():

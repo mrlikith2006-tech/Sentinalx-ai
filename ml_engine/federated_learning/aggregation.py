@@ -267,6 +267,14 @@ class UpdateDecision(BaseModel):
     issues: tuple[ValidationIssue, ...] = ()
     n_samples: int = Field(default=0, ge=0)
 
+    @model_validator(mode="after")
+    def _consistent_acceptance(self) -> UpdateDecision:
+        if self.accepted != (len(self.issues) == 0):
+            raise ValueError(
+                "accepted must be true exactly when no validation issues are present"
+            )
+        return self
+
     def codes(self) -> tuple[str, ...]:
         return tuple(issue.code for issue in self.issues)
 
