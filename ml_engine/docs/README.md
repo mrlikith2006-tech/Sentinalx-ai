@@ -24,6 +24,7 @@ or deployment.
 | [federated_learning.md](federated_learning.md) | Optional experimental federated-learning simulation: feasibility, IID vs non-IID, client counts, failure handling, communication and privacy limitations. |
 | [reports/federated_v1/README.md](reports/federated_v1/README.md) | Committed snapshot of the simulated federated-learning study and its reproducibility digest. |
 | [reports/hybrid_v1/README.md](reports/hybrid_v1/README.md) | Committed snapshot of the measured hybrid evaluation and its selection lock. |
+| [inference_service.md](inference_service.md) | Approved-model registry, artifact verification, typed advisory inference, safety limits, health/metrics/events, FastAPI routes and the Claude Code port. |
 | [reproducibility.md](reproducibility.md) | Environment, commands, determinism rules and known limitations. |
 | [public_datasets.md](public_datasets.md) | Actual availability, licence declarations and approval status of registered public benchmarks. |
 | [qwen_schema_handoff.md](qwen_schema_handoff.md) | Minimized `DatasetReference` coordination with Qwen's future dataset preparation. |

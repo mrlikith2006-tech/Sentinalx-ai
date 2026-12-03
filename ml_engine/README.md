@@ -94,6 +94,7 @@ the actual availability and licence caveats.
 ## Documentation
 
 - [Baseline models and measured results](docs/baseline_models.md)
+- [Inference service and approved-model registry](docs/inference_service.md)
 - [Preprocessing design](docs/preprocessing.md)
 - [Dataset schema](docs/dataset_schema.md)
 - [Dataset statistics](docs/dataset_statistics.md)
