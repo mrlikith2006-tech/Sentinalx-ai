@@ -497,6 +497,50 @@ def build_local_jsonl_source(
     return JsonlDatasetSource(path, metadata)
 
 
+def dataset_version_info(result: PreprocessingResult) -> dict[str, Any]:
+    """Return the reproducibility fields that identify a dataset version.
+
+    The content hash covers normalized records and the split assignment; the
+    manifest digest excludes wall-clock fields and is stable across reruns.
+    """
+    manifest = result.manifest
+    from ml_engine.training.versioning import manifest_digest
+
+    return {
+        "dataset_id": manifest.dataset_id,
+        "dataset_version": manifest.version,
+        "content_hash": manifest.content_hash,
+        "manifest_digest": manifest_digest(manifest),
+        "config_hash": manifest.pipeline.config_hash,
+        "pipeline_name": manifest.pipeline.pipeline_name,
+        "pipeline_version": manifest.pipeline.pipeline_version,
+        "seed": manifest.pipeline.seed,
+        "split_strategy": manifest.pipeline.split_strategy,
+        "record_count": manifest.record_count,
+        "split_counts": dict(manifest.split_counts),
+        "split_fingerprints": dict(manifest.split_fingerprints),
+        "label_distribution": dict(manifest.label_distribution),
+        "generated_at": manifest.created_at.isoformat(),
+        "license_id": manifest.provenance.license.license_id,
+        "limitations": list(manifest.limitations),
+    }
+
+
+def load_preprocessing_config(path: str | Path) -> PreprocessingConfig:
+    """Load a full ``PreprocessingConfig`` from JSON."""
+    target = Path(path)
+    if not target.is_file():
+        raise DatasetError(f"preprocessing config not found: {target}")
+    try:
+        payload = json.loads(target.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise DatasetError(f"invalid preprocessing config {target}: {exc}") from exc
+    try:
+        return PreprocessingConfig.model_validate(payload)
+    except ValidationError as exc:
+        raise DatasetError(f"invalid preprocessing config {target}: {exc}") from exc
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="SentinelAI X defensive dataset ingestion and preprocessing."
@@ -504,6 +548,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--source", choices=("synthetic", "jsonl"), default="synthetic")
     parser.add_argument("--input", type=Path, help="local JSONL path for --source jsonl")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--config",
+        type=Path,
+        help="Optional JSON PreprocessingConfig; explicit CLI flags override it.",
+    )
     parser.add_argument("--dataset-id", default="synthetic-security-events")
     parser.add_argument("--version", default="1.0.0")
     parser.add_argument("--seed", type=int, default=42)
@@ -549,26 +598,55 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         source = SyntheticSecurityEventSource()
 
-    config = PreprocessingConfig(
-        dataset_id=args.dataset_id,
-        dataset_version=args.version,
-        seed=args.seed,
-        split_strategy=args.split_strategy,
-        purpose=Purpose(args.purpose),
-        redistribute=args.include_text,
-        allow_group_overlap=args.allow_group_overlap,
-        allow_temporal_overlap=args.allow_temporal_overlap,
-        min_records=args.min_records,
+    base_config = (
+        load_preprocessing_config(args.config)
+        if args.config is not None
+        else PreprocessingConfig()
     )
+    defaults = {action.dest: action.default for action in parser._actions}
+
+    def _explicit(name: str, fallback: Any) -> Any:
+        value = getattr(args, name)
+        return value if value != defaults.get(name) else fallback
+
+    include_text = bool(
+        _explicit("include_text", base_config.redistribute)
+    )
+    config_payload = base_config.model_dump(mode="json")
+    config_payload.update(
+        {
+            "dataset_id": _explicit("dataset_id", base_config.dataset_id),
+            "dataset_version": _explicit("version", base_config.dataset_version),
+            "seed": _explicit("seed", base_config.seed),
+            "split_strategy": _explicit(
+                "split_strategy", base_config.split_strategy
+            ),
+            "purpose": _explicit("purpose", base_config.purpose.value),
+            "redistribute": include_text,
+            "allow_group_overlap": bool(
+                _explicit(
+                    "allow_group_overlap", base_config.allow_group_overlap
+                )
+            ),
+            "allow_temporal_overlap": bool(
+                _explicit(
+                    "allow_temporal_overlap", base_config.allow_temporal_overlap
+                )
+            ),
+            "min_records": _explicit("min_records", base_config.min_records),
+        }
+    )
+    config = PreprocessingConfig.model_validate(config_payload)
     result = PreprocessingPipeline(config).run(source)
     bundle = write_bundle(
         args.output,
         manifest=result.manifest,
         splits=result.splits,
         quality=result.quality,
-        include_text=args.include_text,
+        include_text=include_text,
         include_features=not args.no_features,
     )
+    version_info = dataset_version_info(result)
     print(
         json.dumps(
             {
@@ -580,6 +658,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "duplicates_removed": result.counters.duplicates_removed,
                 "redactions": result.counters.redactions,
                 "quality_report": str(bundle.directory / "quality_report.md"),
+                "dataset_version": version_info,
             },
             indent=2,
             sort_keys=True,

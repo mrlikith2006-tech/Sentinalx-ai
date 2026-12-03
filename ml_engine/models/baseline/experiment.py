@@ -7,7 +7,7 @@ import platform
 import subprocess
 import sys
 import traceback
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, version
@@ -59,6 +59,10 @@ EXPERIMENT_SCHEMA_VERSION = "1.0.0"
 
 class ExperimentError(RuntimeError):
     """The experiment cannot proceed without violating the protocol."""
+
+
+class _TrainingHookError(ExperimentError):
+    """An orchestration hook failed; abort rather than record a model failure."""
 
 
 @dataclass
@@ -115,6 +119,8 @@ class ExperimentResult:
     results: tuple[ModelResult, ...]
     failures: tuple[dict[str, Any], ...]
     registry_errors: tuple[str, ...] = ()
+    stopped_early: bool = False
+    stop_reason: str | None = None
 
     def summary(self) -> dict[str, Any]:
         return {
@@ -126,6 +132,8 @@ class ExperimentResult:
             "models": [result.summary() for result in self.results],
             "failures": list(self.failures),
             "registry_errors": list(self.registry_errors),
+            "stopped_early": self.stopped_early,
+            "stop_reason": self.stop_reason,
         }
 
 
@@ -296,6 +304,11 @@ def _validate_selection_lock(selection_path: Path, lock_path: Path) -> None:
     actual = lock_path.read_text(encoding="utf-8").strip()
     if expected != actual:
         raise ExperimentError("selection file changed after the lock was written")
+
+
+def validate_selection_lock(selection_path: str | Path, lock_path: str | Path) -> None:
+    """Public wrapper used by evaluation tooling and tests."""
+    _validate_selection_lock(Path(selection_path), Path(lock_path))
 
 
 def _build_selection(results: Sequence[ModelResult]) -> dict[str, Any]:
@@ -626,8 +639,21 @@ def run_baseline_experiment(
     allow_registry_replace: bool = False,
     model_ids: Sequence[str] | None = None,
     run_name: str | None = None,
+    tuner: Callable[..., TuningResult] | None = None,
+    should_stop: Callable[[Sequence[ModelResult]], bool] | None = None,
+    on_model_complete: Callable[[ModelResult], None] | None = None,
+    on_model_failure: Callable[[dict[str, Any]], None] | None = None,
+    resume_results: Sequence[ModelResult] = (),
+    run_dir: str | Path | None = None,
 ) -> ExperimentResult:
-    """Run the full reproducible baseline protocol."""
+    """Run the full reproducible baseline protocol.
+
+    The optional hooks keep the original behaviour intact while allowing a
+    training orchestrator to checkpoint after each model, track metrics and
+    resume from verified artifacts. ``resume_results`` must have been produced
+    by the same experiment configuration and dataset; the caller is responsible
+    for verifying that before calling this function.
+    """
     resolved_config = config or default_experiment_config()
     resolved_dataset = dataset or load_synthetic_dataset(resolved_config.preprocessing)
     resolved_dataset.assert_isolated()
@@ -636,15 +662,35 @@ def run_baseline_experiment(
         f"{resolved_config.experiment_id}-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
         f"-{resolved_config.fingerprint()[7:15]}"
     )
-    run_dir = _unique_run_dir(output_dir, run_id)
-    run_dir.mkdir(parents=True, exist_ok=False)
-    (run_dir / "models").mkdir()
-    (run_dir / "metrics").mkdir()
-    (run_dir / "predictions").mkdir()
-    (run_dir / "cv").mkdir()
-    (run_dir / "failures").mkdir()
-    (run_dir / "latency").mkdir()
-    (run_dir / "memory").mkdir()
+    resumed_results = list(resume_results)
+    resumed_ids = {result.spec.model_id for result in resumed_results}
+    if len(resumed_ids) != len(resumed_results):
+        raise ExperimentError("resume_results contains duplicate model ids")
+    if run_dir is not None:
+        resolved_run_dir = Path(run_dir)
+        existing_artifacts = (
+            resolved_run_dir / "models"
+        ).is_dir() and any((resolved_run_dir / "models").iterdir())
+        if existing_artifacts and not resumed_results:
+            raise ExperimentError(
+                f"run directory already contains model artifacts: {resolved_run_dir}; "
+                "pass resume_results to append a resumed run"
+            )
+        resolved_run_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        resolved_run_dir = _unique_run_dir(output_dir, run_id)
+        resolved_run_dir.mkdir(parents=True, exist_ok=False)
+    run_dir = resolved_run_dir
+    for subdirectory in (
+        "models",
+        "metrics",
+        "predictions",
+        "cv",
+        "failures",
+        "latency",
+        "memory",
+    ):
+        (run_dir / subdirectory).mkdir(exist_ok=True)
     started_at = datetime.now(UTC)
     environment = _environment()
     config_hash = resolved_config.fingerprint()
@@ -665,6 +711,7 @@ def run_baseline_experiment(
                 "Selection and calibration are frozen before test evaluation; "
                 "test metrics are descriptive only."
             ),
+            "resumed_model_ids": sorted(resumed_ids),
         },
     )
     _write_json(
@@ -673,19 +720,38 @@ def run_baseline_experiment(
     )
 
     requested = set(model_ids) if model_ids else None
+    selected_specs = list(resolved_config.selected_models())
+    selected_ids = {spec.model_id for spec in selected_specs}
+    unknown_resumed = resumed_ids - selected_ids
+    if unknown_resumed:
+        raise ExperimentError(
+            "resume results contain unknown model ids: "
+            + ", ".join(sorted(unknown_resumed))
+        )
+    if requested is not None:
+        unknown_requested = requested - selected_ids
+        if unknown_requested:
+            raise ExperimentError(
+                "unknown model ids: " + ", ".join(sorted(unknown_requested))
+            )
+        resumed_results = [
+            result for result in resumed_results if result.spec.model_id in requested
+        ]
+        resumed_ids = {result.spec.model_id for result in resumed_results}
     specs = [
         spec
-        for spec in resolved_config.selected_models()
-        if requested is None or spec.model_id in requested
+        for spec in selected_specs
+        if (requested is None or spec.model_id in requested)
+        and spec.model_id not in resumed_ids
     ]
-    unknown = requested - {spec.model_id for spec in specs} if requested else set()
-    if unknown:
-        raise ExperimentError("unknown model ids: " + ", ".join(sorted(unknown)))
 
     registry = ModelRegistry(registry_path)
-    results: list[ModelResult] = []
+    results: list[ModelResult] = list(resumed_results)
     failures: list[dict[str, Any]] = []
     registry_errors: list[str] = []
+    stopped_early = False
+    stop_reason: str | None = None
+    resolved_tuner = tuner or tune_model
     repo_root = Path(__file__).resolve().parents[3]
 
     for spec in specs:
@@ -722,7 +788,7 @@ def run_baseline_experiment(
                     ],
                 },
             )
-            tuning = tune_model(
+            tuning = resolved_tuner(
                 features,
                 resolved_dataset.train.records,
                 resolved_dataset.train.labels,
@@ -819,10 +885,25 @@ def run_baseline_experiment(
                 ),
             )
             results.append(result)
+            if on_model_complete is not None:
+                try:
+                    on_model_complete(result)
+                except Exception as exc:
+                    raise _TrainingHookError(
+                        f"on_model_complete failed for {spec.model_id}: "
+                        f"{type(exc).__name__}: {exc}"
+                    ) from exc
             print(
                 f"[baseline] {spec.model_id}: validation macro-F1 "
                 f"{validation_metrics.get('f1_macro'):.4f}"
             )
+            if should_stop is not None and should_stop(results):
+                stopped_early = True
+                stop_reason = "early_stopping_patience"
+                print("[baseline] early stopping requested; remaining models skipped")
+                break
+        except _TrainingHookError:
+            raise
         except Exception as exc:  # noqa: BLE001 - failures must be recorded, not hidden
             failure = {
                 "model_id": spec.model_id,
@@ -832,13 +913,30 @@ def run_baseline_experiment(
             }
             failures.append(failure)
             _write_json(run_dir / "failures" / f"{spec.model_id}.json", failure)
+            if on_model_failure is not None:
+                try:
+                    on_model_failure(failure)
+                except Exception as callback_exc:  # noqa: BLE001 - keep original failure
+                    print(
+                        "[baseline] failure callback raised "
+                        f"{type(callback_exc).__name__}: {callback_exc}"
+                    )
             print(f"[baseline] {spec.model_id}: FAILED {type(exc).__name__}: {exc}")
 
     if not results:
         selection = _build_selection(())
         _write_json(run_dir / "selection.json", selection)
         _write_json(run_dir / "run.json", _completed_run_payload(
-            run_dir, resolved_config, environment, resolved_dataset, selection, results, failures
+            run_dir,
+            resolved_config,
+            environment,
+            resolved_dataset,
+            selection,
+            results,
+            failures,
+            stopped_early=stopped_early,
+            stop_reason=stop_reason,
+            resumed_model_ids=sorted(resumed_ids),
         ))
         raise ExperimentError("all baseline models failed; see failures/")
 
@@ -952,6 +1050,9 @@ def run_baseline_experiment(
             results,
             failures,
             registry_errors,
+            stopped_early=stopped_early,
+            stop_reason=stop_reason,
+            resumed_model_ids=sorted(resumed_ids),
         ),
     )
     return ExperimentResult(
@@ -962,6 +1063,8 @@ def run_baseline_experiment(
         results=tuple(results),
         failures=tuple(failures),
         registry_errors=tuple(registry_errors),
+        stopped_early=stopped_early,
+        stop_reason=stop_reason,
     )
 
 
@@ -974,6 +1077,10 @@ def _completed_run_payload(
     results: Sequence[ModelResult],
     failures: Sequence[dict[str, Any]],
     registry_errors: Sequence[str] = (),
+    *,
+    stopped_early: bool = False,
+    stop_reason: str | None = None,
+    resumed_model_ids: Sequence[str] = (),
 ) -> dict[str, Any]:
     return {
         "experiment_schema_version": EXPERIMENT_SCHEMA_VERSION,
@@ -994,6 +1101,9 @@ def _completed_run_payload(
         "models": [result.summary() for result in results],
         "failures": list(failures),
         "registry_errors": list(registry_errors),
+        "stopped_early": stopped_early,
+        "stop_reason": stop_reason,
+        "resumed_model_ids": list(resumed_model_ids),
     }
 
 
