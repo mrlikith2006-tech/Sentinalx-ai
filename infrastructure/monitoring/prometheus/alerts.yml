@@ -1,0 +1,69 @@
+# SentinelAI X — Prometheus alerting rules (interfaces).
+# Alerts are notification interfaces; routing to Alertmanager/PagerDuty is
+# deployment-specific. No secrets or PII in labels.
+groups:
+  - name: sentinel_availability
+    interval: 30s
+    rules:
+      - alert: ServiceDown
+        expr: up{job=~"backend_api|security_service|ml_engine|knowledge_security|digital_twin"} == 0
+        for: 2m
+        labels: {severity: critical, team: platform}
+        annotations:
+          summary: "{{ $labels.job }} is down"
+          description: "Target {{ $labels.instance }} has been down >2m."
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+          / sum(rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: warning, team: platform}
+        annotations:
+          summary: "5xx error rate >5% on {{ $labels.service }}"
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+          ) > 2.0
+        for: 5m
+        labels: {severity: warning, team: platform}
+        annotations:
+          summary: "p95 latency >2s on {{ $labels.service }}"
+
+  - name: sentinel_data
+    interval: 60s
+    rules:
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 2m
+        labels: {severity: critical, team: platform}
+        annotations: {summary: "PostgreSQL exporter reports down"}
+
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 2m
+        labels: {severity: critical, team: platform}
+        annotations: {summary: "Redis exporter reports down"}
+
+      - alert: QdrantDown
+        expr: up{job="qdrant"} == 0
+        for: 2m
+        labels: {severity: warning, team: platform}
+        annotations: {summary: "Qdrant scrape target down"}
+
+  - name: sentinel_twin
+    interval: 30s
+    rules:
+      - alert: TwinSimulationStuck
+        expr: twin_simulations_running > 0 and rate(twin_events_processed_total[10m]) == 0
+        for: 10m
+        labels: {severity: warning, team: twin}
+        annotations: {summary: "Simulation running but no events processed"}
+
+      - alert: TwinJobQueueGrowing
+        expr: twin_jobs_queued > 10
+        for: 5m
+        labels: {severity: warning, team: twin}
+        annotations: {summary: "Twin job queue depth >10"}

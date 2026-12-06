@@ -1,0 +1,265 @@
+{
+ "title": "Digital Twin & Benchmarks",
+ "uid": "sentinel-twin",
+ "tags": [
+  "sentinel",
+  "twin"
+ ],
+ "timezone": "utc",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "benchmark",
+    "type": "query",
+    "query": "label_values(twin_benchmark_duration_seconds_bucket, benchmark)",
+    "refresh": 2,
+    "multi": true,
+    "includeAll": true
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "Simulations Running",
+   "type": "stat",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 5
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "twin_simulations_running",
+     "legendFormat": "running",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 2,
+   "title": "Jobs Queued",
+   "type": "stat",
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 5
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "twin_jobs_queued",
+     "legendFormat": "queued",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 3,
+   "title": "Events Processed Rate",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 5,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "rate(twin_events_processed_total[5m])",
+     "legendFormat": "events/s",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 4,
+   "title": "Job Completions / Failures",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 5,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "rate(twin_jobs_completed_total[5m])",
+     "legendFormat": "completed {{status}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    },
+    {
+     "expr": "rate(twin_jobs_failed_total[5m])",
+     "legendFormat": "failed {{status}}",
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 5,
+   "title": "Benchmark Duration p95",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.95, sum(rate(twin_benchmark_duration_seconds_bucket[5m])) by (le, benchmark))",
+     "legendFormat": "{{benchmark}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 6,
+   "title": "Resource Utilization Ratio",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 13,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "twin_resource_utilization_ratio",
+     "legendFormat": "{{state}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 7,
+   "title": "Simulation Events by Activity",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 21,
+    "w": 24,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (activity) (rate(twin_events_processed_total[5m]))",
+     "legendFormat": "{{activity}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "description": "activity label added when twin emits per-activity counters"
+  }
+ ]
+}

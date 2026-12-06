@@ -1,0 +1,52 @@
+# SentinelAI X — Alertmanager configuration (Phase 5 reference).
+# Local/mock receivers only — NO real email/Slack/PagerDuty without approval.
+# Routing: severity-based grouping; dedup by alertname+service; inhibition
+# suppresses warnings when critical fires for same service.
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: ""          # intentionally empty — no email by default
+  smtp_from: ""
+
+route:
+  receiver: "local-webhook"   # default: local mock receiver
+  group_by: ["alertname", "service", "severity"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: "local-webhook-critical"
+      continue: false
+      group_wait: 10s
+      repeat_interval: 1h
+    - matchers: ['severity="warning"']
+      receiver: "local-webhook-warning"
+      group_wait: 1m
+      repeat_interval: 12h
+    # monitoring-service-failure alerts get their own quieter route
+    - matchers: ['service=~"prometheus|grafana|alertmanager"']
+      receiver: "local-webhook-warning"
+      group_wait: 2m
+      repeat_interval: 24h
+
+inhibit_rules:
+  # critical suppresses warning for same service+alertname
+  - source_matchers: ['severity="critical"']
+    target_matchers: ['severity="warning"']
+    equal: ["alertname", "service"]
+
+receivers:
+  - name: "local-webhook"
+    webhook_configs:
+      - url: "http://localhost:5001/alerts"   # local mock receiver
+        send_resolved: true
+  - name: "local-webhook-critical"
+    webhook_configs:
+      - url: "http://localhost:5001/alerts/critical"
+        send_resolved: true
+  - name: "local-webhook-warning"
+    webhook_configs:
+      - url: "http://localhost:5001/alerts/warning"
+        send_resolved: true
+  # NOTE: email/pagerduty/slack receivers are intentionally absent.
+  # Add only with explicit approval and real credentials via secrets.

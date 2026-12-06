@@ -1,0 +1,12 @@
+# Ruff config scoped to digital_twin/ (Phase 5 owned).
+# Justified rule relaxations — documented, not blanket-disabled:
+# - B008: FastAPI Depends()/Query()/Header() in argument defaults is the
+#   framework idiom; flagged calls are intentional.
+# - BLE001: blind `except Exception` appears only on documented degradation
+#   paths (metrics emission, tracker fallback, partial backup) where losing
+#   the result is worse than swallowing the error.
+# - S110/S112: try/except/pass|continue guards best-effort telemetry and
+#   per-rule evaluation; failures are non-fatal by design.
+# - B017: tests intentionally assert broad Exception for pydantic bounds.
+[lint]
+ignore = ["B008", "BLE001", "S110", "S112", "B017"]

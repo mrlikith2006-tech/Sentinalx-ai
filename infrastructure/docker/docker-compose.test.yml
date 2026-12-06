@@ -1,0 +1,45 @@
+# SentinelAI X — test compose: ephemeral isolated data services only.
+# Deterministic configs, tmpfs storage (no persistence), mock externals.
+# Used by CI/local test runs — no app services, no host ports.
+
+version: "3.9"
+
+networks:
+  testnet:
+    driver: bridge
+    internal: true
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    networks: [testnet]
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test        # throwaway test credential
+      POSTGRES_DB: sentinel_test
+    tmpfs:
+      - /var/lib/postgresql/data    # ephemeral — wiped on stop
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    networks: [testnet]
+    command: ["redis-server", "--save", "", "--appendonly", "no",
+              "--maxmemory", "64mb"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional: qdrant for vector-store integration tests
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    profiles: ["vector-tests"]
+    networks: [testnet]
+    tmpfs:
+      - /qdrant/storage

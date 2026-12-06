@@ -1,0 +1,164 @@
+# SentinelAI X — data-tier StatefulSets + PVCs (reference).
+# Internal only; no ingress exposure. Secrets via Secret refs only.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: postgres-data, namespace: sentinel}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: postgres, namespace: sentinel, labels: {app: postgres}}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{containerPort: 5432}]
+          env:
+            - name: POSTGRES_USER
+              valueFrom: {secretKeyRef: {name: sentinel-secrets, key: postgres_user}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: sentinel-secrets, key: postgres_password}}
+            - name: POSTGRES_DB
+              valueFrom: {secretKeyRef: {name: sentinel-secrets, key: postgres_db}}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits:   {cpu: "1", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false   # postgres needs writable data dir
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "$(POSTGRES_USER)"]}
+            periodSeconds: 10
+          livenessProbe:
+            exec: {command: ["pg_isready", "-U", "$(POSTGRES_USER)"]}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 5Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: redis-data, namespace: sentinel}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: redis, namespace: sentinel, labels: {app: redis}}
+spec:
+  serviceName: redis
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{containerPort: 6379}]
+          args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)",
+                 "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru",
+                 "--appendonly", "yes", "--dir", "/data"]
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom: {secretKeyRef: {name: sentinel-secrets, key: redis_password}}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits:   {cpu: 250m, memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            exec: {command: ["redis-cli", "-a", "$(REDIS_PASSWORD)", "ping"]}
+            periodSeconds: 10
+          livenessProbe:
+            exec: {command: ["redis-cli", "-a", "$(REDIS_PASSWORD)", "ping"]}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 32Mi}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: qdrant-data, namespace: sentinel}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 10Gi}}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: qdrant, namespace: sentinel, labels: {app: qdrant}}
+spec:
+  serviceName: qdrant
+  replicas: 1
+  selector: {matchLabels: {app: qdrant}}
+  template:
+    metadata: {labels: {app: qdrant}}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.15.1
+          ports:
+            - {containerPort: 6333}
+            - {containerPort: 6334}
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits:   {cpu: "1", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 6333}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: 6333}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: data, mountPath: /qdrant/storage}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 10Gi}}

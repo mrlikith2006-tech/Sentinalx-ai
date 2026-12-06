@@ -1,0 +1,89 @@
+# SentinelAI-X — Backup inventory & policy (Phase 5)
+# All backups are LOCAL-first. Encryption-at-rest and off-site copy are
+# deployment decisions requiring human approval — see RECOVERY.md.
+version: 1
+backup_root: ./backups            # override via $SENTINEL_BACKUP_ROOT
+
+items:
+  - name: postgres-dev
+    kind: postgres
+    command: "pg_dump -Fc -f {dest}/postgres-dev.dump {conn}"
+    conn_env: DATABASE_URL        # resolved at runtime; never stored
+    retention_days: 14
+    contains_pii: true            # dev synthetic data only in practice
+    encryption_required: true
+
+  - name: redis-dev
+    kind: redis
+    command: "redis-cli -u {conn} --rdb /tmp/dump.rdb && cp /tmp/dump.rdb {dest}/redis-dev.rdb"
+    conn_env: REDIS_URL
+    retention_days: 7
+    contains_pii: false
+    encryption_required: false    # RDB may hold session keys — encrypt anyway in prod
+
+  - name: qdrant-collections
+    kind: qdrant
+    command: "curl -sf {base}/collections/{name}/snapshots -X POST && curl -sf {base}/collections/{name}/snapshots/{snap} -o {dest}/{name}.snapshot"
+    conn_env: QDRANT_URL
+    retention_days: 30
+    contains_pii: true            # embeddings may encode document content
+    encryption_required: true
+
+  - name: mlflow-metadata
+    kind: mlflow
+    command: "pg_dump -Fc -f {dest}/mlflow.dump {conn}   # or volume tar for sqlite mode"
+    conn_env: MLFLOW_BACKEND_URI
+    retention_days: 90
+    contains_pii: false
+    encryption_required: true
+
+  - name: model-artifacts
+    kind: filesystem
+    path: ./artifacts/models      # approved/research artifacts only
+    retention_days: 365
+    contains_pii: false
+    encryption_required: true
+
+  - name: research-results
+    kind: filesystem
+    path: ./ml_engine/docs/reports
+    retention_days: 365
+    contains_pii: false
+    encryption_required: false
+
+  - name: simulation-configs
+    kind: filesystem
+    path: ./digital_twin/configs  # scenario/spec definitions (create if absent)
+    retention_days: 90
+    contains_pii: false
+    encryption_required: false
+
+  - name: synthetic-datasets
+    kind: filesystem
+    path: ./digital_twin/synthetic_data/exports
+    retention_days: 180
+    contains_pii: false           # synthetic by definition — verify provenance tag
+    encryption_required: false
+
+  - name: monitoring-configs
+    kind: filesystem
+    path: ./infrastructure/monitoring
+    retention_days: 90
+    contains_pii: false
+    encryption_required: false
+
+  - name: deployment-configs
+    kind: filesystem
+    path: ./infrastructure
+    exclude: ["infrastructure/backup/backups"]
+    retention_days: 90
+    contains_pii: false
+    encryption_required: false
+
+policy:
+  # NEVER automatic: restore overwrites require --approve flag (human).
+  destructive_restore_requires_approval: true
+  max_backup_age_days_for_restore: 365
+  min_free_space_gb: 2            # refuse backup if less free space
+  parallel_jobs: 2
+  on_failure: continue            # partial backup > no backup; report failures

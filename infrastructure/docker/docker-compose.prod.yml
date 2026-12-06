@@ -1,0 +1,187 @@
+# SentinelAI X — production-ORIENTED REFERENCE compose.
+# TEMPLATE ONLY — requires secrets management, TLS termination, registry
+# auth, and human review before any real deployment. No credentials embedded.
+# Internal services are NOT published; only edge services bind localhost or
+# sit behind a reverse proxy/TLS terminator.
+
+version: "3.9"
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: ["/tmp:size=64m"]
+
+networks:
+  edge:
+    driver: bridge
+  internal:
+    driver: bridge
+    internal: true
+
+services:
+  backend:
+    <<: *hardening
+    build: {context: ., dockerfile: backend/Dockerfile}
+    networks: [edge, internal]
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512M}
+
+  security:
+    <<: *hardening
+    build: {context: ., dockerfile: security/Dockerfile}   # TODO(owner Devin)
+    networks: [internal]
+    environment: ["ENVIRONMENT=production"]
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+
+  ml_engine:
+    <<: *hardening
+    build: {context: ., dockerfile: ml_engine/Dockerfile}  # TODO(owner DeepSeek)
+    profiles: ["cpu-ml"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=production
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2G}
+
+  ml_engine_gpu:
+    <<: *hardening
+    build: {context: ., dockerfile: ml_engine/Dockerfile}
+    profiles: ["gpu"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=production
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  knowledge_security:
+    <<: *hardening
+    build: {context: ., dockerfile: knowledge_security/Dockerfile}  # TODO(owner Qwen)
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=production
+      - QDRANT_URL=http://qdrant:6333
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512M}
+
+  digital_twin:
+    <<: *hardening
+    build: {context: ., dockerfile: digital_twin/Dockerfile}
+    networks: [edge, internal]
+    ports: ["127.0.0.1:8010:8010"]
+    environment: ["ENVIRONMENT=production"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8010/health',timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512M}
+
+  frontend:
+    <<: *hardening
+    build: {context: ., dockerfile: frontend/Dockerfile}   # TODO(owner OpenCode)
+    networks: [edge]
+    ports: ["127.0.0.1:3000:80"]
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+
+  # ---- data services: internal network, persistent volumes, no host ports ----
+  postgres:
+    image: postgres:16-alpine
+    networks: [internal]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}   # secrets manager only
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 1G}
+
+  redis:
+    image: redis:7-alpine
+    networks: [internal]
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}",
+              "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 512M}
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    networks: [internal]
+    volumes: [qdrantdata:/qdrant/storage]
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2G}
+
+  # ---- observability: monitoring profile, internal only ----
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    networks: [internal]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 512M}
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["monitoring"]
+    networks: [internal]
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
+    depends_on: [prometheus]
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 512M}
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.20.0
+    profiles: ["monitoring"]
+    networks: [internal]
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+              "--backend-store-uri", "${MLFLOW_BACKEND_URI}",
+              "--default-artifact-root", "${MLFLOW_ARTIFACT_ROOT}"]
+    volumes: [mlflowdata:/mlflow]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+
+volumes:
+  pgdata:
+  qdrantdata:
+  mlflowdata:

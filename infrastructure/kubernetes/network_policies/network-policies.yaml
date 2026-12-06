@@ -1,0 +1,80 @@
+# SentinelAI X — network policies: default-deny + explicit allow rules.
+# Least privilege: pods may only reach declared upstreams on declared ports.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: sentinel}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Allow DNS (required for service discovery)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: sentinel}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+---
+# backend may reach postgres/redis/qdrant + accept ingress from edge/ingress
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: backend-policy, namespace: sentinel}
+spec:
+  podSelector: {matchLabels: {app: backend}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: ingress-nginx}}  # adjust label at integration
+      ports: [{port: 8000}]
+    - from:
+        - podSelector: {matchLabels: {app: digital-twin}}
+      ports: [{port: 8000}]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: postgres}}
+      ports: [{port: 5432}]
+    - to:
+        - podSelector: {matchLabels: {app: redis}}
+      ports: [{port: 6379}]
+    - to:
+        - podSelector: {matchLabels: {app: qdrant}}
+      ports: [{port: 6333}, {port: 6334}]
+---
+# digital-twin may reach backend; accept ingress from ingress controller
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: twin-policy, namespace: sentinel}
+spec:
+  podSelector: {matchLabels: {app: digital-twin}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: ingress-nginx}}
+      ports: [{port: 8010}]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: backend}}
+      ports: [{port: 8000}]
+---
+# data tier: ingress only from declared app pods; no egress needed
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: data-tier-policy, namespace: sentinel}
+spec:
+  podSelector:
+    matchExpressions:
+      - {key: app, operator: In, values: [postgres, redis, qdrant]}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: backend}}
+    - from:
+        - podSelector: {matchLabels: {app: digital-twin}}
+      ports: [{port: 6333}, {port: 6334}]   # qdrant only; harmless elsewhere
+  egress: []

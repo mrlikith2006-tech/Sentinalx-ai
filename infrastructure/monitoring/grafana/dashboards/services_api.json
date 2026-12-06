@@ -1,0 +1,212 @@
+{
+ "title": "Service Availability & API Performance",
+ "uid": "sentinel-services",
+ "tags": [
+  "sentinel",
+  "api"
+ ],
+ "timezone": "utc",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "service",
+    "type": "query",
+    "query": "label_values(http_requests_total, service)",
+    "refresh": 2,
+    "multi": true,
+    "includeAll": true
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "Request Rate",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (service) (rate(http_requests_total[5m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 2,
+   "title": "Error Rate (5xx)",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (service) (rate(http_requests_total{status_class=\"5xx\"}[5m])) / sum by (service) (rate(http_requests_total[5m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 3,
+   "title": "Latency p50/p95/p99",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 24,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.50, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))",
+     "legendFormat": "p50 {{service}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    },
+    {
+     "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))",
+     "legendFormat": "p95 {{service}}",
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    },
+    {
+     "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))",
+     "legendFormat": "p99 {{service}}",
+     "refId": "C",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 4,
+   "title": "Requests by Status Class",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (service, status_class) (rate(http_requests_total[5m]))",
+     "legendFormat": "{{service}} {{status_class}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 5,
+   "title": "Up / Availability",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "up{job=~\"backend_api|security_service|ml_engine|knowledge_security|digital_twin\"}",
+     "legendFormat": "{{job}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "description": "1=up 0=down; missing data shown as gap"
+  }
+ ]
+}

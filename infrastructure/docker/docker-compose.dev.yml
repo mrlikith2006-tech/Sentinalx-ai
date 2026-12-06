@@ -1,0 +1,175 @@
+# SentinelAI X — development compose (Phase 5 infrastructure).
+# Local development only: synthetic seed data, mock dependencies, dev logging.
+# Databases/caches/monitoring are NOT published to the host — reach them via
+# `docker compose exec` or an attached debug container.
+# Build context is repo root for app services.
+
+version: "3.9"
+
+networks:
+  edge:        # services exposed to developer host
+    driver: bridge
+  internal:    # data + observability — no host publishing
+    driver: bridge
+    internal: true
+
+services:
+  # ---- application services (edge network only where needed) ----
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    networks: [edge, internal]
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=DEBUG
+      - DATABASE_URL=postgresql+asyncpg://sentinel:sentinel@postgres:5432/sentinel
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  security:
+    build:
+      context: .
+      dockerfile: security/Dockerfile   # TODO(owner Devin): empty stub
+    profiles: ["phase2"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=DEBUG
+
+  ml_engine:
+    build:
+      context: .
+      dockerfile: ml_engine/Dockerfile  # TODO(owner DeepSeek): training-batch only
+    profiles: ["phase3", "research-benchmark"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=development
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2G}   # CPU-only default
+
+  ml_engine_gpu:
+    build:
+      context: .
+      dockerfile: ml_engine/Dockerfile
+    profiles: ["gpu"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=development
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  knowledge_security:
+    build:
+      context: .
+      dockerfile: knowledge_security/Dockerfile  # TODO(owner Qwen): empty stub
+    profiles: ["phase4"]
+    networks: [internal]
+    environment:
+      - ENVIRONMENT=development
+      - QDRANT_URL=http://qdrant:6333
+      - VECTOR_STORE_MODE=local          # grpc may be host-blocked; see Phase 4 notes
+
+  digital_twin:
+    build:
+      context: .
+      dockerfile: digital_twin/Dockerfile
+    networks: [edge, internal]
+    ports: ["127.0.0.1:8010:8010"]        # localhost-only publish
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=DEBUG
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8010/health',timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile   # TODO(owner OpenCode): empty stub
+    profiles: ["frontend"]
+    networks: [edge]
+    ports: ["127.0.0.1:3000:80"]
+
+  # ---- data services: internal network only, no host ports ----
+  postgres:
+    image: postgres:16-alpine
+    networks: [internal]
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel   # dev-only; never reuse
+      POSTGRES_DB: sentinel
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    networks: [internal]
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    networks: [internal]
+    volumes: [qdrantdata:/qdrant/storage]
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    restart: unless-stopped
+
+  # ---- observability: internal only, opt-in profile ----
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    networks: [internal]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["monitoring"]
+    networks: [internal]
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin-dev   # dev-only placeholder
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.20.0
+    profiles: ["monitoring"]
+    networks: [internal]
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+              "--backend-store-uri", "sqlite:///mlflow.db",
+              "--default-artifact-root", "/mlflow/artifacts"]
+    volumes: [mlflowdata:/mlflow]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  qdrantdata:
+  mlflowdata:

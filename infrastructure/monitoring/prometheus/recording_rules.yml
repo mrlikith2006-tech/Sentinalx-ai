@@ -1,0 +1,25 @@
+# SentinelAI X — Prometheus recording rules.
+# Pre-aggregate expensive queries; keep label sets bounded.
+groups:
+  - name: sentinel_recording
+    interval: 30s
+    rules:
+      - record: service:http_requests:rate5m
+        expr: sum by (service) (rate(http_requests_total[5m]))
+
+      - record: service:http_errors:rate5m
+        expr: |
+          sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+          / sum by (service) (rate(http_requests_total[5m]))
+
+      - record: service:latency_p95:5m
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+          )
+
+      - record: twin:events:rate5m
+        expr: sum(rate(twin_events_processed_total[5m]))
+
+      - record: twin:sims:active
+        expr: sum(twin_simulations_running)

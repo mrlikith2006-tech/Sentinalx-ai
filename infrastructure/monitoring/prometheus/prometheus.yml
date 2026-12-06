@@ -1,0 +1,81 @@
+# SentinelAI X — Prometheus configuration (Phase 5 reference).
+# Scrape targets use compose/k8s service DNS names. Intervals are bounded;
+# metric labels must stay low-cardinality (no request IDs, prompts, PII).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: sentinel-local
+    environment: development   # override per env; never include secrets
+
+rule_files:
+  - /etc/prometheus/recording_rules.yml
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # ---- application services ----
+  - job_name: backend_api
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["backend:8000"]
+        labels: {service: backend, tier: application}
+
+  - job_name: security_service
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["security:8000"]
+        labels: {service: security, tier: application}
+
+  - job_name: ml_engine
+    metrics_path: /metrics
+    scrape_interval: 30s          # inference metrics are lower-frequency
+    static_configs:
+      - targets: ["ml_engine:8000"]
+        labels: {service: ml_engine, tier: application}
+
+  - job_name: knowledge_security
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["knowledge_security:8000"]
+        labels: {service: knowledge_security, tier: application}
+
+  - job_name: digital_twin
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["digital_twin:8010"]
+        labels: {service: digital_twin, tier: application}
+
+  # ---- data services (exporters or built-in endpoints) ----
+  - job_name: postgres
+    metrics_path: /metrics
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["postgres-exporter:9187"]   # postgres_exporter sidecar
+        labels: {service: postgres, tier: data}
+
+  - job_name: redis
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["redis-exporter:9121"]      # redis_exporter sidecar
+        labels: {service: redis, tier: data}
+
+  - job_name: qdrant
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["qdrant:6333"]
+        labels: {service: qdrant, tier: data}
+
+  # ---- container/node resource utilization ----
+  - job_name: node
+    static_configs:
+      - targets: ["cadvisor:8080"]             # cAdvisor for container metrics
+        labels: {service: node, tier: infra}
+
+# Retention: Prometheus default 15d; override via --storage.ts flag at deploy.
+# For research runs, short retention is fine; production should tune.

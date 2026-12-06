@@ -1,0 +1,242 @@
+{
+ "title": "Infrastructure Overview",
+ "uid": "sentinel-infra",
+ "tags": [
+  "sentinel",
+  "infra"
+ ],
+ "timezone": "utc",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "service",
+    "type": "query",
+    "query": "label_values(up{job=~\"backend_api|security_service|ml_engine|knowledge_security|digital_twin\"}, service)",
+    "refresh": 2,
+    "multi": true,
+    "includeAll": true
+   },
+   {
+    "name": "env",
+    "type": "custom",
+    "query": "development,production",
+    "current": {
+     "text": "development",
+     "value": "development"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "Service Availability",
+   "type": "stat",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "up{job=~\"backend_api|security_service|ml_engine|knowledge_security|digital_twin\"}",
+     "legendFormat": "{{job}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "description": "1=up 0=down per scrape job"
+  },
+  {
+   "id": 2,
+   "title": "Scrape Targets Down",
+   "type": "table",
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "up == 0",
+     "legendFormat": "{{job}} {{instance}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 3,
+   "title": "CPU Utilization (container)",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name!=\"\"}[5m]))",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 4,
+   "title": "Memory Utilization (container)",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (name) (container_memory_working_set_bytes{name!=\"\"}) / sum by (name) (container_spec_memory_limit_bytes{name!=\"\"})",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 5,
+   "title": "Network I/O",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 14,
+    "w": 24,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (name) (rate(container_network_receive_bytes_total{name!=\"\"}[5m]))",
+     "legendFormat": "rx {{name}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    },
+    {
+     "expr": "sum by (name) (rate(container_network_transmit_bytes_total{name!=\"\"}[5m]))",
+     "legendFormat": "tx {{name}}",
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 6,
+   "title": "Container Restarts (rate)",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 24,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (name) (rate(container_start_time_seconds{name!=\"\"}[15m]) * on(name) group_left() (time() - container_start_time_seconds{name!=\"\"}))",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "description": "Approx restart rate via start-time deltas"
+  }
+ ]
+}

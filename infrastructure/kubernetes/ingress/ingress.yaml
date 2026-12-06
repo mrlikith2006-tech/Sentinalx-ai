@@ -1,0 +1,30 @@
+# SentinelAI X — ingress reference (OPTIONAL; not applied without approval).
+# Requires an ingress controller (e.g., ingress-nginx) in the cluster.
+# TLS is optional in this reference; use cert-manager or mounted secrets in
+# real deployments. No public cloud resources created by these manifests.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sentinel-edge
+  namespace: sentinel
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "30"
+    # Rate limiting handled at nginx.conf level; keep ingress thin.
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: sentinel.local            # placeholder; set real host at deploy
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: backend, port: {number: 80}}
+          - path: /twin
+            pathType: Prefix
+            backend:
+              service: {name: digital-twin, port: {number: 80}}
+    # Frontend service/ingress added at integration (owner pending).
+  # tls: []  # populate with real cert secrets when approved
