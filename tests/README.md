@@ -9,7 +9,7 @@ CI jobs — this suite does **not** duplicate them.
 
 | Path | Contents | Marker(s) |
 |---|---|---|
-| `unit/` | Framework helpers, repo config/hygiene invariants | `unit` |
+| `unit/` | Framework helpers, fixture builders, repo hygiene invariants, fixture-consistency + mock-contract matrix tests | `unit` |
 | `integration/` | Mock-based cross-boundary tests (`tests/mocks/`) | `integration` |
 | `api_contract/` | Frozen v1 contract + event-envelope shape checks | `contract` |
 | `security_regression/` | Defensive checks (env guard, secret hygiene) | `security` |
@@ -18,8 +18,8 @@ CI jobs — this suite does **not** duplicate them.
 | `performance/` | Advisory timing budgets (README-scoped) | `performance`, `slow` |
 | `accessibility/` | Pointers to frontend-owned a11y evidence | `accessibility` |
 | `end_to_end/` | Full-system smoke — Phase 8, skips by default | `requires_integrated_system` |
-| `fixtures/` | Synthetic data builders (`synthetic.py`) | — |
-| `mocks/` | Deterministic service doubles | — |
+| `fixtures/` | 22 deterministic synthetic builders (`synthetic.py`, `assessments.py`, `research.py`) — see `fixtures/README.md` | — |
+| `mocks/` | 15 deterministic mock services + outcome model + `contract_check.py` — see `mocks/README.md` | — |
 | `reports/` | Generated run summaries (gitignored) | — |
 | `conftest.py` | Shared config: markers, guards, seeds, fixtures, reporting | — |
 | `pytest.ini` | Self-contained pytest config for anything under `tests/` | — |
@@ -79,9 +79,12 @@ Registered in `tests/conftest.py::pytest_configure` — see `--markers`.
 
 ## Test doubles vs real services
 
-- `tests/mocks/*` — deterministic, in-memory doubles for *contract-shape*
-  tests. Labeled synthetic; never production adapters.
-- `tests/fixtures/synthetic.py` — fictional orgs, agents, documents, events.
+- `tests/fixtures/` — 22 deterministic builders across `synthetic.py`,
+  `assessments.py`, `research.py`; all records `synthetic: True`.
+- `tests/mocks/*` — 15 services over a shared outcome model
+  (`mocks/outcomes.py`): success, validation_failure, authorization_denied,
+  missing_data, unavailable_dependency, timeout, expired_session,
+  revoked_permission, uncertain. See `mocks/README.md`.
 - Owner mocks (e.g. `backend/core/gateway_mocks.py`, security in-memory
   stores) remain inside owner suites; do not import them here.
 - `end_to_end/` is the only place real assembled services appear — Phase 8.

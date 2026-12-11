@@ -201,6 +201,116 @@ def synthetic_document(deterministic_uuid: Callable[[str], uuid.UUID]) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Mock service fixtures — lazy imports keep collection dependency-free
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def mock_backend():
+    from mocks.mock_backend import MockBackendServices
+
+    return MockBackendServices()
+
+
+@pytest.fixture
+def mock_identity():
+    from mocks.mock_identity import MockIdentityService
+
+    return MockIdentityService()
+
+
+@pytest.fixture
+def mock_authorization():
+    from mocks.mock_authorization import MockAuthorizationService
+
+    return MockAuthorizationService()
+
+
+@pytest.fixture
+def mock_approval():
+    from mocks.mock_approval import MockApprovalService
+
+    return MockApprovalService()
+
+
+@pytest.fixture
+def mock_mcp():
+    from mocks.mock_mcp import MockMcpGateway
+
+    return MockMcpGateway()
+
+
+@pytest.fixture
+def mock_inference():
+    from mocks.mock_inference import MockInferenceService
+
+    return MockInferenceService()
+
+
+@pytest.fixture
+def mock_behavioral():
+    from mocks.mock_behavioral import MockBehavioralService
+
+    return MockBehavioralService()
+
+
+@pytest.fixture
+def mock_graph():
+    from mocks.mock_graph import MockGraphService
+
+    return MockGraphService()
+
+
+@pytest.fixture
+def mock_xai():
+    from mocks.mock_xai import MockXaiService
+
+    return MockXaiService()
+
+
+@pytest.fixture
+def mock_rag():
+    from mocks.mock_rag import MockRagService
+
+    return MockRagService()
+
+
+@pytest.fixture
+def mock_privacy():
+    from mocks.mock_privacy import MockPrivacyService
+
+    return MockPrivacyService()
+
+
+@pytest.fixture
+def mock_vector_store():
+    from mocks.mock_vector_db import MockVectorStore
+
+    return MockVectorStore()
+
+
+@pytest.fixture
+def mock_event_bus():
+    from mocks.mock_events import MockEventBus
+
+    return MockEventBus()
+
+
+@pytest.fixture
+def mock_simulation():
+    from mocks.mock_simulation import MockSimulationService
+
+    return MockSimulationService()
+
+
+@pytest.fixture
+def mock_monitoring():
+    from mocks.mock_monitoring import MockMonitoringService
+
+    return MockMonitoringService()
+
+
+# ---------------------------------------------------------------------------
 # Resource cleanup registry
 # ---------------------------------------------------------------------------
 
