@@ -1,0 +1,2865 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "b86b5491-121c-471a-b760-e2e2f0447c8b",
+    "generated_at": "2026-12-08T18:21:17.108373+00:00",
+    "kind": "global_model",
+    "subject_id": "synthetic-neural:1.0.0:global",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": 0.1469631196,
+      "baseline": null,
+      "direction": "unknown"
+    },
+    "confidence": {
+      "value": 0.8785,
+      "tier": "high",
+      "coverage": 0.8
+    },
+    "uncertainty": {
+      "score": 0.1215,
+      "tier": "low",
+      "reasons": [
+        "fidelity_not_measured"
+      ],
+      "interpretation": "Confidence reflects the importance method, measured rank stability and the deletion-fidelity ratio."
+    },
+    "summary": {
+      "headline": "Global model explanation: synthetic-neural 1.0.0",
+      "narrative": "The global ranking uses mean_abs_shap importance over the supplied background. The most influential feature is resource_sensitivity (40% of measured importance). Rank stability is 0.85 and explanation confidence is 0.88. These are associations, not causal effects.",
+      "top_factors": [
+        "resource_sensitivity",
+        "privilege_level",
+        "request_rate",
+        "peer_deviation",
+        "network_volume"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Global importance describes this model over this background.",
+        "It does not state what would happen if a feature changed."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "global:1:resource_sensitivity",
+        "kind": "global_importance",
+        "label": "resource_sensitivity",
+        "contribution": 1.432675,
+        "abs_contribution": 1.432675,
+        "share": 0.400642,
+        "direction": "decreases",
+        "confidence": 0.8785,
+        "rank": 1,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #1 with 40% of measured global importance; it decreases the model output."
+      },
+      {
+        "evidence_id": "global:2:privilege_level",
+        "kind": "global_importance",
+        "label": "privilege_level",
+        "contribution": 0.954362,
+        "abs_contribution": 0.954362,
+        "share": 0.266884,
+        "direction": "decreases",
+        "confidence": 0.732083,
+        "rank": 2,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #2 with 27% of measured global importance; it decreases the model output."
+      },
+      {
+        "evidence_id": "global:3:request_rate",
+        "kind": "global_importance",
+        "label": "request_rate",
+        "contribution": 0.6388,
+        "abs_contribution": 0.6388,
+        "share": 0.178638,
+        "direction": "decreases",
+        "confidence": 0.585667,
+        "rank": 3,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #3 with 18% of measured global importance; it decreases the model output."
+      },
+      {
+        "evidence_id": "global:4:peer_deviation",
+        "kind": "global_importance",
+        "label": "peer_deviation",
+        "contribution": 0.242649,
+        "abs_contribution": 0.242649,
+        "share": 0.067856,
+        "direction": "decreases",
+        "confidence": 0.43925,
+        "rank": 4,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #4 with 7% of measured global importance; it decreases the model output."
+      },
+      {
+        "evidence_id": "global:5:network_volume",
+        "kind": "global_importance",
+        "label": "network_volume",
+        "contribution": 0.182821,
+        "abs_contribution": 0.182821,
+        "share": 0.051125,
+        "direction": "increases",
+        "confidence": 0.43925,
+        "rank": 5,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #5 with 5% of measured global importance; it increases the model output."
+      },
+      {
+        "evidence_id": "global:6:session_age",
+        "kind": "global_importance",
+        "label": "session_age",
+        "contribution": 0.124639,
+        "abs_contribution": 0.124639,
+        "share": 0.034855,
+        "direction": "increases",
+        "confidence": 0.43925,
+        "rank": 6,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Ranked #6 with 3% of measured global importance; it increases the model output."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-neural:1.0.0:global",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "contribution": 1.432675,
+            "cumulative": 1.432675,
+            "direction": "decreases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "privilege_level",
+            "contribution": 0.954362,
+            "cumulative": 2.387036,
+            "direction": "decreases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "request_rate",
+            "contribution": 0.6388,
+            "cumulative": 3.025836,
+            "direction": "decreases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": 0.242649,
+            "cumulative": 3.268485,
+            "direction": "decreases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "network_volume",
+            "contribution": 0.182821,
+            "cumulative": 3.451307,
+            "direction": "increases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "session_age",
+            "contribution": 0.124639,
+            "cumulative": 3.575946,
+            "direction": "increases",
+            "bucket": "unknown"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-neural:1.0.0:global",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "value": 1.432675,
+            "share": 0.400642,
+            "direction": "decreases",
+            "rank": 1
+          },
+          {
+            "label": "privilege_level",
+            "value": 0.954362,
+            "share": 0.266884,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "request_rate",
+            "value": 0.6388,
+            "share": 0.178638,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.242649,
+            "share": 0.067856,
+            "direction": "decreases",
+            "rank": 4
+          },
+          {
+            "label": "network_volume",
+            "value": 0.182821,
+            "share": 0.051125,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "session_age",
+            "value": 0.124639,
+            "share": 0.034855,
+            "direction": "increases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-neural:1.0.0:global",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "kind": "global_importance",
+            "contribution": 1.432675,
+            "share": 0.400642,
+            "direction": "decreases",
+            "confidence": 0.8785,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "privilege_level",
+            "kind": "global_importance",
+            "contribution": 0.954362,
+            "share": 0.266884,
+            "direction": "decreases",
+            "confidence": 0.732083,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "global_importance",
+            "contribution": 0.6388,
+            "share": 0.178638,
+            "direction": "decreases",
+            "confidence": 0.585667,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "global_importance",
+            "contribution": 0.242649,
+            "share": 0.067856,
+            "direction": "decreases",
+            "confidence": 0.43925,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "global_importance",
+            "contribution": 0.182821,
+            "share": 0.051125,
+            "direction": "increases",
+            "confidence": 0.43925,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "global_importance",
+            "contribution": 0.124639,
+            "share": 0.034855,
+            "direction": "increases",
+            "confidence": 0.43925,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "importance_method": "mean_abs_shap",
+      "importance_schema_version": "1.0.0",
+      "seed": "0",
+      "source_hash": "sha256:24207d59d3d808259b7c11ac39450677f22d106102205350ef3a61de3ab89f43"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.47
+    },
+    "explanation_hash": "sha256:7633752d67f926a2a85831eb53bdfaf44572faca75a7e4025e5aea6a2279996f",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "9746eac5-c1c5-4f01-b299-e9921f6f22af",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-1",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": 0.4346621762,
+      "baseline": 0.1469631196,
+      "direction": "increases"
+    },
+    "confidence": {
+      "value": 0.951283,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.048717,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned 0.4347 to risk, compared with a background baseline of 0.1470. The largest attribution was resource_sensitivity (increases, 44%). Explanation confidence is high (0.95). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "resource_sensitivity",
+        "request_rate",
+        "peer_deviation",
+        "network_volume",
+        "session_age"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": 1.580868,
+        "abs_contribution": 1.580868,
+        "share": 0.438316,
+        "direction": "increases",
+        "confidence": 0.951283,
+        "rank": 1,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +1.5809 to the score (44% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:2:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -1.137526,
+        "abs_contribution": 1.137526,
+        "share": 0.315393,
+        "direction": "decreases",
+        "confidence": 0.792736,
+        "rank": 2,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -1.1375 to the score (32% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:3:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": -0.374259,
+        "abs_contribution": 0.374259,
+        "share": 0.103768,
+        "direction": "decreases",
+        "confidence": 0.634189,
+        "rank": 3,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -0.3743 to the score (10% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:4:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": 0.255758,
+        "abs_contribution": 0.255758,
+        "share": 0.070912,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 4,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +0.2558 to the score (7% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:5:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": -0.14771,
+        "abs_contribution": 0.14771,
+        "share": 0.040954,
+        "direction": "decreases",
+        "confidence": 0.475641,
+        "rank": 5,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.1477 to the score (4% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:6:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": 0.110568,
+        "abs_contribution": 0.110568,
+        "share": 0.030656,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 6,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes +0.1106 to the score (3% of absolute attribution); the value is in the typical range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "contribution": 1.580868,
+            "cumulative": 1.580868,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -1.137526,
+            "cumulative": 0.443342,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": -0.374259,
+            "cumulative": 0.069083,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "network_volume",
+            "contribution": 0.255758,
+            "cumulative": 0.324841,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "session_age",
+            "contribution": -0.14771,
+            "cumulative": 0.177131,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "privilege_level",
+            "contribution": 0.110568,
+            "cumulative": 0.287699,
+            "direction": "increases",
+            "bucket": "typical"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "value": 1.580868,
+            "share": 0.438316,
+            "direction": "increases",
+            "rank": 1
+          },
+          {
+            "label": "request_rate",
+            "value": 1.137526,
+            "share": 0.315393,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.374259,
+            "share": 0.103768,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "network_volume",
+            "value": 0.255758,
+            "share": 0.070912,
+            "direction": "increases",
+            "rank": 4
+          },
+          {
+            "label": "session_age",
+            "value": 0.14771,
+            "share": 0.040954,
+            "direction": "decreases",
+            "rank": 5
+          },
+          {
+            "label": "privilege_level",
+            "value": 0.110568,
+            "share": 0.030656,
+            "direction": "increases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": 1.580868,
+            "share": 0.438316,
+            "direction": "increases",
+            "confidence": 0.951283,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -1.137526,
+            "share": 0.315393,
+            "direction": "decreases",
+            "confidence": 0.792736,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": -0.374259,
+            "share": 0.103768,
+            "direction": "decreases",
+            "confidence": 0.634189,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": 0.255758,
+            "share": 0.070912,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": -0.14771,
+            "share": 0.040954,
+            "direction": "decreases",
+            "confidence": 0.475641,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": 0.110568,
+            "share": 0.030656,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "exact_shapley",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "7",
+      "source_hash": "sha256:bd015c51fc0d79684524ffeec9f46a14ced27bef75dd9c4063b2d8aa73d69f96"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.738
+    },
+    "explanation_hash": "sha256:db03521e3178242d4c9a04c56715608202f8c6ef381e707cf0ffcb4a87e0b53f",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "7a158de0-df1e-4754-ad38-0c216a283b94",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-2",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": -2.1001031,
+      "baseline": 0.1469631196,
+      "direction": "decreases"
+    },
+    "confidence": {
+      "value": 0.951283,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.048717,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned -2.1001 to risk, compared with a background baseline of 0.1470. The largest attribution was privilege_level (decreases, 48%). Explanation confidence is high (0.95). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "privilege_level",
+        "resource_sensitivity",
+        "request_rate",
+        "peer_deviation",
+        "session_age"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": -2.187589,
+        "abs_contribution": 2.187589,
+        "share": 0.477034,
+        "direction": "decreases",
+        "confidence": 0.951283,
+        "rank": 1,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -2.1876 to the score (48% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:2:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": 1.096089,
+        "abs_contribution": 1.096089,
+        "share": 0.239018,
+        "direction": "increases",
+        "confidence": 0.792736,
+        "rank": 2,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +1.0961 to the score (24% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:3:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -0.724767,
+        "abs_contribution": 0.724767,
+        "share": 0.158045,
+        "direction": "decreases",
+        "confidence": 0.634189,
+        "rank": 3,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.7248 to the score (16% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:4:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": -0.46681,
+        "abs_contribution": 0.46681,
+        "share": 0.101794,
+        "direction": "decreases",
+        "confidence": 0.475641,
+        "rank": 4,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -0.4668 to the score (10% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:5:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": 0.073284,
+        "abs_contribution": 0.073284,
+        "share": 0.015981,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 5,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes +0.0733 to the score (2% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:6:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": -0.037274,
+        "abs_contribution": 0.037274,
+        "share": 0.008128,
+        "direction": "decreases",
+        "confidence": 0.475641,
+        "rank": 6,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.0373 to the score (1% of absolute attribution); the value is in the typical range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-2",
+        "series": [
+          {
+            "label": "privilege_level",
+            "contribution": -2.187589,
+            "cumulative": -2.187589,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "resource_sensitivity",
+            "contribution": 1.096089,
+            "cumulative": -1.0915,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -0.724767,
+            "cumulative": -1.816266,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": -0.46681,
+            "cumulative": -2.283076,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "session_age",
+            "contribution": 0.073284,
+            "cumulative": -2.209793,
+            "direction": "increases",
+            "bucket": "low"
+          },
+          {
+            "label": "network_volume",
+            "contribution": -0.037274,
+            "cumulative": -2.247066,
+            "direction": "decreases",
+            "bucket": "typical"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-2",
+        "series": [
+          {
+            "label": "privilege_level",
+            "value": 2.187589,
+            "share": 0.477034,
+            "direction": "decreases",
+            "rank": 1
+          },
+          {
+            "label": "resource_sensitivity",
+            "value": 1.096089,
+            "share": 0.239018,
+            "direction": "increases",
+            "rank": 2
+          },
+          {
+            "label": "request_rate",
+            "value": 0.724767,
+            "share": 0.158045,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.46681,
+            "share": 0.101794,
+            "direction": "decreases",
+            "rank": 4
+          },
+          {
+            "label": "session_age",
+            "value": 0.073284,
+            "share": 0.015981,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "network_volume",
+            "value": 0.037274,
+            "share": 0.008128,
+            "direction": "decreases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-2",
+        "series": [
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": -2.187589,
+            "share": 0.477034,
+            "direction": "decreases",
+            "confidence": 0.951283,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": 1.096089,
+            "share": 0.239018,
+            "direction": "increases",
+            "confidence": 0.792736,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -0.724767,
+            "share": 0.158045,
+            "direction": "decreases",
+            "confidence": 0.634189,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": -0.46681,
+            "share": 0.101794,
+            "direction": "decreases",
+            "confidence": 0.475641,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": 0.073284,
+            "share": 0.015981,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": -0.037274,
+            "share": 0.008128,
+            "direction": "decreases",
+            "confidence": 0.475641,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "exact_shapley",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "7",
+      "source_hash": "sha256:a0a3d2505e70d6e600af9c441cab1dc16841134905807f36f3c0374ad2a62f4b"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.41
+    },
+    "explanation_hash": "sha256:e50ffd16456664d0e421d7e62c8d3d5ffdd60b51a165451d90e9c59c58bcdfde",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "fb48a1a6-fa47-4dc1-b55f-fc322d2033bf",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-3",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": -2.0392069878,
+      "baseline": 0.1469631196,
+      "direction": "decreases"
+    },
+    "confidence": {
+      "value": 0.951283,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.048717,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned -2.0392 to risk, compared with a background baseline of 0.1470. The largest attribution was privilege_level (decreases, 31%). Explanation confidence is high (0.95). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "privilege_level",
+        "resource_sensitivity",
+        "request_rate",
+        "network_volume",
+        "peer_deviation"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": -1.206703,
+        "abs_contribution": 1.206703,
+        "share": 0.31218,
+        "direction": "decreases",
+        "confidence": 0.951283,
+        "rank": 1,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -1.2067 to the score (31% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:2:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": -1.069333,
+        "abs_contribution": 1.069333,
+        "share": 0.276642,
+        "direction": "decreases",
+        "confidence": 0.792736,
+        "rank": 2,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes -1.0693 to the score (28% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:3:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -0.749753,
+        "abs_contribution": 0.749753,
+        "share": 0.193965,
+        "direction": "decreases",
+        "confidence": 0.634189,
+        "rank": 3,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -0.7498 to the score (19% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:4:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": 0.425728,
+        "abs_contribution": 0.425728,
+        "share": 0.110138,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 4,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +0.4257 to the score (11% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:5:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": 0.228991,
+        "abs_contribution": 0.228991,
+        "share": 0.059241,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 5,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes +0.2290 to the score (6% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:6:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": 0.1849,
+        "abs_contribution": 0.1849,
+        "share": 0.047834,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 6,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes +0.1849 to the score (5% of absolute attribution); the value is in the low range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-3",
+        "series": [
+          {
+            "label": "privilege_level",
+            "contribution": -1.206703,
+            "cumulative": -1.206703,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "resource_sensitivity",
+            "contribution": -1.069333,
+            "cumulative": -2.276036,
+            "direction": "decreases",
+            "bucket": "low"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -0.749753,
+            "cumulative": -3.025788,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "network_volume",
+            "contribution": 0.425728,
+            "cumulative": -2.600061,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": 0.228991,
+            "cumulative": -2.37107,
+            "direction": "increases",
+            "bucket": "low"
+          },
+          {
+            "label": "session_age",
+            "contribution": 0.1849,
+            "cumulative": -2.18617,
+            "direction": "increases",
+            "bucket": "low"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-3",
+        "series": [
+          {
+            "label": "privilege_level",
+            "value": 1.206703,
+            "share": 0.31218,
+            "direction": "decreases",
+            "rank": 1
+          },
+          {
+            "label": "resource_sensitivity",
+            "value": 1.069333,
+            "share": 0.276642,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "request_rate",
+            "value": 0.749753,
+            "share": 0.193965,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "network_volume",
+            "value": 0.425728,
+            "share": 0.110138,
+            "direction": "increases",
+            "rank": 4
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.228991,
+            "share": 0.059241,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "session_age",
+            "value": 0.1849,
+            "share": 0.047834,
+            "direction": "increases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-3",
+        "series": [
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": -1.206703,
+            "share": 0.31218,
+            "direction": "decreases",
+            "confidence": 0.951283,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": -1.069333,
+            "share": 0.276642,
+            "direction": "decreases",
+            "confidence": 0.792736,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -0.749753,
+            "share": 0.193965,
+            "direction": "decreases",
+            "confidence": 0.634189,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": 0.425728,
+            "share": 0.110138,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": 0.228991,
+            "share": 0.059241,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": 0.1849,
+            "share": 0.047834,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "exact_shapley",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "7",
+      "source_hash": "sha256:7bf709b7fd883ff09d1cbdc0d709053bcb7b86850f7312aa859b734fbbbd8317"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.389
+    },
+    "explanation_hash": "sha256:add8e552da5ce09e3d48fe02f7246ff068a6bd6069f9465e48d32018510d0e08",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "375714c8-f230-4916-9acd-76d781ef720a",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-4",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": -2.2415592286,
+      "baseline": 0.1469631196,
+      "direction": "decreases"
+    },
+    "confidence": {
+      "value": 0.951283,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.048717,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned -2.2416 to risk, compared with a background baseline of 0.1470. The largest attribution was resource_sensitivity (decreases, 50%). Explanation confidence is high (0.95). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "resource_sensitivity",
+        "privilege_level",
+        "request_rate",
+        "session_age",
+        "peer_deviation"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": -1.610725,
+        "abs_contribution": 1.610725,
+        "share": 0.49829,
+        "direction": "decreases",
+        "confidence": 0.951283,
+        "rank": 1,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes -1.6107 to the score (50% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:2:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": -0.681096,
+        "abs_contribution": 0.681096,
+        "share": 0.210702,
+        "direction": "decreases",
+        "confidence": 0.792736,
+        "rank": 2,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.6811 to the score (21% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:3:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -0.518695,
+        "abs_contribution": 0.518695,
+        "share": 0.160462,
+        "direction": "decreases",
+        "confidence": 0.634189,
+        "rank": 3,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.5187 to the score (16% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:4:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": 0.188957,
+        "abs_contribution": 0.188957,
+        "share": 0.058455,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 4,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes +0.1890 to the score (6% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:5:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": 0.141045,
+        "abs_contribution": 0.141045,
+        "share": 0.043633,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 5,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes +0.1410 to the score (4% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:6:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": 0.091991,
+        "abs_contribution": 0.091991,
+        "share": 0.028458,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 6,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes +0.0920 to the score (3% of absolute attribution); the value is in the typical range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-4",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "contribution": -1.610725,
+            "cumulative": -1.610725,
+            "direction": "decreases",
+            "bucket": "low"
+          },
+          {
+            "label": "privilege_level",
+            "contribution": -0.681096,
+            "cumulative": -2.291821,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -0.518695,
+            "cumulative": -2.810516,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "session_age",
+            "contribution": 0.188957,
+            "cumulative": -2.621559,
+            "direction": "increases",
+            "bucket": "low"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": 0.141045,
+            "cumulative": -2.480513,
+            "direction": "increases",
+            "bucket": "typical"
+          },
+          {
+            "label": "network_volume",
+            "contribution": 0.091991,
+            "cumulative": -2.388522,
+            "direction": "increases",
+            "bucket": "typical"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-4",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "value": 1.610725,
+            "share": 0.49829,
+            "direction": "decreases",
+            "rank": 1
+          },
+          {
+            "label": "privilege_level",
+            "value": 0.681096,
+            "share": 0.210702,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "request_rate",
+            "value": 0.518695,
+            "share": 0.160462,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "session_age",
+            "value": 0.188957,
+            "share": 0.058455,
+            "direction": "increases",
+            "rank": 4
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.141045,
+            "share": 0.043633,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "network_volume",
+            "value": 0.091991,
+            "share": 0.028458,
+            "direction": "increases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-4",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": -1.610725,
+            "share": 0.49829,
+            "direction": "decreases",
+            "confidence": 0.951283,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": -0.681096,
+            "share": 0.210702,
+            "direction": "decreases",
+            "confidence": 0.792736,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -0.518695,
+            "share": 0.160462,
+            "direction": "decreases",
+            "confidence": 0.634189,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": 0.188957,
+            "share": 0.058455,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": 0.141045,
+            "share": 0.043633,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": 0.091991,
+            "share": 0.028458,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "exact_shapley",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "7",
+      "source_hash": "sha256:a4909435af8a3f92b7f15847eb53a18a0cfd225109f3cb2b6b1af93fe0781c7a"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.37
+    },
+    "explanation_hash": "sha256:df4f01c157f7b6638f6f7e9feff55fa77ce935f6a80f2ff3745977149ec5c03b",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "659c032d-3374-4a78-a4c6-f012665b8026",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-5",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": -2.3813819032,
+      "baseline": 0.1469631196,
+      "direction": "decreases"
+    },
+    "confidence": {
+      "value": 0.951283,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.048717,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned -2.3814 to risk, compared with a background baseline of 0.1470. The largest attribution was resource_sensitivity (decreases, 70%). Explanation confidence is high (0.95). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "resource_sensitivity",
+        "privilege_level",
+        "network_volume",
+        "request_rate",
+        "session_age"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": -1.806357,
+        "abs_contribution": 1.806357,
+        "share": 0.69762,
+        "direction": "decreases",
+        "confidence": 0.951283,
+        "rank": 1,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes -1.8064 to the score (70% of absolute attribution); the value is in the low range."
+      },
+      {
+        "evidence_id": "local:2:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": -0.585854,
+        "abs_contribution": 0.585854,
+        "share": 0.226259,
+        "direction": "decreases",
+        "confidence": 0.792736,
+        "rank": 2,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.5859 to the score (23% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:3:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": -0.103357,
+        "abs_contribution": 0.103357,
+        "share": 0.039917,
+        "direction": "decreases",
+        "confidence": 0.634189,
+        "rank": 3,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.1034 to the score (4% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:4:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -0.06326,
+        "abs_contribution": 0.06326,
+        "share": 0.024431,
+        "direction": "decreases",
+        "confidence": 0.475641,
+        "rank": 4,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.0633 to the score (2% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:5:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": 0.028344,
+        "abs_contribution": 0.028344,
+        "share": 0.010946,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 5,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes +0.0283 to the score (1% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:6:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": 0.00214,
+        "abs_contribution": 0.00214,
+        "share": 0.000826,
+        "direction": "increases",
+        "confidence": 0.475641,
+        "rank": 6,
+        "bucket": "low",
+        "available": true,
+        "description": "Contributes +0.0021 to the score (0% of absolute attribution); the value is in the low range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-5",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "contribution": -1.806357,
+            "cumulative": -1.806357,
+            "direction": "decreases",
+            "bucket": "low"
+          },
+          {
+            "label": "privilege_level",
+            "contribution": -0.585854,
+            "cumulative": -2.392211,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "network_volume",
+            "contribution": -0.103357,
+            "cumulative": -2.495568,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -0.06326,
+            "cumulative": -2.558828,
+            "direction": "decreases",
+            "bucket": "typical"
+          },
+          {
+            "label": "session_age",
+            "contribution": 0.028344,
+            "cumulative": -2.530485,
+            "direction": "increases",
+            "bucket": "typical"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": 0.00214,
+            "cumulative": -2.528345,
+            "direction": "increases",
+            "bucket": "low"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-5",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "value": 1.806357,
+            "share": 0.69762,
+            "direction": "decreases",
+            "rank": 1
+          },
+          {
+            "label": "privilege_level",
+            "value": 0.585854,
+            "share": 0.226259,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "network_volume",
+            "value": 0.103357,
+            "share": 0.039917,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "request_rate",
+            "value": 0.06326,
+            "share": 0.024431,
+            "direction": "decreases",
+            "rank": 4
+          },
+          {
+            "label": "session_age",
+            "value": 0.028344,
+            "share": 0.010946,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.00214,
+            "share": 0.000826,
+            "direction": "increases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-5",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": -1.806357,
+            "share": 0.69762,
+            "direction": "decreases",
+            "confidence": 0.951283,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": -0.585854,
+            "share": 0.226259,
+            "direction": "decreases",
+            "confidence": 0.792736,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": -0.103357,
+            "share": 0.039917,
+            "direction": "decreases",
+            "confidence": 0.634189,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -0.06326,
+            "share": 0.024431,
+            "direction": "decreases",
+            "confidence": 0.475641,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": 0.028344,
+            "share": 0.010946,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": 0.00214,
+            "share": 0.000826,
+            "direction": "increases",
+            "confidence": 0.475641,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "exact_shapley",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "7",
+      "source_hash": "sha256:b9dba6c9353d2229a9eb1df9135ed92d16d7dbdc20156d6fd560ce8f64d1f17e"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.382
+    },
+    "explanation_hash": "sha256:db3a1d742a976444e3ace69e287fedc2c27dc59f3231ae0f84ad0c15c5bedb45",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "bdb8d5d2-30cd-4d87-a591-06b144494406",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "local_prediction",
+    "subject_id": "synthetic-prediction-1",
+    "model": {
+      "model_id": "synthetic-neural",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "risk",
+      "value": 0.4346621762,
+      "baseline": 0.0666554529,
+      "direction": "increases"
+    },
+    "confidence": {
+      "value": 0.899881,
+      "tier": "high",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.100119,
+      "tier": "low",
+      "reasons": [],
+      "interpretation": "Confidence reflects the attribution method, additivity error, background size and any degraded fallback."
+    },
+    "summary": {
+      "headline": "Local prediction explanation: risk",
+      "narrative": "The model assigned 0.4347 to risk, compared with a background baseline of 0.0667. The largest attribution was resource_sensitivity (increases, 45%). Explanation confidence is high (0.90). Values are statistical associations, not causal effects.",
+      "top_factors": [
+        "resource_sensitivity",
+        "request_rate",
+        "peer_deviation",
+        "network_volume",
+        "privilege_level"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Attributions depend on the background distribution.",
+        "A contribution is not a permission or a causal claim."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "local:1:resource_sensitivity",
+        "kind": "feature_attribution",
+        "label": "resource_sensitivity",
+        "contribution": 2.517938,
+        "abs_contribution": 2.517938,
+        "share": 0.451891,
+        "direction": "increases",
+        "confidence": 0.899881,
+        "rank": 1,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +2.5179 to the score (45% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:2:request_rate",
+        "kind": "feature_attribution",
+        "label": "request_rate",
+        "contribution": -2.033312,
+        "abs_contribution": 2.033312,
+        "share": 0.364916,
+        "direction": "decreases",
+        "confidence": 0.749901,
+        "rank": 2,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -2.0333 to the score (36% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:3:peer_deviation",
+        "kind": "feature_attribution",
+        "label": "peer_deviation",
+        "contribution": -0.398811,
+        "abs_contribution": 0.398811,
+        "share": 0.071574,
+        "direction": "decreases",
+        "confidence": 0.59992,
+        "rank": 3,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes -0.3988 to the score (7% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:4:network_volume",
+        "kind": "feature_attribution",
+        "label": "network_volume",
+        "contribution": 0.256413,
+        "abs_contribution": 0.256413,
+        "share": 0.046018,
+        "direction": "increases",
+        "confidence": 0.44994,
+        "rank": 4,
+        "bucket": "high",
+        "available": true,
+        "description": "Contributes +0.2564 to the score (5% of absolute attribution); the value is in the high range."
+      },
+      {
+        "evidence_id": "local:5:privilege_level",
+        "kind": "feature_attribution",
+        "label": "privilege_level",
+        "contribution": 0.195681,
+        "abs_contribution": 0.195681,
+        "share": 0.035119,
+        "direction": "increases",
+        "confidence": 0.44994,
+        "rank": 5,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes +0.1957 to the score (4% of absolute attribution); the value is in the typical range."
+      },
+      {
+        "evidence_id": "local:6:session_age",
+        "kind": "feature_attribution",
+        "label": "session_age",
+        "contribution": -0.169853,
+        "abs_contribution": 0.169853,
+        "share": 0.030483,
+        "direction": "decreases",
+        "confidence": 0.44994,
+        "rank": 6,
+        "bucket": "typical",
+        "available": true,
+        "description": "Contributes -0.1699 to the score (3% of absolute attribution); the value is in the typical range."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "contribution": 2.517938,
+            "cumulative": 2.517938,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "request_rate",
+            "contribution": -2.033312,
+            "cumulative": 0.484625,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "peer_deviation",
+            "contribution": -0.398811,
+            "cumulative": 0.085814,
+            "direction": "decreases",
+            "bucket": "high"
+          },
+          {
+            "label": "network_volume",
+            "contribution": 0.256413,
+            "cumulative": 0.342227,
+            "direction": "increases",
+            "bucket": "high"
+          },
+          {
+            "label": "privilege_level",
+            "contribution": 0.195681,
+            "cumulative": 0.537908,
+            "direction": "increases",
+            "bucket": "typical"
+          },
+          {
+            "label": "session_age",
+            "contribution": -0.169853,
+            "cumulative": 0.368056,
+            "direction": "decreases",
+            "bucket": "typical"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "value": 2.517938,
+            "share": 0.451891,
+            "direction": "increases",
+            "rank": 1
+          },
+          {
+            "label": "request_rate",
+            "value": 2.033312,
+            "share": 0.364916,
+            "direction": "decreases",
+            "rank": 2
+          },
+          {
+            "label": "peer_deviation",
+            "value": 0.398811,
+            "share": 0.071574,
+            "direction": "decreases",
+            "rank": 3
+          },
+          {
+            "label": "network_volume",
+            "value": 0.256413,
+            "share": 0.046018,
+            "direction": "increases",
+            "rank": 4
+          },
+          {
+            "label": "privilege_level",
+            "value": 0.195681,
+            "share": 0.035119,
+            "direction": "increases",
+            "rank": 5
+          },
+          {
+            "label": "session_age",
+            "value": 0.169853,
+            "share": 0.030483,
+            "direction": "decreases",
+            "rank": 6
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-prediction-1",
+        "series": [
+          {
+            "label": "resource_sensitivity",
+            "kind": "feature_attribution",
+            "contribution": 2.517938,
+            "share": 0.451891,
+            "direction": "increases",
+            "confidence": 0.899881,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "request_rate",
+            "kind": "feature_attribution",
+            "contribution": -2.033312,
+            "share": 0.364916,
+            "direction": "decreases",
+            "confidence": 0.749901,
+            "rank": 2,
+            "available": true
+          },
+          {
+            "label": "peer_deviation",
+            "kind": "feature_attribution",
+            "contribution": -0.398811,
+            "share": 0.071574,
+            "direction": "decreases",
+            "confidence": 0.59992,
+            "rank": 3,
+            "available": true
+          },
+          {
+            "label": "network_volume",
+            "kind": "feature_attribution",
+            "contribution": 0.256413,
+            "share": 0.046018,
+            "direction": "increases",
+            "confidence": 0.44994,
+            "rank": 4,
+            "available": true
+          },
+          {
+            "label": "privilege_level",
+            "kind": "feature_attribution",
+            "contribution": 0.195681,
+            "share": 0.035119,
+            "direction": "increases",
+            "confidence": 0.44994,
+            "rank": 5,
+            "available": true
+          },
+          {
+            "label": "session_age",
+            "kind": "feature_attribution",
+            "contribution": -0.169853,
+            "share": 0.030483,
+            "direction": "decreases",
+            "confidence": 0.44994,
+            "rank": 6,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "attribution_method": "integrated_gradients",
+      "attribution_schema_version": "1.0.0",
+      "background_size": "32",
+      "seed": "0",
+      "source_hash": "sha256:3905fcee47417563a434ac36d6323a831f03094a7d205019250f24aa869f3815"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.391
+    },
+    "explanation_hash": "sha256:69342a79db00a3a965bad1566b6830f3253e39a8fe4f00d7eec824c141dcd3a0",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "252d1136-e917-4ddc-a547-bdbc68836e2e",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "detector_contributions",
+    "subject_id": "synthetic-detector-assessment",
+    "model": {
+      "model_id": null,
+      "model_version": null
+    },
+    "score": {
+      "label": "SUSPICIOUS",
+      "value": 0.56,
+      "baseline": null,
+      "direction": "increases"
+    },
+    "confidence": {
+      "value": 0.629,
+      "tier": "moderate",
+      "coverage": 0.7
+    },
+    "uncertainty": {
+      "score": 0.371,
+      "tier": "moderate",
+      "reasons": [
+        "unavailable_detector"
+      ],
+      "interpretation": "Confidence combines detector confidence, evidence coverage, disagreement and unavailable detectors. It is not a measure of whether the aggregate label is correct."
+    },
+    "summary": {
+      "headline": "Detector contributions: SUSPICIOUS",
+      "narrative": "The ensemble assigned SUSPICIOUS with risk 0.56 at confidence 0.74 and coverage 0.70. The largest usable contribution came from synthetic-statistical (100% of measured contribution). 1 of 2 configured detectors were unavailable. Uncertainty is moderate.",
+      "top_factors": [
+        "synthetic-statistical",
+        "synthetic-context"
+      ],
+      "review_recommended": true,
+      "caveats": [
+        "Detector weights and contributions are advisory.",
+        "An unavailable detector is not evidence of benign activity."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "detector:1:synthetic-statistical",
+        "kind": "detector",
+        "label": "synthetic-statistical",
+        "contribution": 0.56,
+        "abs_contribution": 0.56,
+        "share": 1.0,
+        "direction": "increases",
+        "confidence": 0.74,
+        "rank": 1,
+        "bucket": "unknown",
+        "available": true,
+        "description": "unknown detector reported risk 0.8000 at confidence 0.74; configured weight 0.70, effective weight 0.70."
+      },
+      {
+        "evidence_id": "detector:2:synthetic-context",
+        "kind": "detector",
+        "label": "synthetic-context",
+        "contribution": 0.0,
+        "abs_contribution": 0.0,
+        "share": 0.0,
+        "direction": "neutral",
+        "confidence": 0.0,
+        "rank": 2,
+        "bucket": "unknown",
+        "available": false,
+        "description": "Detector status is unavailable; it supplied no usable evidence and was excluded from the aggregate."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-detector-assessment",
+        "series": [
+          {
+            "label": "synthetic-statistical",
+            "contribution": 0.56,
+            "cumulative": 0.56,
+            "direction": "increases",
+            "bucket": "unknown"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-detector-assessment",
+        "series": [
+          {
+            "label": "synthetic-statistical",
+            "value": 0.56,
+            "share": 1.0,
+            "direction": "increases",
+            "rank": 1
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-detector-assessment",
+        "series": [
+          {
+            "label": "synthetic-statistical",
+            "kind": "detector",
+            "contribution": 0.56,
+            "share": 1.0,
+            "direction": "increases",
+            "confidence": 0.74,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "synthetic-context",
+            "kind": "detector",
+            "contribution": 0.0,
+            "share": 0.0,
+            "direction": "neutral",
+            "confidence": 0.0,
+            "rank": 2,
+            "available": false
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "detector_count": "2",
+      "source_hash": "sha256:c4d9ac1b54a707077dc117d4fc8b9e4da5c1f5de508adab29dd664071bf21543",
+      "unavailable_detector_count": "1",
+      "usable_detector_count": "1"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.269
+    },
+    "explanation_hash": "sha256:f0057d997b36a8421a1ab792ddf78a95bfc019e3effd6a719d3783544b271d23",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "8bc30470-aae4-4823-b935-6d7b1e9b10b3",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "behavioral_anomaly",
+    "subject_id": "synthetic-agent",
+    "model": {
+      "model_id": "behavioral-anomaly",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "BEHAVIORAL_ANOMALY",
+      "value": 0.61,
+      "baseline": 0.5,
+      "direction": "increases"
+    },
+    "confidence": {
+      "value": 0.586333,
+      "tier": "moderate",
+      "coverage": 0.666667
+    },
+    "uncertainty": {
+      "score": 0.413667,
+      "tier": "moderate",
+      "reasons": [],
+      "interpretation": "Confidence reflects the number of deviation signals, the distance from the review threshold and the strength of the deviations. It does not assert malicious intent."
+    },
+    "summary": {
+      "headline": "Behavioural anomaly explanation",
+      "narrative": "The anomaly score is 0.6100 against a review threshold of 0.5000. The largest deviation was request_rate (increases, 67% of measured deviation) over a window of 20. Explanation confidence is 0.59. This is a behavioural association, not proof of malicious intent.",
+      "top_factors": [
+        "request_rate",
+        "session_duration"
+      ],
+      "review_recommended": true,
+      "caveats": [
+        "A deviation from a synthetic baseline is not an attack label.",
+        "Behavioural evidence cannot grant or deny a permission."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "behavioral:1:request_rate",
+        "kind": "behavioral_signal",
+        "label": "request_rate",
+        "contribution": 1.68,
+        "abs_contribution": 1.68,
+        "share": 0.666667,
+        "direction": "increases",
+        "confidence": 0.85,
+        "rank": 1,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Simulated deviation from a synthetic baseline."
+      },
+      {
+        "evidence_id": "behavioral:2:session_duration",
+        "kind": "behavioral_signal",
+        "label": "session_duration",
+        "contribution": 0.84,
+        "abs_contribution": 0.84,
+        "share": 0.333333,
+        "direction": "decreases",
+        "confidence": 0.7,
+        "rank": 2,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Simulated deviation from a synthetic baseline."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-agent",
+        "series": [
+          {
+            "label": "request_rate",
+            "contribution": 1.68,
+            "cumulative": 1.68,
+            "direction": "increases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "session_duration",
+            "contribution": 0.84,
+            "cumulative": 2.52,
+            "direction": "decreases",
+            "bucket": "unknown"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-agent",
+        "series": [
+          {
+            "label": "request_rate",
+            "value": 1.68,
+            "share": 0.666667,
+            "direction": "increases",
+            "rank": 1
+          },
+          {
+            "label": "session_duration",
+            "value": 0.84,
+            "share": 0.333333,
+            "direction": "decreases",
+            "rank": 2
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-agent",
+        "series": [
+          {
+            "label": "request_rate",
+            "kind": "behavioral_signal",
+            "contribution": 1.68,
+            "share": 0.666667,
+            "direction": "increases",
+            "confidence": 0.85,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "session_duration",
+            "kind": "behavioral_signal",
+            "contribution": 0.84,
+            "share": 0.333333,
+            "direction": "decreases",
+            "confidence": 0.7,
+            "rank": 2,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "baseline": "synthetic behavioural baseline",
+      "sequence_length": "200",
+      "source_hash": "sha256:b93aace3c313767bad6b8b7d5470d50a27445cef1b6a767b5ffdca7f413e9a82",
+      "window_size": "20"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.309
+    },
+    "explanation_hash": "sha256:8ebe1cb91e154f1fa00b840f65c409bd7d89c260aa42544ffbadf116964e510c",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "method_version": "1.0.0",
+    "explanation_id": "fe3b62c9-85be-462c-91d2-cc76a67a020d",
+    "generated_at": "2026-12-08T18:21:17.124314+00:00",
+    "kind": "graph_node_risk",
+    "subject_id": "synthetic-org:synthetic-snapshot:synthetic-agent-node",
+    "model": {
+      "model_id": "graph-risk",
+      "model_version": "1.0.0"
+    },
+    "score": {
+      "label": "SUSPICIOUS",
+      "value": 0.67,
+      "baseline": null,
+      "direction": "increases"
+    },
+    "confidence": {
+      "value": 0.6438,
+      "tier": "moderate",
+      "coverage": 1.0
+    },
+    "uncertainty": {
+      "score": 0.3562,
+      "tier": "moderate",
+      "reasons": [],
+      "interpretation": "Confidence combines the graph model's reported confidence and uncertainty with the availability of contributor evidence. Graph risk is advisory only."
+    },
+    "summary": {
+      "headline": "Graph node risk: SUSPICIOUS",
+      "narrative": "Node synthetic-agent-node (ai_agent) received advisory risk 0.6700 with label SUSPICIOUS. The largest contributor was synthetic_degree (increases, 73% of measured contribution). Model confidence is 0.74; uncertainty is low. Graph evidence cannot change access.",
+      "top_factors": [
+        "synthetic_degree",
+        "synthetic_route"
+      ],
+      "review_recommended": false,
+      "caveats": [
+        "Graph risk is synthetic, advisory and organization-scoped.",
+        "Neighbour influence is an occlusion association, not causation."
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_id": "graph:1:synthetic_degree",
+        "kind": "graph_structure",
+        "label": "synthetic_degree",
+        "contribution": 0.22,
+        "abs_contribution": 0.22,
+        "share": 0.733333,
+        "direction": "increases",
+        "confidence": 0.74,
+        "rank": 1,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Simulated graph contributor."
+      },
+      {
+        "evidence_id": "graph:2:synthetic_route",
+        "kind": "graph_structure",
+        "label": "synthetic_route",
+        "contribution": -0.08,
+        "abs_contribution": 0.08,
+        "share": 0.266667,
+        "direction": "decreases",
+        "confidence": 0.37,
+        "rank": 2,
+        "bucket": "unknown",
+        "available": true,
+        "description": "Simulated graph contributor."
+      }
+    ],
+    "charts": [
+      {
+        "chart": "waterfall",
+        "title": "Cumulative attribution: synthetic-org:synthetic-snapshot:synthetic-agent-node",
+        "series": [
+          {
+            "label": "synthetic_degree",
+            "contribution": 0.22,
+            "cumulative": 0.22,
+            "direction": "increases",
+            "bucket": "unknown"
+          },
+          {
+            "label": "synthetic_route",
+            "contribution": -0.08,
+            "cumulative": 0.14,
+            "direction": "decreases",
+            "bucket": "unknown"
+          }
+        ],
+        "notes": [
+          "Cumulative steps are associations, not causal effects."
+        ]
+      },
+      {
+        "chart": "bars",
+        "title": "Ranked evidence: synthetic-org:synthetic-snapshot:synthetic-agent-node",
+        "series": [
+          {
+            "label": "synthetic_degree",
+            "value": 0.22,
+            "share": 0.733333,
+            "direction": "increases",
+            "rank": 1
+          },
+          {
+            "label": "synthetic_route",
+            "value": 0.08,
+            "share": 0.266667,
+            "direction": "decreases",
+            "rank": 2
+          }
+        ],
+        "notes": [
+          "Bars rank the evidence supplied to this explanation."
+        ]
+      },
+      {
+        "chart": "evidence_table",
+        "title": "Evidence table: synthetic-org:synthetic-snapshot:synthetic-agent-node",
+        "series": [
+          {
+            "label": "synthetic_degree",
+            "kind": "graph_structure",
+            "contribution": 0.22,
+            "share": 0.733333,
+            "direction": "increases",
+            "confidence": 0.74,
+            "rank": 1,
+            "available": true
+          },
+          {
+            "label": "synthetic_route",
+            "kind": "graph_structure",
+            "contribution": -0.08,
+            "share": 0.266667,
+            "direction": "decreases",
+            "confidence": 0.37,
+            "rank": 2,
+            "available": true
+          }
+        ],
+        "notes": [
+          "Unavailable evidence is retained so coverage is visible."
+        ]
+      },
+      {
+        "chart": "graph_evidence",
+        "title": "Graph evidence: synthetic-org:synthetic-snapshot:synthetic-agent-node",
+        "series": [
+          {
+            "label": "synthetic_degree",
+            "kind": "graph_structure",
+            "contribution": 0.22,
+            "direction": "increases"
+          },
+          {
+            "label": "synthetic_route",
+            "kind": "graph_structure",
+            "contribution": -0.08,
+            "direction": "decreases"
+          }
+        ],
+        "notes": [
+          "Graph evidence is advisory and cannot change access."
+        ]
+      }
+    ],
+    "versions": {
+      "schema_version": "1.0.0",
+      "method_version": "1.0.0"
+    },
+    "provenance": {
+      "anomaly_score": "0.540000",
+      "graph_schema_version": "1.0.0",
+      "organization_id": "synthetic-org",
+      "snapshot_id": "synthetic-snapshot",
+      "source_hash": "sha256:0c0c4ddb99195402c08e32e11df3bdca89a561d0e428a1b66a0d44c56083e05e"
+    },
+    "state": {
+      "degraded": false,
+      "timeout_reached": false,
+      "cache_hit": false,
+      "elapsed_ms": 0.295
+    },
+    "explanation_hash": "sha256:5145522151b24a365064bbfda4895c736aaecc1029178eab28d0cf02754361a0",
+    "association_only": true,
+    "causal_claim": false,
+    "advisory": true,
+    "authorization_effect": "none",
+    "limitations": [
+      "Every explanation describes statistical association within the explained model. It is not a causal effect and does not predict what would happen if an input were changed in the real system.",
+      "Confidence and uncertainty summarize the evidence available to this explanation. They do not measure whether a security decision is correct.",
+      "Explanations omit raw inputs by design. A reviewer who needs the underlying record must use an authorized audit path, not this payload.",
+      "An explanation never grants, denies or modifies a permission."
+    ]
+  }
+]

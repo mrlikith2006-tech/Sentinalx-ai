@@ -1,16 +1,30 @@
-# OpenCode — Frontend — contract 1.0.0
+# OpenCode Phase 6 frontend handoff
 
-**Ownership:** frontend/. Build the UI using canonical REST and WebSocket contracts, including access errors, unavailable services, pending approvals, risk uncertainty and dashboard data.
+Phase 6 owns `frontend/`. This handoff reflects the `feature/frontend` branch as of 2026-12-11 and consumes the frozen v1 contracts. The frontend and its isolated fixtures have been verified locally. Claude Code owns assembled integration. GitHub Copilot owns cross-project acceptance and delivery gates.
 
-| Contract ID | Responsibility and acceptance check |
-|---|---|
-| dashboard | GET /api/v1/dashboard returns Envelope[Dashboard] with the verified organization and relative REST/WS paths. Read paginated history via GET /api/v1/events. Test empty, forbidden, unavailable and paginated states. |
-| dashboard-stream | Use dashboard.connected and dashboard.event frames, category/min_severity filters, event_id deduplication and correlation_id. Reject tenant overrides. Reconnect with fresh credentials and reconcile persisted events after a gap. |
+`v0.6.0` is the proposed milestone and the working tree is ready for scoped human review. Phase 6 remains open pending the acceptance items below. [Completion review](PHASE_6_COMPLETION_REPORT.md)
 
-## Dependencies, security and readiness
+| Deliverable | Reference |
+| --- | --- |
+| Architecture, locked stack, routes, design system, state, auth, mocks and runbooks | [Phase 6 frontend guide](../../frontend/PHASE6_FRONTEND_GUIDE.md) |
+| Per-route request and response schemas, access requirements, compatibility and unsupported features | [API compatibility matrix](../../frontend/API_COMPATIBILITY_MATRIX.md) |
+| GitHub Copilot testing, build, accessibility, dependency and performance acceptance | [Copilot QA handoff](../../frontend/COPILOT_QA_HANDOFF.md) |
+| Claude Code API, identity, WebSocket, proxy, environment, container and acceptance requirements | [Claude integration handoff](../../frontend/CLAUDE_INTEGRATION_HANDOFF.md) |
+| Actual test, accessibility, build and performance evidence | [Phase 6 verification](../../frontend/PHASE6_VERIFICATION.md) |
+| Actual rendered pages, environment and provenance | [Screenshot index](../../frontend/docs/screenshots/README.md) |
 
-Depends on OpenAPI, the dashboard frame schema, event protocol and a bearer-capable client/proxy with a real DashboardAccess adapter. Do not put tokens in query strings or treat UI role flags as authorization. Render 202 as pending, 501 as unimplemented, UNKNOWN as insufficient evidence. The development-only dashboard credential maps to one organization. Frontend deployment remains pending.
+## Frozen v1 exchange obligations
 
-## Bound specifications
+| Contract ID | Frontend responsibility and integration acceptance |
+| --- | --- |
+| `dashboard` | Consume `GET /api/v1/dashboard` for verified scope and feed metadata. Read paginated `GET /api/v1/events` history. Preserve differences between empty, forbidden and unavailable data. Metrics derived from capped collections identify the loaded scope. |
+| `dashboard-stream` | Process `dashboard.connected` and `dashboard.event` frames with verified organization, `event_id` deduplication and preserved `correlation_id`. The Gateway supports category and minimum-severity filters. The current browser connects using an explicitly configured same-origin proxy and filters views locally. Reconcile REST history after a reconnect and stop retries after an authorization close. |
 
-The [exchange catalog](../../backend/contracts/v1/examples.json) pairs each ID above with named input/output schemas and synthetic requests and responses. The assigned [protocol profiles](../../backend/contracts/v1/README.md) define transport, errors, deadlines and security behavior. The [dependency and readiness matrices](matrices_v1.md) identify missing implementations. For a missing domain adapter expect 501 only after successful access checks; an unavailable mandatory gateway adapter fails closed. Examples and stand-ins must be labeled synthetic. Breaking changes follow the v1 approval and parallel-version process in the contract index.
+Use the [synthetic exchange catalog](../../backend/contracts/v1/examples.json), [protocol profiles](../../backend/contracts/v1/README.md), and [dependency and readiness matrices](matrices_v1.md). Request contract changes through the v1 approval and versioning process. An authorized `202` confirms receipt, `501` denotes an unimplemented dependency after access checks, and `UNKNOWN` identifies insufficient evidence where applicable.
+
+## Release blockers and remaining evidence
+
+- Browser identity endpoints and the trusted cookie-to-Gateway access adapter are pending. The Gateway's agent sessions collection serves a different purpose. Administrative actions and source fields missing from published contracts remain unavailable.
+- The Nginx upgrade rule targets `/api/v1/ws`, while the Gateway publishes `/api/v1/events/ws`. A session-aware upgrade route and the verified `DashboardAccess` grant are required. Twin, Grafana and MLflow require independently reviewed proxy paths and authorization before enablement.
+- The frontend Dockerfile is empty. Align a reviewed non-root image, port and read-only runtime with the infrastructure owner before container validation.
+- Local verification passed 48 tests, TypeScript, ESLint and the production build. The scoped core suite measured 90.41% line coverage. The full formatting check still reports 162 style differences. Physical-device and screen-reader checks, browser-to-service authorization and deployment acceptance remain open.

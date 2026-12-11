@@ -1,0 +1,403 @@
+[
+  {
+    "id": "exp10",
+    "title": "Service availability and controlled recovery",
+    "family": "Reliability",
+    "workload": "Fictional failure windows in the reliability runner",
+    "config": {
+      "initial_seed": 42,
+      "scenarios": 15.0,
+      "archive_trials": 1,
+      "recorded_at": "2026-12-06T14:54:38.725317+00:00"
+    },
+    "trials": [
+      {
+        "id": "suite",
+        "label": "Scenario mean",
+        "condition": "Simulated fault windows",
+        "metrics": {
+          "recovery": {
+            "value": 15.733333
+          },
+          "failure": {
+            "value": 26.7793
+          }
+        }
+      }
+    ],
+    "provenance": "Simulated recovery",
+    "source": "digital_twin/research_eval/results/phase5_research_results.json",
+    "notes": [
+      "Recovery is counted in simulation ticks. It is not a wall-clock outage.",
+      "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code)."
+    ]
+  },
+  {
+    "id": "exp11",
+    "title": "Simulation scalability",
+    "family": "Scalability",
+    "workload": "Generate fictional enterprise datasets",
+    "config": {
+      "seed": 42,
+      "profile": "lightweight",
+      "concurrency": 1,
+      "departments_per_org": 2,
+      "employees_per_department": 3,
+      "agents_per_org": 2,
+      "documents_per_department": 2,
+      "archive_trials": 1,
+      "recorded_at": "2026-12-06T14:54:38.725317+00:00"
+    },
+    "trials": [
+      {
+        "id": "2",
+        "label": "2 organizations",
+        "condition": "Requested generator size 2",
+        "metrics": {
+          "mean": {
+            "value": 6.692
+          },
+          "p95": {
+            "value": 7.1055
+          },
+          "throughput": {
+            "value": 53.15
+          }
+        },
+        "size": 2
+      },
+      {
+        "id": "6",
+        "label": "6 organizations",
+        "condition": "Requested generator size 6",
+        "metrics": {
+          "mean": {
+            "value": 16.3437
+          },
+          "p95": {
+            "value": 16.6778
+          },
+          "throughput": {
+            "value": 59.91
+          }
+        },
+        "size": 6
+      },
+      {
+        "id": "18",
+        "label": "18 organizations",
+        "condition": "Requested generator size 18",
+        "metrics": {
+          "mean": {
+            "value": 46.1209
+          },
+          "p95": {
+            "value": 47.0097
+          },
+          "throughput": {
+            "value": 21.44
+          }
+        },
+        "size": 18
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "digital_twin/research_eval/results/phase5_research_results.json",
+    "notes": [
+      "Workload size and requests per sweep point change together in the harness.",
+      "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code)."
+    ],
+    "scaleLabel": "Fictional organizations"
+  },
+  {
+    "id": "exp12",
+    "title": "Security assessment latency and overhead",
+    "family": "Latency",
+    "workload": "Local permission check with cache disabled",
+    "config": {
+      "seed": 42,
+      "profile": "lightweight",
+      "concurrency": 1,
+      "harness_trials": 3,
+      "warmup": 1,
+      "archive_trials": 1,
+      "recorded_at": "2026-12-06T14:54:38.725317+00:00"
+    },
+    "trials": [
+      {
+        "id": "local",
+        "label": "Recorded aggregate",
+        "condition": "In-process component",
+        "metrics": {
+          "mean": {
+            "value": 1.3603
+          },
+          "p50": {
+            "value": 0.8966
+          },
+          "p95": {
+            "value": 2.2503
+          },
+          "p99": {
+            "value": 20.7163
+          },
+          "throughput": {
+            "value": 723.94
+          },
+          "failure": {
+            "value": 0.0
+          },
+          "cpu": {
+            "value": 12.0
+          },
+          "memory": {
+            "value": 0.025
+          },
+          "duration": {
+            "value": 0.2072
+          }
+        }
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "digital_twin/research_eval/results/phase5_research_results.json",
+    "notes": [
+      "This archived aggregate does not include hardware details or raw percentile samples.",
+      "The producer uses a zero fallback when CPU or allocation telemetry is unavailable.",
+      "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code)."
+    ]
+  },
+  {
+    "id": "exp13",
+    "title": "Observability overhead on/off",
+    "family": "Monitoring",
+    "workload": "Same local permission-check workload with instrumentation off/on",
+    "config": {
+      "profile": "lightweight",
+      "concurrency": 1,
+      "baseline_seed": 42,
+      "instrumented_seed": 43,
+      "archive_trials": 1,
+      "recorded_at": "2026-12-06T14:54:38.725317+00:00"
+    },
+    "trials": [
+      {
+        "id": "bare",
+        "label": "Instrumentation off",
+        "condition": "Seed 42",
+        "metrics": {
+          "mean": {
+            "value": 0.9164
+          },
+          "p95": {
+            "value": 1.1747
+          },
+          "throughput": {
+            "value": 1075.44
+          }
+        }
+      },
+      {
+        "id": "instrumented",
+        "label": "Instrumentation on",
+        "condition": "Seed 43",
+        "metrics": {
+          "mean": {
+            "value": 1.6286
+          },
+          "p95": {
+            "value": 1.5047
+          },
+          "throughput": {
+            "value": 608.11
+          },
+          "monitoring": {
+            "value": 77.7172
+          }
+        }
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "digital_twin/research_eval/results/phase5_research_results.json",
+    "notes": [
+      "The harness runs the same local workload with different recorded seeds. The overhead is relative mean latency.",
+      "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code)."
+    ],
+    "baseline": "bare"
+  },
+  {
+    "id": "exp14",
+    "title": "CPU-only vs GPU-assisted inference",
+    "family": "Compute",
+    "workload": "Local CPU permission-check workload",
+    "config": {
+      "seed": 42,
+      "profile": "lightweight",
+      "concurrency": 1,
+      "gpu_detected": false,
+      "archive_trials": 1,
+      "recorded_at": "2026-12-06T14:54:38.725317+00:00"
+    },
+    "trials": [
+      {
+        "id": "cpu",
+        "label": "CPU path",
+        "condition": "Local host",
+        "metrics": {
+          "mean": {
+            "value": 0.9448
+          },
+          "p95": {
+            "value": 1.191
+          }
+        }
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "digital_twin/research_eval/results/phase5_research_results.json",
+    "notes": [
+      "GPU availability is recorded separately. The artifact contains no measured GPU utilization or verified GPU workload.",
+      "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code)."
+    ]
+  },
+  {
+    "id": "deepseek-logreg-tfidf",
+    "title": "Inference thread limits · logreg-tfidf",
+    "family": "Compute",
+    "workload": "Eight repeated batch and per-record inference passes after one warm-up, plus tracemalloc peak allocation for a batch prediction.",
+    "config": {
+      "model": "logreg-tfidf",
+      "seeds": "101, 102, 103"
+    },
+    "trials": [
+      {
+        "id": "default-threads",
+        "label": "default threads",
+        "metrics": {
+          "mean": {
+            "value": 0.8615805555160074,
+            "low": 0.5296811317373076,
+            "high": 1.1934799792947073,
+            "n": 3
+          },
+          "p95": {
+            "value": 1.2337250000200584,
+            "low": 0.2752695901752982,
+            "high": 2.1921804098648185,
+            "n": 3
+          },
+          "throughput": {
+            "value": 1178.9627400428678,
+            "low": 714.0051867251523,
+            "high": 1643.9202933605834,
+            "n": 3
+          }
+        },
+        "condition": "Library default thread pools."
+      },
+      {
+        "id": "one-thread",
+        "label": "one thread",
+        "metrics": {
+          "mean": {
+            "value": 1.1434982639128874,
+            "low": 0.9744188588498209,
+            "high": 1.3125776689759538,
+            "n": 3
+          },
+          "p95": {
+            "value": 1.5598083341501479,
+            "low": 0.8095402788339933,
+            "high": 2.3100763894663023,
+            "n": 3
+          },
+          "throughput": {
+            "value": 875.9916569022242,
+            "low": 741.9906303003925,
+            "high": 1009.992683504056,
+            "n": 3
+          }
+        },
+        "condition": "threadpoolctl limits all BLAS/OpenMP pools to one thread."
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "ml_engine/docs/reports/research_eval_v1/results.json",
+    "baseline": "default-threads",
+    "throughputUnit": "records/s",
+    "notes": [
+      "In-process single-host measurement; it is not a concurrent service benchmark and does not include network or queueing effects.",
+      "Intervals are recorded aggregate intervals over seeds. The source marks the paired comparison inconclusive."
+    ]
+  },
+  {
+    "id": "deepseek-svm-tfidf",
+    "title": "Inference thread limits · svm-tfidf",
+    "family": "Compute",
+    "workload": "Eight repeated batch and per-record inference passes after one warm-up, plus tracemalloc peak allocation for a batch prediction.",
+    "config": {
+      "model": "svm-tfidf",
+      "seeds": "101, 102, 103"
+    },
+    "trials": [
+      {
+        "id": "default-threads",
+        "label": "default threads",
+        "metrics": {
+          "mean": {
+            "value": 1.3438874999817723,
+            "low": 1.0032417373925429,
+            "high": 1.6845332625710017,
+            "n": 3
+          },
+          "p95": {
+            "value": 2.006699999431779,
+            "low": 1.1972430105946803,
+            "high": 2.8161569882688777,
+            "n": 3
+          },
+          "throughput": {
+            "value": 749.182265866628,
+            "low": 550.4309922946861,
+            "high": 947.9335394385698,
+            "n": 3
+          }
+        },
+        "condition": "Library default thread pools."
+      },
+      {
+        "id": "one-thread",
+        "label": "one thread",
+        "metrics": {
+          "mean": {
+            "value": 1.5659753472239875,
+            "low": 1.306445278029159,
+            "high": 1.8255054164188158,
+            "n": 3
+          },
+          "p95": {
+            "value": 2.0271583328697793,
+            "low": 1.5982778698485414,
+            "high": 2.4560387958910175,
+            "n": 3
+          },
+          "throughput": {
+            "value": 640.2258358826888,
+            "low": 529.8421518059661,
+            "high": 750.6095199594115,
+            "n": 3
+          }
+        },
+        "condition": "threadpoolctl limits all BLAS/OpenMP pools to one thread."
+      }
+    ],
+    "provenance": "Measured component",
+    "source": "ml_engine/docs/reports/research_eval_v1/results.json",
+    "baseline": "default-threads",
+    "throughputUnit": "records/s",
+    "notes": [
+      "In-process single-host measurement; it is not a concurrent service benchmark and does not include network or queueing effects.",
+      "Intervals are recorded aggregate intervals over seeds. The source marks the paired comparison inconclusive."
+    ]
+  }
+]

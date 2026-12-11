@@ -1,0 +1,205 @@
+{
+  "run_id": "explainable-ai-v1-20261202T161241Z",
+  "reproducibility_digest": "sha256:503d9cfcbc5bcec78232422374b89f13ed0bfef70b0dbbb575231618a3e96d3b",
+  "limitations": [
+    "All models and inputs are synthetic. The results describe explanation mechanics on these models, not production security data.",
+    "Exact Shapley is affordable only because the synthetic models have six features. At production width, KernelSHAP or integrated gradients would be the practical methods and their sampling error would matter.",
+    "Stability and fidelity are model-behaviour measurements. They do not establish that an explanation is useful to a human reviewer or that it identifies a causal driver.",
+    "Detector, behavioural and graph surfaces are evaluated on structured synthetic evidence. Their contribution rankings are definitional, not independent evidence that the underlying risk score is correct.",
+    "No result here grants, denies or changes a permission. Every explanation is advisory and has authorization_effect='none'."
+  ],
+  "local": [
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "exact_shapley",
+      "stability": 0.9452380952380953,
+      "agreement": 1.0,
+      "fidelity": 1.5100177955235439,
+      "latency": 1.894531250854925,
+      "additivity": 4.262272557321838e-16
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "linear_additive",
+      "stability": 0.9321428571428573,
+      "agreement": 1.0,
+      "fidelity": 1.3811461746433356,
+      "latency": 0.06299999949987978,
+      "additivity": 1.3238840024801884e-16
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "kernel_shap",
+      "stability": 0.9238095238095237,
+      "agreement": 1.0,
+      "fidelity": 1.4854019498910938,
+      "latency": 2.5751906250661705,
+      "additivity": 1.6551308126124629e-16
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "integrated_gradients",
+      "stability": 0.9309523809523809,
+      "agreement": 1.0,
+      "fidelity": 1.4650398481337281,
+      "latency": 0.10383437393102213,
+      "additivity": 7.179190556057365e-16
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "occlusion",
+      "stability": 0.9398809523809524,
+      "agreement": 1.0,
+      "fidelity": 1.4695247452409546,
+      "latency": 0.2601187493382895,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-tree",
+      "version": "1.0.0",
+      "method": "exact_shapley",
+      "stability": 0.9408976587208343,
+      "agreement": 1.0,
+      "fidelity": 1.629835623278829,
+      "latency": 1.6296343760586751,
+      "additivity": 8.518771362967863e-16
+    },
+    {
+      "model": "synthetic-tree",
+      "version": "1.0.0",
+      "method": "kernel_shap",
+      "stability": 0.9458333333333334,
+      "agreement": 1.0,
+      "fidelity": 1.63688670117029,
+      "latency": 2.7453843740659067,
+      "additivity": 1.966178492173371e-16
+    },
+    {
+      "model": "synthetic-tree",
+      "version": "1.0.0",
+      "method": "occlusion",
+      "stability": 0.9358337898778606,
+      "agreement": 1.0,
+      "fidelity": 1.6395398781582724,
+      "latency": 0.3390718743503385,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "exact_shapley",
+      "stability": 0.9321428571428573,
+      "agreement": 1.0,
+      "fidelity": 1.7080431948686778,
+      "latency": 2.2717781248502433,
+      "additivity": 2.309025606553381e-16
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "kernel_shap",
+      "stability": 0.9261904761904761,
+      "agreement": 0.875,
+      "fidelity": 1.6569144259939939,
+      "latency": 3.540659375175892,
+      "additivity": 2.499823879089973e-16
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "integrated_gradients",
+      "stability": 0.9232142857142858,
+      "agreement": 0.859375,
+      "fidelity": 1.550577695008686,
+      "latency": 0.11410937577238656,
+      "additivity": 0.0006305610438349847
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "occlusion",
+      "stability": 0.9416666666666668,
+      "agreement": 0.796875,
+      "fidelity": 1.7565199188623666,
+      "latency": 0.3772187496906554,
+      "additivity": null
+    }
+  ],
+  "global": [
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "permutation",
+      "stability": 0.3055469261402723,
+      "agreement": 0.2,
+      "fidelity": 0.6033002538729056,
+      "latency": 3.0525999900419265,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "mean_abs_shap",
+      "stability": 0.9428571428571428,
+      "agreement": 0.5,
+      "fidelity": 1.6266560498399303,
+      "latency": 0.0,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-linear",
+      "version": "1.0.0",
+      "method": "linear_coefficient",
+      "stability": 1.0,
+      "agreement": 0.5,
+      "fidelity": 1.716581248010984,
+      "latency": 0.0,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-tree",
+      "version": "1.0.0",
+      "method": "permutation",
+      "stability": 0.5324810442638135,
+      "agreement": 0.5,
+      "fidelity": 1.0614041438028152,
+      "latency": 2.9343999922275543,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-tree",
+      "version": "1.0.0",
+      "method": "mean_abs_shap",
+      "stability": 0.9657142857142856,
+      "agreement": 1.0,
+      "fidelity": 1.2039331727416909,
+      "latency": 0.0,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "permutation",
+      "stability": 0.3657142857142857,
+      "agreement": 0.2,
+      "fidelity": 0.7160677278620533,
+      "latency": 2.967100008390844,
+      "additivity": null
+    },
+    {
+      "model": "synthetic-neural",
+      "version": "1.0.0",
+      "method": "mean_abs_shap",
+      "stability": 0.8571428571428571,
+      "agreement": 1.0,
+      "fidelity": 1.0451820356625419,
+      "latency": 0.0,
+      "additivity": null
+    }
+  ]
+}

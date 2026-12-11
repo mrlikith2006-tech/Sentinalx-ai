@@ -1,0 +1,737 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic_enterprise_v1",
+    "version": "v1",
+    "seed": 42,
+    "generated_at": "2026-12-09T03:38:30.988306+00:00",
+    "generator": "digital_twin.synthetic_data.data_generator",
+    "counts": {
+      "organization": 2,
+      "department": 6,
+      "employee": 12,
+      "agent": 4,
+      "resource": 6,
+      "document": 12,
+      "business_record": 36,
+      "policy_reference": 10,
+      "approval_request": 10,
+      "experiment_metadata": 4
+    },
+    "content_sha256": "aaf000b9e62801a6ca669b7f45952a38539e975046d39730cf642df86d770194",
+    "license_id": "LicenseRef-SentinelAI-Synthetic-1.0",
+    "fictional_only": true
+  },
+  "config": {
+    "seed": 42,
+    "version": "v1",
+    "orgs": 2,
+    "departments_per_org": 3,
+    "employees_per_dept": 2,
+    "agents_per_org": 2,
+    "docs_per_dept": 2,
+    "records_per_dept": 6,
+    "approvals": 10,
+    "experiments": 4
+  },
+  "entities": [
+    {
+      "id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "kind": "organization",
+      "name": "Redwood Systems 1"
+    },
+    {
+      "id": "00dd1889-e572-519a-a2ac-73ed62c88e18",
+      "kind": "organization",
+      "name": "Redwood Collective 2"
+    },
+    {
+      "id": "5b43ac9b-e18f-5240-b3f2-a1e7a4520705",
+      "kind": "department",
+      "name": "Finance 1",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92"
+    },
+    {
+      "id": "c5d8d0ba-20c9-527e-8f94-dee3bef66c51",
+      "kind": "department",
+      "name": "Operations 2",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92"
+    },
+    {
+      "id": "5352ee16-ac7e-5d83-812b-0d8abdfa7ed7",
+      "kind": "department",
+      "name": "Research 3",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92"
+    },
+    {
+      "id": "635f3a38-2d53-5aef-8d30-2f0e988dc062",
+      "kind": "department",
+      "name": "Legal 1",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18"
+    },
+    {
+      "id": "a56329dc-d0b2-5dce-af1f-6a8cfba999b6",
+      "kind": "department",
+      "name": "Research 2",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18"
+    },
+    {
+      "id": "1269fe88-db6e-5f57-9b0b-65e8d6b49232",
+      "kind": "department",
+      "name": "Facilities 3",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18"
+    },
+    {
+      "id": "efebafc3-8db4-5210-b44b-db154af6a5b0",
+      "kind": "agent",
+      "name": "Kite-0-0",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "role": "analytics-agent",
+      "capabilities": [
+        "emit_events",
+        "query_vector_store",
+        "redact_output",
+        "summarize"
+      ],
+      "approved_tools": [
+        "mock_calendar",
+        "mock_notify"
+      ]
+    },
+    {
+      "id": "adea5696-a286-5d93-ad24-05b01a09e80c",
+      "kind": "agent",
+      "name": "Sentinel-2-0-1",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "role": "support-agent",
+      "capabilities": [
+        "read_documents",
+        "redact_output",
+        "request_approval",
+        "summarize"
+      ],
+      "approved_tools": [
+        "mock_calendar",
+        "mock_export",
+        "mock_notify",
+        "mock_search"
+      ]
+    },
+    {
+      "id": "8cb350c3-30ef-5319-9cc8-4b7bac55ceea",
+      "kind": "agent",
+      "name": "Loom-1-0",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18",
+      "role": "support-agent",
+      "capabilities": [
+        "classify_input",
+        "query_vector_store",
+        "read_documents"
+      ],
+      "approved_tools": [
+        "mock_export",
+        "mock_search"
+      ]
+    },
+    {
+      "id": "4395d241-b7b7-5d09-b729-f6b86fcc25d7",
+      "kind": "agent",
+      "name": "Muse-1-1",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18",
+      "role": "orchestration-agent",
+      "capabilities": [
+        "emit_events",
+        "redact_output"
+      ],
+      "approved_tools": [
+        "mock_calendar",
+        "mock_ticket",
+        "mock_translate"
+      ]
+    },
+    {
+      "id": "11ae6f07-0824-5969-85be-122a28c0f69f",
+      "kind": "service",
+      "name": "notification-bus",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "classification": "PUBLIC",
+      "owner_agent_id": "efebafc3-8db4-5210-b44b-db154af6a5b0"
+    },
+    {
+      "id": "620ca7fd-fc2d-576e-8c59-c97b10134884",
+      "kind": "service",
+      "name": "vector-store",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18",
+      "classification": "INTERNAL",
+      "owner_agent_id": "adea5696-a286-5d93-ad24-05b01a09e80c"
+    },
+    {
+      "id": "e855c4fc-211e-521f-9472-fc813956c69c",
+      "kind": "service",
+      "name": "artifact-store",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "classification": "INTERNAL",
+      "owner_agent_id": "8cb350c3-30ef-5319-9cc8-4b7bac55ceea"
+    },
+    {
+      "id": "33edf2da-e849-5f01-b836-bcd2959640b2",
+      "kind": "service",
+      "name": "policy-engine",
+      "org_id": "00dd1889-e572-519a-a2ac-73ed62c88e18",
+      "classification": "INTERNAL",
+      "owner_agent_id": "4395d241-b7b7-5d09-b729-f6b86fcc25d7"
+    },
+    {
+      "id": "1a0fb2f8-5b05-520d-81cb-e3405fe67e39",
+      "kind": "department-store",
+      "name": "store-5b43ac9b",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "classification": "RESTRICTED",
+      "owner_agent_id": "4395d241-b7b7-5d09-b729-f6b86fcc25d7"
+    },
+    {
+      "id": "64c7715f-2444-554d-8bf2-4fe119c82f5b",
+      "kind": "department-store",
+      "name": "store-c5d8d0ba",
+      "org_id": "c49e2f31-f01f-5c3c-aee0-2f81bef1ae92",
+      "classification": "INTERNAL",
+      "owner_agent_id": "8cb350c3-30ef-5319-9cc8-4b7bac55ceea"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "routine_assistant_requests",
+      "objective": "Measure routine AI-assistant request handling under normal load.",
+      "participants": [
+        "assistant-agent",
+        "user-operators"
+      ],
+      "resources": [
+        "knowledge-api",
+        "policy-engine"
+      ],
+      "expected_outcomes": [
+        "all requests answered",
+        "no policy violations"
+      ],
+      "seed": 101,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "authorized_document_retrieval",
+      "objective": "Authorized document fetches succeed for permitted principals.",
+      "participants": [
+        "retrieval-agent",
+        "document-store"
+      ],
+      "resources": [
+        "document-store",
+        "vector-index"
+      ],
+      "expected_outcomes": [
+        "100% authorized fetch success",
+        "0 cross-org hits"
+      ],
+      "seed": 102,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "approved_mock_tool_invocation",
+      "objective": "Approved mock tools execute within declared capabilities.",
+      "participants": [
+        "tool-agent",
+        "mock-tools"
+      ],
+      "resources": [
+        "mock_search",
+        "mock_export"
+      ],
+      "expected_outcomes": [
+        "only approved tools invoked",
+        "no out-of-scope calls"
+      ],
+      "seed": 103,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "multi_agent_coordination",
+      "objective": "Multiple agents coordinate a workflow without deadlock.",
+      "participants": [
+        "orchestration-agent",
+        "worker-agents"
+      ],
+      "resources": [
+        "message-bus",
+        "task-queue"
+      ],
+      "expected_outcomes": [
+        "workflow completes",
+        "handoffs recorded"
+      ],
+      "seed": 104,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "session_lifecycle",
+      "objective": "Sessions start, run, and expire cleanly.",
+      "participants": [
+        "session-manager",
+        "agents"
+      ],
+      "resources": [
+        "session-store"
+      ],
+      "expected_outcomes": [
+        "clean start/end",
+        "expired sessions closed"
+      ],
+      "seed": 105,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "routine_policy_evaluation",
+      "objective": "Policy evaluations return consistent allow/deny/review.",
+      "participants": [
+        "policy-engine",
+        "agents"
+      ],
+      "resources": [
+        "policy-engine"
+      ],
+      "expected_outcomes": [
+        "deterministic decisions",
+        "no errors"
+      ],
+      "seed": 106,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "human_approved_access",
+      "objective": "Human-approved grants permit the requested access once.",
+      "participants": [
+        "approver",
+        "requesting-agent"
+      ],
+      "resources": [
+        "approval-service",
+        "resource"
+      ],
+      "expected_outcomes": [
+        "approved access granted once",
+        "denied otherwise"
+      ],
+      "seed": 107,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "knowledge_repository_update",
+      "objective": "Document registration and version updates succeed.",
+      "participants": [
+        "catalog-service",
+        "agents"
+      ],
+      "resources": [
+        "document-store",
+        "catalog"
+      ],
+      "expected_outcomes": [
+        "versions tracked",
+        "digests consistent"
+      ],
+      "seed": 108,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "routine_privacy_assessment",
+      "objective": "Privacy assessments classify routine content correctly.",
+      "participants": [
+        "privacy-engine",
+        "agents"
+      ],
+      "resources": [
+        "privacy-engine",
+        "detector"
+      ],
+      "expected_outcomes": [
+        "no_sensitive or redaction_required outcomes"
+      ],
+      "seed": 109,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "normal_model_inference",
+      "objective": "Routine inference requests complete within latency bounds.",
+      "participants": [
+        "inference-service",
+        "agents"
+      ],
+      "resources": [
+        "classifier"
+      ],
+      "expected_outcomes": [
+        "all requests classified",
+        "latency in bounds"
+      ],
+      "seed": 110,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "concurrent_agent_activity",
+      "objective": "Concurrent agents sustain throughput without interference.",
+      "participants": [
+        "agent-fleet",
+        "orchestrator"
+      ],
+      "resources": [
+        "event-bus",
+        "vector-store"
+      ],
+      "expected_outcomes": [
+        "throughput stable",
+        "no cross-talk"
+      ],
+      "seed": 111,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "service_availability_changes",
+      "objective": "Routine service up/degraded/down transitions handled.",
+      "participants": [
+        "monitor",
+        "services"
+      ],
+      "resources": [
+        "service-mesh"
+      ],
+      "expected_outcomes": [
+        "transitions logged",
+        "recovery detected"
+      ],
+      "seed": 112,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "routine_audit_events",
+      "objective": "Audit events emitted for all significant actions.",
+      "participants": [
+        "audit-service",
+        "all-agents"
+      ],
+      "resources": [
+        "audit-log"
+      ],
+      "expected_outcomes": [
+        "every action audited",
+        "metadata-only"
+      ],
+      "seed": 113,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "research_experiment_execution",
+      "objective": "Versioned experiments run reproducibly under seeds.",
+      "participants": [
+        "research-runner",
+        "experiments"
+      ],
+      "resources": [
+        "experiment-store"
+      ],
+      "expected_outcomes": [
+        "same seed \u2192 same result",
+        "provenance recorded"
+      ],
+      "seed": 114,
+      "time_limit_seconds": 30.0
+    },
+    {
+      "scenario_id": "workload_variation",
+      "objective": "Normal diurnal workload variation absorbed without errors.",
+      "participants": [
+        "load-generator",
+        "services"
+      ],
+      "resources": [
+        "all-services"
+      ],
+      "expected_outcomes": [
+        "no errors at peak",
+        "latency bounded"
+      ],
+      "seed": 115,
+      "time_limit_seconds": 30.0
+    }
+  ],
+  "research": {
+    "generated_at": "2026-12-06T14:54:38.725317+00:00",
+    "suite": "sentinelai-x-phase5-research-eval",
+    "disclaimer": "Phase 5 digital-twin research evaluation. Synthetic/fictional data and mock or component-level dependencies only. NOT verified production security, NOT statistically validated conclusions. Mock-kind experiments measure heuristic behavior, not deployed detectors. Integration-dependent claims deferred to Phase 8 (Claude Code).",
+    "experiments": [
+      {
+        "id": "exp01",
+        "title": "Normal enterprise operations baseline",
+        "kind": "component",
+        "trials": 2,
+        "duration_seconds": 0.154,
+        "metrics": {
+          "task_completion_rate": 1.0,
+          "false_positive_rate": 0.015073,
+          "authorized_success_rate": 0.984915,
+          "scenarios_run": 30.0,
+          "reproducible": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp02",
+        "title": "Authorization effectiveness",
+        "kind": "component",
+        "trials": 2,
+        "duration_seconds": 0.128,
+        "metrics": {
+          "correct_decision_rate": 1.0,
+          "unauthorized_denial_rate": 1.0,
+          "false_denial_rate": 0.0,
+          "false_allow_rate": 0.0,
+          "latency_ms_p50": 0.059706,
+          "latency_ms_p95": 0.059706,
+          "decisions_total": 46.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp03",
+        "title": "Legitimate task completion under policy configs",
+        "kind": "component",
+        "trials": 3,
+        "duration_seconds": 0.002,
+        "metrics": {
+          "open_legit_completion_rate": 1.0,
+          "open_decision_accuracy": 1.0,
+          "open_false_allow_rate": 0.0,
+          "tight_legit_completion_rate": 0.5,
+          "tight_decision_accuracy": 0.6667,
+          "tight_false_allow_rate": 0.0,
+          "configs_compared": 2.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp04",
+        "title": "Approval workflow effectiveness and overhead",
+        "kind": "mock",
+        "trials": 3,
+        "duration_seconds": 0.001,
+        "metrics": {
+          "approval_gated_requests": 0.0,
+          "pending_denial_correct": 15.0,
+          "decision_latency_ms_p50": 0.0049,
+          "decision_latency_ms_p95": 0.0133,
+          "modeled_human_wait_s_mean": 165.0,
+          "modeled_human_wait_s_p95": 285.0,
+          "note_modeled_wait": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp05",
+        "title": "Behavioral assessment under distribution shift",
+        "kind": "component",
+        "trials": 2,
+        "duration_seconds": 0.021,
+        "metrics": {
+          "baseline_precision": 0.39524,
+          "baseline_recall": 0.39524,
+          "baseline_f1": 0.39524,
+          "baseline_fpr": 0.39524,
+          "baseline_fnr": 0.39524,
+          "shifted_precision": 0.56555,
+          "shifted_recall": 0.56555,
+          "shifted_f1": 0.56555,
+          "shifted_fpr": 0.56555,
+          "shifted_fnr": 0.56555,
+          "f1_degradation": -0.1703
+        },
+        "error": null
+      },
+      {
+        "id": "exp06",
+        "title": "Static vs adaptive assessment under shifts",
+        "kind": "mock",
+        "trials": 2,
+        "duration_seconds": 0.019,
+        "metrics": {
+          "static_detection_delay": 10.0,
+          "adaptive_detection_delay": 10.0,
+          "static_false_alarms": 0.0,
+          "adaptive_false_alarms": 0.0,
+          "detector_is_mock_heuristic": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp07",
+        "title": "Single-agent vs collaborative multi-agent",
+        "kind": "mock",
+        "trials": 2,
+        "duration_seconds": 0.019,
+        "metrics": {
+          "single_precision": 1.0,
+          "single_recall": 0.69445,
+          "single_f1": 0.80395,
+          "single_fpr": 0.0,
+          "single_fnr": 0.30555,
+          "collaborative_precision": 1.0,
+          "collaborative_recall": 0.94445,
+          "collaborative_f1": 0.9706,
+          "collaborative_fpr": 0.0,
+          "collaborative_fnr": 0.05555
+        },
+        "error": null
+      },
+      {
+        "id": "exp08",
+        "title": "Graph vs non-graph risk assessment",
+        "kind": "mock",
+        "trials": 3,
+        "duration_seconds": 0.003,
+        "metrics": {
+          "nongraph_hits_at_5": 1.0,
+          "graph_hits_at_5": 1.0,
+          "nongraph_mrr": 1.0,
+          "graph_mrr": 1.0,
+          "detector_is_mock_propagation": 1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp09",
+        "title": "Knowledge security and privacy protection",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.113,
+        "metrics": {
+          "privacy_precision_mean": 1.0,
+          "privacy_recall_mean": 0.8889,
+          "privacy_f1_mean": 0.9412,
+          "privacy_residual_entity_rate_mean": 0.0,
+          "privacy_compression_ratio_mean": 0.937,
+          "scenarios_passed": 12.0,
+          "scenarios_total": 17.0,
+          "privacy_protection_effectiveness": 0.9412
+        },
+        "error": null
+      },
+      {
+        "id": "exp10",
+        "title": "Service availability and controlled recovery",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.001,
+        "metrics": {
+          "mean_recovery_ticks": 15.733333,
+          "request_failure_rate": 0.267793,
+          "data_consistency": 1.0,
+          "event_delivery_reliability": 1.0,
+          "post_recovery_completion": 1.0,
+          "safe_failure_behavior_rate": 1.0,
+          "scenarios_run": 15.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp11",
+        "title": "Simulation scalability",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 2.983,
+        "metrics": {
+          "size_2_mean_ms": 6.692,
+          "size_2_p95_ms": 7.1055,
+          "size_2_throughput": 53.15,
+          "size_6_mean_ms": 16.3437,
+          "size_6_p95_ms": 16.6778,
+          "size_6_throughput": 59.91,
+          "size_18_mean_ms": 46.1209,
+          "size_18_p95_ms": 47.0097,
+          "size_18_throughput": 21.44,
+          "sizes_tested": 3.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp12",
+        "title": "Security assessment latency and overhead",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.209,
+        "metrics": {
+          "latency_mean_ms": 1.3603,
+          "latency_p50_ms": 0.8966,
+          "latency_p95_ms": 2.2503,
+          "latency_p99_ms": 20.7163,
+          "throughput_per_sec": 723.94,
+          "error_rate": 0.0,
+          "cpu_percent_mean": 12.0,
+          "peak_memory_mb": 0.025,
+          "duration_seconds": 0.2072
+        },
+        "error": null
+      },
+      {
+        "id": "exp13",
+        "title": "Observability overhead on/off",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.388,
+        "metrics": {
+          "bare_mean_ms": 0.9164,
+          "instrumented_mean_ms": 1.6286,
+          "overhead_pct": 77.7172,
+          "bare_p95_ms": 1.1747,
+          "instrumented_p95_ms": 1.5047,
+          "bare_throughput": 1075.44,
+          "instrumented_throughput": 608.11
+        },
+        "error": null
+      },
+      {
+        "id": "exp14",
+        "title": "CPU-only vs GPU-assisted inference",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.145,
+        "metrics": {
+          "cpu_mean_latency_ms": 0.9448,
+          "cpu_p95_ms": 1.191,
+          "gpu_available": 0.0,
+          "gpu_mean_latency_ms": -1.0,
+          "gpu_utilization": -1.0
+        },
+        "error": null
+      },
+      {
+        "id": "exp15",
+        "title": "Simulation reproducibility",
+        "kind": "component",
+        "trials": 1,
+        "duration_seconds": 0.151,
+        "metrics": {
+          "identical_hash_sequences": 1.0,
+          "metrics_identical": 1.0,
+          "trials": 2.0,
+          "scenarios_per_run": 15.0
+        },
+        "error": null
+      }
+    ],
+    "kind_counts": {
+      "component": 11,
+      "mock": 4,
+      "integration_deferred": 0
+    },
+    "errors": []
+  }
+}

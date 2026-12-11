@@ -1,0 +1,48 @@
+{
+  "name": "sentinelai-x-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts next.config.ts",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,md}\" \"tests/**/*.{ts,tsx,mjs,cjs}\" \"scripts/**/*.mjs\" next.config.ts package.json tsconfig.json tsconfig.test.json",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "test:accessibility": "node tests/accessibility-browser.mjs",
+    "test:security": "node tests/security-browser.mjs",
+    "test:workflows": "node tests/workflows-browser.mjs",
+    "test:performance": "node tests/performance-browser.mjs",
+    "generate:api-types": "openapi-typescript ../backend/contracts/openapi.yaml -o src/types/generated-api.ts",
+    "test": "tsc -p tsconfig.test.json && node -r ./tests/setup-dom.cjs --test \".test-dist/tests/*.test.js\"",
+    "test:coverage": "tsc -p tsconfig.test.json && node scripts/core-coverage.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.6",
+    "cytoscape": "3.35.0",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.0",
+    "radix-ui": "^1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "axe-core": "4.14.1",
+    "eslint": "10.16.0",
+    "jsdom": "^31.0.1",
+    "openapi-typescript": "7.13.0",
+    "playwright-core": "1.65.2",
+    "prettier": "3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "paths": { "@/*": ["./src/*"] },
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": ".test-dist",
+    "noEmit": false
+  },
+  "include": [
+    "tests/**/*.test.ts",
+    "tests/**/*.test.tsx",
+    "src/types/auth.ts",
+    "src/lib/auth/session-controller.ts",
+    "src/services/authentication.ts",
+    "src/services/authenticated-fetch.ts",
+    "src/components/ui/**/*.tsx",
+    "src/components/security/indicators.tsx"
+  ],
+  "exclude": ["node_modules", ".next", ".test-dist"]
+}

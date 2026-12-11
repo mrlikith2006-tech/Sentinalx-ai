@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-12-11T12:50:49.176Z",
+  "origin": "http://127.0.0.1:3120",
+  "chromium": "158.0.8127.109",
+  "environment": "Local Next.js development build with explicitly enabled mock authentication",
+  "captures": [
+    {
+      "path": "/",
+      "file": "design-system.png",
+      "title": "A clear signal in complex systems.",
+      "provenance": "Design examples and illustrative values",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/login",
+      "file": "login-development-preview.png",
+      "title": "Sign in to your workspace",
+      "provenance": "Development mock option, before sign-in",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/dashboard",
+      "file": "dashboard-development-mock.png",
+      "title": "Security dashboard",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/threat-monitoring",
+      "file": "threat-monitoring-development-mock.png",
+      "title": "Threat monitoring",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/agent-management",
+      "file": "agent-management-development-mock.png",
+      "title": "Agent management",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/behavioral-intelligence",
+      "file": "behavioral-intelligence-development-mock.png",
+      "title": "Behavioral intelligence",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/graph-intelligence",
+      "file": "graph-intelligence-development-mock.png",
+      "title": "Graph intelligence",
+      "provenance": "Development mock identity, committed synthetic graph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/risk-analysis",
+      "file": "risk-analysis-development-mock.png",
+      "title": "Risk analysis",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/explainable-ai",
+      "file": "explainable-ai-development-mock.png",
+      "title": "Explainable AI",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/zero-trust",
+      "file": "zero-trust-development-mock.png",
+      "title": "Zero Trust management",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/mcp-security",
+      "file": "mcp-security-development-mock.png",
+      "title": "MCP Security",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/rag-security",
+      "file": "rag-security-development-mock.png",
+      "title": "RAG Security",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/privacy-center",
+      "file": "privacy-center-development-mock.png",
+      "title": "Privacy Center",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/audit-center",
+      "file": "audit-center-development-mock.png",
+      "title": "Audit Center",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/digital-twin",
+      "file": "digital-twin-development-mock.png",
+      "title": "Digital Twin",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/research-lab",
+      "file": "research-lab-development-mock.png",
+      "title": "Research Laboratory",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/reports",
+      "file": "reports-development-mock.png",
+      "title": "Reports and exports",
+      "provenance": "Development mock identity, local recorded or synthetic material where displayed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/settings",
+      "file": "settings-development-mock.png",
+      "title": "Administration and settings",
+      "provenance": "Development mock identity, protected data unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/graph-intelligence",
+      "file": "graph-canvas-synthetic-fixture.png",
+      "title": "Graph intelligence",
+      "provenance": "Committed deterministic synthetic graph canvas",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "path": "/dashboard",
+      "file": "dashboard-mobile-development-mock.png",
+      "title": "Security dashboard",
+      "provenance": "Development mock identity at mobile width",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

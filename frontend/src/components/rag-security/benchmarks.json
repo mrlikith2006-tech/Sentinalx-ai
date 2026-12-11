@@ -1,0 +1,50 @@
+{
+  "protocol": "2 tenant collections, 8 documents each, 8 queries each, 10 sequential repetitions, K=3; no generation",
+  "corpus_sha256": "d385856a81f40290c8e1302143409d15803508e84fbf4bec5ccd0c2182e7ca66",
+  "retrieval": [
+    {
+      "method": "lexical",
+      "k": 3,
+      "quality_query_count": 14,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.028250011382624507,
+      "retrieval_latency_ms_p95": 0.037119993066880845,
+      "precision_at_k": 0.3809523809523809,
+      "recall_at_k": 0.8333333333333333,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.8689179883983164
+    },
+    {
+      "method": "tfidf",
+      "k": 3,
+      "quality_query_count": 14,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.3309499879833311,
+      "retrieval_latency_ms_p95": 0.5918849958106875,
+      "precision_at_k": 0.3809523809523809,
+      "recall_at_k": 0.8333333333333333,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.8689179883983164
+    },
+    {
+      "method": "lsa",
+      "k": 3,
+      "quality_query_count": 14,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.45599999430123717,
+      "retrieval_latency_ms_p95": 0.6544799922266968,
+      "precision_at_k": 0.4285714285714285,
+      "recall_at_k": 0.8809523809523808,
+      "mrr_at_k": 0.8571428571428571,
+      "ndcg_at_k": 0.8057667624138565
+    }
+  ],
+  "citation": {
+    "cases": 15,
+    "citation_occurrences": 15,
+    "citation_precision_gold": 0.3333333333333333,
+    "citation_precision_estimated": 0.2,
+    "state_accuracy": 0.8666666666666667,
+    "unverifiable_gold_cases": 4
+  }
+}

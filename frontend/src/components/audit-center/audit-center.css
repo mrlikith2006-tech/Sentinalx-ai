@@ -1,0 +1,21 @@
+.audit-stack, .audit-grid, .audit-controls, .audit-facts { display: grid; min-width: 0; gap: 1rem; }
+.audit-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.audit-controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-bottom: .85rem; }
+.audit-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .65rem; }
+.audit-stack > *, .audit-grid > * { min-width: 0; }
+.audit-stack :is(h1, h2, h3) { margin-block: 0 .45rem; }
+.audit-stack header p { margin: 0; }
+.audit-stack p, .audit-facts dt, .audit-coverage li > span { color: var(--text-secondary); }
+.audit-stack :is(code, dd) { overflow-wrap: anywhere; }
+.audit-facts > div, .audit-coverage li, .audit-coverage {
+  background: var(--surface-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: .65rem;
+}
+.audit-facts dt { font-size: .84rem; }
+.audit-facts dd { margin: .28rem 0 0; }
+.audit-actions { margin-block-start: .5rem; }
+.audit-coverage summary { color: var(--accent); cursor: pointer; }
+.audit-coverage ul { list-style: none; padding: 0; }
+.audit-coverage li { display: grid; gap: .3rem; }

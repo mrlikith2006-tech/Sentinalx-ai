@@ -1,0 +1,53 @@
+.mcp-stack, .mcp-grid, .mcp-facts, .mcp-controls {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.mcp-stack :is(h1, h2) { margin-block: 0 .45rem; }
+.mcp-stack p { color: var(--text-secondary); line-height: 1.6; }
+.mcp-stack header p { margin: 0; }
+.mcp-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.mcp-grid > *, .mcp-stack > * { min-width: 0; }
+.mcp-controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); align-items: end; margin-block-end: .85rem; }
+.mcp-controls button { justify-self: start; }
+.mcp-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr)); }
+.mcp-facts > div { padding: .72rem; background: var(--surface-inset); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.mcp-facts dt { color: var(--text-secondary); font-size: .875rem; margin-bottom: .3rem; }
+.mcp-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.mcp-lifecycle {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.mcp-lifecycle li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: .4rem;
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface-inset);
+  border-radius: var(--radius-md);
+  padding: .7rem;
+  overflow-wrap: anywhere;
+}
+
+.mcp-lifecycle li > svg { color: var(--accent); }
+.mcp-lifecycle li > span { color: var(--text-secondary); font-size: .82rem; }
+.mcp-lifecycle .mcp-arrow { position: absolute; z-index: 1; right: -.67rem; top: .86rem; background: var(--surface); }
+.mcp-table-scroll { overflow-x: auto; }
+.mcp-table-scroll table { border-collapse: collapse; width: 100%; }
+.mcp-table-scroll :is(th, td, caption) { text-align: start; padding: .65rem; overflow-wrap: anywhere; }
+.mcp-table-scroll :is(th, td) { border-bottom: 1px solid var(--line); }
+.mcp-table-scroll caption { color: var(--text-secondary); }
+
+@media (max-width: 1100px) {
+  .mcp-lifecycle { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); list-style: decimal inside; }
+  .mcp-lifecycle li { display: list-item; }
+  .mcp-lifecycle li > svg { display: none; }
+  .mcp-lifecycle li > span { display: block; margin-top: .35rem; }
+}
