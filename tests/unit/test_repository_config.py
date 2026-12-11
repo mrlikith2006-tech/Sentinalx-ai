@@ -15,7 +15,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.unit
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 EXCLUDED_DIRS = {
     ".git", "node_modules", ".next", ".mypy_cache", ".pytest_cache",

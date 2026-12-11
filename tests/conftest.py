@@ -1,85 +1,312 @@
-"""Cross-project acceptance suite — SentinelAI X Phase 7 (GitHub Copilot).
+"""Centralized test framework — SentinelAI X Phase 7 (GitHub Copilot).
 
-These tests verify repository-level invariants that no single service owner
-can own: frozen contract integrity, configuration validity, test
-infrastructure presence, and committed-file hygiene.
+Shared configuration, fixtures, environment guards and reporting for the
+cross-project acceptance suite. Category layout and execution commands are
+documented in tests/README.md and docs/developer/testing-strategy.md.
 
-Policy (docs/developer/testing-strategy.md):
-- Synthetic data and loopback only; no network, no real credentials.
+Design rules:
+- Tests here verify cross-project invariants and contract shapes. They do
+  NOT re-run owner unit suites (those live in each service's tests/ dir
+  and run in dedicated CI jobs).
+- Everything is synthetic and loopback-only. An autouse guard refuses to
+  run against production-looking environments.
 - A missing prerequisite is a reported skip, never a pass.
-- Owner unit suites are NOT re-run here; they execute in their own CI jobs.
 """
 
 from __future__ import annotations
 
-import re
+import json
+import os
+import platform
+import random
 import subprocess
 import sys
+import time
+import uuid
+from collections.abc import Callable, Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+TESTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = TESTS_DIR.parents[0]
+REPORTS_DIR = TESTS_DIR / "reports"
 
-SERVICE_TEST_DIRS = {
-    "backend": "backend/tests",
-    "security": "security/tests",
-    "ml_engine": "ml_engine/tests",
-    "knowledge_security": "knowledge_security/tests",
-    "digital_twin": "digital_twin/tests",
-}
+# Make tests.fixtures / tests.mocks importable regardless of invocation style.
+if str(TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(TESTS_DIR))
 
-# Directories never scanned for secrets or YAML validity.
-EXCLUDED_DIRS = {
-    ".git",
-    "node_modules",
-    ".next",
-    ".mypy_cache",
-    ".pytest_cache",
-    ".ruff_cache",
-    "__pycache__",
-    ".venv",
-    "venv",
-    "dist",
-    "build",
-    "coverage",
-    ".test-dist",
-    "experiments",  # ml_engine frozen research artifacts (large/binary-ish)
-}
+# ---------------------------------------------------------------------------
+# Markers (single source of truth — registered for every invocation style)
+# ---------------------------------------------------------------------------
 
-TEXT_SUFFIXES = {
-    ".py", ".pyi", ".md", ".txt", ".cfg", ".ini", ".toml", ".json",
-    ".yaml", ".yml", ".xml", ".html", ".css", ".ts", ".tsx", ".js",
-    ".mjs", ".cjs", ".sh", ".ps1", ".env", ".example", ".cff", ".bib",
+MARKERS = {
+    "unit": "isolated unit tests of framework helpers and repo invariants",
+    "integration": "mock-based integration tests across service boundaries",
+    "contract": "API/event/contract shape and freeze validation",
+    "security": "defensive security regression checks",
+    "authorization": "deny-by-default / scoping / approval-path checks",
+    "privacy": "data minimization, redaction and tenant-isolation checks",
+    "performance": "timing/throughput budgets (advisory unless gated)",
+    "accessibility": "a11y checks (frontend-owned evidence; pointer tests here)",
+    "research": "research/reproducibility evidence checks",
+    "slow": "tests with runtime > ~10s; deselect with -m 'not slow'",
+    "optional": "requires optional dependency; skips cleanly when absent",
+    "requires_gpu": "requires CUDA/GPU; skips when unavailable",
+    "requires_docker": "requires a Docker daemon; skips when unavailable",
+    "requires_integrated_system": "full-system test awaiting Phase 8 assembly; "
+    "skips unless SENTINEL_E2E_URL (or equivalent) is configured",
 }
 
 
-def iter_repo_files(*, suffixes: set[str] | None = None) -> list[Path]:
-    """Yield repository files, excluding VCS/dependency/cache directories."""
-    files: list[Path] = []
-    for path in REPO_ROOT.rglob("*"):
-        if not path.is_file():
-            continue
-        rel_parts = path.relative_to(REPO_ROOT).parts
-        if any(part in EXCLUDED_DIRS for part in rel_parts):
-            continue
-        if suffixes is not None and path.suffix.lower() not in suffixes:
-            continue
-        files.append(path)
-    return files
+def pytest_configure(config: pytest.Config) -> None:
+    for name, help_text in MARKERS.items():
+        config.addinivalue_line("markers", f"{name}: {help_text}")
 
 
-def run_python_module(module: str, *args: str) -> subprocess.CompletedProcess[str]:
-    """Run `python -m <module> <args>` from the repository root."""
-    return subprocess.run(
-        [sys.executable, "-m", module, *args],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=600,
-    )
+# ---------------------------------------------------------------------------
+# Environment safety
+# ---------------------------------------------------------------------------
+
+_PRODUCTION_ENV_VALUES = {"production", "prod"}
+# "testing" is the value backend.config.Settings accepts; "test" would
+# fail its Literal validation in subprocesses that load backend config.
+_TEST_ENV_DEFAULTS = {
+    "SENTINEL_ENVIRONMENT": "testing",
+}
+
+
+def _loopback_only(url: str) -> bool:
+    from urllib.parse import urlparse
+
+    host = urlparse(url).hostname or ""
+    return host in {"localhost", "127.0.0.1", "::1", "0.0.0.0", ""}
+
+
+def assert_safe_test_environment(
+    env: dict[str, str] | None = None,
+    markers: set[str] | None = None,
+) -> None:
+    """Raise AssertionError if the environment looks like production.
+
+    Called by the autouse guard fixture and directly by tests that verify
+    the guard itself. `markers` carries the test's own marker names so
+    intentionally integrated tests can opt in via
+    ``requires_integrated_system``.
+    """
+    env = os.environ if env is None else env
+    markers = markers or set()
+
+    sentinel_env = env.get("SENTINEL_ENVIRONMENT", "").strip().lower()
+    if sentinel_env in _PRODUCTION_ENV_VALUES and (
+        env.get("SENTINEL_ALLOW_PROD_TESTS") != "1"
+    ):
+        raise AssertionError(
+            f"refusing to run tests: SENTINEL_ENVIRONMENT={sentinel_env!r} "
+            "looks like production. Set SENTINEL_ENVIRONMENT=test or "
+            "SENTINEL_ALLOW_PROD_TESTS=1 only in an approved environment."
+        )
+
+    for var in ("SENTINEL_BASE_URL", "SENTINEL_API_URL", "SENTINEL_E2E_URL"):
+        url = env.get(var, "").strip()
+        if url and not _loopback_only(url) and "requires_integrated_system" not in markers:
+            raise AssertionError(
+                f"refusing to run tests: {var}={url!r} is not a loopback "
+                "address. Non-loopback targets require the "
+                "requires_integrated_system marker and an authorized "
+                "environment."
+            )
+
+
+@pytest.fixture(autouse=True)
+def _guard_against_production(request: pytest.FixtureRequest) -> Iterator[None]:
+    """Fail closed if the process environment targets production."""
+    marker_names = {m.name for m in request.node.iter_markers()}
+    assert_safe_test_environment(markers=marker_names)
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _restore_environ() -> Iterator[None]:
+    """Snapshot os.environ around every test (isolation)."""
+    snapshot = os.environ.copy()
+    yield
+    os.environ.clear()
+    os.environ.update(snapshot)
+
+
+@pytest.fixture(autouse=True)
+def _test_env_defaults() -> Iterator[None]:
+    """Apply safe test defaults without overriding explicit settings."""
+    for key, value in _TEST_ENV_DEFAULTS.items():
+        os.environ.setdefault(key, value)
+    yield
+
+
+# ---------------------------------------------------------------------------
+# Deterministic seeds
+# ---------------------------------------------------------------------------
 
 
 @pytest.fixture(scope="session")
-def repo_root() -> Path:
-    return REPO_ROOT
+def test_seed() -> int:
+    """Session-wide deterministic seed (SENTINEL_TEST_SEED, default 42)."""
+    return int(os.environ.get("SENTINEL_TEST_SEED", "42"))
+
+
+@pytest.fixture
+def rng(test_seed: int) -> random.Random:
+    """Function-scoped deterministic RNG derived from the session seed."""
+    return random.Random(test_seed)
+
+
+@pytest.fixture
+def deterministic_uuid(test_seed: int) -> Callable[[str], uuid.UUID]:
+    """Return a factory producing stable UUID5s for a given label."""
+
+    def _make(label: str) -> uuid.UUID:
+        return uuid.uuid5(uuid.NAMESPACE_URL, f"sentinelai-x-test:{test_seed}:{label}")
+
+    return _make
+
+
+# ---------------------------------------------------------------------------
+# Synthetic fixtures (builders live in tests/fixtures/synthetic.py)
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def synthetic_org(deterministic_uuid: Callable[[str], uuid.UUID]) -> dict:
+    from fixtures.synthetic import make_organization
+
+    return make_organization(org_id=deterministic_uuid("org"))
+
+
+@pytest.fixture
+def synthetic_agent(deterministic_uuid: Callable[[str], uuid.UUID]) -> dict:
+    from fixtures.synthetic import make_agent_identity
+
+    return make_agent_identity(
+        agent_id=deterministic_uuid("agent"),
+        org_id=deterministic_uuid("org"),
+    )
+
+
+@pytest.fixture
+def synthetic_document(deterministic_uuid: Callable[[str], uuid.UUID]) -> dict:
+    from fixtures.synthetic import make_document
+
+    return make_document(doc_id=deterministic_uuid("doc"))
+
+
+# ---------------------------------------------------------------------------
+# Resource cleanup registry
+# ---------------------------------------------------------------------------
+
+
+def _cleanup_registry_gen() -> Iterator[list[Callable[[], None]]]:
+    """Collect cleanup callbacks; run in reverse order at teardown."""
+    callbacks: list[Callable[[], None]] = []
+    yield callbacks
+    errors = []
+    for callback in reversed(callbacks):
+        try:
+            callback()
+        except Exception as exc:  # noqa: BLE001 - report all cleanup errors
+            errors.append(exc)
+    if errors:
+        raise RuntimeError(f"cleanup failures: {errors}")
+
+
+@pytest.fixture
+def cleanup_registry() -> Iterator[list[Callable[[], None]]]:
+    yield from _cleanup_registry_gen()
+
+
+# ---------------------------------------------------------------------------
+# Optional infrastructure availability probes (skip-with-reason helpers)
+# ---------------------------------------------------------------------------
+
+
+def docker_available() -> bool:
+    try:
+        result = subprocess.run(
+            ["docker", "info", "--format", "{{.ServerVersion}}"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        return result.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def gpu_available() -> bool:
+    try:
+        import torch  # type: ignore[import-not-found]
+
+        return bool(torch.cuda.is_available())
+    except ImportError:
+        return False
+
+
+requires_docker = pytest.mark.skipif(
+    not docker_available(), reason="Docker daemon not available"
+)
+requires_gpu = pytest.mark.skipif(not gpu_available(), reason="CUDA GPU not available")
+
+
+# ---------------------------------------------------------------------------
+# Reporting: machine-readable run summary under tests/reports/
+# ---------------------------------------------------------------------------
+
+_SESSION_START = time.monotonic()
+
+
+def pytest_sessionstart(session: pytest.Session) -> None:
+    global _SESSION_START
+    _SESSION_START = time.monotonic()
+
+
+def _git_revision() -> str:
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        ).stdout.strip() or "unknown"
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown"
+
+
+def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
+    stats = terminalreporter.stats
+
+    def _count(outcome: str) -> int:
+        return len(stats.get(outcome, []))
+
+    payload = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "revision": _git_revision(),
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "environment": os.environ.get("SENTINEL_ENVIRONMENT", "testing"),
+        "seed": os.environ.get("SENTINEL_TEST_SEED", "42"),
+        "passed": _count("passed"),
+        "failed": _count("failed"),
+        "skipped": _count("skipped"),
+        "errors": _count("error"),
+        "xfailed": _count("xfailed"),
+        "xpassed": _count("xpassed"),
+        "duration_seconds": round(time.monotonic() - _SESSION_START, 3),
+    }
+    try:
+        REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+        (REPORTS_DIR / "latest-run.json").write_text(
+            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+        )
+    except OSError:
+        pass  # reporting must never fail the suite

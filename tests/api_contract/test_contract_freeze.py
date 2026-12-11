@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _backend_deps_available() -> bool:
@@ -38,11 +38,14 @@ def _run_module(module: str, *args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-pytestmark = pytest.mark.skipif(
-    not _backend_deps_available(),
-    reason="backend runtime dependencies (fastapi/pydantic) not installed; "
-    "install backend/requirements.txt to run contract gates",
-)
+pytestmark = [
+    pytest.mark.contract,
+    pytest.mark.skipif(
+        not _backend_deps_available(),
+        reason="backend runtime dependencies (fastapi/pydantic) not installed; "
+        "install backend/requirements.txt to run contract gates",
+    ),
+]
 
 
 def test_v1_contract_validation_candidate() -> None:

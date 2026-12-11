@@ -67,9 +67,17 @@ verifies them.
 Python 3.12 is the target. On this Windows host `py -3.12` selects 3.12.10;
 `python` is 3.11.9 (used for local smoke only — results labeled as such).
 
+The centralized suite lives in `tests/` with category directories
+(`unit/ integration/ api_contract/ security_regression/ authorization/
+privacy/ performance/ accessibility/ end_to_end/` plus `fixtures/`,
+`mocks/`, `reports/`). Full layout and per-category commands:
+`tests/README.md`. Summary:
+
 ```bash
 # Cross-project acceptance suite (this directory)
 python -m pytest tests/ -q
+python -m pytest tests/ -m unit -q                    # by marker
+python -m pytest tests/unit tests/api_contract -n auto  # parallel (pytest-xdist)
 
 # Owner suites — run by explicit path; pytest.ini testpaths only covers two owners
 python -m pytest backend/tests -q
@@ -86,6 +94,7 @@ python -m backend.verification.release_contracts
 # Coverage examples
 python -m pytest backend/tests -q --cov=backend/core --cov=backend/llm_providers --cov-report=term-missing
 python -m pytest knowledge_security/tests -q --cov=knowledge_security --cov-report=term-missing
+python -m pytest tests/ -q --cov=tests/fixtures --cov=tests/mocks --cov-report=term-missing
 ```
 
 Frontend (from `frontend/`, Node 24):
@@ -104,13 +113,20 @@ npm audit && npm run scan:secrets
 
 ## 6. What `tests/` contains (Phase 7)
 
-| File | Purpose |
+Category layout (see `tests/README.md` for the full table):
+
+| Directory | Purpose |
 |---|---|
-| `conftest.py` | Repo-root fixtures: repo path helpers, YAML loader, skip helpers |
-| `test_contract_freeze.py` | Runs the v1 contract validator and release-contract checker; asserts frozen files unchanged vs `freeze.json` manifest |
-| `test_repository_config.py` | Requirements manifests parse; compose/nginx/prometheus/grafana/alertmanager/k8s YAML all parse; no literal secrets in committed configs; `.github` workflow YAML parses |
-| `test_test_infrastructure.py` | Meta-checks: every owner test directory exists and collects ≥1 test; `pytest.ini` present; no empty workflow/template files under `.github/` |
-| `README.md` | How to run, what is covered, evidence policy |
+| `unit/` | Seed/env-guard helpers, fixture builders, repo config & hygiene invariants |
+| `integration/` | Mock-boundary tests wiring `tests/mocks/*` doubles together |
+| `api_contract/` | Frozen v1 validator + event-envelope shape checks |
+| `security_regression/` | Production-target guard verification |
+| `authorization/`, `privacy/` | Cross-project authz/privacy contract invariants |
+| `performance/`, `accessibility/` | Advisory budgets / pointers to owner evidence |
+| `end_to_end/` | Phase 8 placeholder — skips unless `SENTINEL_E2E_URL` set |
+| `fixtures/`, `mocks/` | Synthetic builders + deterministic service doubles |
+| `reports/` | Gitignored `latest-run.json` session summaries |
+| `conftest.py`, `pytest.ini` | Markers, guards, seeds, cleanup registry, async config, timeout |
 
 Deliberately *not* in `tests/`: re-running owner unit suites (they run in
 their own jobs), Phase 8 assembled-system smoke (Claude Code), and any
