@@ -17,8 +17,13 @@ python -m pytest tests/ -q
 
 ## Results
 
-- `tests/authorization` + `tests/security_regression`: **311 passed**.
-- Coverage of `security/` (all Phase 2 modules): **92%** overall;
+- `tests/authorization` + `tests/security_regression`: **345 passed,
+  2 xfailed** (strict xfails pin confirmed defects D-MCP-1/D-MCP-2 —
+  see `docs/developer/mcp-approval-qa-traceability.md`).
+- Full `pytest tests/`: **868 passed, 1 skipped, 2 xfailed, 1 failed**
+  (only failure: intentional R-09 frozen-contract drift, Codex-owned).
+- Coverage of `security/` (all Phase 2 modules): **96%** overall
+  (combined owner + QA suites);
   critical authorization logic ≥ 90% target met for every authz module:
 
 | Module | Coverage |
@@ -37,7 +42,7 @@ python -m pytest tests/ -q
 | mcp_gateway/authorization.py | 100% |
 | mcp_gateway/gateway.py | 90% |
 | mcp_gateway/tool_registry.py | 86% |
-| mcp_gateway/tool_validator.py | 54% |
+| mcp_gateway/tool_validator.py | 87% |
 | audit/* | 90–100% |
 | policies/config.py | 91% |
 
@@ -45,9 +50,9 @@ Untested/low paths (honest gaps):
 - `authentication.py` 80% — `HttpJwksProvider` remote-fetch paths
   (lines ~180–204) untested: requires a live JWKS endpoint; covered by
   design review only. `GatewayIdentityAdapter` mapping paths partially.
-- `tool_validator.py` 54% — schema-depth/`$ref` rejection helpers and
-  error branches; schema validation itself is exercised via the gateway
-  pipeline tests.
+- `tool_validator.py` — remaining ~13% is `schema_is_safe()` depth-walk
+  internals; NOTE the function is currently dead code (never called by
+  `ToolRegistry.register`) — defect D-MCP-1.
 - `policy_engine.py` remaining ~5% — YAML edge branches, `supersede`,
   minor error paths.
 
@@ -90,3 +95,17 @@ Untested/low paths (honest gaps):
 No authorization bypass or fail-open path was found. All ten mandatory
 invariants pass. Known owner-suite issues (Phase 2 report §17, 5 ACs) are
 tracked separately and unchanged by this suite.
+
+MCP/approval regression pass (`test_mcp_approval_regression.py`,
+traceability: `docs/developer/mcp-approval-qa-traceability.md`) found two
+non-blocking defects, pinned as strict xfails:
+
+1. **D-MCP-1 — `schema_is_safe()` is dead code.** Remote-`$ref` tool
+   schemas register successfully; `invoke()` then raises an unhandled
+   `ReferencingError` instead of failing closed. Fix belongs to Devin:
+   call `schema_is_safe()` in `ToolRegistry.register` or catch
+   `ReferencingError` in `ToolValidator`.
+2. **D-MCP-2 — authorizer exceptions escape `invoke()`.** Every other
+   dependency port (identity, approval, executor) fails closed; the
+   authorizer port propagates raw exceptions. Fix belongs to Devin:
+   wrap `authorizer.authorize()` in try/except → `authorization_unavailable`.
