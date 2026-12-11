@@ -9,9 +9,9 @@ CI jobs — this suite does **not** duplicate them.
 
 | Path | Contents | Marker(s) |
 |---|---|---|
-| `unit/` | Framework helpers, fixture builders, repo hygiene invariants, fixture-consistency + mock-contract matrix tests | `unit` |
-| `integration/` | Mock-based cross-boundary tests (`tests/mocks/`) | `integration` |
-| `api_contract/` | Frozen v1 contract + event-envelope shape checks | `contract` |
+| `unit/` | Framework helpers, fixture builders, repo hygiene invariants, fixture-consistency + mock-contract matrix tests, backend config/gateway/risk/orchestrator/provider/event/repository/migration QA | `unit` |
+| `integration/` | Mock-based cross-boundary tests (`tests/mocks/`) + backend app/access/adapter/WebSocket boundary tests | `integration` |
+| `api_contract/` | Frozen v1 contract + event-envelope shape checks + backend OpenAPI surface contract | `contract` |
 | `security_regression/` | Defensive checks (env guard, secret hygiene) | `security` |
 | `authorization/` | Cross-project authz/approval invariants (README-scoped) | `authorization` |
 | `privacy/` | Metadata-only / tenant-isolation contract checks | `privacy` |
