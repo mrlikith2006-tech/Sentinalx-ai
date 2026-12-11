@@ -9,13 +9,27 @@ workflow YAML was statically validated by parsing.
 
 | Check | Command | Result |
 |---|---|---|
-| Acceptance suite | `python -m pytest tests/ -q` | **32 passed, 1 failed** in ~23 s |
+| Acceptance suite | `python -m pytest tests/ -q` | **71 passed, 1 failed, 1 skipped** in ~25 s (after framework restructure; earlier flat layout: 32/1/0) |
 | └ contract freeze (v1 validator) | `python -m backend.contracts.v1.validate --candidate` | PASS — "24 synthetic exchanges and three wire exports validated" |
 | └ release contract manifest | `python -m backend.verification.release_contracts` | **FAIL** — frozen manifest drift (see below) |
 | └ repo config / secret hygiene | inside `tests/` | PASS — manifests bounded, all YAML parses, no credential patterns (AWS docs example key exempted) |
 | └ infra presence | inside `tests/` | PASS — owner test dirs collect; `.github/` populated |
 | Workflow YAML validity | `yaml.safe_load_all` over `.github/**/*.yml` | PASS — 10 files parse |
 | Owner suite collectability (via tests/) | `pytest <dir> --collect-only` | backend 108, security 173, knowledge_security 321, ml_engine ~350, digital_twin 138 collected |
+
+## Framework verification (centralized tests/ layout)
+
+- `tests/pytest.ini` confirmed active for anything under `tests/` (asyncio
+  auto mode executed a bare `async def` test; `faulthandler_timeout=300`).
+- Marker taxonomy registered via `conftest.pytest_configure`; `-m`
+  selection verified (`-m "unit or contract"` collected 62/72).
+- Autouse production guard verified: `SENTINEL_ENVIRONMENT=production` and
+  non-loopback `SENTINEL_*_URL` values raise `AssertionError`.
+- `tests/reports/latest-run.json` generated each run (gitignored).
+- One environment fix during bring-up: `SENTINEL_ENVIRONMENT` default is
+  `testing` (not `test`) because `backend.config.Settings` validates the
+  literal and subprocesses inherit the variable.
+- `pytest-xdist` is documented but not installed locally; CI installs it.
 
 ## The one failing check — real finding, not a test defect
 
