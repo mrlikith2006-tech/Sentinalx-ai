@@ -1,0 +1,67 @@
+name: Dependency check
+
+# Manifest sanity and update hygiene. Complements dependabot (which opens
+# update PRs) by verifying manifests still resolve and lockfiles are intact.
+
+on:
+  pull_request:
+    paths:
+      - "**/requirements*.txt"
+      - "frontend/package*.json"
+      - "**/Dockerfile*"
+      - ".github/dependabot.yml"
+      - ".github/workflows/dependency-check.yml"
+  schedule:
+    - cron: "41 4 * * 1"  # weekly, after security-scan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-manifests:
+    name: Python manifest resolution (${{ matrix.manifest }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest:
+          - backend/requirements.txt
+          - backend/requirements-test.txt
+          - security/requirements.txt
+          - ml_engine/requirements.txt
+          - ml_engine/requirements-dev.txt
+          - ml_engine/requirements-transformer.txt
+          - ml_engine/requirements-graph.txt
+          - knowledge_security/requirements.txt
+          - knowledge_security/requirements-documents.txt
+          - knowledge_security/requirements-retrieval-research.txt
+          - knowledge_security/requirements-documents-test.txt
+          - digital_twin/requirements.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry-run resolution check
+        run: |
+          python -m pip install --upgrade pip
+          pip install --dry-run -r "${{ matrix.manifest }}" 2>&1 | tail -20
+      - name: Manifest hygiene (no floating latest/*)
+        run: |
+          grep -nE '==(latest|\*)|>=\s*\*|@\s*latest' "${{ matrix.manifest }}" && exit 1 || echo "manifest pins look bounded"
+
+  frontend-lockfile:
+    name: Frontend lockfile integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --dry-run

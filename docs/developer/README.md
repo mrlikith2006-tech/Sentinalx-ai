@@ -1,0 +1,31 @@
+# SentinelAI X — Developer documentation
+
+This directory holds cross-project engineering documentation maintained by
+the verification/CI owner (GitHub Copilot, Phase 7). Service-internal docs
+remain with their owning agents.
+
+| Document | Contents |
+|---|---|
+| [QA architecture](qa-architecture.md) | Testing architecture, CI/CD pipeline design, release quality gates, acceptance criteria, risk register |
+| [Testing strategy](testing-strategy.md) | Test taxonomy, fixture and synthetic-data policy, coverage targets, quarantine and flake policy |
+| [Dependency assessment](dependency-assessment.md) | Tool availability, licensing, GitHub plan constraints, per-service dependency risks |
+| [Implementation roadmap](implementation-roadmap.md) | Phased delivery plan for the verification and CI/CD workstream |
+
+## Ownership boundary
+
+Phase 7 owns `tests/`, `.github/` (workflows, issue templates, PR template,
+dependabot, CODEOWNERS, copilot-instructions), and this directory. Shared
+root-level files (`pytest.ini`, `pyproject.toml`, `requirements.txt`,
+`docker-compose.yml`, `.pre-commit-config.yaml`) belong to their existing
+owners; changes to them are coordinated, not made unilaterally.
+
+## Ground rules for everyone
+
+- Report only checks that actually ran, with commands, revisions, and
+  environment. Never claim unrun or skipped checks as passed.
+- A skipped prerequisite (missing database, daemon, credential, licensed
+  dataset) is recorded as skipped/blocked evidence — never a pass.
+- Tests use synthetic data and loopback fixtures only. No real credentials,
+  customer prompts, or production endpoints in fixtures or CI.
+- Do not weaken a gate to force a pass. File defects to the owning agent
+  with a synthetic reproducer per `AGENTS.md`.

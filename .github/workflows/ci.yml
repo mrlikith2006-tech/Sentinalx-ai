@@ -1,0 +1,51 @@
+name: CI
+
+# Always-on acceptance gate: cross-project tests/, frozen contract
+# validation, and repository configuration checks on Python 3.12.
+# Owner suites run in their dedicated workflows; this is the merge floor.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: Cross-project acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend runtime + test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-test.txt pyyaml
+
+      - name: Acceptance suite (tests/)
+        run: python -m pytest tests/ -q
+
+      - name: Frozen v1 contract validation
+        run: python -m backend.contracts.v1.validate --candidate
+
+      - name: Release contract manifest check
+        run: python -m backend.verification.release_contracts
+
+      - name: Upload acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-evidence-${{ github.sha }}
+          path: |
+            junit-acceptance.xml
+          if-no-files-found: ignore

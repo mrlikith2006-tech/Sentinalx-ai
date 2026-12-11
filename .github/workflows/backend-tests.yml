@@ -1,0 +1,112 @@
+name: Backend tests
+
+# Codex-owned backend suite plus Devin-owned security suite.
+# pytest.ini testpaths covers backend/tests and security/tests.
+# Postgres-backed tests run against a disposable service container.
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "security/**"
+      - "tests/**"
+      - "pytest.ini"
+      - ".github/workflows/backend-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "security/**"
+      - "tests/**"
+      - "pytest.ini"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Ruff
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - name: Ruff check (backend + security)
+        run: |
+          ruff check backend security
+        continue-on-error: true  # advisory until owner baselines land; findings reported, not hidden
+
+  backend-tests:
+    name: Backend tests (py3.12, PostgreSQL)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sentinel_test
+          POSTGRES_PASSWORD: sentinel_test
+          POSTGRES_DB: sentinel_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sentinel_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://sentinel_test:sentinel_test@localhost:5432/sentinel_test
+      SENTINEL_ENVIRONMENT: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-test.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-test.txt pytest-cov pytest-asyncio
+      - name: Backend tests with coverage
+        run: >-
+          python -m pytest backend/tests -q
+          --cov=backend/core --cov=backend/llm_providers
+          --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-backend.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results-${{ github.sha }}
+          path: |
+            junit-backend.xml
+            coverage.xml
+
+  security-tests:
+    name: Security tests (py3.12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r security/requirements.txt pytest pytest-asyncio pytest-cov
+      - name: Security tests with coverage
+        run: >-
+          python -m pytest security/tests -q
+          --cov=security --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-security.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-test-results-${{ github.sha }}
+          path: |
+            junit-security.xml
+            coverage.xml

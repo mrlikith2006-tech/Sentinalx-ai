@@ -1,0 +1,95 @@
+name: CD
+
+# Release pipeline. Builds images, scans them, and publishes to GHCR only
+# when registry secrets are configured. Deploy steps are manual-approval
+# gated and NEVER deploy to production without explicit human approval.
+# See docs/developer/qa-architecture.md §3 and implementation-roadmap.md WP-6.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment (staging only — production requires human approval outside CI)"
+        required: true
+        default: "staging"
+        type: choice
+        options: [staging]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-backend:
+    name: Build backend image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t sentinelai-x-backend:${{ github.ref_name }} .
+      - name: Trivy image scan (HIGH/CRITICAL fail)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: sentinelai-x-backend:${{ github.ref_name }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+      - name: Push to GHCR (only if secrets configured)
+        if: vars.GHCR_PUBLISH == 'true'
+        run: |
+          echo "GHCR_PUBLISH enabled — registry login and push handled by release owner"
+          # Actual push requires registry credentials provisioned by a human.
+
+  build-twin:
+    name: Build digital_twin image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build digital_twin image
+        run: docker build -f digital_twin/Dockerfile -t sentinelai-x-digital-twin:${{ github.ref_name }} .
+      - name: Trivy image scan (HIGH/CRITICAL fail)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: sentinelai-x-digital-twin:${{ github.ref_name }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+  build-frontend:
+    name: Build frontend image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t sentinelai-x-frontend:${{ github.ref_name }} .
+      - name: Trivy image scan (HIGH/CRITICAL fail)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: sentinelai-x-frontend:${{ github.ref_name }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+  release-evidence:
+    name: Release evidence bundle
+    runs-on: ubuntu-24.04
+    needs: [build-backend, build-twin, build-frontend]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record release metadata
+        run: |
+          {
+            echo "# Release evidence — ${{ github.ref_name }}"
+            echo "- revision: ${{ github.sha }}"
+            echo "- triggered: ${{ github.event_name }}"
+            echo "- runner: ubuntu-24.04"
+            echo "- images: backend, digital_twin, frontend (see build jobs)"
+            echo "- note: production deployment is NOT performed by this workflow"
+          } > release-evidence.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence-${{ github.ref_name }}
+          path: release-evidence.md

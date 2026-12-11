@@ -1,0 +1,128 @@
+name: Frontend tests
+
+# OpenCode-owned frontend gates, reproduced from frontend/COPILOT_QA_HANDOFF.md.
+# All browser tests run against a production build served on loopback with
+# bounded synthetic fixtures. No production credentials in this job.
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "backend/contracts/openapi.yaml"
+      - ".github/workflows/frontend-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "backend/contracts/openapi.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  static-and-unit:
+    name: Typecheck, lint, unit + coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test
+      - name: Core coverage (>=85% lines gate is inside the script scope)
+        run: npm run test:coverage
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+        continue-on-error: true  # advisory; dispositions recorded in security-scan workflow
+      - name: Secret scan
+        run: npm run scan:secrets
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage-${{ github.sha }}
+          path: frontend/coverage/
+          if-no-files-found: ignore
+
+  contract-drift:
+    name: OpenAPI contract drift
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Regenerate API types from canonical OpenAPI
+        run: npm run generate:api-types
+        working-directory: frontend
+      - name: Diff against committed generated types
+        run: |
+          git diff --exit-code -- src/types/generated-api.ts || {
+            echo "::error::generated-api.ts is stale vs backend/contracts/openapi.yaml — run npm run generate:api-types"
+            exit 1
+          }
+        working-directory: frontend
+
+  browser:
+    name: Playwright browser suites (fixtures)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Build production fixture app
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SENTINEL_FIXTURE_MODE: "1"
+      - name: Start fixture server
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:3100/ >/dev/null && break
+            sleep 1
+          done
+      - name: Browser workflow suite
+        run: npm run test:workflows
+        env:
+          SENTINEL_BASE_URL: http://127.0.0.1:3100
+      - name: Browser security suite
+        run: npm run test:security
+        env:
+          SENTINEL_BASE_URL: http://127.0.0.1:3100
+      - name: Accessibility suite
+        run: npm run test:accessibility
+        env:
+          SENTINEL_BASE_URL: http://127.0.0.1:3100
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-browser-evidence-${{ github.sha }}
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          if-no-files-found: ignore

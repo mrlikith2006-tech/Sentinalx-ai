@@ -1,0 +1,45 @@
+# CODEOWNERS — SentinelAI X
+# Maps review responsibility to the agent owning each area (AGENTS.md).
+# Order matters: later rules take precedence for matching paths.
+
+# Cross-project verification and CI
+/tests/                        @sentinelai-x/qa
+/.github/                      @sentinelai-x/qa
+/docs/developer/               @sentinelai-x/qa
+
+# Core backend (Codex)
+/backend/                      @sentinelai-x/backend
+/AGENTS.md                     @sentinelai-x/backend
+/pytest.ini                    @sentinelai-x/backend
+
+# Zero Trust security (Devin)
+/security/                     @sentinelai-x/security
+
+# ML engine (DeepSeek)
+/ml_engine/                    @sentinelai-x/ml
+
+# Knowledge security (Qwen)
+/knowledge_security/           @sentinelai-x/knowledge
+
+# Digital twin + infrastructure (Cline)
+/digital_twin/                 @sentinelai-x/twin
+/infrastructure/               @sentinelai-x/twin
+/configs/                      @sentinelai-x/twin
+/scripts/                      @sentinelai-x/twin
+/docker-compose.yml            @sentinelai-x/twin
+
+# Frontend (OpenCode)
+/frontend/                     @sentinelai-x/frontend
+
+# Integration (Claude Code)
+/integration/                  @sentinelai-x/integration
+
+# Shared contracts and architecture docs
+/docs/architecture/            @sentinelai-x/backend
+/docs/agent_handoffs/          @sentinelai-x/backend
+/backend/contracts/            @sentinelai-x/backend
+
+# Repository meta
+/docs/                         @sentinelai-x/backend
+/README.md                     @sentinelai-x/backend
+/SECURITY.md                   @sentinelai-x/qa

@@ -1,0 +1,156 @@
+name: Python service tests
+
+# DeepSeek (ml_engine), Qwen (knowledge_security) and Cline (digital_twin)
+# owner suites. Each job installs only that service's pinned requirements —
+# the services intentionally pin different dependency versions, so they are
+# never combined into one environment.
+
+on:
+  pull_request:
+    paths:
+      - "ml_engine/**"
+      - "knowledge_security/**"
+      - "digital_twin/**"
+      - "infrastructure/**"
+      - ".github/workflows/python-services-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ml_engine/**"
+      - "knowledge_security/**"
+      - "digital_twin/**"
+      - "infrastructure/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect changed services
+    runs-on: ubuntu-24.04
+    outputs:
+      ml: ${{ steps.filter.outputs.ml }}
+      kb: ${{ steps.filter.outputs.kb }}
+      twin: ${{ steps.filter.outputs.twin }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            ml:
+              - "ml_engine/**"
+            kb:
+              - "knowledge_security/**"
+            twin:
+              - "digital_twin/**"
+              - "infrastructure/**"
+
+  ml-engine-tests:
+    name: ml_engine tests (py3.12)
+    needs: changes
+    if: needs.changes.outputs.ml == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            ml_engine/requirements.txt
+            ml_engine/requirements-dev.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r ml_engine/requirements.txt -r ml_engine/requirements-dev.txt pytest-cov pytest-asyncio
+      - name: ml_engine tests with coverage
+        run: >-
+          python -m pytest ml_engine/tests -q
+          --cov=ml_engine --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-ml.xml
+        continue-on-error: false
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-engine-test-results-${{ github.sha }}
+          path: |
+            junit-ml.xml
+            coverage.xml
+
+  knowledge-security-tests:
+    name: knowledge_security tests (py3.12)
+    needs: changes
+    if: needs.changes.outputs.kb == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: knowledge_security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r knowledge_security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: knowledge_security tests with coverage
+        run: >-
+          python -m pytest knowledge_security/tests -q
+          --cov=knowledge_security --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-kb.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-security-test-results-${{ github.sha }}
+          path: |
+            junit-kb.xml
+            coverage.xml
+
+  digital-twin-tests:
+    name: digital_twin tests (py3.12) + infra config validation
+    needs: changes
+    if: needs.changes.outputs.twin == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: digital_twin/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r digital_twin/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: digital_twin tests with coverage
+        run: >-
+          python -m pytest digital_twin/tests -q
+          --cov=digital_twin --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-twin.xml
+      - name: Validate infrastructure YAML configs
+        run: |
+          python - <<'EOF'
+          import yaml, pathlib, sys
+          files = list(pathlib.Path("infrastructure").rglob("*.y*ml"))
+          bad = []
+          for f in files:
+              try:
+                  list(yaml.safe_load_all(f.read_text(encoding="utf-8")))
+              except Exception as e:
+                  bad.append(f"{f}: {e}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print(f"{len(files)} infrastructure YAML files parsed")
+          EOF
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digital-twin-test-results-${{ github.sha }}
+          path: |
+            junit-twin.xml
+            coverage.xml

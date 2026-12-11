@@ -1,0 +1,188 @@
+name: Security scan
+
+# Defensive security validation of the repository itself: secrets, SAST,
+# dependency vulnerabilities, container filesystem. Findings are artifacts;
+# high/critical unreviewed findings fail the gate.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"  # weekly, Monday 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write  # only needed if CodeQL is enabled on this plan
+
+jobs:
+  gitleaks:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history on scheduled/main runs
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+      - name: Run gitleaks
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            gitleaks git --log-opts="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" --redact --report-format sarif --report-path gitleaks.sarif .
+          else
+            gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report-${{ github.sha }}
+          path: gitleaks.sarif
+          if-no-files-found: ignore
+
+  bandit:
+    name: Python SAST (bandit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install bandit[toml]
+      - name: Bandit per service tree
+        run: |
+          for svc in backend security ml_engine knowledge_security digital_twin integration tests; do
+            if [ -d "$svc" ]; then
+              bandit -r "$svc" -x "*/tests/*,*/node_modules/*" -f json -o "bandit-${svc}.json" || true
+            fi
+          done
+      - name: Bandit high-severity gate
+        run: |
+          python - <<'EOF'
+          import json, glob, sys
+          high = 0
+          for path in glob.glob("bandit-*.json"):
+              data = json.load(open(path))
+              for r in data.get("results", []):
+                  if r.get("issue_severity") == "HIGH" and r.get("issue_confidence") in ("HIGH", "MEDIUM"):
+                      high += 1
+                      print(f"HIGH: {path}: {r['filename']}:{r['line_number']} {r['test_id']} {r['issue_text'][:120]}")
+          print(f"Total high-severity bandit findings: {high}")
+          sys.exit(1 if high else 0)
+          EOF
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bandit-reports-${{ github.sha }}
+          path: bandit-*.json
+          if-no-files-found: ignore
+
+  pip-audit:
+    name: Python dependency audit (pip-audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest:
+          - backend/requirements.txt
+          - backend/requirements-test.txt
+          - security/requirements.txt
+          - ml_engine/requirements.txt
+          - ml_engine/requirements-dev.txt
+          - ml_engine/requirements-transformer.txt
+          - ml_engine/requirements-graph.txt
+          - knowledge_security/requirements.txt
+          - knowledge_security/requirements-documents.txt
+          - knowledge_security/requirements-retrieval-research.txt
+          - digital_twin/requirements.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pip-audit ${{ matrix.manifest }} (advisory — findings triaged via PR review until a disposition baseline exists)
+        run: |
+          pip install pip-audit
+          pip-audit -r "${{ matrix.manifest }}" --desc --skip-editable \
+            --format json --output "pip-audit-$(echo ${{ matrix.manifest }} | tr '/' '_').json" || true
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pip-audit-${{ strategy.job-index }}
+          path: pip-audit-*.json
+          if-no-files-found: ignore
+
+  npm-audit:
+    name: Frontend dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm audit --json > npm-audit.json || true
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-${{ github.sha }}
+          path: frontend/npm-audit.json
+          if-no-files-found: ignore
+
+  trivy:
+    name: Filesystem vulnerability scan (trivy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          format: table
+          exit-code: "1"
+      - name: Trivy JSON report
+        if: always()
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          format: json
+          output: trivy-results.json
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report-${{ github.sha }}
+          path: trivy-results.json
+          if-no-files-found: ignore
+
+  codeql:
+    name: CodeQL (requires GHAS on private repos)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # CodeQL on private repositories requires GitHub Advanced Security.
+    # This job self-skips when the plan does not permit it; it never
+    # fake-passes — the skip is reported as skipped evidence.
+    if: ${{ vars.ENABLE_CODEQL == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python, javascript-typescript
+      - uses: github/codeql-action/analyze@v3

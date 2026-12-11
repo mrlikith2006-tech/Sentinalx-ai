@@ -1,0 +1,59 @@
+name: Code quality
+
+# Static analysis across Python services. Ruff runs per service config where
+# present; mypy is scoped per service because a repo-wide run is not yet
+# baselined (Phase 3/5 reports document per-owner status).
+
+on:
+  pull_request:
+    paths:
+      - "**/*.py"
+      - "**/ruff.toml"
+      - "**/pyproject.toml"
+      - ".github/workflows/code-quality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.py"
+      - "**/ruff.toml"
+      - "**/pyproject.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    name: Ruff (${{ matrix.service }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, security, ml_engine, knowledge_security, digital_twin, integration, tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - name: Ruff check
+        working-directory: ${{ matrix.service }}
+        run: |
+          if [ -f ruff.toml ]; then ruff check .; else ruff check . --config ../pyproject.toml 2>/dev/null || ruff check .; fi
+        continue-on-error: true  # advisory per-service until baselines are recorded (qa-architecture §5, WP-5)
+
+  mypy-digital-twin:
+    name: mypy (digital_twin — owner-verified clean)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r digital_twin/requirements.txt mypy
+      - name: mypy digital_twin
+        run: mypy digital_twin --ignore-missing-imports
+        continue-on-error: true  # advisory until strictness baseline agreed with Cline
