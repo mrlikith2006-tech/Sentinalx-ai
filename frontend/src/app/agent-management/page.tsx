@@ -4,9 +4,14 @@ import { AgentManagementDashboard } from "@/components/agent-management/agent-ma
 
 export const metadata: Metadata = {
   title: "Agent Management | SentinelAI X",
-  description: "Organization-scoped agent reference inventory and contract-backed identity metadata.",
+  description:
+    "Organization-scoped agent reference inventory and contract-backed identity metadata.",
 };
 
 export default function AgentManagementPage() {
-  return <ProtectedRoute allowMockPreview><AgentManagementDashboard /></ProtectedRoute>;
+  return (
+    <ProtectedRoute allowMockPreview>
+      <AgentManagementDashboard />
+    </ProtectedRoute>
+  );
 }

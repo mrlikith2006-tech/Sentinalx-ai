@@ -18,7 +18,9 @@ export interface ApiConfig {
 export const apiConfig: ApiConfig = ApiConfigSchema.parse({
   baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api/v1",
   readTimeoutMs: Number(process.env.NEXT_PUBLIC_API_READ_TIMEOUT_MS ?? "10000"),
-  submitTimeoutMs: Number(process.env.NEXT_PUBLIC_API_SUBMIT_TIMEOUT_MS ?? "15000"),
+  submitTimeoutMs: Number(
+    process.env.NEXT_PUBLIC_API_SUBMIT_TIMEOUT_MS ?? "15000",
+  ),
   maxReadRetries: Number(process.env.NEXT_PUBLIC_API_READ_RETRIES ?? "2"),
 });
 
@@ -28,7 +30,9 @@ export function validateApiBaseUrl(baseUrl: string, origin: string): URL {
   }
   const resolved = new URL(baseUrl, origin);
   if (resolved.origin !== new URL(origin).origin) {
-    throw new Error("Direct cross-origin API credentials are unsupported; configure a trusted same-origin proxy.");
+    throw new Error(
+      "Direct cross-origin API credentials are unsupported; configure a trusted same-origin proxy.",
+    );
   }
   resolved.pathname = `${resolved.pathname.replace(/\/+$/, "")}/`;
   resolved.search = "";

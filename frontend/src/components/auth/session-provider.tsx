@@ -10,7 +10,10 @@ import {
   type ReactNode,
 } from "react";
 import type { AuthenticationProvider, LoginRequest } from "@/types/auth";
-import { authenticatedScope, SessionController } from "@/lib/auth/session-controller";
+import {
+  authenticatedScope,
+  SessionController,
+} from "@/lib/auth/session-controller";
 import { createAuthenticationProvider } from "@/services/authentication";
 import { setAuthenticatedRequestScope } from "@/services/authenticated-fetch";
 import { useAppStore } from "@/store/app-store";
@@ -71,21 +74,28 @@ export function SessionProvider({
     };
   }, [controller]);
 
-  const value = useMemo<SessionContextValue>(() => ({
-    state,
-    providerMode: provider.mode,
-    login: (request) => controller.login(request),
-    logout: () => controller.logout(),
-    selectOrganization: (organizationId) => controller.selectOrganization(organizationId),
-    dismissNotice: () => controller.dismissNotice(),
-    refresh: () => controller.initialize(),
-  }), [controller, provider.mode, state]);
+  const value = useMemo<SessionContextValue>(
+    () => ({
+      state,
+      providerMode: provider.mode,
+      login: (request) => controller.login(request),
+      logout: () => controller.logout(),
+      selectOrganization: (organizationId) =>
+        controller.selectOrganization(organizationId),
+      dismissNotice: () => controller.dismissNotice(),
+      refresh: () => controller.initialize(),
+    }),
+    [controller, provider.mode, state],
+  );
 
-  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+  return (
+    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+  );
 }
 
 export function useSession() {
   const context = useContext(SessionContext);
-  if (!context) throw new Error("useSession must be used within SessionProvider.");
+  if (!context)
+    throw new Error("useSession must be used within SessionProvider.");
   return context;
 }

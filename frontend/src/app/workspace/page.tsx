@@ -11,11 +11,30 @@ export default function WorkspacePage() {
     <ProtectedRoute allowMockPreview>
       <main className="workspace-auth-page">
         <header className="workspace-auth-header">
-          <a className="workspace-auth-brand" href="/"><span className="workspace-auth-mark" aria-hidden="true">S<span>X</span></span><span>SentinelAI <b>X</b></span></a>
-          <span className="workspace-auth-caption">VERIFIED IDENTITY CONTEXT</span>
+          <a className="workspace-auth-brand" href="/">
+            <span className="workspace-auth-mark" aria-hidden="true">
+              S<span>X</span>
+            </span>
+            <span>
+              SentinelAI <b>X</b>
+            </span>
+          </a>
+          <span className="workspace-auth-caption">
+            VERIFIED IDENTITY CONTEXT
+          </span>
         </header>
         <section className="workspace-auth-content">
-          <div className="workspace-auth-intro"><p className="auth-eyebrow"><span className="auth-eyebrow-dot" /> SESSION ACTIVE</p><h1>Workspace identity</h1><p>Review the identity and organization claims supplied by the session service. These display values are not authorization decisions.</p></div>
+          <div className="workspace-auth-intro">
+            <p className="auth-eyebrow">
+              <span className="auth-eyebrow-dot" /> SESSION ACTIVE
+            </p>
+            <h1>Workspace identity</h1>
+            <p>
+              Review the identity and organization claims supplied by the
+              session service. These display values are not authorization
+              decisions.
+            </p>
+          </div>
           <IdentitySummary />
         </section>
       </main>

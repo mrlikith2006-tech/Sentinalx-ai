@@ -1,7 +1,9 @@
 export type ToolStatus = "registered" | "active" | "suspended" | "revoked";
 export type ToolRisk = "low" | "medium" | "high" | "critical";
-export type Authorization = "allow" | "deny" | "require_approval" | "unavailable";
-export type InvocationOutcome = "completed" | "denied" | "approval_required" | "failed";
+export type Authorization =
+  "allow" | "deny" | "require_approval" | "unavailable";
+export type InvocationOutcome =
+  "completed" | "denied" | "approval_required" | "failed";
 
 /** UI projection of Devin's ToolRecord. Capabilities are fixture descriptions, not grants. */
 export type PreviewTool = {
@@ -44,5 +46,9 @@ export type McpPreview = {
   tools: readonly PreviewTool[];
   invocations: readonly PreviewInvocation[];
   registryEvents: readonly PreviewRegistryEvent[];
-  decisions: readonly { agent_ref: string; tool_ref: string; decision: Authorization }[];
+  decisions: readonly {
+    agent_ref: string;
+    tool_ref: string;
+    decision: Authorization;
+  }[];
 };

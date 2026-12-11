@@ -3,8 +3,13 @@ import type { CollectionParams } from "@/types/api";
 export const DEFAULT_PAGE_SIZE = 25;
 export const MAX_PAGE_SIZE = 100;
 
-export function normalizeCollectionParams(params: CollectionParams = {}): CollectionParams {
-  const limit = Math.max(1, Math.min(MAX_PAGE_SIZE, Math.trunc(params.limit ?? DEFAULT_PAGE_SIZE)));
+export function normalizeCollectionParams(
+  params: CollectionParams = {},
+): CollectionParams {
+  const limit = Math.max(
+    1,
+    Math.min(MAX_PAGE_SIZE, Math.trunc(params.limit ?? DEFAULT_PAGE_SIZE)),
+  );
   const offset = Math.max(0, Math.min(100_000, Math.trunc(params.offset ?? 0)));
   return {
     limit,
@@ -15,7 +20,11 @@ export function normalizeCollectionParams(params: CollectionParams = {}): Collec
   };
 }
 
-export function nextOffset(current: { offset: number; limit: number; has_more: boolean }): number | null {
+export function nextOffset(current: {
+  offset: number;
+  limit: number;
+  has_more: boolean;
+}): number | null {
   return current.has_more ? current.offset + current.limit : null;
 }
 
@@ -28,8 +37,14 @@ export function pageNumber(offset: number, limit: number): number {
 }
 
 /** Applies the backend's offset pagination to an in-memory list, only for explicitly mock/local data. */
-export function paginateLocal<T>(items: readonly T[], params: Pick<CollectionParams, "limit" | "offset"> = {}) {
-  const limit = Math.max(1, Math.min(MAX_PAGE_SIZE, Math.trunc(params.limit ?? DEFAULT_PAGE_SIZE)));
+export function paginateLocal<T>(
+  items: readonly T[],
+  params: Pick<CollectionParams, "limit" | "offset"> = {},
+) {
+  const limit = Math.max(
+    1,
+    Math.min(MAX_PAGE_SIZE, Math.trunc(params.limit ?? DEFAULT_PAGE_SIZE)),
+  );
   const offset = Math.max(0, Math.trunc(params.offset ?? 0));
   return {
     items: items.slice(offset, offset + limit),

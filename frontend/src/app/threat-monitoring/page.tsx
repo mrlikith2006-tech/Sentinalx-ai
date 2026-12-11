@@ -8,7 +8,17 @@ export const metadata: Metadata = {
   description: "Organization-scoped defensive security event monitoring.",
 };
 
-export default async function ThreatMonitoringPage({ searchParams }: { searchParams: Promise<{ event?: string }> }) {
+export default async function ThreatMonitoringPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ event?: string }>;
+}) {
   const parsed = z.uuid().safeParse((await searchParams).event);
-  return <ProtectedRoute allowMockPreview><ThreatMonitoringDashboard linkedEventId={parsed.success ? parsed.data : undefined} /></ProtectedRoute>;
+  return (
+    <ProtectedRoute allowMockPreview>
+      <ThreatMonitoringDashboard
+        linkedEventId={parsed.success ? parsed.data : undefined}
+      />
+    </ProtectedRoute>
+  );
 }

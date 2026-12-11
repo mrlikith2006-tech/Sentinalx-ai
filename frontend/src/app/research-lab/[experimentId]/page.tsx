@@ -6,12 +6,24 @@ import catalog from "@/components/research-lab/catalog.json";
 import "@/components/research-lab/research-lab.css";
 
 export function generateStaticParams() {
-  return catalog.experiments.map(experiment => ({ experimentId: experiment.id }));
+  return catalog.experiments.map((experiment) => ({
+    experimentId: experiment.id,
+  }));
 }
 
-export default async function ResearchExperimentPage({ params }: { params: Promise<{ experimentId: string }> }) {
+export default async function ResearchExperimentPage({
+  params,
+}: {
+  params: Promise<{ experimentId: string }>;
+}) {
   const { experimentId } = await params;
-  const experiment: Experiment | undefined = catalog.experiments.find(item => item.id === experimentId);
+  const experiment: Experiment | undefined = catalog.experiments.find(
+    (item) => item.id === experimentId,
+  );
   if (!experiment) notFound();
-  return <ProtectedRoute allowMockPreview><ExperimentDetail experiment={experiment} /></ProtectedRoute>;
+  return (
+    <ProtectedRoute allowMockPreview>
+      <ExperimentDetail experiment={experiment} />
+    </ProtectedRoute>
+  );
 }

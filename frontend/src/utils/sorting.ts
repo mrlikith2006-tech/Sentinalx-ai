@@ -12,14 +12,20 @@ export function sortLocal<T, V extends string | number | null | undefined>(
     if (a == null && b == null) return 0;
     if (a == null) return 1;
     if (b == null) return -1;
-    const comparison = typeof a === "number" && typeof b === "number"
-      ? a - b
-      : String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+    const comparison =
+      typeof a === "number" && typeof b === "number"
+        ? a - b
+        : String(a).localeCompare(String(b), undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
     return comparison * multiplier;
   });
 }
 
 /** Collection endpoint sort keys are limited to created_at and -created_at. */
-export function toApiSort(direction: SortDirection): "created_at" | "-created_at" {
+export function toApiSort(
+  direction: SortDirection,
+): "created_at" | "-created_at" {
   return direction === "asc" ? "created_at" : "-created_at";
 }

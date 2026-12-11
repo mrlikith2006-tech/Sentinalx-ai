@@ -1,31 +1,82 @@
-.rag-stack, .rag-grid, .rag-facts { display: grid; min-width: 0; gap: 1rem; }
-.rag-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.rag-stack > *, .rag-grid > * { min-width: 0; }
-.rag-stack :is(h1, h2, h3) { margin-block: 0 .45rem; }
-.rag-stack header p { margin: 0; }
-.rag-stack p { color: var(--text-secondary); line-height: 1.6; }
-.rag-stack code, .rag-facts dd { overflow-wrap: anywhere; }
-.rag-form { align-items: end; margin-block-end: .8rem; }
-.rag-form button { justify-self: start; }
-.rag-chart-group, .rag-facts > div {
-  padding: .7rem;
+.rag-stack,
+.rag-grid,
+.rag-facts {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.rag-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.rag-stack > *,
+.rag-grid > * {
+  min-width: 0;
+}
+.rag-stack :is(h1, h2, h3) {
+  margin-block: 0 0.45rem;
+}
+.rag-stack header p {
+  margin: 0;
+}
+.rag-stack p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.rag-stack code,
+.rag-facts dd {
+  overflow-wrap: anywhere;
+}
+.rag-form {
+  align-items: end;
+  margin-block-end: 0.8rem;
+}
+.rag-form button {
+  justify-self: start;
+}
+.rag-chart-group,
+.rag-facts > div {
+  padding: 0.7rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-inset);
 }
-.rag-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-.rag-facts dt { margin-bottom: .35rem; color: var(--text-secondary); font-size: .875rem; }
-.rag-facts dd { margin: 0; }
-.rag-bars { list-style: none; padding: 0; margin-block: .5rem; }
+.rag-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+.rag-facts dt {
+  margin-bottom: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.rag-facts dd {
+  margin: 0;
+}
+.rag-bars {
+  list-style: none;
+  padding: 0;
+  margin-block: 0.5rem;
+}
 .rag-bars li {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(35px, 1fr) auto;
   align-items: center;
-  gap: .55rem;
-  padding-block: .38rem;
+  gap: 0.55rem;
+  padding-block: 0.38rem;
   overflow-wrap: anywhere;
 }
-.rag-bars meter, .rag-facts meter { width: 100%; accent-color: var(--accent); }
-.rag-bars strong { text-align: end; font-variant-numeric: tabular-nums; }
-.rag-stack details { margin-top: .8rem; }
-.rag-stack summary { color: var(--accent); cursor: pointer; }
+.rag-bars meter,
+.rag-facts meter {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.rag-bars strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.rag-stack details {
+  margin-top: 0.8rem;
+}
+.rag-stack summary {
+  color: var(--accent);
+  cursor: pointer;
+}

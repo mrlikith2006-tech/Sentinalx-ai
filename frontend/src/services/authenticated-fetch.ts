@@ -8,7 +8,9 @@ export function setAuthenticatedRequestScope(active: boolean): void {
   verifiedSession = active;
 }
 
-export function authenticatedRequestSignal(): AbortSignal { return sessionRequests.signal; }
+export function authenticatedRequestSignal(): AbortSignal {
+  return sessionRequests.signal;
+}
 
 /** Browser requests carry only same-origin HttpOnly cookies; no token is read or cached. */
 export async function authenticatedFetch(
@@ -18,12 +20,31 @@ export async function authenticatedFetch(
   options: { notifyForbidden?: boolean } = {},
 ): Promise<Response> {
   if (typeof window === "undefined") {
-    throw new Error("authenticatedFetch is a browser-only same-origin transport.");
+    throw new Error(
+      "authenticatedFetch is a browser-only same-origin transport.",
+    );
   }
-  if (!verifiedSession) throw new Error("A verified server session is required for protected requests.");
-  const target = new URL(typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url, window.location.origin);
-  if (target.origin !== window.location.origin || target.username || target.password || target.hash) {
-    throw new Error("Authenticated browser requests must use the same-origin backend proxy.");
+  if (!verifiedSession)
+    throw new Error(
+      "A verified server session is required for protected requests.",
+    );
+  const target = new URL(
+    typeof input === "string"
+      ? input
+      : input instanceof URL
+        ? input.toString()
+        : input.url,
+    window.location.origin,
+  );
+  if (
+    target.origin !== window.location.origin ||
+    target.username ||
+    target.password ||
+    target.hash
+  ) {
+    throw new Error(
+      "Authenticated browser requests must use the same-origin backend proxy.",
+    );
   }
 
   const scope = sessionRequests.signal;
@@ -34,7 +55,10 @@ export async function authenticatedFetch(
     throw new Error("Authenticated browser requests use the session cookie.");
   }
   if ((init.method ?? "GET").toUpperCase() === "POST") {
-    if (headers.has("Content-Type") && headers.get("Content-Type") !== "application/json") {
+    if (
+      headers.has("Content-Type") &&
+      headers.get("Content-Type") !== "application/json"
+    ) {
       throw new Error("Protected POST requests require JSON.");
     }
     headers.set("Content-Type", "application/json");
@@ -49,10 +73,15 @@ export async function authenticatedFetch(
     cache: "no-store",
   });
   signal.throwIfAborted();
-  if (response.status === 401 || (response.status === 403 && options.notifyForbidden !== false)) {
-    window.dispatchEvent(new CustomEvent("sentinel:auth-response", {
-      detail: { status: response.status },
-    }));
+  if (
+    response.status === 401 ||
+    (response.status === 403 && options.notifyForbidden !== false)
+  ) {
+    window.dispatchEvent(
+      new CustomEvent("sentinel:auth-response", {
+        detail: { status: response.status },
+      }),
+    );
   }
   return response;
 }

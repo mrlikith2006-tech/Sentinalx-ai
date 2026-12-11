@@ -102,11 +102,32 @@ export const EventSchema = z.strictObject({
   subject_ref: UuidSchema,
   occurred_at: DateTimeSchema.optional(),
   kind: z.enum([
-    "security.assessed", "security.blocked", "authorization.allowed", "authorization.denied",
-    "approval.requested", "privacy.assessed", "privacy.blocked", "risk.updated", "agent.started",
-    "agent.stopped", "service.healthy", "service.failed", "research.started", "research.finished",
+    "security.assessed",
+    "security.blocked",
+    "authorization.allowed",
+    "authorization.denied",
+    "approval.requested",
+    "privacy.assessed",
+    "privacy.blocked",
+    "risk.updated",
+    "agent.started",
+    "agent.stopped",
+    "service.healthy",
+    "service.failed",
+    "research.started",
+    "research.finished",
   ]),
-  producer: z.enum(["gateway", "security", "ml", "privacy", "rag", "runtime", "twin", "monitor", "research"]),
+  producer: z.enum([
+    "gateway",
+    "security",
+    "ml",
+    "privacy",
+    "rag",
+    "runtime",
+    "twin",
+    "monitor",
+    "research",
+  ]),
 });
 
 const ObservationSchema = z.strictObject({
@@ -147,8 +168,22 @@ const ScoringConfigSchema = z.strictObject({
 });
 
 const AttributionSchema = z.strictObject({
-  factor: z.enum(["threat", "behavior", "graph", "privacy", "rag_integrity", "agent_trust"]),
-  status: z.enum(["used", "missing", "unavailable", "stale", "future", "zero_confidence"]),
+  factor: z.enum([
+    "threat",
+    "behavior",
+    "graph",
+    "privacy",
+    "rag_integrity",
+    "agent_trust",
+  ]),
+  status: z.enum([
+    "used",
+    "missing",
+    "unavailable",
+    "stale",
+    "future",
+    "zero_confidence",
+  ]),
   normalized_risk: UnitIntervalSchema.nullable().optional(),
   effective_weight: z.number().optional(),
   contribution: z.number().nullable().optional(),
@@ -196,17 +231,46 @@ export const SettingsSchema = z.strictObject({
   requests_per_minute: z.number().int().nonnegative(),
 });
 
-export const AnalysisRequestSchema = z.strictObject({ evidence_ref: UuidSchema });
-export const BehaviorRequestSchema = z.strictObject({ evidence_ref: UuidSchema, agent_ref: UuidSchema });
-export const GraphRequestSchema = z.strictObject({ evidence_ref: UuidSchema, graph_ref: UuidSchema });
-export const ExplanationRequestSchema = z.strictObject({ evidence_ref: UuidSchema, decision_id: UuidSchema });
-export const ToolReviewRequestSchema = z.strictObject({ evidence_ref: UuidSchema, tool_ref: UuidSchema });
-export const RetrievalRequestSchema = z.strictObject({ evidence_ref: UuidSchema, collection_ref: UuidSchema });
-export const PrivacyRequestSchema = z.strictObject({ evidence_ref: UuidSchema, policy_ref: UuidSchema });
-export const SimulationRequestSchema = z.strictObject({ evidence_ref: UuidSchema, scenario_ref: UuidSchema });
-export const ReportRequestSchema = z.strictObject({ evidence_ref: UuidSchema, experiment_ref: UuidSchema });
+export const AnalysisRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+});
+export const BehaviorRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  agent_ref: UuidSchema,
+});
+export const GraphRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  graph_ref: UuidSchema,
+});
+export const ExplanationRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  decision_id: UuidSchema,
+});
+export const ToolReviewRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  tool_ref: UuidSchema,
+});
+export const RetrievalRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  collection_ref: UuidSchema,
+});
+export const PrivacyRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  policy_ref: UuidSchema,
+});
+export const SimulationRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  scenario_ref: UuidSchema,
+});
+export const ReportRequestSchema = z.strictObject({
+  evidence_ref: UuidSchema,
+  experiment_ref: UuidSchema,
+});
 
-const MessageSchema = z.strictObject({ content: z.string().min(1).max(8192), role: z.literal("user").optional() });
+const MessageSchema = z.strictObject({
+  content: z.string().min(1).max(8192),
+  role: z.literal("user").optional(),
+});
 export const InferenceRequestSchema = z.strictObject({
   model: z.string().min(1).max(64),
   input: z.array(MessageSchema).min(1).max(16),
@@ -218,7 +282,14 @@ export const InferenceDecisionSchema = z.object({
   decision_id: UuidSchema,
   outcome: z.enum(["allow", "deny", "approval_required"]),
   output: z.string().nullable().optional(),
-  usage: z.object({ input_tokens: z.number().int().nonnegative(), output_tokens: z.number().int().nonnegative(), source: z.enum(["reported", "estimated"]) }).nullable().optional(),
+  usage: z
+    .object({
+      input_tokens: z.number().int().nonnegative(),
+      output_tokens: z.number().int().nonnegative(),
+      source: z.enum(["reported", "estimated"]),
+    })
+    .nullable()
+    .optional(),
   latency_ms: z.number().nonnegative().nullable().optional(),
   approval_ref: UuidSchema.nullable().optional(),
 });
@@ -248,11 +319,23 @@ export const WebSocketEventSchema = z.strictObject({
 });
 
 export const DashboardFrameSchema = z.discriminatedUnion("type", [
-  z.strictObject({ type: z.literal("dashboard.connected"), version: z.literal(1) }),
+  z.strictObject({
+    type: z.literal("dashboard.connected"),
+    version: z.literal(1),
+  }),
   z.strictObject({
     type: z.literal("dashboard.event"),
     version: z.literal(1),
-    category: z.enum(["security", "authorization", "approval", "privacy", "risk", "agent", "service", "research"]),
+    category: z.enum([
+      "security",
+      "authorization",
+      "approval",
+      "privacy",
+      "risk",
+      "agent",
+      "service",
+      "research",
+    ]),
     severity: z.enum(["info", "warning", "error"]),
     event: WebSocketEventSchema,
   }),

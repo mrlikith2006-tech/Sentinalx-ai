@@ -6,9 +6,14 @@ export function maskedEmail(email: string | undefined): string {
 }
 
 /** Keep text cells literal when opened in spreadsheet software. */
-export function spreadsheetCell(value: string | number | boolean | null | undefined): string {
+export function spreadsheetCell(
+  value: string | number | boolean | null | undefined,
+): string {
   let text = String(value ?? "");
-  if (typeof value === "string" && (/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(text) || /^[\t\r\n]/u.test(text))) {
+  if (
+    typeof value === "string" &&
+    (/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(text) || /^[\t\r\n]/u.test(text))
+  ) {
     text = "'" + text;
   }
   return '"' + text.replaceAll('"', '""') + '"';

@@ -27,22 +27,33 @@ export async function readTwinHealth(signal: AbortSignal) {
   } catch (error) {
     if (signal.aborted) throw error;
     throw new ApiError({
-      kind: timeout.aborted ? "timeout" : "network", method: "GET",
-      message: "The Twin health check could not be completed.", code: "twin_probe_failed",
+      kind: timeout.aborted ? "timeout" : "network",
+      method: "GET",
+      message: "The Twin health check could not be completed.",
+      code: "twin_probe_failed",
     });
   }
   if (!response.ok) {
     throw new ApiError({
-      kind: "http", status: response.status, method: "GET",
-      message: "The Twin health check did not return a successful response.", code: "twin_probe_http_error",
+      kind: "http",
+      status: response.status,
+      method: "GET",
+      message: "The Twin health check did not return a successful response.",
+      code: "twin_probe_http_error",
     });
   }
   const parsed = twinHealth.safeParse(await response.json().catch(() => null));
   if (!parsed.success) {
     throw new ApiError({
-      kind: "response-validation", method: "GET", message: "Twin health data does not match its contract.",
+      kind: "response-validation",
+      method: "GET",
+      message: "Twin health data does not match its contract.",
       code: "twin_probe_invalid_response",
     });
   }
-  return { data: parsed.data, roundTripMs: performance.now() - start, receivedAt: new Date().toISOString() };
+  return {
+    data: parsed.data,
+    roundTripMs: performance.now() - start,
+    receivedAt: new Date().toISOString(),
+  };
 }

@@ -21,8 +21,16 @@ export const metricDefinitions = {
 } as const;
 
 export type BenchmarkMetric = keyof typeof metricDefinitions;
-export type Measurement = { value: number; low?: number; high?: number; n?: number };
-export type BenchmarkMetadata = Record<string, string | number | boolean | null | undefined>;
+export type Measurement = {
+  value: number;
+  low?: number;
+  high?: number;
+  n?: number;
+};
+export type BenchmarkMetadata = Record<
+  string,
+  string | number | boolean | null | undefined
+>;
 export type BenchmarkTrial = {
   id: string;
   label: string;
@@ -34,7 +42,13 @@ export type BenchmarkTrial = {
 export type BenchmarkRecord = {
   id: string;
   title: string;
-  family: "Latency" | "Memory" | "Scalability" | "Reliability" | "Monitoring" | "Compute";
+  family:
+    | "Latency"
+    | "Memory"
+    | "Scalability"
+    | "Reliability"
+    | "Monitoring"
+    | "Compute";
   provenance: "Measured component" | "Simulated recovery" | "Mock result";
   source: string;
   workload: string;
@@ -46,10 +60,20 @@ export type BenchmarkRecord = {
   throughputUnit?: string;
 };
 
-export function measured(value: number | null | undefined, signed = false): Measurement | undefined {
-  return typeof value === "number" && Number.isFinite(value) && value !== -1 && (signed || value >= 0) ? { value } : undefined;
+export function measured(
+  value: number | null | undefined,
+  signed = false,
+): Measurement | undefined {
+  return typeof value === "number" &&
+    Number.isFinite(value) &&
+    value !== -1 &&
+    (signed || value >= 0)
+    ? { value }
+    : undefined;
 }
 
 export function metricUnit(metric: BenchmarkMetric, record: BenchmarkRecord) {
-  return metric === "throughput" ? record.throughputUnit ?? "calls/s" : metricDefinitions[metric][1];
+  return metric === "throughput"
+    ? (record.throughputUnit ?? "calls/s")
+    : metricDefinitions[metric][1];
 }

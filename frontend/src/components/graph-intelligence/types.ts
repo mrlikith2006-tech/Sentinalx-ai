@@ -1,11 +1,24 @@
 import { z } from "zod";
 
 const ScalarSchema = z.union([z.string(), z.number(), z.boolean()]);
-const RiskLabelSchema = z.enum(["BENIGN", "SUSPICIOUS", "HIGH_RISK", "UNKNOWN"]);
+const RiskLabelSchema = z.enum([
+  "BENIGN",
+  "SUSPICIOUS",
+  "HIGH_RISK",
+  "UNKNOWN",
+]);
 
 export const GraphNodeSchema = z.object({
   node_id: z.string().min(1),
-  node_type: z.enum(["ai_agent", "tool", "service", "session", "resource", "security_event", "policy"]),
+  node_type: z.enum([
+    "ai_agent",
+    "tool",
+    "service",
+    "session",
+    "resource",
+    "security_event",
+    "policy",
+  ]),
   display_name: z.string(),
   observed_at: z.iso.datetime({ offset: true }),
   attributes: z.record(z.string(), ScalarSchema),
@@ -15,7 +28,15 @@ export const GraphNodeSchema = z.object({
 
 export const GraphEdgeSchema = z.object({
   edge_id: z.string().min(1),
-  edge_type: z.enum(["agent_tool", "agent_service", "session_ownership", "resource_access", "service_dependency", "security_event_association", "policy_reference"]),
+  edge_type: z.enum([
+    "agent_tool",
+    "agent_service",
+    "session_ownership",
+    "resource_access",
+    "service_dependency",
+    "security_event_association",
+    "policy_reference",
+  ]),
   source_id: z.string().min(1),
   target_id: z.string().min(1),
   observed_at: z.iso.datetime({ offset: true }),
@@ -80,11 +101,15 @@ export const SyntheticGraphFixtureSchema = z.object({
   authorization_effect: z.literal("none"),
   risk_scores_included: z.literal(false),
   ground_truth_labels_included: z.literal(false),
-  organizations: z.array(z.object({
-    organization_id: z.string(),
-    split: z.enum(["train", "validation", "test"]),
-    snapshots: z.array(GraphSnapshotSchema).min(1),
-  })).min(1),
+  organizations: z
+    .array(
+      z.object({
+        organization_id: z.string(),
+        split: z.enum(["train", "validation", "test"]),
+        snapshots: z.array(GraphSnapshotSchema).min(1),
+      }),
+    )
+    .min(1),
 });
 
 export type GraphNode = z.infer<typeof GraphNodeSchema>;
@@ -93,12 +118,40 @@ export type GraphVisualization = z.infer<typeof GraphVisualizationSchema>;
 export type GraphSnapshot = z.infer<typeof GraphSnapshotSchema>;
 export type SyntheticGraphFixture = z.infer<typeof SyntheticGraphFixtureSchema>;
 
-export const NODE_TYPES = ["ai_agent", "tool", "service", "session", "resource", "security_event", "policy"] as const;
-export const EDGE_TYPES = ["agent_tool", "agent_service", "session_ownership", "resource_access", "service_dependency", "security_event_association", "policy_reference"] as const;
+export const NODE_TYPES = [
+  "ai_agent",
+  "tool",
+  "service",
+  "session",
+  "resource",
+  "security_event",
+  "policy",
+] as const;
+export const EDGE_TYPES = [
+  "agent_tool",
+  "agent_service",
+  "session_ownership",
+  "resource_access",
+  "service_dependency",
+  "security_event_association",
+  "policy_reference",
+] as const;
 
 export const NODE_LABELS: Record<(typeof NODE_TYPES)[number], string> = {
-  ai_agent: "AI agent", tool: "Approved tool", service: "Service", session: "Session", resource: "Virtual resource", security_event: "Security event", policy: "Policy reference",
+  ai_agent: "AI agent",
+  tool: "Approved tool",
+  service: "Service",
+  session: "Session",
+  resource: "Virtual resource",
+  security_event: "Security event",
+  policy: "Policy reference",
 };
 export const EDGE_LABELS: Record<(typeof EDGE_TYPES)[number], string> = {
-  agent_tool: "Agent uses tool", agent_service: "Agent uses service", session_ownership: "Agent owns session", resource_access: "Session accesses resource", service_dependency: "Service dependency", security_event_association: "Event association", policy_reference: "Policy reference",
+  agent_tool: "Agent uses tool",
+  agent_service: "Agent uses service",
+  session_ownership: "Agent owns session",
+  resource_access: "Session accesses resource",
+  service_dependency: "Service dependency",
+  security_event_association: "Event association",
+  policy_reference: "Policy reference",
 };

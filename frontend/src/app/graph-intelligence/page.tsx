@@ -4,9 +4,14 @@ import { GraphIntelligenceDashboard } from "@/components/graph-intelligence/grap
 
 export const metadata: Metadata = {
   title: "Graph Intelligence | SentinelAI X",
-  description: "Explore a clearly labeled synthetic security graph and the available advisory assessment interface.",
+  description:
+    "Explore a clearly labeled synthetic security graph and the available advisory assessment interface.",
 };
 
 export default function GraphIntelligencePage() {
-  return <ProtectedRoute allowMockPreview><GraphIntelligenceDashboard /></ProtectedRoute>;
+  return (
+    <ProtectedRoute allowMockPreview>
+      <GraphIntelligenceDashboard />
+    </ProtectedRoute>
+  );
 }

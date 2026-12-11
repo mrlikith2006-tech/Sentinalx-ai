@@ -50,11 +50,16 @@ export type RequestBodyFor<Operation> = Operation extends {
   ? Body
   : never;
 
-export type ResponseBodyFor<Operation, Status extends number = 200> = Operation extends {
+export type ResponseBodyFor<
+  Operation,
+  Status extends number = 200,
+> = Operation extends {
   responses: infer Responses;
 }
   ? Status extends keyof Responses
-    ? Responses[Status] extends { content?: { "application/json"?: infer Body } }
+    ? Responses[Status] extends {
+        content?: { "application/json"?: infer Body };
+      }
       ? Body
       : never
     : never

@@ -20,10 +20,17 @@ export function useThemePreference() {
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: light)");
     const applyTheme = () => {
-      const resolved = preference === "system" ? (media.matches ? "light" : "dark") : preference;
+      const resolved =
+        preference === "system"
+          ? media.matches
+            ? "light"
+            : "dark"
+          : preference;
       document.documentElement.dataset.theme = resolved;
       document.documentElement.style.colorScheme = resolved;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#0b1120" : "#f2f6fa");
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", resolved === "dark" ? "#0b1120" : "#f2f6fa");
       setResolvedTheme(resolved);
     };
     applyTheme();

@@ -21,9 +21,32 @@ export const viewport: Viewport = {
   themeColor: "#0b1120",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const researchSearch = researchCatalog.experiments.map(({ id, title }) => ({ id, title }));
-  return <html lang="en" data-theme="dark"><body><SessionProvider><QueryProvider><LiveEventsProvider><SessionNotice />
-    <ApplicationShell twinSearchEnabled={process.env.TWIN_VERIFIED_PROXY_ENABLED === "true"} researchSearch={researchSearch}>{children}</ApplicationShell>
-  </LiveEventsProvider></QueryProvider></SessionProvider></body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  const researchSearch = researchCatalog.experiments.map(({ id, title }) => ({
+    id,
+    title,
+  }));
+  return (
+    <html lang="en" data-theme="dark">
+      <body>
+        <SessionProvider>
+          <QueryProvider>
+            <LiveEventsProvider>
+              <SessionNotice />
+              <ApplicationShell
+                twinSearchEnabled={
+                  process.env.TWIN_VERIFIED_PROXY_ENABLED === "true"
+                }
+                researchSearch={researchSearch}
+              >
+                {children}
+              </ApplicationShell>
+            </LiveEventsProvider>
+          </QueryProvider>
+        </SessionProvider>
+      </body>
+    </html>
+  );
 }

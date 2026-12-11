@@ -9,6 +9,7 @@ docs/agent_handoffs/phase_06_opencode.md
 docs/agent_handoffs/PHASE_6_COMPLETION_REPORT.md
 frontend/.env.example
 frontend/.gitignore
+frontend/.prettierignore
 frontend/ACCESSIBILITY_REVIEW.md
 frontend/AGENTS.md
 frontend/API_COMPATIBILITY_MATRIX.md

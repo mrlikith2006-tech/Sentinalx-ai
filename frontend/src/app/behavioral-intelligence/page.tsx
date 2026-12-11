@@ -4,9 +4,14 @@ import { BehavioralIntelligenceDashboard } from "@/components/behavioral-intelli
 
 export const metadata: Metadata = {
   title: "Behavioral Intelligence | SentinelAI X",
-  description: "Review available behavioral assessment interfaces and organization-scoped agent references.",
+  description:
+    "Review available behavioral assessment interfaces and organization-scoped agent references.",
 };
 
 export default function BehavioralIntelligencePage() {
-  return <ProtectedRoute allowMockPreview><BehavioralIntelligenceDashboard /></ProtectedRoute>;
+  return (
+    <ProtectedRoute allowMockPreview>
+      <BehavioralIntelligenceDashboard />
+    </ProtectedRoute>
+  );
 }

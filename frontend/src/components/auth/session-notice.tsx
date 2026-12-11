@@ -8,15 +8,35 @@ export function SessionNotice() {
   const expired = state.notice.kind === "expired";
 
   return (
-    <div className={`session-notice ${expired ? "session-notice-expired" : ""}`} role={expired ? "alert" : "status"} aria-live={expired ? "assertive" : "polite"}>
-      <span className="session-notice-symbol" aria-hidden="true">{expired ? "!" : "◷"}</span>
+    <div
+      className={`session-notice ${expired ? "session-notice-expired" : ""}`}
+      role={expired ? "alert" : "status"}
+      aria-live={expired ? "assertive" : "polite"}
+    >
+      <span className="session-notice-symbol" aria-hidden="true">
+        {expired ? "!" : "◷"}
+      </span>
       <p>{state.notice.message}</p>
-      {expired ? <a href="/login">Sign in</a> : <button type="button" onClick={dismissNotice} aria-label="Dismiss session expiration notice">Dismiss</button>}
+      {expired ? (
+        <a href="/login">Sign in</a>
+      ) : (
+        <button
+          type="button"
+          onClick={dismissNotice}
+          aria-label="Dismiss session expiration notice"
+        >
+          Dismiss
+        </button>
+      )}
     </div>
   );
 }
 
-export function SessionLoading({ label = "Checking your session" }: { label?: string }) {
+export function SessionLoading({
+  label = "Checking your session",
+}: {
+  label?: string;
+}) {
   return (
     <div className="auth-status-panel" role="status" aria-live="polite">
       <span className="auth-spinner" aria-hidden="true" />

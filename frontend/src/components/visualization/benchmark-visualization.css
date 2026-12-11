@@ -1,38 +1,129 @@
-.bench-stack, .bench-grid, .bench-facts { display: grid; gap: 1rem; min-width: 0; }
-.bench-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
-.bench-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: .7rem; }
-.bench-grid > *, .bench-stack > * { min-width: 0; }
-.bench-stack :is(h2, h3) { margin-block: 0 .45rem; }
-.bench-stack header p { margin: 0; }
-.bench-stack p, .bench-stack dd, .bench-stack li { overflow-wrap: anywhere; }
-.bench-stack p, .bench-facts dt { color: var(--text-secondary); }
-.bench-facts > div { border: 1px solid var(--line); background: var(--surface-inset); padding: .62rem; border-radius: var(--radius-md); }
-.bench-facts dt { font-size: .82rem; }
-.bench-facts dd { margin: .25rem 0 0; }
-.bench-stack details { margin-block: .8rem; }
-.bench-stack summary { color: var(--accent); cursor: pointer; }
-.bench-trial { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .7rem; }
-.bench-bars { list-style: none; padding: 0; }
+.bench-stack,
+.bench-grid,
+.bench-facts {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.bench-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.bench-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  gap: 0.7rem;
+}
+.bench-grid > *,
+.bench-stack > * {
+  min-width: 0;
+}
+.bench-stack :is(h2, h3) {
+  margin-block: 0 0.45rem;
+}
+.bench-stack header p {
+  margin: 0;
+}
+.bench-stack p,
+.bench-stack dd,
+.bench-stack li {
+  overflow-wrap: anywhere;
+}
+.bench-stack p,
+.bench-facts dt {
+  color: var(--text-secondary);
+}
+.bench-facts > div {
+  border: 1px solid var(--line);
+  background: var(--surface-inset);
+  padding: 0.62rem;
+  border-radius: var(--radius-md);
+}
+.bench-facts dt {
+  font-size: 0.82rem;
+}
+.bench-facts dd {
+  margin: 0.25rem 0 0;
+}
+.bench-stack details {
+  margin-block: 0.8rem;
+}
+.bench-stack summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.bench-trial {
+  border-top: 1px solid var(--line);
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+}
+.bench-bars {
+  list-style: none;
+  padding: 0;
+}
 .bench-bars li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(45px, 1fr) minmax(70px, auto);
   align-items: center;
-  gap: .65rem;
+  gap: 0.65rem;
   border-bottom: 1px solid var(--line);
-  padding-block: .55rem;
+  padding-block: 0.55rem;
 }
-.bench-bars strong { text-align: end; font-variant-numeric: tabular-nums; }
-.bench-bars small { display: block; font-weight: normal; color: var(--text-secondary); }
-.bench-track { position: relative; height: .6rem; border-radius: var(--radius-sm); background: var(--surface-inset); }
-.bench-track span, .bench-track i { position: absolute; display: block; border-radius: inherit; }
-.bench-track span { height: 100%; background: var(--viz-1); }
-.bench-track i { height: 2px; top: -.22rem; min-width: 1px; background: var(--text-secondary); }
-.bench-svg { display: block; width: 100%; min-height: 110px; }
-.bench-svg text { fill: var(--text-secondary); font: 11px var(--font-mono); }
-.bench-svg circle { fill: var(--viz-1); }
-.bench-line { stroke: var(--viz-1); stroke-width: 2; fill: none; }
-.bench-axis { stroke: var(--line-strong); }
+.bench-bars strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.bench-bars small {
+  display: block;
+  font-weight: normal;
+  color: var(--text-secondary);
+}
+.bench-track {
+  position: relative;
+  height: 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+}
+.bench-track span,
+.bench-track i {
+  position: absolute;
+  display: block;
+  border-radius: inherit;
+}
+.bench-track span {
+  height: 100%;
+  background: var(--viz-1);
+}
+.bench-track i {
+  height: 2px;
+  top: -0.22rem;
+  min-width: 1px;
+  background: var(--text-secondary);
+}
+.bench-svg {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+}
+.bench-svg text {
+  fill: var(--text-secondary);
+  font: 11px var(--font-mono);
+}
+.bench-svg circle {
+  fill: var(--viz-1);
+}
+.bench-line {
+  stroke: var(--viz-1);
+  stroke-width: 2;
+  fill: none;
+}
+.bench-axis {
+  stroke: var(--line-strong);
+}
 @media (max-width: 440px) {
-  .bench-bars li { grid-template-columns: minmax(0, 1fr) auto; }
-  .bench-bars .bench-track { grid-row: 2; grid-column: 1 / -1; }
+  .bench-bars li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .bench-bars .bench-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }

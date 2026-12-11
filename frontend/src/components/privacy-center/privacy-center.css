@@ -1,23 +1,75 @@
-.privacy-stack, .privacy-grid, .privacy-facts { display: grid; min-width: 0; gap: 1rem; }
-.privacy-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
-.privacy-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-.privacy-stack > *, .privacy-grid > * { min-width: 0; }
-.privacy-stack :is(h1, h2, h3) { margin-block: 0 .45rem; }
-.privacy-stack header p { margin: 0; }
-.privacy-stack p { color: var(--text-secondary); line-height: 1.6; }
-.privacy-stack code, .privacy-facts dd { overflow-wrap: anywhere; }
-.privacy-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-.privacy-heading p { margin: 0; }
-.privacy-form { align-items: end; margin-block-end: .8rem; }
-.privacy-form button { justify-self: start; }
-.privacy-facts > div, .privacy-example {
-  padding: .72rem;
+.privacy-stack,
+.privacy-grid,
+.privacy-facts {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.privacy-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.privacy-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+.privacy-stack > *,
+.privacy-grid > * {
+  min-width: 0;
+}
+.privacy-stack :is(h1, h2, h3) {
+  margin-block: 0 0.45rem;
+}
+.privacy-stack header p {
+  margin: 0;
+}
+.privacy-stack p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.privacy-stack code,
+.privacy-facts dd {
+  overflow-wrap: anywhere;
+}
+.privacy-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.privacy-heading p {
+  margin: 0;
+}
+.privacy-form {
+  align-items: end;
+  margin-block-end: 0.8rem;
+}
+.privacy-form button {
+  justify-self: start;
+}
+.privacy-facts > div,
+.privacy-example {
+  padding: 0.72rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-inset);
 }
-.privacy-facts dt { margin-bottom: .35rem; color: var(--text-secondary); font-size: .875rem; }
-.privacy-facts dd { margin: 0; }
-.privacy-example { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); }
-.privacy-stack details { margin-top: .8rem; }
-.privacy-stack summary { color: var(--accent); cursor: pointer; }
+.privacy-facts dt {
+  margin-bottom: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.privacy-facts dd {
+  margin: 0;
+}
+.privacy-example {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+}
+.privacy-stack details {
+  margin-top: 0.8rem;
+}
+.privacy-stack summary {
+  color: var(--accent);
+  cursor: pointer;
+}

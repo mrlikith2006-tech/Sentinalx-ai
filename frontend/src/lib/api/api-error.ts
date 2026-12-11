@@ -36,13 +36,17 @@ export class ApiError extends Error {
   }
 
   get userMessage(): string {
-    if (this.status === 401) return "Your session is no longer valid. Sign in again.";
-    if (this.status === 403) return "The server denied access to this resource.";
-    if (this.status === 501) return "This service operation is not implemented yet.";
+    if (this.status === 401)
+      return "Your session is no longer valid. Sign in again.";
+    if (this.status === 403)
+      return "The server denied access to this resource.";
+    if (this.status === 501)
+      return "This service operation is not implemented yet.";
     if (this.status === 503) return "The service is temporarily unavailable.";
     if (this.kind === "timeout") return "The request timed out.";
     if (this.kind === "network") return "The service could not be reached.";
-    if (this.kind === "response-validation") return "The service returned data that does not match its contract.";
+    if (this.kind === "response-validation")
+      return "The service returned data that does not match its contract.";
     return "The request could not be completed.";
   }
 }
