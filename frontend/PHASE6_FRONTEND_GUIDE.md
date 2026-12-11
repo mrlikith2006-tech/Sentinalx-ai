@@ -82,7 +82,29 @@ npm run dev -- --hostname 127.0.0.1 --port 3120
 
 Open `/login?returnTo=%2Fdashboard` and choose **Enter isolated preview**. Capture local visual evidence by running `node scripts/capture-handoff.mjs` with Chrome installed. The [screenshot index](docs/screenshots/README.md) links captures and their viewport, browser and provenance metadata. Captures show rendered frontend states only.
 
-Run `npm run build` then `npm run start` for production-mode validation. Configure the [environment inventory](CLAUDE_INTEGRATION_HANDOFF.md#environment-inventory) before building, with mocks disabled. Next.js inlines `NEXT_PUBLIC_*` values. Rendered server features may also be captured at build time. Build and start deployment candidates with matching feature flags. The checked-in `Dockerfile` is empty. The [container requirements](CLAUDE_INTEGRATION_HANDOFF.md#build-and-container-requirements) document the pending image and proxy alignment.
+Run `npm run build` then `npm run start` for production-mode validation. Configure the [environment inventory](CLAUDE_INTEGRATION_HANDOFF.md#environment-inventory) before building. Next.js inlines `NEXT_PUBLIC_*` values. Rendered server features may also be captured at build time. Build and start deployment candidates with matching feature flags.
+
+### Local container
+
+Run from the repository root with a Linux Docker engine and BuildKit.
+
+```powershell
+docker build --file frontend/Dockerfile --tag sentinelai-x-frontend:phase6-local .
+docker run --rm --name sentinelai-x-frontend-local --publish 127.0.0.1:3136:3000 sentinelai-x-frontend:phase6-local
+```
+
+Open `http://127.0.0.1:3136/login`. The image health check fetches `/login` on the container's loopback address. The isolated image starts with mocks off and the live session and socket paths unconfigured. Use the [container handoff](CLAUDE_INTEGRATION_HANDOFF.md#build-and-container-requirements) for build arguments, read-only deployment requirements, and the pending proxy alignment.
+
+To reproduce the hardened smoke configuration, use the following run command in place of the basic run command.
+
+```powershell
+docker run --rm --name sentinelai-x-frontend-local --publish 127.0.0.1:3136:3000 `
+  --read-only --memory 256m --cpus 0.5 --cap-drop ALL --security-opt no-new-privileges `
+  --tmpfs /tmp:size=64m --tmpfs /app/.next/cache:uid=1000,gid=1000,mode=0755,size=16m `
+  sentinelai-x-frontend:phase6-local
+```
+
+Check `docker inspect --format '{{.State.Health.Status}}' sentinelai-x-frontend-local` from a second terminal. [Recorded smoke results](../docs/agent_handoffs/PHASE_6_COMPLETION_REPORT.md#local-container-verification)
 
 ## Quality and limitations
 

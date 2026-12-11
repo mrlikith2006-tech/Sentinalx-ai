@@ -18,6 +18,7 @@ frontend/AUTHENTICATION_INTEGRATION.md
 frontend/CLAUDE_INTEGRATION_HANDOFF.md
 frontend/COPILOT_QA_HANDOFF.md
 frontend/Dockerfile
+frontend/Dockerfile.dockerignore
 frontend/docs/PHASE6_FILE_INVENTORY.md
 frontend/docs/screenshots/agent-management-development-mock.png
 frontend/docs/screenshots/audit-center-development-mock.png
