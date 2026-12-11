@@ -57,6 +57,7 @@ class TestOwnerTestDirs:
             pytest.skip(f"{test_dir} has no pytest files")
         result = subprocess.run(
             [sys.executable, "-m", "pytest", test_dir, "--collect-only", "-q"],
+            check=False,
             cwd=REPO_ROOT,
             capture_output=True,
             text=True,

@@ -7,7 +7,6 @@ framework fails closed — they are defensive checks, not attack tooling.
 from __future__ import annotations
 
 import pytest
-
 from conftest import assert_safe_test_environment
 
 pytestmark = [pytest.mark.security, pytest.mark.unit]

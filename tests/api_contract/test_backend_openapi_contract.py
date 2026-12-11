@@ -91,7 +91,6 @@ class TestOpenApiSurface:
         spec = openapi()
         components = spec["components"]["schemas"]
         assert "ErrorEnvelope" in components
-        error_ref = {"$ref": "#/components/schemas/ErrorEnvelope"}
         # Every operation documents at least one error response.
         for path, ops in spec["paths"].items():
             for method, op in ops.items():

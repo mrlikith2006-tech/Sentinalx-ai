@@ -5,7 +5,6 @@ fictional and explicitly labeled synthetic or fixture-recorded.
 
 from __future__ import annotations
 
-import hashlib
 import uuid
 
 from .synthetic import SYNTHETIC_LICENSE, _default_uuid, _digest, _later, _now

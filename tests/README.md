@@ -12,8 +12,8 @@ CI jobs — this suite does **not** duplicate them.
 | `unit/` | Framework helpers, fixture builders, repo hygiene invariants, fixture-consistency + mock-contract matrix tests, backend config/gateway/risk/orchestrator/provider/event/repository/migration QA | `unit` |
 | `integration/` | Mock-based cross-boundary tests (`tests/mocks/`) + backend app/access/adapter/WebSocket boundary tests | `integration` |
 | `api_contract/` | Frozen v1 contract + event-envelope shape checks + backend OpenAPI surface contract | `contract` |
-| `security_regression/` | Defensive checks (env guard, secret hygiene) | `security` |
-| `authorization/` | Cross-project authz/approval invariants (README-scoped) | `authorization` |
+| `security_regression/` | Env guard + the 10 mandatory Zero Trust authorization invariants (release gate) | `security`, `authorization` |
+| `authorization/` | Phase 2 `security/` QA: identity, sessions, policy engine, permissions, approvals, MCP authz, audit integrity | `authorization`, `unit` |
 | `privacy/` | Metadata-only / tenant-isolation contract checks | `privacy` |
 | `performance/` | Advisory timing budgets (README-scoped) | `performance`, `slow` |
 | `accessibility/` | Pointers to frontend-owned a11y evidence | `accessibility` |

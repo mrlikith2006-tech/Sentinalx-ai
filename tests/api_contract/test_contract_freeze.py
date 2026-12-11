@@ -31,6 +31,7 @@ def _backend_deps_available() -> bool:
 def _run_module(module: str, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, "-m", module, *args],
+        check=False,
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -60,7 +61,7 @@ def _manifest_drift() -> str:
     """Human-readable diff between freeze.json and discovered files."""
     try:
         from backend.contracts.v1.validate import HERE, fingerprints, read
-    except Exception as exc:  # pragma: no cover - deps absent
+    except Exception as exc:  # noqa: BLE001 - optional dep may fail any import way
         return f"(drift detail unavailable: {exc})"
     manifest = read(HERE / "freeze.json")
     expected = manifest["sha256_lf_utf8"]

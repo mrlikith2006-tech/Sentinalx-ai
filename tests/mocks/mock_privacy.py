@@ -7,7 +7,7 @@ synthetic content only. Never processes real PII. Supports the shared
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .outcomes import MockOutcome, MockResult, OutcomeMixin
 
@@ -44,9 +44,7 @@ class MockPrivacyService(OutcomeMixin):
         # Deterministic classification from content length marker.
         flagged = "synthetic-pii" in content.lower()
         decision = "redact" if flagged else "allow"
-        if resolved in {MockOutcome.AUTHORIZATION_DENIED, MockOutcome.REVOKED_PERMISSION}:
-            decision = "block"
-        elif resolved == MockOutcome.EXPIRED_SESSION:
+        if resolved in {MockOutcome.AUTHORIZATION_DENIED, MockOutcome.REVOKED_PERMISSION} or resolved == MockOutcome.EXPIRED_SESSION:
             decision = "block"
         elif resolved == MockOutcome.UNCERTAIN:
             decision = "redact"

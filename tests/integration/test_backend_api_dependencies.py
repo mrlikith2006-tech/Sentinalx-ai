@@ -107,7 +107,7 @@ class TestAccessVerification:
 
 
 class TestDomainServiceRoutes:
-    PATHS = [
+    PATHS = (
         ("/api/v1/security/assessments", {"evidence_ref": str(uuid4())}),
         ("/api/v1/behavior", {"evidence_ref": str(uuid4()), "agent_ref": str(uuid4())}),
         ("/api/v1/graph", {"evidence_ref": str(uuid4()), "graph_ref": str(uuid4())}),
@@ -117,7 +117,7 @@ class TestDomainServiceRoutes:
         ("/api/v1/privacy", {"evidence_ref": str(uuid4()), "policy_ref": str(uuid4())}),
         ("/api/v1/digital-twin", {"evidence_ref": str(uuid4()), "scenario_ref": str(uuid4())}),
         ("/api/v1/reports", {"evidence_ref": str(uuid4()), "experiment_ref": str(uuid4())}),
-    ]
+    )
 
     @pytest.mark.parametrize("path,body", PATHS)
     def test_unregistered_adapter_is_501(self, path: str, body: dict) -> None:
@@ -196,7 +196,7 @@ class TestRiskEndpoints:
             authorize=AsyncMock(return_value=allow))
 
     def test_submit_and_get_roundtrip(self) -> None:
-        ident, access_mock = self.risk_access()
+        _, access_mock = self.risk_access()
         _, client = client_with(api_access=access_mock)
         with client:
             response = client.post("/v1/risk-assessments", headers=AUTH, json={})
@@ -207,7 +207,7 @@ class TestRiskEndpoints:
             assert fetched.json()["data"]["assessment_id"] == assessment_id
 
     def test_get_missing_is_404(self) -> None:
-        ident, access_mock = self.risk_access()
+        _, access_mock = self.risk_access()
         _, client = client_with(api_access=access_mock)
         with client:
             response = client.get(f"/v1/risk-assessments/{uuid4()}", headers=AUTH)
@@ -215,7 +215,7 @@ class TestRiskEndpoints:
             assert response.json()["error"]["code"] == "not_found"
 
     def test_cross_tenant_assessment_invisible(self) -> None:
-        ident, access_mock = self.risk_access(org=uuid4())
+        _, access_mock = self.risk_access(org=uuid4())
         _, client = client_with(api_access=access_mock)
         with client:
             created = client.post("/v1/risk-assessments", headers=AUTH, json={})
@@ -233,7 +233,7 @@ class TestRiskEndpoints:
             assert client.post("/v1/risk-assessments", json={}).status_code == 401
 
     def test_access_denial_blocks_submit(self) -> None:
-        ident, access_mock = self.risk_access(allow=False)
+        _, access_mock = self.risk_access(allow=False)
         _, client = client_with(api_access=access_mock)
         with client:
             response = client.post("/v1/risk-assessments", headers=AUTH, json={})

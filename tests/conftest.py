@@ -24,8 +24,10 @@ import sys
 import time
 import uuid
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
+from uuid import UUID
 
 import pytest
 
@@ -343,6 +345,7 @@ def docker_available() -> bool:
     try:
         result = subprocess.run(
             ["docker", "info", "--format", "{{.ServerVersion}}"],
+            check=False,
             capture_output=True,
             text=True,
             timeout=15,
@@ -383,6 +386,7 @@ def _git_revision() -> str:
     try:
         return subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
+            check=False,
             cwd=REPO_ROOT,
             capture_output=True,
             text=True,
@@ -420,3 +424,177 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
         )
     except OSError:
         pass  # reporting must never fail the suite
+
+
+# ---------------------------------------------------------------------------
+# Phase 2 Zero Trust synthetic identity fixtures (authorization/security_regression)
+# ---------------------------------------------------------------------------
+#
+# NOTE: these live in the ROOT conftest deliberately. pytest imports every
+# conftest.py under the module name "conftest", so a second conftest.py in a
+# subdirectory would shadow `from conftest import ...` for sibling modules.
+# All identities, keys and tokens here are synthetic test fixtures.
+
+ZT_ISSUER = "https://idp.synthetic-qa.test"
+ZT_AUDIENCE = "sentinel-gateway-qa"
+ZT_SERVICE_AUDIENCE = "sentinel-services-qa"
+ZT_ORG = UUID("00000000-0000-4000-8000-0000000000a1")
+ZT_ORG_B = UUID("00000000-0000-4000-8000-0000000000b2")
+
+# Backwards/forwards-compatible aliases used by the authz test modules.
+ISSUER = ZT_ISSUER
+AUDIENCE = ZT_AUDIENCE
+SERVICE_AUDIENCE = ZT_SERVICE_AUDIENCE
+ORG = ZT_ORG
+ORG_B = ZT_ORG_B
+
+AGENT_SCOPES = frozenset({
+    "agents.register", "agents.lifecycle", "agents.suspend",
+    "agents.credentials", "agents.read",
+})
+PERMISSION_SCOPES = frozenset({"permissions.manage", "permissions.approve"})
+POLICY_SCOPES = frozenset({"policy.propose", "policy.approve",
+                           "policy.activate", "policy.read"})
+APPROVAL_SCOPES = frozenset({"approvals.request", "approvals.review"})
+
+
+@dataclass
+class Actor:
+    """Structural principal for registry/manager/policy actor protocols."""
+
+    subject_ref: UUID = field(default_factory=uuid.uuid4)
+    organization_id: UUID = ZT_ORG
+    principal_kind: str = "human"
+    scopes: frozenset = field(default_factory=lambda: AGENT_SCOPES)
+    agent_ref: UUID | None = None
+
+
+def _public_jwk(private_key, kid: str) -> dict:
+    import jwt
+
+    jwk = json.loads(
+        jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key()))
+    jwk.update({"kid": kid, "use": "sig", "alg": "RS256"})
+    return jwk
+
+
+def mint_token(private_key, *, kid="qa-k1", issuer=ZT_ISSUER,
+               audience=ZT_AUDIENCE, typ="agent", sub=None, org=ZT_ORG,
+               agent_ref=None, scopes=(), ttl=300, jti=None,
+               extra_claims=None, omit=()):
+    import jwt
+
+    now = int(time.time())
+    claims = {
+        "iss": issuer, "aud": audience, "sub": str(sub or uuid.uuid4()),
+        "org_id": str(org), "typ": typ, "iat": now, "exp": now + ttl,
+        "nbf": now - 5, "jti": jti or uuid.uuid4().hex,
+        "scope": " ".join(scopes),
+    }
+    if agent_ref is not None:
+        claims["agent_ref"] = str(agent_ref)
+    if extra_claims:
+        claims.update(extra_claims)
+    for key in omit:
+        claims.pop(key, None)
+    return jwt.encode(claims, private_key, algorithm="RS256",
+                      headers={"kid": kid, "typ": "JWT"})
+
+
+@pytest.fixture(scope="session")
+def rsa_private():
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+@pytest.fixture
+def jwks(rsa_private):
+    from security.identity.authentication import StaticJwksProvider
+
+    return StaticJwksProvider({"qa-k1": _public_jwk(rsa_private, "qa-k1")})
+
+
+@pytest.fixture
+def registry():
+    from security.identity.agent_registry import AgentRegistry
+
+    return AgentRegistry()
+
+
+@pytest.fixture
+def verifier(jwks, registry):
+    from security.identity.authentication import OidcIdentityVerifier
+
+    return OidcIdentityVerifier(
+        issuer=ZT_ISSUER, audience=ZT_AUDIENCE, jwks=jwks, registry=registry)
+
+
+@pytest.fixture
+def human() -> Actor:
+    return Actor()
+
+
+@pytest.fixture
+def human_b() -> Actor:
+    return Actor(subject_ref=uuid.uuid4())
+
+
+@pytest.fixture
+def perm_admin() -> Actor:
+    return Actor(scopes=PERMISSION_SCOPES)
+
+
+@pytest.fixture
+def perm_admin_b() -> Actor:
+    return Actor(subject_ref=uuid.uuid4(), scopes=PERMISSION_SCOPES)
+
+
+@pytest.fixture
+def policy_proposer() -> Actor:
+    return Actor(scopes=frozenset({"policy.propose"}))
+
+
+@pytest.fixture
+def policy_approver() -> Actor:
+    return Actor(scopes=frozenset({"policy.approve"}))
+
+
+@pytest.fixture
+def policy_activator() -> Actor:
+    return Actor(scopes=frozenset({"policy.activate"}))
+
+
+@pytest.fixture
+def approval_requester() -> Actor:
+    return Actor(principal_kind="agent",
+                 scopes=frozenset({"approvals.request"}))
+
+
+@pytest.fixture
+def reviewer() -> Actor:
+    return Actor(scopes=frozenset({"approvals.review"}))
+
+
+@pytest.fixture
+def reviewer_b() -> Actor:
+    return Actor(subject_ref=uuid.uuid4(),
+                 scopes=frozenset({"approvals.review"}))
+
+
+@pytest.fixture
+def approval_admin() -> Actor:
+    return Actor(scopes=frozenset({"approvals.admin"}))
+
+
+async def register_active_agent(registry, actor, *, org=ZT_ORG, owner=None,
+                                capabilities=frozenset(), name="qa-agent"):
+    """Register + activate an agent; returns the AgentRecord."""
+    from security.identity.agent_registry import AgentDraft
+
+    draft = AgentDraft(
+        organization_id=org, owner_ref=owner or actor.subject_ref,
+        owner_kind="human", display_name=name,
+        declared_capabilities=capabilities)
+    record = await registry.register(actor, draft)
+    return await registry.activate(actor, record.agent_ref)

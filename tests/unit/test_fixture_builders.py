@@ -9,10 +9,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fixtures.synthetic import (  # noqa: E402
-    make_agent_identity,
+from fixtures.synthetic import (
     make_document,
-    make_organization,
     make_security_event,
 )
 

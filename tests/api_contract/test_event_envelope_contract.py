@@ -18,7 +18,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fixtures.synthetic import make_security_event  # noqa: E402
+from fixtures.synthetic import make_security_event
 
 pytestmark = [pytest.mark.contract]
 

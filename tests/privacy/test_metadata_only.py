@@ -9,8 +9,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fixtures.synthetic import make_security_event  # noqa: E402
-from mocks.mock_events import MockEventBus  # noqa: E402
+from fixtures.synthetic import make_security_event
+from mocks.mock_events import MockEventBus
 
 pytestmark = [pytest.mark.privacy, pytest.mark.unit]
 

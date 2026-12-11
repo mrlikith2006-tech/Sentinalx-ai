@@ -18,7 +18,7 @@ import pkgutil
 from dataclasses import fields, is_dataclass
 
 from . import outcomes
-from .outcomes import MockOutcome, MockResult
+from .outcomes import MockOutcome
 
 MOCKS_PACKAGE = "mocks"
 
@@ -61,12 +61,12 @@ def validate_result(result: object, *, expected_service: str | None = None) -> l
             violations.append(f"missing field '{required}'")
     if "synthetic" in names and getattr(result, "synthetic", None) is not True:
         violations.append("synthetic flag is not True — mocks must be labeled")
-    if "service" in names and expected_service and getattr(result, "service") != expected_service:
+    if "service" in names and expected_service and result.service != expected_service:
         violations.append(
-            f"service mismatch: {getattr(result, 'service')!r} != {expected_service!r}"
+            f"service mismatch: {result.service!r} != {expected_service!r}"
         )
     if "outcome" in names:
-        outcome = getattr(result, "outcome")
+        outcome = result.outcome
         if not isinstance(outcome, MockOutcome):
             violations.append(f"outcome is not a MockOutcome: {outcome!r}")
     return violations

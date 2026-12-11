@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass, field
 
-from .outcomes import MockOutcome, MockResult, OutcomeMixin, coerce_outcome
+from .outcomes import MockOutcome, MockResult, OutcomeMixin
 
 
 @dataclass(frozen=True)

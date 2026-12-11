@@ -5,7 +5,7 @@ shaped records. No real reviewer workflow; decisions are scripted.
 from __future__ import annotations
 
 import itertools
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .outcomes import MockOutcome, MockResult, OutcomeMixin
 

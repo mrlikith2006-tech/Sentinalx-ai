@@ -11,7 +11,6 @@ from collections.abc import AsyncGenerator
 from uuid import uuid4
 
 import pytest
-from pydantic import ValidationError
 
 from backend.contracts.gateway import Context
 from backend.contracts.interfaces import InferenceRequest
@@ -147,9 +146,9 @@ class TestRegistryValidation:
         registry = registry_with(provider, failure_threshold=1, cooldown_seconds=60)
         ctx = context()
         request = inference_request()
-        with dispatch._authorized_dispatch(ctx, request):
-            with pytest.raises(ProviderUnavailable):
-                await registry.process(ctx, request)
+        with (dispatch._authorized_dispatch(ctx, request),
+              pytest.raises(ProviderUnavailable)):
+            await registry.process(ctx, request)
         # Circuit opened after threshold failure.
         status = registry.status()["local"]
         assert status.circuit == "open" and status.last_success is False
@@ -174,9 +173,9 @@ class TestProcessOutcomes:
         request = InferenceRequest.model_validate(
             {"model": "local", "input": [{"content": "synthetic"}],
              "retrieval_refs": [str(uuid4())]})
-        with dispatch._authorized_dispatch(ctx, request):
-            with pytest.raises(ProviderUnavailable):
-                await registry.process(ctx, request)
+        with (dispatch._authorized_dispatch(ctx, request),
+              pytest.raises(ProviderUnavailable)):
+            await registry.process(ctx, request)
         assert provider.calls == 0
 
     async def test_success_returns_output_with_latency(self) -> None:

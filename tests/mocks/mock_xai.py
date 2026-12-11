@@ -7,7 +7,7 @@ production-model claims. Supports the shared ``MockOutcome`` set.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .outcomes import MockOutcome, MockResult, OutcomeMixin
 

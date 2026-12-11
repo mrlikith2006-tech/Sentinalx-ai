@@ -16,8 +16,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mocks import contract_check  # noqa: E402
-from mocks.outcomes import (  # noqa: E402
+from mocks import contract_check
+from mocks.outcomes import (
     RAISING_OUTCOMES,
     MockOutcome,
     MockServiceError,

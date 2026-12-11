@@ -16,12 +16,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mocks.mock_authorization import MockAuthorizationService, MockGrant  # noqa: E402
-from mocks.mock_events import MockEventBus  # noqa: E402
-from mocks.mock_inference import MockInferenceService  # noqa: E402
-from mocks.mock_mcp import MockMcpGateway, MockTool  # noqa: E402
-from mocks.mock_simulation import MockSimulationService  # noqa: E402
-from mocks.mock_vector_db import MockVectorRecord, MockVectorStore  # noqa: E402
+from mocks.mock_authorization import MockAuthorizationService, MockGrant
+from mocks.mock_events import MockEventBus
+from mocks.mock_inference import MockInferenceService
+from mocks.mock_mcp import MockMcpGateway, MockTool
+from mocks.mock_simulation import MockSimulationService
+from mocks.mock_vector_db import MockVectorRecord, MockVectorStore
 
 pytestmark = [pytest.mark.integration]
 

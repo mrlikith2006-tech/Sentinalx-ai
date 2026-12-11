@@ -7,7 +7,6 @@ import random
 import uuid
 
 import pytest
-
 from conftest import assert_safe_test_environment
 
 pytestmark = pytest.mark.unit

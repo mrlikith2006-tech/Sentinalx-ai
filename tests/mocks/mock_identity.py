@@ -7,7 +7,7 @@ never stores credential material — only opaque references.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .outcomes import MockOutcome, MockResult, OutcomeMixin
 

@@ -115,9 +115,9 @@ class TestScoringBoundaries:
             score(all_signals(), ScoringConfig(), datetime(2026, 1, 1))
 
     def test_invalid_threshold_ordering_rejected(self) -> None:
-        with pytest.raises(Exception):
+        with pytest.raises(ValueError):
             ScoringConfig(medium=0.7, high=0.6, critical=0.85)
-        with pytest.raises(Exception):
+        with pytest.raises(ValueError):
             ScoringConfig(min_coverage=0)
 
 

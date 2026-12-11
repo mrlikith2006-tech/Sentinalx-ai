@@ -6,7 +6,6 @@ Uses only synthetic settings and in-process doubles — no external services.
 
 from __future__ import annotations
 
-import asyncio
 from time import monotonic
 from unittest.mock import AsyncMock
 from uuid import UUID, uuid4
@@ -51,7 +50,7 @@ class TestApplicationLifecycle:
             assert app.state.providers.status()["local"].circuit == "closed"
         # Graceful shutdown: readiness cleared, orchestrator stopped.
         assert app.state.ready is False
-        assert app.state.orchestrator._state == "closed"  # noqa: SLF001
+        assert app.state.orchestrator._state == "closed"
 
     def test_production_without_database_reports_unready(self) -> None:
         app = create_app(Settings(environment="production"))
@@ -175,7 +174,7 @@ class TestRateLimiting:
             assert client.post("/v1/inference", json=BODY).status_code == 401
 
     def test_non_api_paths_not_counted(self) -> None:
-        app, client = self._limited_client(1)
+        _, client = self._limited_client(1)
         with client:
             client.get("/openapi.json")
             client.get("/docs")
@@ -250,42 +249,39 @@ class TestWebSocketDelivery:
         from starlette.websockets import WebSocketDisconnect
 
         _, client, _ = self._grant_client()
-        with client:
-            with pytest.raises(WebSocketDisconnect):
-                with client.websocket_connect("/api/v1/events/ws"):
-                    pass
+        with (client, pytest.raises(WebSocketDisconnect),
+              client.websocket_connect("/api/v1/events/ws")):
+            pass
 
     def test_expired_grant_rejected(self) -> None:
         from starlette.websockets import WebSocketDisconnect
 
         _, client, _ = self._grant_client(expires_in=-1)
-        with client:
-            with pytest.raises(WebSocketDisconnect):
-                with client.websocket_connect(
-                        "/api/v1/events/ws",
-                        headers={"Authorization": "Bearer synthetic"}):
-                    pass
+        with (client, pytest.raises(WebSocketDisconnect),
+              client.websocket_connect(
+                  "/api/v1/events/ws",
+                  headers={"Authorization": "Bearer synthetic"})):
+            pass
 
     def test_invalid_filter_rejected(self) -> None:
         from starlette.websockets import WebSocketDisconnect
 
         _, client, _ = self._grant_client()
-        with client:
-            with pytest.raises(WebSocketDisconnect):
-                with client.websocket_connect(
-                        "/api/v1/events/ws?min_severity=bogus",
-                        headers={"Authorization": "Bearer synthetic"}):
-                    pass
+        with (client, pytest.raises(WebSocketDisconnect),
+              client.websocket_connect(
+                  "/api/v1/events/ws?min_severity=bogus",
+                  headers={"Authorization": "Bearer synthetic"})):
+            pass
 
     def test_tenant_scoped_delivery_and_filters(self) -> None:
         from backend.contracts.security_events import Event, Kind
 
         app, client, org = self._grant_client()
         headers = {"Authorization": "Bearer synthetic"}
-        with client:
-            with client.websocket_connect(
-                    "/api/v1/events/ws?category=service&min_severity=warning",
-                    headers=headers) as ws:
+        with (client,
+              client.websocket_connect(
+                  "/api/v1/events/ws?category=service&min_severity=warning",
+                  headers=headers) as ws):
                 assert ws.receive_json()["type"] == "dashboard.connected"
                 mine = Event(kind=Kind.SERVICE_FAILED, producer="monitor",
                              organization_id=org, subject_ref=uuid4(),
@@ -310,9 +306,8 @@ class TestWebSocketDelivery:
 
         access = AsyncMock(side_effect=RuntimeError("iam down"))
         app = create_app(SETTINGS, dashboard_access=access)
-        with TestClient(app) as client:
-            with pytest.raises(WebSocketDisconnect):
-                with client.websocket_connect(
-                        "/api/v1/events/ws",
-                        headers={"Authorization": "Bearer synthetic"}):
-                    pass
+        with (TestClient(app) as client, pytest.raises(WebSocketDisconnect),
+              client.websocket_connect(
+                  "/api/v1/events/ws",
+                  headers={"Authorization": "Bearer synthetic"})):
+            pass

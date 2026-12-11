@@ -8,4 +8,4 @@ documents. Full schema validation remains the contract owner's gate.
 
 from . import assessments, research, synthetic
 
-__all__ = ["synthetic", "assessments", "research"]
+__all__ = ["assessments", "research", "synthetic"]

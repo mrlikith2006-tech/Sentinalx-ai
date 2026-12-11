@@ -21,8 +21,8 @@ def _revisions() -> list[str]:
     revisions = []
     for path in VERSIONS.glob("*.py"):
         text = path.read_text(encoding="utf-8")
-        match = re.search(r'^revision(?::\s*str)?\s*=\s*["\']([^"\']+)["\']', text, re.M)
-        down = re.search(r'^down_revision(?::\s*[^=]+)?\s*=\s*["\']([^"\']+)["\']', text, re.M)
+        match = re.search(r'^revision(?::\s*str)?\s*=\s*["\']([^"\']+)["\']', text, re.MULTILINE)
+        down = re.search(r'^down_revision(?::\s*[^=]+)?\s*=\s*["\']([^"\']+)["\']', text, re.MULTILINE)
         assert match, f"{path.name} lacks a revision id"
         revisions.append((match.group(1), down.group(1) if down else None, path.name))
     return revisions
@@ -47,7 +47,6 @@ class TestMigrationCompatibility:
         match = re.search(r"==\s*[\"'](\d+)[\"']", source)
         assert match, "could not locate expected alembic version in Database.healthy"
         expected = match.group(1)
-        ids = [r[0] for r in _revisions()]
         # The newest migration file prefix must equal the health-check literal.
         prefixes = sorted(p.name[:4] for p in VERSIONS.glob("*.py"))
         assert prefixes[-1] == expected, (

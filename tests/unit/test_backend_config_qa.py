@@ -119,7 +119,7 @@ class TestSettingsFromEnv:
 
     def test_local_provider_invalid_json_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("SENTINEL_LOCAL_PROVIDER", "not-json")
-        with pytest.raises(Exception):
+        with pytest.raises(ValueError):
             Settings.from_env()
 
     def test_invalid_env_value_fails_closed(self, monkeypatch: pytest.MonkeyPatch) -> None:
