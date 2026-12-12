@@ -286,9 +286,17 @@ class TestConsume:
         assert "policy_version_changed" in str(exc.value)
 
     async def test_expired_approved_cannot_be_consumed(self):
-        engine, approval = await self._approved(ttl=timedelta(milliseconds=1))
-        import asyncio
-        await asyncio.sleep(0.01)
+        store = InMemoryApprovalStore()
+        engine = ApprovalEngine(store=store)
+        _, _, approval = await _pending(engine=engine)
+        await engine.decide(_reviewer(), ORG, approval.approval_id,
+                            approve=True)
+        # Force expiry deterministically: backdate expires_at on the stored
+        # APPROVED record (avoids a wall-clock race with a tiny create ttl).
+        stored = await engine.get(ORG, approval.approval_id)
+        await store.put(stored.model_copy(update={
+            "expires_at": datetime.now(UTC) - timedelta(seconds=1),
+            "version": stored.version + 1}))
         with pytest.raises((ApprovalDenied, InvalidTransition)):
             await engine.consume(ORG, approval.approval_id, **BINDING)
 
