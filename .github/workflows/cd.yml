@@ -1,95 +1,500 @@
-name: CD
+name: CD — controlled release pipeline
 
-# Release pipeline. Builds images, scans them, and publishes to GHCR only
-# when registry secrets are configured. Deploy steps are manual-approval
-# gated and NEVER deploy to production without explicit human approval.
-# See docs/developer/qa-architecture.md §3 and implementation-roadmap.md WP-6.
+# Controlled continuous delivery for SentinelAI X.
+#
+# Produces release *candidates* with evidence. It never deploys to
+# production, never pushes images, and never creates GitHub releases —
+# those steps are approval-gated interfaces documented in
+# docs/developer/release-operations.md. Phase 7 output is NOT a
+# production release.
+#
+# Triggers: manual dispatch (version + environment) or v* tag push
+# (treated as a staging release candidate).
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
+      version:
+        description: "Release version, e.g. v0.2.0 or v0.2.0-rc.1"
+        required: true
+        type: string
       environment:
-        description: "Target environment (staging only — production requires human approval outside CI)"
+        description: "Target environment concept"
         required: true
         default: "staging"
         type: choice
-        options: [staging]
+        options: [development, testing, staging, production-reference]
+      publish:
+        description: "Request publication interface (still requires approval + GHCR_PUBLISH; performs no push)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: read
-  packages: write
+  actions: read  # required to verify prior quality-gate check runs
 
 jobs:
-  build-backend:
-    name: Build backend image
+  # ------------------------------------------------- 1-2. initiation ----
+  release-initiation:
+    name: Release initiation & version validation
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      environment: ${{ steps.meta.outputs.environment }}
+      rc_id: ${{ steps.meta.outputs.rc_id }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build backend image
-        run: docker build -f backend/Dockerfile -t sentinelai-x-backend:${{ github.ref_name }} .
-      - name: Trivy image scan (HIGH/CRITICAL fail)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: sentinelai-x-backend:${{ github.ref_name }}
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-      - name: Push to GHCR (only if secrets configured)
-        if: vars.GHCR_PUBLISH == 'true'
+      - name: Validate version and environment
+        id: meta
         run: |
-          echo "GHCR_PUBLISH enabled — registry login and push handled by release owner"
-          # Actual push requires registry credentials provisioned by a human.
-
-  build-twin:
-    name: Build digital_twin image
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build digital_twin image
-        run: docker build -f digital_twin/Dockerfile -t sentinelai-x-digital-twin:${{ github.ref_name }} .
-      - name: Trivy image scan (HIGH/CRITICAL fail)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: sentinelai-x-digital-twin:${{ github.ref_name }}
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-
-  build-frontend:
-    name: Build frontend image
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build frontend image
-        run: docker build -f frontend/Dockerfile -t sentinelai-x-frontend:${{ github.ref_name }} .
-      - name: Trivy image scan (HIGH/CRITICAL fail)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: sentinelai-x-frontend:${{ github.ref_name }}
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-
-  release-evidence:
-    name: Release evidence bundle
-    runs-on: ubuntu-24.04
-    needs: [build-backend, build-twin, build-frontend]
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - name: Record release metadata
-        run: |
+          VERSION="${{ inputs.version || github.ref_name }}"
+          ENV="${{ inputs.environment || 'staging' }}"
+          if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::version '$VERSION' is not approved semver (vX.Y.Z[-rc.N])"
+            exit 1
+          fi
+          case "$ENV" in
+            development|testing|staging|production-reference) ;;
+            *) echo "::error::unknown environment '$ENV'"; exit 1 ;;
+          esac
+          if git tag -l "$VERSION" | grep -q . && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "::error::tag $VERSION already exists — pick a new version"
+            exit 1
+          fi
+          RC_ID="${VERSION}@${GITHUB_SHA:0:12}"
           {
-            echo "# Release evidence — ${{ github.ref_name }}"
-            echo "- revision: ${{ github.sha }}"
-            echo "- triggered: ${{ github.event_name }}"
-            echo "- runner: ubuntu-24.04"
-            echo "- images: backend, digital_twin, frontend (see build jobs)"
-            echo "- note: production deployment is NOT performed by this workflow"
-          } > release-evidence.md
+            echo "version=$VERSION"
+            echo "environment=$ENV"
+            echo "rc_id=$RC_ID"
+          } >> "$GITHUB_OUTPUT"
+          echo "release candidate: $RC_ID (env=$ENV)"
+      - name: Write release manifest
+        run: |
+          mkdir -p release
+          cat > release/release-manifest.json <<EOF
+          {
+            "rc_id": "${{ steps.meta.outputs.rc_id }}",
+            "version": "${{ steps.meta.outputs.version }}",
+            "environment": "${{ steps.meta.outputs.environment }}",
+            "sha": "${{ github.sha }}",
+            "ref": "${{ github.ref }}",
+            "trigger": "${{ github.event_name }}",
+            "created_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "phase": "phase7-candidate",
+            "production_release": false
+          }
+          EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: release-evidence-${{ github.ref_name }}
-          path: release-evidence.md
+          name: release-manifest-${{ github.sha }}
+          path: release/release-manifest.json
+          retention-days: 90
+
+  # ------------------------------------- 3-6. evidence verification -----
+  preflight-quality-gates:
+    name: Verify required quality gate results on this SHA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [release-initiation]
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SHA: ${{ github.sha }}
+    steps:
+      - name: Check required workflows have successful runs on this commit
+        run: |
+          REQUIRED="code-quality.yml ci.yml security-scan.yml dependency-check.yml"
+          FAILED=0
+          for wf in $REQUIRED; do
+            RUNS=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf/runs?head_sha=$SHA&per_page=10" \
+              --jq '[.workflow_runs[] | select(.conclusion=="success")] | length' || echo 0)
+            if [ "$RUNS" = "0" ]; then
+              echo "::error::BLOCKED — no successful '$wf' run on $SHA"
+              FAILED=1
+            else
+              echo "OK: $wf has $RUNS successful run(s) on $SHA"
+            fi
+          done
+          [ "$FAILED" = "0" ] || exit 1
+
+  security-evidence:
+    name: Fresh secret-scan & supply-chain evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: [release-initiation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pytest pyyaml detect-secrets
+      - name: Secret scanning suite (fresh HEAD scan)
+        run: python -m pytest tests/secret_scanning -q
+      - name: Supply-chain contract suite
+        run: python -m pytest tests/supply_chain -q
+      - name: Regenerate masked secret-scan report artifact
+        run: python tests/secret_scanning/build_report.py docs/developer/secret-scan-report.md || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-evidence-${{ github.sha }}
+          path: docs/developer/secret-scan-report.md
+          retention-days: 90
+          if-no-files-found: ignore
+
+  # ------------------------------------------------- 7-9. image builds ----
+  build-images:
+    name: Build & scan image — ${{ matrix.service }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    needs: [preflight-quality-gates, security-evidence]
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, security, ml_engine, knowledge_security, digital_twin, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: |
+          VERSION="${{ inputs.version || github.ref_name }}"
+          IMAGE="sentinelai-x-${{ matrix.service }}:${VERSION}"
+          docker build -f "${{ matrix.service }}/Dockerfile" -t "$IMAGE" .
+          IMAGE_ID=$(docker inspect -f '{{.Id}}' "$IMAGE")
+          mkdir -p release-images
+          cat > "release-images/${{ matrix.service }}.json" <<EOF
+          {"service": "${{ matrix.service }}", "image": "$IMAGE",
+           "image_id": "$IMAGE_ID", "version": "$VERSION",
+           "built_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
+          EOF
+      - name: Trivy image scan (HIGH/CRITICAL fail)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: sentinelai-x-${{ matrix.service }}:${{ inputs.version || github.ref_name }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-image-${{ matrix.service }}-${{ github.sha }}
+          path: release-images/
+          retention-days: 90
+
+  # ------------------------------------------------------- 10. SBOM ------
+  sbom:
+    name: Generate CycloneDX SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [release-initiation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Build SBOM
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          from tests.supply_chain.inventory import build_inventory
+          from tests.supply_chain.sbom import write_sbom
+          out = write_sbom(build_inventory())
+          print("SBOM:", out)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: docs/developer/sbom.cdx.json
+          retention-days: 90
+
+  # ------------------------------------- 14-15. changelog & deploy cfg ---
+  changelog-validation:
+    name: Changelog validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [release-initiation]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require changelog section for release version
+        run: |
+          VERSION="${{ inputs.version || github.ref_name }}"
+          python - "$VERSION" <<'EOF'
+          import re, sys
+          version = sys.argv[1].lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^##\s+v?{re.escape(version)}\b.*$", text, re.M)
+          if not m:
+              print(f"::error::CHANGELOG.md has no '## v{version}' section")
+              sys.exit(1)
+          section = text[m.end():]
+          nxt = re.search(r"^##\s", section, re.M)
+          body = section[: nxt.start()] if nxt else section
+          bullets = [l for l in body.splitlines() if l.strip().startswith("- ")]
+          if not bullets:
+              print("::error::changelog section has no entries")
+              sys.exit(1)
+          print(f"changelog section for v{version}: {len(bullets)} entr(ies)")
+          EOF
+
+  deploy-config-validation:
+    name: Deployment configuration validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [release-initiation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Validate environment configuration files
+        env:
+          TARGET_ENV: ${{ inputs.environment || 'staging' }}
+        run: |
+          python - <<'EOF'
+          import sys, yaml
+          from pathlib import Path
+          env = __import__("os").environ["TARGET_ENV"]
+          mapping = {
+              "development": ["infrastructure/docker/docker-compose.dev.yml"],
+              "testing": ["infrastructure/docker/docker-compose.test.yml"],
+              "staging": ["infrastructure/docker/docker-compose.prod.yml"],
+              "production-reference": [
+                  "infrastructure/docker/docker-compose.prod.yml",
+                  "infrastructure/kubernetes/deployments",
+              ],
+          }
+          files = mapping[env]
+          errors = []
+          for f in files:
+              p = Path(f)
+              if not p.exists():
+                  errors.append(f"missing: {f}")
+                  continue
+              if p.is_dir():
+                  yamls = sorted(p.rglob("*.y*ml"))
+                  if not yamls:
+                      errors.append(f"no manifests under {f}")
+                  for y in yamls:
+                      list(yaml.safe_load_all(y.read_text(encoding="utf-8")))
+              else:
+                  list(yaml.safe_load_all(p.read_text(encoding="utf-8")))
+          if errors:
+              print("::error::" + "; ".join(errors))
+              sys.exit(1)
+          print(f"environment '{env}' config valid: {files}")
+          EOF
+
+  # ------------------------------------------------ 11-13. package --------
+  release-package:
+    name: Assemble release candidate package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [release-initiation, build-images, sbom, changelog-validation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-image-*
+          path: release-images
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom
+      - name: Assemble package with integrity metadata
+        run: |
+          VERSION="${{ inputs.version || github.ref_name }}"
+          PKG="release/${VERSION}"
+          mkdir -p "$PKG"
+          cp sbom/sbom.cdx.json "$PKG/" 2>/dev/null || cp docs/developer/sbom.cdx.json "$PKG/" || true
+          python - "$VERSION" "$PKG" <<'EOF'
+          import hashlib, json, re, sys
+          from datetime import UTC, datetime
+          from pathlib import Path
+          version, pkg = sys.argv[1], Path(sys.argv[2])
+          # extract changelog section for release notes
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^##\s+v?{re.escape(version.lstrip('v'))}\b.*$", text, re.M)
+          section = ""
+          if m:
+              rest = text[m.end():]
+              nxt = re.search(r"^##\s", rest, re.M)
+              section = rest[: nxt.start()] if nxt else rest
+          (pkg / "RELEASE_NOTES.md").write_text(
+              f"# Release notes — {version}\n\n"
+              "DRAFT — requires human review before any publication.\n\n"
+              "## Changelog\n" + section.strip() + "\n\n"
+              "## Gate evidence\n"
+              "- Quality gates: see quality-gate-report artifact\n"
+              "- Security evidence: see security-evidence artifact\n"
+              "- SBOM: sbom.cdx.json (CycloneDX, script-generated)\n"
+              "- Phase 7 candidate — NOT a production release.\n",
+              encoding="utf-8")
+          (pkg / "ROLLBACK.md").write_text(
+              "# Rollback — " + version + "\n\n"
+              "1. Identify the previous known-good image tag/digest from\n"
+              "   release-images/*.json of the prior release.\n"
+              "2. Redeploy that tag: `docker compose -f <env compose> up -d`\n"
+              "   after retagging, or `kubectl rollout undo` for k8s.\n"
+              "3. Database: test `alembic downgrade <rev>` on a staging copy\n"
+              "   FIRST — never run downgrades against production data\n"
+              "   without a verified backup.\n"
+              "4. Verify: health endpoints, smoke tests, audit chain check.\n"
+              "5. Record the rollback in the release status report.\n",
+              encoding="utf-8")
+          (pkg / "PUBLICATION_PLAN.md").write_text(
+              "# Publication plan (NOT executed by CI)\n\n"
+              "A human release owner may, after approval:\n"
+              "1. Authenticate to ghcr.io with a provisioned token\n"
+              "2. Tag and push each image listed in release-images/\n"
+              "3. Create a GitHub Release for " + version +
+              " attaching release/" + version + "/**\n"
+              "These steps require credentials and explicit approval;\n"
+              "CI deliberately performs none of them.\n",
+              encoding="utf-8")
+          # integrity manifest: sha256 of every packaged file
+          manifest = {"version": version, "files": {}}
+          for f in sorted(pkg.rglob("*")):
+              if f.is_file() and f.name != "manifest.json":
+                  manifest["files"][str(f.relative_to(pkg))] = \
+                      hashlib.sha256(f.read_bytes()).hexdigest()
+          images = []
+          for jf in sorted(Path("release-images").rglob("*.json")):
+              try:
+                  images.append(json.loads(jf.read_text()))
+              except json.JSONDecodeError:
+                  pass
+          manifest["images"] = images
+          (pkg / "manifest.json").write_text(
+              json.dumps(manifest, indent=2), encoding="utf-8")
+          print(f"packaged {len(manifest['files'])} files for {version}")
+          EOF
+          tar -czf "release-${VERSION}.tar.gz" -C release "${VERSION}"
+          sha256sum "release-${VERSION}.tar.gz" > "release-${VERSION}.tar.gz.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ inputs.version || github.ref_name }}-${{ github.sha }}
+          path: |
+            release-${{ inputs.version || github.ref_name }}.tar.gz
+            release-${{ inputs.version || github.ref_name }}.tar.gz.sha256
+            release/
+          retention-days: 365
+
+  # ------------------------------------- 17. approval gate ---------------
+  release-approval:
+    name: Human approval gate (protected environment)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [release-package]
+    # GitHub pauses here for required reviewers IF the named environment
+    # has protection rules configured (repo Settings → Environments).
+    environment: ${{ inputs.environment || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record approval context
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ inputs.version || github.ref_name }}"
+          {
+            echo "# Release approval record"
+            echo "- version: $VERSION"
+            echo "- environment: ${{ inputs.environment || 'staging' }}"
+            echo "- sha: ${{ github.sha }}"
+            echo "- actor: ${{ github.actor }}"
+            echo "- publish requested: ${{ inputs.publish || 'false' }}"
+            echo "- GHCR_PUBLISH var: ${{ vars.GHCR_PUBLISH || 'unset' }}"
+            echo "- timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee approval-record.md
+          cat release/${VERSION}/PUBLICATION_PLAN.md 2>/dev/null || true
+      - name: Publication interface (no-op without credentials + approval)
+        run: |
+          if [ "${{ inputs.publish }}" = "true" ] && [ "${{ vars.GHCR_PUBLISH }}" = "true" ]; then
+            echo "::warning::Publication requested and GHCR_PUBLISH set —"
+            echo "           credentials are NOT provisioned in CI;"
+            echo "           publication remains a manual owner step."
+            echo "           See PUBLICATION_PLAN.md in the release package."
+          else
+            echo "Publication not requested or GHCR_PUBLISH unset — no-op."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approval-record-${{ github.sha }}
+          path: approval-record.md
+          retention-days: 365
+
+  # ------------------------------------------------ 20. status -----------
+  release-status:
+    name: Release status report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs:
+      - release-initiation
+      - preflight-quality-gates
+      - security-evidence
+      - build-images
+      - sbom
+      - changelog-validation
+      - deploy-config-validation
+      - release-package
+      - release-approval
+    if: always()
+    steps:
+      - name: Render release status
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          needs = json.loads(os.environ["RESULTS"])
+          stages = {
+              "release-initiation": "Manual initiation & version validation",
+              "preflight-quality-gates": "Required quality/test gate verification",
+              "security-evidence": "Dependency security & secret scan verification",
+              "build-images": "Container image build & Trivy scan (all services)",
+              "sbom": "SBOM generation",
+              "changelog-validation": "Changelog validation",
+              "deploy-config-validation": "Deployment configuration validation",
+              "release-package": "Release candidate packaging & integrity",
+              "release-approval": "Human approval gate",
+          }
+          lines = [
+              "# Release status — SentinelAI X",
+              "",
+              "Phase 7 candidate pipeline. **NOT a production release.**",
+              "",
+              "| Stage | Result |",
+              "|---|---|",
+          ]
+          for job, title in stages.items():
+              result = needs.get(job, {}).get("result", "unknown")
+              lines.append(f"| {title} | {result.upper()} |")
+          blocked = [j for j, t in stages.items()
+                     if needs.get(j, {}).get("result") not in ("success", "skipped")]
+          lines += [
+              "",
+              "## Status legend",
+              "",
+              "- IMPLEMENTED: stage exists and ran",
+              "- BLOCKED: required evidence or approval missing",
+              "- AWAITING INTEGRATION: needs Phase 8 services/credentials",
+              "",
+          ]
+          if blocked:
+              lines.append("Blocked stages: " + ", ".join(blocked))
+          open("release-status.md", "w").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          EOF
+          cat release-status.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-status-${{ github.sha }}
+          path: release-status.md
+          retention-days: 365
