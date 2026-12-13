@@ -1,0 +1,73 @@
+{
+  "benchmark": "SEC-MCP",
+  "provisional": true,
+  "recorded_at": "2026-12-13T14:20:46+00:00",
+  "environment": {
+    "os": "Windows 10 AMD64",
+    "python": "3.11.9",
+    "cpu_count": 24,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "hostname_class": "local",
+    "gpu": "unavailable"
+  },
+  "profile": "lightweight",
+  "notes": "ToolValidator.validate_arguments \u2014 schema validation path",
+  "result": {
+    "benchmark": "SEC-MCP",
+    "profile": "lightweight",
+    "seed": 42,
+    "started_at": "2026-12-13T14:20:27.962434+00:00",
+    "duration_seconds": 0.3465,
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "gpu": {
+        "available": false,
+        "name": null
+      },
+      "psutil_available": true
+    },
+    "stats": {
+      "n": 150,
+      "mean_ms": 1.9677,
+      "median_ms": 1.7967,
+      "min_ms": 1.6532,
+      "max_ms": 3.5232,
+      "stdev_ms": 0.3734,
+      "p50_ms": 1.7965,
+      "p95_ms": 2.8307,
+      "p99_ms": 3.3847,
+      "p99_note": "reported (n>=100)"
+    },
+    "throughput_per_sec": 432.96,
+    "error_rate": 0.0,
+    "peak_memory_mb": 0.643,
+    "cpu_percent_mean": 7.53,
+    "gpu_utilization": null,
+    "notes": "profile=lightweight concurrency=1 warmup=1 trials=3; synthetic workload; local/mocks only",
+    "reproducibility_hash": "6ad4e99e6d327430",
+    "environment": {
+      "os": "Windows 10 AMD64",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "platform": "Windows-10-10.0.26300-SP0",
+      "hostname_class": "local",
+      "gpu": "unavailable"
+    },
+    "benchmark_meta": {
+      "title": "MCP gateway tool validation",
+      "component": "security",
+      "owner": "Devin",
+      "kind": "latency",
+      "status": "wired",
+      "thresholds": {
+        "provisional": true,
+        "p95_regression_pct": 25.0,
+        "mean_regression_pct": 20.0,
+        "error_rate_max": 0.01
+      },
+      "notes": "ToolValidator.validate_arguments \u2014 schema validation path"
+    }
+  }
+}

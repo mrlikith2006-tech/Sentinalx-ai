@@ -14,3 +14,4 @@ __pycache__/
 tests/quality/results/
 tests/supply_chain/results/
 tests/secret_scanning/results/
+tests/performance/results/

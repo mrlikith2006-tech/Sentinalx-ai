@@ -1,0 +1,73 @@
+{
+  "benchmark": "BEN-RISK",
+  "provisional": true,
+  "recorded_at": "2026-12-13T14:20:45+00:00",
+  "environment": {
+    "os": "Windows 10 AMD64",
+    "python": "3.11.9",
+    "cpu_count": 24,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "hostname_class": "local",
+    "gpu": "unavailable"
+  },
+  "profile": "lightweight",
+  "notes": "backend.core.risk_engine.score \u2014 pure function microbench",
+  "result": {
+    "benchmark": "BEN-RISK",
+    "profile": "lightweight",
+    "seed": 42,
+    "started_at": "2026-12-13T14:20:16.437328+00:00",
+    "duration_seconds": 0.1273,
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "gpu": {
+        "available": false,
+        "name": null
+      },
+      "psutil_available": true
+    },
+    "stats": {
+      "n": 150,
+      "mean_ms": 0.4203,
+      "median_ms": 0.3856,
+      "min_ms": 0.3607,
+      "max_ms": 0.812,
+      "stdev_ms": 0.0855,
+      "p50_ms": 0.3856,
+      "p95_ms": 0.6321,
+      "p99_ms": 0.7888,
+      "p99_note": "reported (n>=100)"
+    },
+    "throughput_per_sec": 1178.74,
+    "error_rate": 0.0,
+    "peak_memory_mb": 0.628,
+    "cpu_percent_mean": 13.67,
+    "gpu_utilization": null,
+    "notes": "profile=lightweight concurrency=1 warmup=1 trials=3; synthetic workload; local/mocks only",
+    "reproducibility_hash": "a1250259a760b036",
+    "environment": {
+      "os": "Windows 10 AMD64",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "platform": "Windows-10-10.0.26300-SP0",
+      "hostname_class": "local",
+      "gpu": "unavailable"
+    },
+    "benchmark_meta": {
+      "title": "Risk aggregation (six-signal scorer)",
+      "component": "backend",
+      "owner": "Codex",
+      "kind": "latency",
+      "status": "wired",
+      "thresholds": {
+        "provisional": true,
+        "p95_regression_pct": 25.0,
+        "mean_regression_pct": 20.0,
+        "error_rate_max": 0.01
+      },
+      "notes": "backend.core.risk_engine.score \u2014 pure function microbench"
+    }
+  }
+}

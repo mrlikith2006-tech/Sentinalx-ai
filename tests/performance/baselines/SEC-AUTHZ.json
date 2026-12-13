@@ -1,0 +1,73 @@
+{
+  "benchmark": "SEC-AUTHZ",
+  "provisional": true,
+  "recorded_at": "2026-12-13T14:20:46+00:00",
+  "environment": {
+    "os": "Windows 10 AMD64",
+    "python": "3.11.9",
+    "cpu_count": 24,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "hostname_class": "local",
+    "gpu": "unavailable"
+  },
+  "profile": "lightweight",
+  "notes": "PolicyEvaluator.evaluate against default_policy.yaml bundle",
+  "result": {
+    "benchmark": "SEC-AUTHZ",
+    "profile": "lightweight",
+    "seed": 42,
+    "started_at": "2026-12-13T14:20:26.042972+00:00",
+    "duration_seconds": 0.1598,
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "gpu": {
+        "available": false,
+        "name": null
+      },
+      "psutil_available": true
+    },
+    "stats": {
+      "n": 150,
+      "mean_ms": 0.7355,
+      "median_ms": 0.6676,
+      "min_ms": 0.5445,
+      "max_ms": 1.5084,
+      "stdev_ms": 0.2067,
+      "p50_ms": 0.6657,
+      "p95_ms": 1.1906,
+      "p99_ms": 1.4132,
+      "p99_note": "reported (n>=100)"
+    },
+    "throughput_per_sec": 938.42,
+    "error_rate": 0.0,
+    "peak_memory_mb": 0.635,
+    "cpu_percent_mean": 4.97,
+    "gpu_utilization": null,
+    "notes": "profile=lightweight concurrency=1 warmup=1 trials=3; synthetic workload; local/mocks only",
+    "reproducibility_hash": "354f5f5fdfc8b0c5",
+    "environment": {
+      "os": "Windows 10 AMD64",
+      "python": "3.11.9",
+      "cpu_count": 24,
+      "platform": "Windows-10-10.0.26300-SP0",
+      "hostname_class": "local",
+      "gpu": "unavailable"
+    },
+    "benchmark_meta": {
+      "title": "Authorization evaluation (policy engine)",
+      "component": "security",
+      "owner": "Devin",
+      "kind": "latency",
+      "status": "wired",
+      "thresholds": {
+        "provisional": true,
+        "p95_regression_pct": 25.0,
+        "mean_regression_pct": 20.0,
+        "error_rate_max": 0.01
+      },
+      "notes": "PolicyEvaluator.evaluate against default_policy.yaml bundle"
+    }
+  }
+}
