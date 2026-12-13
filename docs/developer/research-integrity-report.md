@@ -1,6 +1,6 @@
 # Research reproducibility & academic integrity report
 
-Generated: 2026-12-13T14:45:02+00:00
+Generated: 2026-12-13T15:13:47+00:00
 
 Framework: `tests/research_integrity/` — static inspection of
 DeepSeek (ml_engine experiments + research_evaluation), Qwen

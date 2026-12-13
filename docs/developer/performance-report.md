@@ -1,6 +1,6 @@
 # Performance regression report
 
-Generated: 2026-12-13T14:20:46+00:00
+Generated: 2026-12-13T15:13:45+00:00
 
 Central framework: `tests/performance/` (registry + harness +
 run/compare/report). **All thresholds are provisional** pending

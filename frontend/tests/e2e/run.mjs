@@ -50,7 +50,9 @@ const baseURL = arg("base-url", "http://localhost:3118");
 // tests/conftest.py is the enforcement point for that decision.
 assert.match(
   baseURL,
-  mode === "mock" ? /^http:\/\/localhost:\d+$/ : /^https?:\/\//,
+  mode === "mock"
+    ? /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
+    : /^https?:\/\//,
 );
 const suite = arg("suite", "all");
 assert.ok(["smoke", "workflows", "all"].includes(suite));

@@ -191,6 +191,15 @@ cd frontend && node tests/e2e/run.mjs --mode mock --suite all
 
 - `--mode=live` exists but **must not be run** until `SENTINEL_E2E_URL`-class
   integrated services exist; it is Phase 8 scope.
+- **Server requirement (verified)**: the workflow tier needs `next dev`, not
+  a production build. `trustedLoginDestination` only allows `http://localhost`
+  redirect targets when `NODE_ENV=development`, and
+  `NEXT_PUBLIC_ENABLE_MOCK_AUTH=true` (as in a local `.env.local`) activates
+  the dev mock provider which hides the SSO flow. Run:
+  `NEXT_PUBLIC_ENABLE_MOCK_AUTH=false npm run dev -- --hostname 127.0.0.1 --port 3118`
+  then `node tests/e2e/run.mjs --mode mock --base-url http://127.0.0.1:3118`.
+  The CI `browser-e2e-mock` job is configured the same way. Smoke tier alone
+  passes against a production build; workflow tier fails there by design.
 - Browser-channel suites need `SENTINEL_VERIFY_URL`, `SENTINEL_SECURITY_URL`,
   `SENTINEL_A11Y_URL` pointing at the fixture servers the runner starts, or
   set them to the runner's printed URLs (**prepared** — CI starts fixture
@@ -208,8 +217,23 @@ cd frontend; npm run test:accessibility            # axe browser suite (mock)
 ```
 
 Contract tests verify the framework, taxonomy, committed report schema and
-the 25-area coverage claim. The browser suite needs the fixture server +
-browser channel described in §17.
+the 25-area coverage claim. The browser suite needs a **dev server with the
+mock auth provider** — it drives the "Enter isolated preview" flow that only
+exists when `NODE_ENV=development` and `NEXT_PUBLIC_ENABLE_MOCK_AUTH=true`
+(verified: 294 layouts / 90 scans / 6 keyboard scenarios, 0 findings):
+
+```powershell
+cd frontend
+$env:NEXT_PUBLIC_ENABLE_MOCK_AUTH="true"
+npm run dev -- --hostname 127.0.0.1 --port 3108
+# second terminal:
+$env:SENTINEL_A11Y_URL="http://127.0.0.1:3108"; npm run test:accessibility
+```
+
+A production build cannot run this suite — the preview button does not
+exist there (CI `browser-fixture-suites` starts a dedicated dev server for
+it). `test:workflows`/`test:security` pass against a normal production
+build since they mock at the route layer.
 
 ## 19. Performance benchmark execution
 

@@ -5,7 +5,9 @@ import { chromium, firefox, webkit } from "playwright-core";
 const origin = process.env.SENTINEL_VERIFY_URL ?? "http://127.0.0.1:3118";
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
 const engine = process.env.SENTINEL_BROWSER ?? "chrome";
-assert.ok(["chrome", "msedge", "chromium", "firefox", "webkit"].includes(engine));
+assert.ok(
+  ["chrome", "msedge", "chromium", "firefox", "webkit"].includes(engine),
+);
 const smoke = process.argv.includes("--smoke");
 const browser =
   engine === "firefox"

@@ -1,20 +1,19 @@
 # Code Quality Report
 
-Generated 2026-12-13 08:59 UTC by `tests/quality/run_quality.py`. Static analysis evidence only — not a certification.
+Generated 2026-12-13 15:14 UTC by `tests/quality/run_quality.py`. Static analysis evidence only — not a certification.
 
 ## Tool outcomes
 
 | Check | Result |
 |---|---|
 | ruff check (lint) | **459 violations** (exit 1) |
-| ruff format --check | **389 files** would be reformatted (exit 1) |
+| ruff format --check | **414 files** would be reformatted (exit 1) |
 | mypy backend+security | 75 errors in 19 files |
 | mypy ml_engine+knowledge_security+digital_twin | 502 errors in 96 files |
-| mypy tests | 681 errors in 128 files |
+| mypy tests | 701 errors in 138 files |
 | frontend typecheck | PASS |
 | frontend lint | PASS |
 | frontend format:check | PASS |
-| frontend build | PASS |
 
 ## Ruff violations by rule
 
@@ -100,7 +99,7 @@ Generated 2026-12-13 08:59 UTC by `tests/quality/run_quality.py`. Static analysi
 - `ml_engine\explainable_ai\experiment.py`: 15
 - `security\zero_trust\policy_engine.py`: 14
 
-### tests — 681 errors
+### tests — 701 errors
 - `tests\authorization\test_approvals.py`: 34
 - `tests\unit\test_backend_gateway_invariants.py`: 25
 - `backend\rest_api.py`: 23
@@ -133,10 +132,10 @@ Generated 2026-12-13 08:59 UTC by `tests/quality/run_quality.py`. Static analysi
 - **Unreachable code**: `vulture` not installed; ruff has no unreachable-code rule. Partial coverage via F841/ISC only.
 - **Pyright**: not installed; mypy used as the type checker.
 - **pip-audit / bandit CLI**: not installed; ruff `S` rules cover the bandit subset in-tree.
-- **Production build**: run and passed (`next build`, Next.js 16.5.0, 68 routes).
+- **Production build**: not run in this invocation (pass --with-build).
 
 ## Blocking vs non-blocking
 
 - **Blocking**: `ruff check` violations in *application* code owned by each agent must trend to zero; `code-quality.yml` runs `ruff check .` and will fail until owners remediate. Mypy errors are reported per-area for owner ratcheting, not yet a hard gate.
-- **Non-blocking recommendations**: adopt `ruff format` incrementally per owner (389 files unformatted is a formatting backlog, not a defect per se); add react-hooks/next ESLint plugins (see frontend-qa-evidence.md); per-package mypy tightening.
+- **Non-blocking recommendations**: adopt `ruff format` incrementally per owner (414 files unformatted is a formatting backlog, not a defect per se); add react-hooks/next ESLint plugins (see frontend-qa-evidence.md); per-package mypy tightening.
 - **Approved exceptions**: documented per-file-ignores in pyproject.toml (tests assert/random/subprocess fixtures, Alembic autogen migrations); digital_twin/ruff.toml scoped relaxations.

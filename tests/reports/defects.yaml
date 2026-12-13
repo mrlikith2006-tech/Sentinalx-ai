@@ -335,6 +335,54 @@ defects:
     verification: FAILED
     release_impact: "Multi-agent assessment path not fully verified; MEDIUM."
 
+  - id: D-DEP-1
+    title: "starlette 0.52.1 has known vulnerabilities (PYSEC-2026-161/2280/2281/249/248) in backend runtime dependency"
+    module: backend dependencies
+    agent: Codex
+    severity: HIGH
+    priority: P1
+    repro_test: tests/supply_chain/test_supply_chain.py
+    expected: "No known vulnerabilities in runtime-facing dependencies, or an approved exception with compensating control."
+    actual: "pip-audit reports multiple PYSEC advisories against starlette 0.52.1 (fix versions 1.0.1/1.3.x); exceptions.yaml contains no approved exceptions, so findings are unresolved."
+    evidence: tests/supply_chain/results/backend_requirements.txt.json
+    depends_on: []
+    remediation: "Codex upgrades starlette to a fixed release (>=1.3.1 covers all listed advisories) or files an approved exception; rerun pip-audit."
+    status: OPEN
+    verification: FAILED
+    release_impact: "Unresolved known vulnerabilities in a runtime-facing web dependency; security-gate counts these until excepted or fixed."
+
+  - id: D-DEP-2
+    title: "skops 0.12.0 vulnerable (PYSEC-2026-1925) in ml_engine manifests"
+    module: ml_engine dependencies
+    agent: DeepSeek V4 Flash
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/supply_chain/test_supply_chain.py
+    expected: "ML dependencies free of known vulnerabilities or excepted with justification."
+    actual: "pip-audit flags skops 0.12.0 (fix 0.13.0) in requirements.txt, requirements-dev.txt and requirements-graph.txt; no approved exception on file."
+    evidence: tests/supply_chain/results/ml_engine_requirements.txt.json
+    depends_on: []
+    remediation: "DeepSeek evaluates skops 0.13.0 compatibility (skops is used for model serialization privacy) and upgrades or documents an exception."
+    status: OPEN
+    verification: FAILED
+    release_impact: "Known vulnerability in ML serialization dependency; MEDIUM until exploitability is assessed."
+
+  - id: D-DEP-3
+    title: "pytest 8.4.2 vulnerable (PYSEC-2026-1845) in test-only manifests"
+    module: test dependencies (knowledge_security, ml_engine dev)
+    agent: "Qwen / DeepSeek V4 Flash"
+    severity: LOW
+    priority: P3
+    repro_test: tests/supply_chain/test_supply_chain.py
+    expected: "Test tooling free of known vulnerabilities or excepted."
+    actual: "pip-audit flags pytest 8.4.2 (fix 9.0.3) in requirements-documents-test.txt and requirements-dev.txt; test-only exposure, no approved exception."
+    evidence: tests/supply_chain/results/knowledge_security_requirements-documents-test.txt.json
+    depends_on: []
+    remediation: "Owners bump pytest to >=9.0.3 in test manifests at next dependency window; verify suite compatibility."
+    status: OPEN
+    verification: FAILED
+    release_impact: "LOW — test-only dependency; no runtime exposure."
+
   - id: R-09
     title: "Frozen-contract drift gate intentionally failing (release manifest freeze check)"
     module: backend/verification + tests/api_contract

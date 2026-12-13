@@ -17,6 +17,7 @@ remain with their owning agents.
 | [Development workflow](development-workflow.md) | Repo workflow, environment prerequisites, Python/frontend/test-env setup, fixtures and mocks |
 | [Testing guide](testing-guide.md) | Commands for every suite: unit, contract, integration, security, ML, twin, browser, a11y, performance, research, static analysis |
 | [CI/CD and release](ci-cd-release.md) | Workflows, CI troubleshooting, dependency updates, defect reporting, PR review, release gates, CD, Phase-8 acceptance, limitations |
+| [Phase 7 QA verification](phase7-qa-verification.md) | Comprehensive executed verification: ~4,300 tests, static analysis, security/dependency findings, gate status, Phase-8 readiness |
 
 ## Ownership boundary
 

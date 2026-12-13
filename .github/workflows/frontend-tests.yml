@@ -186,6 +186,9 @@ jobs:
       run:
         working-directory: frontend
     env:
+      # NOTE: NEXT_PUBLIC_SENTINEL_FIXTURE_MODE is retained for forward
+      # compatibility but is currently unreferenced by frontend/src — the
+      # mock isolation in these suites comes from page.route intercepts.
       NEXT_PUBLIC_SENTINEL_FIXTURE_MODE: "1"
       NEXT_PUBLIC_AUTH_SESSION_PATH: /auth/session
       NEXT_PUBLIC_AUTH_LOGIN_PATH: /auth/login
@@ -222,10 +225,28 @@ jobs:
         run: npm run test:security
         env:
           SENTINEL_SECURITY_URL: http://127.0.0.1:3100
+      # The accessibility suite drives the "Enter isolated preview" flow,
+      # which only exists under the development mock auth provider
+      # (NODE_ENV=development + NEXT_PUBLIC_ENABLE_MOCK_AUTH=true). A
+      # production build cannot render it — verified locally. Next dev is
+      # a singleton per project dir, so the prod fixture server is stopped
+      # first and a dev server is started for this suite only.
+      - name: Stop fixture server
+        run: |
+          pkill -f "next start" || true
+          sleep 2
+      - name: Start dev server for a11y (mock auth provider)
+        run: |
+          NEXT_PUBLIC_ENABLE_MOCK_AUTH=true npm run dev -- --hostname 127.0.0.1 --port 3108 &
+          for i in $(seq 1 90); do
+            curl -sf http://127.0.0.1:3108/login >/dev/null && break
+            sleep 1
+          done
       - name: Accessibility suite (mock)
         run: npm run test:accessibility
         env:
-          SENTINEL_A11Y_URL: http://127.0.0.1:3100
+          SENTINEL_A11Y_URL: http://127.0.0.1:3108
+          SENTINEL_BROWSER_CHANNEL: chromium
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -260,6 +281,13 @@ jobs:
       NEXT_PUBLIC_AUTH_ORGANIZATION_PATH: /auth/organization
       NEXT_PUBLIC_API_BASE_URL: /api/v1
       NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
+      # The e2e harness mocks /auth/* at the route layer and needs the
+      # cookie-session provider. NEXT_PUBLIC_ENABLE_MOCK_AUTH must stay
+      # unset/false: the dev mock provider hides the SSO flow, and a
+      # production build rejects http://localhost redirect_url values
+      # (trustedLoginDestination allows http only when NODE_ENV=development).
+      # Verified: firefox login-redirect passes on `next dev` with this unset.
+      NEXT_PUBLIC_ENABLE_MOCK_AUTH: "false"
       TWIN_VERIFIED_PROXY_ENABLED: "true"
     steps:
       - uses: actions/checkout@v4
@@ -273,11 +301,11 @@ jobs:
         run: npx playwright-core install --with-deps chromium firefox webkit
       - name: Build app (e2e public env inlined at build time)
         run: npm run build
-      - name: Start server
+      - name: Start dev server (workflow tier needs dev-mode auth semantics)
         run: |
-          npm run start -- --hostname 127.0.0.1 --port 3118 &
-          for i in $(seq 1 60); do
-            curl -sf http://127.0.0.1:3118/ >/dev/null && break
+          npm run dev -- --hostname 127.0.0.1 --port 3118 &
+          for i in $(seq 1 90); do
+            curl -sf http://127.0.0.1:3118/login >/dev/null && break
             sleep 1
           done
       - name: E2E — chromium (desktop/laptop/tablet/mobile)
