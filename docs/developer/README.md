@@ -11,6 +11,9 @@ remain with their owning agents.
 | [Dependency assessment](dependency-assessment.md) | Tool availability, licensing, GitHub plan constraints, per-service dependency risks |
 | [Implementation roadmap](implementation-roadmap.md) | Phased delivery plan for the verification and CI/CD workstream |
 | [Backend QA evidence](backend-qa-evidence.md) | Phase 1 backend acceptance tests, measured coverage (96.2% core logic), untested-path register, owner observations |
+| [Defect register](defect-register.md) | Centralized defect register (21 defects) generated from `tests/reports/defects.yaml` — severity, owner, repro, status, release impact |
+| [Requirements traceability matrix](requirements-traceability-matrix.md) | 17 requirement areas mapped to SR-01..28, ACC-01..18 and explicit requirements with verification status |
+| [Remediation backlog](remediation-backlog.md) | Prioritized defect backlog for Claude Code (Phase 8) and module owners |
 
 ## Ownership boundary
 

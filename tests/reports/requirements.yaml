@@ -1,0 +1,365 @@
+# Requirements traceability matrix — SentinelAI X
+#
+# 17 requirement areas. Security requirements reference the authoritative
+# SR-01..SR-28 registry (tests/security_regression/requirements_registry.py)
+# via `sr:` — the builder expands them so descriptions/modules/test targets
+# are never duplicated here. Full-system acceptance workflows reference
+# ACC-01..ACC-18 (tests/end_to_end/acceptance_registry.py) via `acc:`.
+#
+# verification_status per requirement:
+#   PASSED              — verified by executed tests with evidence
+#   XFAIL_PINNED        — known defect pinned by strict xfail
+#   FAILED              — executed and failing
+#   PENDING_PHASE8      — requires the assembled Phase 8 system
+#   NOT_RUN             — no verification executed yet
+#   MANUAL_REVIEW       — requires human sign-off
+#
+# release_acceptance per area:
+#   ACCEPTED_COMPONENT  — component-level acceptance met; Phase 8 pending
+#   BLOCKED             — open defects or missing integration prevent acceptance
+#   PENDING_PHASE8      — cannot be accepted until integrated system exists
+
+areas:
+  - id: REQ-AREA-BACKEND
+    title: Backend requirements
+    owner: Codex
+    module: backend/
+    evidence: docs/developer/backend-qa-evidence.md
+    sr: [SR-14, SR-15]
+    requirements:
+      - id: REQ-BE-01
+        title: Frozen v1 API/event contract compatibility
+        impl: backend/contracts/v1 + tests/api_contract
+        tests: [tests/api_contract]
+        verification_status: FAILED
+        dependency: "R-09 drift gate + D-CONTRACT-1/4/5 vocabulary splits"
+        acceptance: "Contract matrix all-compatible; drift gate green."
+    verification_status: FAILED
+    remaining_dependency: "Contract realignment (R-09) and boundary adapters (Phase 8)."
+    release_acceptance: BLOCKED
+
+  - id: REQ-AREA-ZERO-TRUST
+    title: Zero Trust requirements
+    owner: Devin
+    module: security/zero_trust + security/policy_engine
+    evidence: docs/developer/security-qa-evidence.md
+    sr: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07]
+    requirements: []
+    verification_status: PASSED
+    remaining_dependency: "D-CONTRACT-1/5 outcome vocabulary mapping before backend integration."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-AGENT-IDENTITY
+    title: Agent identity requirements
+    owner: Devin
+    module: security/identity
+    evidence: docs/developer/security-qa-evidence.md
+    sr: [SR-01, SR-05]
+    requirements:
+      - id: REQ-AID-01
+        title: Agent registry, credential lifecycle and session binding
+        impl: security/identity (SessionManager, VerifiedPrincipal)
+        tests: [tests/authorization/test_identity_lifecycle.py, tests/authorization/test_session_lifecycle.py]
+        verification_status: PASSED
+        dependency: "Continuous verification adapter wired at integration."
+        acceptance: "48 identity tests pass; opaque sessions, TTL clamp, revocation verified."
+    verification_status: PASSED
+    remaining_dependency: "Phase 8 wiring of SessionManagerVerifier into gateway path."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-MCP
+    title: MCP security requirements
+    owner: Devin
+    module: security/mcp_gateway
+    evidence: docs/developer/mcp-approval-qa-traceability.md
+    sr: [SR-09]
+    requirements:
+      - id: REQ-MCP-01
+        title: Tool schema safety validation (remote-$ref guard)
+        impl: security/mcp_gateway/tool_validator.py
+        tests: [tests/authorization/test_mcp_approval_regression.py::TestValidationEdges::test_remote_ref_schema_fails_closed]
+        verification_status: XFAIL_PINNED
+        dependency: "D-MCP-1 fix in security/mcp_gateway (Devin)."
+        acceptance: "Remote-$ref schemas fail closed; xfail flips to pass."
+      - id: REQ-MCP-02
+        title: Authorizer failure containment (fail-closed)
+        impl: security/mcp_gateway gateway invoke path
+        tests: [tests/authorization/test_mcp_approval_regression.py::TestAuthorizationIndependence::test_authorizer_failure_fails_closed]
+        verification_status: XFAIL_PINNED
+        dependency: "D-MCP-2 fix in security/mcp_gateway (Devin)."
+        acceptance: "Authorizer exceptions produce authorization_unavailable denial."
+    verification_status: XFAIL_PINNED
+    remaining_dependency: "D-MCP-1, D-MCP-2 remediation by Devin."
+    release_acceptance: BLOCKED
+
+  - id: REQ-AREA-HUMAN-APPROVAL
+    title: Human approval requirements
+    owner: Devin
+    module: security/approvals + security/zero_trust
+    evidence: docs/developer/security-qa-evidence.md
+    sr: [SR-08]
+    requirements: []
+    verification_status: PASSED
+    remaining_dependency: "D-CONTRACT-5 outcome vocabulary decision (Codex ADR)."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-AUDIT
+    title: Audit requirements
+    owner: Devin
+    module: security/audit
+    evidence: docs/developer/security-qa-evidence.md
+    sr: [SR-17, SR-18]
+    requirements: []
+    verification_status: PASSED
+    remaining_dependency: "Audit sink wiring at integration; hash-chain verification in deployed env."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-ML
+    title: ML intelligence requirements
+    owner: DeepSeek V4 Flash
+    module: ml_engine/
+    evidence: docs/developer/ml-qa-evidence.md
+    sr: [SR-19, SR-20]
+    requirements:
+      - id: REQ-ML-01
+        title: Inference, graph and hybrid risk assessment
+        impl: ml_engine/inference, ml_engine/graph_intelligence
+        tests: [ml_engine/tests]
+        verification_status: PASSED
+        dependency: "D-CONTRACT-2 DTO alignment for wire contracts."
+        acceptance: "Owner suite passes on CPU profile; artifact hash verification enforced."
+      - id: REQ-ML-02
+        title: Behavioral assessment signals
+        impl: ml_engine/behavioral_analysis
+        tests: [ml_engine/tests]
+        verification_status: FAILED
+        dependency: "D-ML-1 implementation or formal descope (DeepSeek)."
+        acceptance: "Real behavioral signals feed TrustSignals.behavioral."
+      - id: REQ-ML-03
+        title: Multi-agent assessment correctness
+        impl: ml_engine/multi_agent
+        tests: [ml_engine/tests]
+        verification_status: FAILED
+        dependency: "D-ML-2 three failures + flaky test (DeepSeek)."
+        acceptance: "Full multi_agent suite green and deterministic."
+    verification_status: FAILED
+    remaining_dependency: "D-ML-1, D-ML-2, D-CONTRACT-2."
+    release_acceptance: BLOCKED
+
+  - id: REQ-AREA-ADAPTIVE-LEARNING
+    title: Adaptive learning requirements
+    owner: DeepSeek V4 Flash
+    module: ml_engine/adaptive_learning
+    evidence: docs/developer/ml-intelligence-qa-evidence.md
+    sr: []
+    requirements:
+      - id: REQ-AL-01
+        title: Drift detection and threshold recommendations never auto-enforce
+        impl: ml_engine/adaptive_learning
+        tests: [ml_engine/tests]
+        verification_status: PASSED
+        dependency: "Human approval path for any policy change (SR-08)."
+        acceptance: "Drift events and recommendations advisory-only; verified by owner suite."
+    verification_status: PASSED
+    remaining_dependency: "Phase 8 verification that recommendations route through approval."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-RAG
+    title: RAG security requirements
+    owner: Qwen
+    module: knowledge_security/rag_security
+    evidence: docs/developer/knowledge-qa-evidence.md
+    sr: [SR-11, SR-12, SR-13]
+    requirements:
+      - id: REQ-RAG-01
+        title: Retrieval authorization and document integrity
+        impl: knowledge_security/rag_security (retrieval_validator, access_manager)
+        tests: [knowledge_security/tests]
+        verification_status: PASSED
+        dependency: "D-CONTRACT-3 envelope mapping; Qdrant path INT-P8-03."
+        acceptance: "Only granted in-scope documents retrievable; integrity verified."
+    verification_status: PASSED
+    remaining_dependency: "D-CONTRACT-3 + real Qdrant verification (Phase 8)."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-PRIVACY
+    title: Privacy requirements
+    owner: Qwen
+    module: knowledge_security/privacy
+    evidence: docs/developer/privacy-qa-evidence.md
+    sr: [SR-10, SR-16]
+    requirements:
+      - id: REQ-PRIV-01
+        title: Classification, masking and redaction of sensitive data
+        impl: knowledge_security/privacy
+        tests: [knowledge_security/tests, tests/privacy]
+        verification_status: PASSED
+        dependency: "90% coverage target on privacy subtree (proposed, pending approval)."
+        acceptance: "PII/secrets never appear in outputs/logs; measured separately at 90%."
+    verification_status: PASSED
+    remaining_dependency: "Coverage measurement against proposed 90% target."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-MULTIMODAL
+    title: Multimodal requirements
+    owner: Qwen
+    module: knowledge_security/multimodal
+    evidence: docs/developer/multimodal-qa-evidence.md
+    sr: []
+    requirements:
+      - id: REQ-MM-01
+        title: Image/document validation and safe classification
+        impl: knowledge_security/multimodal (image_validator, document_scanner)
+        tests: [knowledge_security/tests]
+        verification_status: PASSED
+        dependency: "D-CONTRACT-3 envelope mapping."
+        acceptance: "Malformed/polyglot/adversarial inputs rejected; classification adapter verified."
+    verification_status: PASSED
+    remaining_dependency: "Phase 8 contract conformance."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-TWIN
+    title: Digital twin requirements
+    owner: Cline
+    module: digital_twin/
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    sr: [SR-21, SR-22]
+    requirements:
+      - id: REQ-TW-01
+        title: Simulation lifecycle integrity (pause/cancel mid-run)
+        impl: digital_twin engine state machine
+        tests: [tests/unit/test_twin_simulation_engine_qa.py]
+        verification_status: XFAIL_PINNED
+        dependency: "D-TWIN-1, D-TWIN-2 fixes (Cline)."
+        acceptance: "Pause/resume and cancel mid-run reach terminal states cleanly."
+      - id: REQ-TW-02
+        title: Privacy scenario coverage and reproducibility
+        impl: digital_twin privacy scenarios
+        tests: [tests/unit/test_twin_scenarios_policy_benchmarks_qa.py]
+        verification_status: XFAIL_PINNED
+        dependency: "D-TWIN-4, D-TWIN-5 fixes (Cline)."
+        acceptance: "All privacy scenarios execute with reproducibility_hash populated."
+      - id: REQ-TW-03
+        title: Twin API error contract (4xx envelopes)
+        impl: digital_twin/api
+        tests: [tests/integration/test_twin_api_qa.py]
+        verification_status: XFAIL_PINNED
+        dependency: "D-TWIN-6 fix (Cline)."
+        acceptance: "Invalid configs return 4xx twin error envelope, never 500."
+    verification_status: XFAIL_PINNED
+    remaining_dependency: "D-TWIN-1..6 remediation by Cline; D-CONTRACT-4/6 mapping."
+    release_acceptance: BLOCKED
+
+  - id: REQ-AREA-INFRASTRUCTURE
+    title: Infrastructure requirements
+    owner: Cline
+    module: infrastructure/ + docker-compose*.yml + Dockerfiles
+    evidence: docs/developer/infrastructure-qa-evidence.md
+    sr: [SR-23, SR-26, SR-27, SR-28]
+    requirements:
+      - id: REQ-INFRA-01
+        title: Buildable service images for all compose profiles
+        impl: per-service Dockerfiles
+        tests: [tests/infrastructure/test_dockerfiles_qa.py, tests/infrastructure/test_compose_qa.py]
+        verification_status: FAILED
+        dependency: "D-INFRA-1 (Devin/Qwen Dockerfiles), D-INFRA-3 (Cline limits)."
+        acceptance: "All profile images build; prod services carry resource limits."
+    verification_status: FAILED
+    remaining_dependency: "D-INFRA-1..3; Phase 8 deployed-environment verification."
+    release_acceptance: BLOCKED
+
+  - id: REQ-AREA-FRONTEND
+    title: Frontend requirements
+    owner: OpenCode
+    module: frontend/
+    evidence: docs/developer/frontend-qa-evidence.md
+    sr: [SR-24, SR-25]
+    requirements:
+      - id: REQ-FE-01
+        title: Typecheck, lint, unit/RTL, accessibility and production build
+        impl: frontend/ (Next.js)
+        tests: [frontend/tests, tests/accessibility]
+        verification_status: PASSED
+        dependency: "Mock-mode browser suites only until Phase 8; live mode gated."
+        acceptance: "npm run typecheck/lint/test/test:coverage/test:accessibility/build all green."
+    verification_status: PASSED
+    remaining_dependency: "Phase 8 live browser validation; D-CONTRACT-6 zod diff."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-RESEARCH
+    title: Research requirements
+    owner: Qwen (research artifacts) / DeepSeek (ml experiments)
+    module: ml_engine experiments + knowledge_security research + docs/reports
+    evidence: docs/developer/research-integrity-report.md
+    sr: []
+    requirements:
+      - id: REQ-RES-01
+        title: Reproducibility metadata, citations, figure source data
+        impl: research artifacts inventory (tests/research_integrity)
+        tests: [tests/research_integrity]
+        verification_status: MANUAL_REVIEW
+        dependency: "Human academic review of 61 warnings; LaTeX compile pending pdflatex; Phase 8 integrated experiments."
+        acceptance: "Integrity report clean of fail-status findings after review dispositions."
+    verification_status: MANUAL_REVIEW
+    remaining_dependency: "Academic review dispositions; Phase 8 experiment runs."
+    release_acceptance: PENDING_PHASE8
+
+  - id: REQ-AREA-QA
+    title: Quality assurance requirements
+    owner: GitHub Copilot
+    module: tests/ + .github/workflows/
+    evidence: docs/developer/phase7-verification.md
+    sr: []
+    requirements:
+      - id: REQ-QA-01
+        title: Release quality gates with explicit states
+        impl: tests/quality/release_gates.py + code-quality.yml
+        tests: [tests/quality]
+        verification_status: PASSED
+        dependency: "Proposed coverage targets await human approval; Phase 8 system gates stay NOT_RUN."
+        acceptance: "All gate jobs emit observations; strict evaluation honest about NOT_RUN/BLOCKED."
+      - id: REQ-QA-02
+        title: Security scanning and dependency management gates
+        impl: tests/security_scan + tests/dependency_management + workflows
+        tests: [tests/security_scan, tests/dependency_management]
+        verification_status: PASSED
+        dependency: "First live CI run validates tool versions end-to-end."
+        acceptance: "Aggregators normalize findings; exceptions tracked; no auto-merge."
+      - id: REQ-QA-03
+        title: Performance regression framework
+        impl: tests/performance
+        tests: [tests/performance]
+        verification_status: PASSED
+        dependency: "Thresholds provisional pending hardware validation; owner-suite benches NOT_RUN."
+        acceptance: "Baselines recorded; comparability rules enforced."
+    verification_status: PASSED
+    remaining_dependency: "Human approval of proposed targets; hardware-validated thresholds."
+    release_acceptance: ACCEPTED_COMPONENT
+
+  - id: REQ-AREA-INTEGRATION
+    title: Final integration requirements
+    owner: Claude Code
+    module: integration/
+    evidence: docs/developer/integration-qa-evidence.md
+    sr: []
+    acc: [ACC-01, ACC-02, ACC-03, ACC-04, ACC-05, ACC-06, ACC-07, ACC-08,
+          ACC-09, ACC-10, ACC-11, ACC-12, ACC-13, ACC-14, ACC-15, ACC-16,
+          ACC-17, ACC-18]
+    requirements:
+      - id: REQ-INT-01
+        title: Service registry, boundary adapters, version negotiation
+        impl: integration/ (service_registry, compatibility_matrix)
+        tests: [tests/integration]
+        verification_status: NOT_RUN
+        dependency: "D-CONTRACT-7 (0-byte contract files); all D-CONTRACT-* resolutions."
+        acceptance: "INT-01..10 pass component-live; INT-P8-01..05 pass against deployed services."
+      - id: REQ-INT-02
+        title: Full-system acceptance workflows ACC-01..18
+        impl: tests/end_to_end/acceptance_registry.py
+        tests: [tests/end_to_end]
+        verification_status: NOT_RUN
+        dependency: "Phase 8 assembled system (SENTINEL_E2E_URL) + all owner defect fixes."
+        acceptance: "Every ACC workflow passes against the integrated system; no mocks implied."
+    verification_status: NOT_RUN
+    remaining_dependency: "Entire Phase 8: wiring, deployed services, defect remediation, Claude Code validation."
+    release_acceptance: PENDING_PHASE8

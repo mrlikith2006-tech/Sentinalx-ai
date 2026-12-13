@@ -1,0 +1,352 @@
+# Centralized defect register — SentinelAI X
+#
+# Source of truth for known defects across all agent-owned modules.
+# Every entry is derived from documented findings (xfail-pinned tests,
+# QA evidence docs, handoff matrices). No fabricated findings: an entry
+# may only be added with reproducible evidence.
+#
+# severity:  CRITICAL | HIGH | MEDIUM | LOW | INFORMATIONAL
+# priority:  P0 (release-blocking) | P1 | P2 | P3
+# status:    OPEN | CONFIRMED | ASSIGNED | IN_PROGRESS | RESOLVED |
+#            VERIFIED | DEFERRED | BLOCKED
+# verification: NOT_RUN | XFAIL_PINNED | FAILED | PASSED | MANUAL_REVIEW
+#
+# RESOLVED requires verification: PASSED. VERIFIED requires PASSED plus
+# human sign-off recorded in `verification_evidence`.
+
+defects:
+  - id: D-MCP-1
+    title: "schema_is_safe() is dead code — remote-$ref tool schemas escape validation"
+    module: security/mcp_gateway
+    agent: Devin
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/authorization/test_mcp_approval_regression.py::TestValidationEdges::test_remote_ref_schema_fails_closed
+    expected: "Remote-$ref/oversized tool input schemas are rejected at registration or produce a typed fail-closed denial at invoke()."
+    actual: "schema_is_safe() is defined in tool_validator.py but never called; a remote-$ref schema registers, then invoke() raises an unhandled jsonschema ReferencingError, escaping the never-raises-for-policy-outcomes contract."
+    evidence: docs/developer/mcp-approval-qa-traceability.md
+    depends_on: []
+    remediation: "Call schema_is_safe() during tool registration and contain ReferencingError as a policy denial inside invoke()."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Blocks full pass of SR-09 MCP tool authorization until fixed; strict xfail forces triage on fix."
+
+  - id: D-MCP-2
+    title: "McpGateway.invoke() does not contain authorizer exceptions"
+    module: security/mcp_gateway
+    agent: Devin
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/authorization/test_mcp_approval_regression.py::TestAuthorizationIndependence::test_authorizer_failure_fails_closed
+    expected: "An authorizer exception produces a fail-closed authorization_unavailable denial, symmetric with approval/executor port containment."
+    actual: "authorizer.authorize() is not wrapped; exceptions propagate to the caller instead of a typed denial."
+    evidence: docs/developer/mcp-approval-qa-traceability.md
+    depends_on: []
+    remediation: "Wrap authorizer.authorize() in invoke() and map exceptions to authorization_unavailable."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Authorization-failure path unverified end-to-end; fail-closed guarantee incomplete until fixed."
+
+  - id: D-TWIN-1
+    title: "pause() mid-run crashes run(): paused -> completed invalid transition"
+    module: digital_twin
+    agent: Cline
+    severity: HIGH
+    priority: P1
+    repro_test: tests/unit/test_twin_simulation_engine_qa.py::test_pause_during_run_then_resume_completes
+    expected: "Pausing mid-run suspends the loop; resume completes the simulation and emits a report."
+    actual: "Loop exits on state==PAUSED, then _transition(COMPLETED) raises paused -> completed; engine unrecoverable."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Guard the completion transition: only transition to COMPLETED from RUNNING; resume must re-enter the run loop."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Blocks ACC-13 acceptance and mid-run lifecycle validation; HIGH severity state-machine defect."
+
+  - id: D-TWIN-2
+    title: "cancel() mid-run double-transitions and crashes"
+    module: digital_twin
+    agent: Cline
+    severity: HIGH
+    priority: P1
+    repro_test: tests/unit/test_twin_simulation_engine_qa.py::test_cancel_during_run_reaches_cancelled
+    expected: "cancel() mid-run reaches CANCELLED and run() returns a report."
+    actual: "cancel() sets CANCELLED, run loop then attempts CANCELLED -> CANCELLED (invalid) and crashes instead of returning a report."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Make the run loop tolerate terminal states set externally; treat CANCELLED as a normal exit path."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Blocks ACC-13; cancellation cannot be validated end-to-end until fixed."
+
+  - id: D-TWIN-3
+    title: "_Fictional.fictional flag accepted at construction; only caught post-hoc"
+    module: digital_twin
+    agent: Cline
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/unit/test_twin_virtual_enterprise_qa.py::test_fictional_flag_rejected_at_construction
+    expected: "fictional=False is rejected at model construction (fail fast)."
+    actual: "fictional is a plain bool field defaulting True; fictional=False constructs successfully and is only caught later by validate_fictional()."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Validate the fictional marker in a model validator at construction time."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Synthetic-data integrity guard weakened; non-blocking for Phase 7 release, required before twin acceptance."
+
+  - id: D-TWIN-4
+    title: "PrivacyScenarioResult.reproducibility_hash never populated"
+    module: digital_twin
+    agent: Cline
+    severity: LOW
+    priority: P3
+    repro_test: tests/unit/test_twin_scenarios_policy_benchmarks_qa.py::test_privacy_results_carry_reproducibility_hash
+    expected: "Every scenario result carries a non-empty reproducibility_hash."
+    actual: "reproducibility_hash is always \"\" across all privacy scenarios."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Populate reproducibility_hash for privacy scenario results using the same deterministic inputs hash as normal-ops results."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Reproducibility evidence incomplete for privacy scenarios; LOW."
+
+  - id: D-TWIN-5
+    title: "Privacy source_trust scenario raises ValidationError — inconclusive"
+    module: digital_twin
+    agent: Cline
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/unit/test_twin_scenarios_policy_benchmarks_qa.py::test_source_trust_scenario_executes
+    expected: "source_trust privacy scenario executes and produces a scored result."
+    actual: "SourceSnapshot.organization_id missing → ValidationError; scenario recorded inconclusive (1 of ~15 privacy scenarios)."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Populate organization_id on the synthetic SourceSnapshot fixture/adapter."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "One privacy scenario cannot produce evidence; must be resolved before twin acceptance claims."
+
+  - id: D-TWIN-6
+    title: "POST /v1/policy/simulate leaks ValidationError as HTTP 500"
+    module: digital_twin/api
+    agent: Cline
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/integration/test_twin_api_qa.py::test_policy_simulate_invalid_config_is_4xx
+    expected: "Invalid nested PolicyConfig returns a 4xx twin error envelope."
+    actual: "Nested PolicyConfig ValidationError escapes as HTTP 500."
+    evidence: docs/agent_handoffs/phase_05_cline.md
+    depends_on: []
+    remediation: "Catch nested model ValidationError in the policy/simulate handler and return the twin 4xx envelope."
+    status: CONFIRMED
+    verification: XFAIL_PINNED
+    release_impact: "Error-contract violation on a public twin endpoint; fix before API contract acceptance."
+
+  - id: D-CONTRACT-1
+    title: "Outcome vocabulary split: security.zero_trust vs frozen Decision.outcome"
+    module: backend/contracts + security/zero_trust
+    agent: Codex
+    severity: HIGH
+    priority: P1
+    repro_test: tests/api_contract/build_matrix.py
+    expected: "security.zero_trust.Outcome maps cleanly onto frozen backend.contracts.interfaces.Decision.outcome Literal (allow|deny|approval_required)."
+    actual: "Outcome emits require_approval/unavailable; frozen Literal accepts only allow|deny|approval_required — boundary adapter mapping required."
+    evidence: docs/developer/api-contract-qa-evidence.md
+    depends_on: ["Phase 8 boundary adapter (Claude Code)"]
+    remediation: "Codex approves a versioned mapping in the boundary adapter; do not change the frozen Literal unilaterally."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Blocks zero-trust ↔ backend contract compatibility; required before integrated authorization works."
+
+  - id: D-CONTRACT-2
+    title: "ml_engine DTOs not aligned to frozen AnalysisRequest/Envelope wire shape"
+    module: ml_engine/contracts
+    agent: DeepSeek V4 Flash
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/api_contract/test_compatibility_matrix.py
+    expected: "ML analysis DTOs conform to the frozen wire contracts."
+    actual: "DTOs use their own shapes; compatibility marked unverified pending Phase 8 wiring."
+    evidence: tests/api_contract/build_matrix.py
+    depends_on: ["Phase 8 integration verification (Claude Code)"]
+    remediation: "DeepSeek aligns DTOs or supplies an adapter; Claude Code verifies against the frozen matrix."
+    status: BLOCKED
+    verification: NOT_RUN
+    release_impact: "ML intelligence cannot be contract-accepted until resolved."
+
+  - id: D-CONTRACT-3
+    title: "knowledge_security DTOs use own envelopes; adapter conformance pending"
+    module: knowledge_security/contracts
+    agent: Qwen
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/api_contract/test_compatibility_matrix.py
+    expected: "RAG/privacy/multimodal DTOs conform to frozen wire contracts via boundary adapter."
+    actual: "DTOs use their own envelopes; conformance unverified."
+    evidence: tests/api_contract/build_matrix.py
+    depends_on: ["Phase 8 integration verification (Claude Code)"]
+    remediation: "Qwen documents envelope mapping; Claude Code verifies adapter conformance."
+    status: BLOCKED
+    verification: NOT_RUN
+    release_impact: "Knowledge-security contract acceptance blocked until Phase 8."
+
+  - id: D-CONTRACT-4
+    title: "Twin SimulationState vocabulary diverges from API contract"
+    module: digital_twin + backend/api
+    agent: Cline
+    severity: HIGH
+    priority: P1
+    repro_test: tests/api_contract/build_matrix.py
+    expected: "Twin API SimulationState {pending,…} and engine SimulationState {created,initializing,ready,…} share one vocabulary or an explicit mapping."
+    actual: "Divergent vocabularies; no mapping layer exists."
+    evidence: docs/developer/api-contract-qa-evidence.md
+    depends_on: ["Phase 8 boundary adapter (Claude Code)"]
+    remediation: "Cline + Codex agree a mapping table; Claude Code implements the adapter."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Twin API responses cannot be contract-validated; blocks twin acceptance."
+
+  - id: D-CONTRACT-5
+    title: "Intra-security outcome split: require_approval vs approval_required"
+    module: security/zero_trust + security/mcp_gateway + security/audit
+    agent: Devin
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/integration/suite_registry.py
+    expected: "One approval-required outcome vocabulary across zero_trust.Outcome, InvocationOutcome and backend Decision."
+    actual: "Outcome.REQUIRE_APPROVAL = require_approval vs InvocationOutcome.APPROVAL_REQUIRED = approval_required (mcp_gateway/audit/backend convention)."
+    evidence: docs/developer/integration-qa-evidence.md
+    depends_on: ["Codex contract decision"]
+    remediation: "Codex records an ADR selecting the canonical literal; Devin aligns producers."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Approval flows risk mis-mapping at service boundaries; resolve before Phase 8 wiring."
+
+  - id: D-CONTRACT-6
+    title: "Twin benchmark zod contract not diffed against BenchmarkRequest/ResultView"
+    module: frontend ↔ digital_twin
+    agent: Cline + OpenCode
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/api_contract/build_matrix.py
+    expected: "Twin benchmark zod schema matches api.schemas BenchmarkRequest/BenchmarkResultView field-by-field."
+    actual: "Not yet diffed; compatibility unverified."
+    evidence: tests/api_contract/build_matrix.py
+    depends_on: ["Phase 8 integration verification (Claude Code)"]
+    remediation: "Field-by-field diff during Phase 8; fix drift in owning module."
+    status: BLOCKED
+    verification: NOT_RUN
+    release_impact: "Frontend benchmark views may drift from twin payloads; pending Phase 8."
+
+  - id: D-CONTRACT-7
+    title: "integration/contracts/*.yaml are 0-byte placeholder files"
+    module: integration/contracts
+    agent: Claude Code
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/api_contract/build_matrix.py
+    expected: "service_registry.yaml and compatibility_matrix.yaml populated with real contract data."
+    actual: "Both files are 0-byte placeholders."
+    evidence: docs/developer/api-contract-qa-evidence.md
+    depends_on: ["Phase 8 wiring (Claude Code)"]
+    remediation: "Claude Code populates both files from the frozen v1 contract index during integration."
+    status: BLOCKED
+    verification: NOT_RUN
+    release_impact: "Integration contract surface incomplete; required for Phase 8 acceptance."
+
+  - id: D-INFRA-1
+    title: "security/Dockerfile and knowledge_security/Dockerfile are 0-byte stubs"
+    module: infrastructure
+    agent: "Devin / Qwen"
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/infrastructure/test_dockerfiles_qa.py
+    expected: "All Dockerfiles referenced by compose profiles build real images."
+    actual: "security/Dockerfile and knowledge_security/Dockerfile are 0-byte; root docker-compose.yml is an untracked 0-byte file; phase2/phase4 profiles cannot build (default up unaffected)."
+    evidence: docs/agent_handoffs/phase_04_qwen.md
+    depends_on: []
+    remediation: "Devin and Qwen supply real Dockerfiles; root compose file committed by Cline or removed."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Two service images cannot be built; blocks container-level release validation for those services."
+
+  - id: D-INFRA-2
+    title: "ml_engine Dockerfile has no HEALTHCHECK"
+    module: infrastructure
+    agent: DeepSeek V4 Flash
+    severity: LOW
+    priority: P3
+    repro_test: tests/infrastructure/test_dockerfiles_qa.py
+    expected: "Long-running services expose a HEALTHCHECK."
+    actual: "ml_engine image is a batch ENTRYPOINT preprocessing image, not a long-running service — arguably N/A; documented for completeness."
+    evidence: docs/agent_handoffs/phase_04_qwen.md
+    depends_on: []
+    remediation: "None required if ml_engine stays batch-only; revisit if a serving mode is added."
+    status: CONFIRMED
+    verification: MANUAL_REVIEW
+    release_impact: "None while ml_engine remains a batch image; informational."
+
+  - id: D-INFRA-3
+    title: "docker-compose.prod.yml ml_engine_gpu lacks cpu/memory limits"
+    module: infrastructure
+    agent: Cline
+    severity: LOW
+    priority: P3
+    repro_test: tests/infrastructure/test_compose_qa.py
+    expected: "Every prod service declares resource limits."
+    actual: "ml_engine_gpu declares an nvidia device reservation but is the only prod service without cpu/memory limits."
+    evidence: docs/agent_handoffs/phase_04_qwen.md
+    depends_on: []
+    remediation: "Add mem_limit/cpus (or deploy limits) to the ml_engine_gpu service."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Resource-exhaustion risk in production reference deployment; LOW."
+
+  - id: D-ML-1
+    title: "behavioral_analysis module is empty stubs — capability unavailable"
+    module: ml_engine/behavioral_analysis
+    agent: DeepSeek V4 Flash
+    severity: HIGH
+    priority: P1
+    repro_test: docs/developer/ml-intelligence-qa-evidence.md
+    expected: "Behavioral assessment produces real signals consumed by risk aggregation."
+    actual: "Module contains empty stubs; recorded as unavailable in the ML intelligence QA evidence."
+    evidence: docs/developer/ml-intelligence-qa-evidence.md
+    depends_on: []
+    remediation: "DeepSeek implements behavioral_analysis or formally descopes it via ADR; QA re-verifies."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Blocks ML intelligence acceptance criteria covering behavioral assessment; TrustSignals.behavioral is an explicit placeholder."
+
+  - id: D-ML-2
+    title: "multi_agent owner suite has 3 failures + 1 timing-flaky test"
+    module: ml_engine/multi_agent
+    agent: DeepSeek V4 Flash
+    severity: MEDIUM
+    priority: P2
+    repro_test: ml_engine/tests/test_multi_agent.py::test_agent_interface_is_standardized_and_advisory
+    expected: "All multi_agent tests pass deterministically."
+    actual: "test_agent_interface_is_standardized_and_advisory, test_aggregator_confidence_weighting_and_coverage, test_binary_metrics_account_for_unknowns fail; one additional timing-flaky test."
+    evidence: docs/developer/ml-intelligence-qa-evidence.md
+    depends_on: []
+    remediation: "DeepSeek fixes the three failures and de-flakes the timing-sensitive test."
+    status: CONFIRMED
+    verification: FAILED
+    release_impact: "Multi-agent assessment path not fully verified; MEDIUM."
+
+  - id: R-09
+    title: "Frozen-contract drift gate intentionally failing (release manifest freeze check)"
+    module: backend/verification + tests/api_contract
+    agent: Codex
+    severity: MEDIUM
+    priority: P2
+    repro_test: tests/api_contract/test_compatibility_matrix.py::test_release_contract_manifest
+    expected: "Frozen v1 contract manifest matches released contract surface."
+    actual: "Intentional drift detected — gate fails by design until contract realignment is recorded."
+    evidence: docs/agent_handoffs/matrices_v1.md
+    depends_on: ["Codex contract realignment decision"]
+    remediation: "Codex either realigns the manifest or records an approved contract revision; gate then passes legitimately."
+    status: OPEN
+    verification: FAILED
+    release_impact: "Sole intentional failure in the centralized suite; blocks a clean full-suite pass and must be resolved or explicitly waived before release sign-off."
