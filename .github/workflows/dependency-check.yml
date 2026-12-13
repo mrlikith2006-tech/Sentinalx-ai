@@ -1,16 +1,26 @@
 name: Dependency check
 
-# Manifest sanity and update hygiene. Complements dependabot (which opens
-# update PRs) by verifying manifests still resolve and lockfiles are intact.
+# Automated dependency management validation. Complements dependabot
+# (which opens update PRs) by verifying that manifests still resolve,
+# lockfiles stay consistent, the Dependabot configuration remains complete,
+# and dependency changes are summarized. Vulnerability *blocking* decisions
+# live in security-scan.yml's security-gate; the audit jobs here are
+# advisory and publish artifacts.
+#
+# Policy: docs/developer/dependency-management.md
 
 on:
   pull_request:
     paths:
       - "**/requirements*.txt"
-      - "frontend/package*.json"
+      - "requirements.txt"
+      - "frontend/package.json"
+      - "frontend/package-lock.json"
       - "**/Dockerfile*"
       - ".github/dependabot.yml"
       - ".github/workflows/dependency-check.yml"
+      - "tests/dependency_management/**"
+      - "tests/supply_chain/**"
   schedule:
     - cron: "41 4 * * 1"  # weekly, after security-scan
   workflow_dispatch:
@@ -19,6 +29,18 @@ permissions:
   contents: read
 
 jobs:
+  dependabot-config:
+    name: Dependabot configuration contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pyyaml
+      - run: python -m pytest tests/dependency_management -q
+
   python-manifests:
     name: Python manifest resolution (${{ matrix.manifest }})
     runs-on: ubuntu-24.04
@@ -27,6 +49,7 @@ jobs:
       fail-fast: false
       matrix:
         manifest:
+          - requirements.txt
           - backend/requirements.txt
           - backend/requirements-test.txt
           - security/requirements.txt
@@ -50,7 +73,11 @@ jobs:
           pip install --dry-run -r "${{ matrix.manifest }}" 2>&1 | tail -20
       - name: Manifest hygiene (no floating latest/*)
         run: |
-          grep -nE '==(latest|\*)|>=\s*\*|@\s*latest' "${{ matrix.manifest }}" && exit 1 || echo "manifest pins look bounded"
+          if grep -nE '==(latest|\*)|>=\s*\*|@\s*latest' "${{ matrix.manifest }}"; then
+            echo "::error::floating specifier in ${{ matrix.manifest }}"
+            exit 1
+          fi
+          echo "manifest pins look bounded"
 
   frontend-lockfile:
     name: Frontend lockfile integrity
@@ -64,4 +91,92 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: npm ci --dry-run
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Lockfile consistency (package.json vs package-lock.json)
+        run: npm ci --dry-run
+      - name: Lockfile version sanity
+        run: |
+          node -e "const l=require('./package-lock.json'); if(!l.lockfileVersion) process.exit(1); console.log('lockfileVersion', l.lockfileVersion)"
+
+  dependency-inventory:
+    name: Dependency inventory & license report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build static dependency report
+        run: python tests/dependency_management/report.py results/dependency
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-report-${{ github.sha }}
+          path: results/dependency/
+          retention-days: 30
+
+  vulnerability-python:
+    name: pip-audit (${{ matrix.manifest }}) — advisory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true  # advisory; security-gate owns blocking
+    strategy:
+      fail-fast: false
+      matrix:
+        manifest:
+          - backend/requirements.txt
+          - backend/requirements-test.txt
+          - security/requirements.txt
+          - ml_engine/requirements.txt
+          - ml_engine/requirements-dev.txt
+          - ml_engine/requirements-transformer.txt
+          - ml_engine/requirements-graph.txt
+          - knowledge_security/requirements.txt
+          - knowledge_security/requirements-documents.txt
+          - knowledge_security/requirements-retrieval-research.txt
+          - knowledge_security/requirements-documents-test.txt
+          - digital_twin/requirements.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - name: Audit manifest
+        run: |
+          python -m pip_audit -r "${{ matrix.manifest }}" \
+            --format json --output "pip-audit-${{ strategy.job-index }}.json" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pip-audit-${{ strategy.job-index }}-${{ github.sha }}
+          path: pip-audit-*.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+  vulnerability-npm:
+    name: npm audit — advisory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    continue-on-error: true  # advisory; security-gate owns blocking
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Audit locked tree
+        run: npm audit --json > ../npm-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npm-audit-${{ github.sha }}
+          path: npm-audit.json
+          retention-days: 30
+          if-no-files-found: ignore

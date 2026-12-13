@@ -1,72 +1,242 @@
-# Dependabot configuration — Phase 7 (GitHub Copilot).
-# Covers every ecosystem with a committed manifest. Version updates are
-# reviewed by the owning agent before merge; security updates follow the
-# same path. Do not auto-merge.
+# Dependabot configuration — automated dependency management.
+#
+# Policy (docs/developer/dependency-management.md):
+# - Weekly schedules, grouped PRs to limit noise.
+# - Patch/minor updates land in one grouped PR per ecosystem; majors land
+#   in a separate labelled PR so they get explicit compatibility review.
+# - Experimental ML / GPU-adjacent dependencies (ml_engine transformer and
+#   graph manifests) ignore semver-major bumps — majors are applied manually
+#   after compatibility testing, never to silence a scanner.
+# - Security updates are always delivered regardless of `ignore` rules and
+#   follow the same human-review path. Nothing here auto-merges.
+#
+# NOTE: Dependabot configuration is verified statically only. Actual update
+# PRs are produced by GitHub's scheduler, which cannot be exercised from the
+# repository — see the documentation for verification status.
 
 version: 2
 updates:
+  # ------------------------------------------------------------------ pip --
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels: [dependencies, python]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
+
   - package-ecosystem: pip
     directory: /backend
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    labels: [dependencies, python]
+    labels: [dependencies, python, backend]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
 
   - package-ecosystem: pip
     directory: /security
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    labels: [dependencies, python]
-
-  - package-ecosystem: pip
-    directory: /ml_engine
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    labels: [dependencies, python]
+    labels: [dependencies, python, security]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
 
   - package-ecosystem: pip
     directory: /knowledge_security
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    labels: [dependencies, python]
+    labels: [dependencies, python, knowledge-security]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
 
   - package-ecosystem: pip
     directory: /digital_twin
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    labels: [dependencies, python]
+    labels: [dependencies, python, digital-twin]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
 
+  # ml_engine hosts the experimental ML surface: transformer fine-tuning and
+  # graph-intelligence manifests pull torch / transformers / torch_geometric.
+  # Weekly cadence is kept, but semver-major updates for those packages are
+  # ignored — majors require the owning agent's compatibility review and are
+  # applied deliberately, not by automation. Security updates still arrive.
+  - package-ecosystem: pip
+    directory: /ml_engine
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    labels: [dependencies, python, ml-engine]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
+    ignore:
+      - dependency-name: torch
+        update-types: [version-update:semver-major]
+      - dependency-name: transformers
+        update-types: [version-update:semver-major]
+      - dependency-name: torch_geometric
+        update-types: [version-update:semver-major]
+      - dependency-name: torch-geometric
+        update-types: [version-update:semver-major]
+      - dependency-name: scikit-learn
+        update-types: [version-update:semver-major]
+      - dependency-name: sklearn
+        update-types: [version-update:semver-major]
+
+  # ------------------------------------------------------------------ npm --
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    labels: [dependencies, javascript]
+    labels: [dependencies, javascript, frontend]
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+      npm-major:
+        update-types: [major]
 
+  # ---------------------------------------------------------------- docker --
+  # One entry per directory containing a Dockerfile. Base images are mutable
+  # tags (python:3.12-slim etc.) — Dependabot keeps them current; digest
+  # pinning remains a manual hardening step tracked in the supply-chain report.
   - package-ecosystem: docker
     directory: /backend
     schedule:
       interval: weekly
-    labels: [dependencies, docker]
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, backend]
+    groups:
+      docker-all:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /security
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, security]
+    groups:
+      docker-all:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /knowledge_security
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, knowledge-security]
+    groups:
+      docker-all:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /ml_engine
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, ml-engine]
+    groups:
+      docker-all:
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /digital_twin
     schedule:
       interval: weekly
-    labels: [dependencies, docker]
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, digital-twin]
+    groups:
+      docker-all:
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /frontend
     schedule:
       interval: weekly
-    labels: [dependencies, docker]
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: [dependencies, docker, frontend]
+    groups:
+      docker-all:
+        patterns: ["*"]
 
+  # ------------------------------------------------------ github-actions --
+  # Updates tag-pinned `uses:` references. The repository currently uses tag
+  # pins (0/64 SHA-pinned); Dependabot will keep tags current. Migrating to
+  # SHA pins with version comments is a separate hardening task — see
+  # docs/developer/dependency-management.md.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
     labels: [dependencies, ci]
+    groups:
+      github-actions-all:
+        patterns: ["*"]
