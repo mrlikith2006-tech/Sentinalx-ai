@@ -2,8 +2,14 @@ const { JSDOM } = require("jsdom");
 const { registerHooks } = require("node:module");
 const { resolve } = require("node:path");
 
+const NEXT_STUBS = {
+  "next/link": resolve(__dirname, "stubs/next-link-stub.cjs"),
+  "next/navigation": resolve(__dirname, "stubs/next-navigation-stub.cjs"),
+};
+
 registerHooks({
   resolve(specifier, context, next) {
+    if (NEXT_STUBS[specifier]) return next(NEXT_STUBS[specifier], context);
     return next(
       specifier.startsWith("@/")
         ? resolve(__dirname, "../.test-dist/src", specifier.slice(2))
