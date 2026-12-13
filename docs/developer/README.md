@@ -14,6 +14,9 @@ remain with their owning agents.
 | [Defect register](defect-register.md) | Centralized defect register (21 defects) generated from `tests/reports/defects.yaml` — severity, owner, repro, status, release impact |
 | [Requirements traceability matrix](requirements-traceability-matrix.md) | 17 requirement areas mapped to SR-01..28, ACC-01..18 and explicit requirements with verification status |
 | [Remediation backlog](remediation-backlog.md) | Prioritized defect backlog for Claude Code (Phase 8) and module owners |
+| [Development workflow](development-workflow.md) | Repo workflow, environment prerequisites, Python/frontend/test-env setup, fixtures and mocks |
+| [Testing guide](testing-guide.md) | Commands for every suite: unit, contract, integration, security, ML, twin, browser, a11y, performance, research, static analysis |
+| [CI/CD and release](ci-cd-release.md) | Workflows, CI troubleshooting, dependency updates, defect reporting, PR review, release gates, CD, Phase-8 acceptance, limitations |
 
 ## Ownership boundary
 
