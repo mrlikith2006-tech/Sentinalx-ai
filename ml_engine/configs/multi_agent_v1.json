@@ -1,0 +1,21 @@
+{
+  "agent_timeout_seconds": 0.5,
+  "behavior_weight": 0.25,
+  "disagreement_threshold": 0.35,
+  "experiment_id": "multi-agent-v1",
+  "graph_nodes": 5,
+  "graph_weight": 0.35,
+  "max_age_seconds": 300.0,
+  "min_coverage": 0.5,
+  "n_cases": 400,
+  "n_signals": 4,
+  "noise": 0.8,
+  "positive_rate": 0.45,
+  "review_confidence_floor": 0.5,
+  "review_coverage": 0.8,
+  "seed": 23,
+  "signal_strength": 1.0,
+  "stale_offset_seconds": 900.0,
+  "threat_weight": 0.4,
+  "workflow_timeout_seconds": 2.0
+}
