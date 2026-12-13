@@ -1,6 +1,7 @@
 """Phase 2 audit QA: chained integrity, tamper/gap detection, append-only
 semantics, retention flags and JSONL export.
 """
+
 from __future__ import annotations
 
 import json
@@ -33,9 +34,12 @@ pytestmark = [pytest.mark.authorization, pytest.mark.unit]
 
 async def _log(logger, org=ORG, **kw):
     defaults = {
-        "organization_id": org, "category": AuditCategory.AUTHORIZATION,
-        "action": "authz.check", "actor_kind": "agent",
-        "actor_ref": uuid4()}
+        "organization_id": org,
+        "category": AuditCategory.AUTHORIZATION,
+        "action": "authz.check",
+        "actor_kind": "agent",
+        "actor_ref": uuid4(),
+    }
     defaults.update(kw)
     return await logger.log(**defaults)
 
@@ -43,6 +47,7 @@ async def _log(logger, org=ORG, **kw):
 # ---------------------------------------------------------------------------
 # Chaining
 # ---------------------------------------------------------------------------
+
 
 class TestChaining:
     async def test_gapless_sequence_and_hash_chain(self):
@@ -78,13 +83,20 @@ class TestChaining:
         logger = AuditLogger()
         approval_ref = uuid4()
         event = await _log(
-            logger, decision=AuditDecision(
-                outcome="approval_required", policy_version="1.0.0",
-                reason_codes=("sensitive_tool",)),
-            approval_ref=approval_ref, subject_ref=uuid4(),
-            resource_type="mcp_tool", resource_id="echo",
-            request_id=uuid4(), correlation_id=uuid4(),
-            detail="qa")
+            logger,
+            decision=AuditDecision(
+                outcome="approval_required",
+                policy_version="1.0.0",
+                reason_codes=("sensitive_tool",),
+            ),
+            approval_ref=approval_ref,
+            subject_ref=uuid4(),
+            resource_type="mcp_tool",
+            resource_id="echo",
+            request_id=uuid4(),
+            correlation_id=uuid4(),
+            detail="qa",
+        )
         assert event.decision.outcome == "approval_required"
         assert event.approval_ref == approval_ref
 
@@ -92,12 +104,18 @@ class TestChaining:
         """AuditEvent extra='forbid' makes payload smuggling impossible."""
         with pytest.raises(ValidationError):
             AuditEvent(
-                event_id=uuid4(), organization_id=ORG,
+                event_id=uuid4(),
+                organization_id=ORG,
                 occurred_at=datetime.now(UTC),
                 category=AuditCategory.AUTHORIZATION,
-                action="x", actor_kind="agent", actor_ref=uuid4(),
-                sequence=0, prev_hash="GENESIS", entry_hash="h",
-                credential="super-secret")  # type: ignore[call-arg]
+                action="x",
+                actor_kind="agent",
+                actor_ref=uuid4(),
+                sequence=0,
+                prev_hash="GENESIS",
+                entry_hash="h",
+                credential="super-secret",
+            )  # type: ignore[call-arg]
 
     async def test_store_is_append_only(self):
         store = InMemoryAuditStore()
@@ -110,6 +128,7 @@ class TestChaining:
 # ---------------------------------------------------------------------------
 # Integrity verification
 # ---------------------------------------------------------------------------
+
 
 class TestIntegrityVerification:
     async def test_valid_chain_verifies(self):
@@ -191,23 +210,38 @@ class TestIntegrityVerification:
 # History / export / retention
 # ---------------------------------------------------------------------------
 
+
 class TestHistoryAndExport:
     async def _seed(self, logger, org=ORG):
-        await _log(logger, org=org, action="authz.check",
-                   actor_ref=uuid4(), category=AuditCategory.AUTHORIZATION)
-        await _log(logger, org=org, action="agent.revoked",
-                   actor_kind="human", actor_ref=uuid4(),
-                   category=AuditCategory.IDENTITY_LIFECYCLE)
-        await _log(logger, org=org, action="approval.consumed",
-                   actor_kind="system", actor_ref=uuid4(),
-                   category=AuditCategory.APPROVAL)
+        await _log(
+            logger,
+            org=org,
+            action="authz.check",
+            actor_ref=uuid4(),
+            category=AuditCategory.AUTHORIZATION,
+        )
+        await _log(
+            logger,
+            org=org,
+            action="agent.revoked",
+            actor_kind="human",
+            actor_ref=uuid4(),
+            category=AuditCategory.IDENTITY_LIFECYCLE,
+        )
+        await _log(
+            logger,
+            org=org,
+            action="approval.consumed",
+            actor_kind="system",
+            actor_ref=uuid4(),
+            category=AuditCategory.APPROVAL,
+        )
 
     async def test_query_filters(self):
         logger = AuditLogger()
         await self._seed(logger)
         history = EventHistory(logger.store)
-        q = AuditHistoryQuery(organization_id=ORG,
-                              category=AuditCategory.AUTHORIZATION)
+        q = AuditHistoryQuery(organization_id=ORG, category=AuditCategory.AUTHORIZATION)
         rows = await history.query(q)
         assert len(rows) == 1
         assert rows[0].action == "authz.check"
@@ -220,9 +254,8 @@ class TestHistoryAndExport:
         logger = AuditLogger()
         await self._seed(logger)
         history = EventHistory(logger.store)
-        out = await history.export_jsonl(
-            AuditHistoryQuery(organization_id=ORG))
-        lines = [json.loads(l) for l in out.strip().splitlines()]
+        out = await history.export_jsonl(AuditHistoryQuery(organization_id=ORG))
+        lines = [json.loads(line) for line in out.strip().splitlines()]
         assert len(lines) == 3
         for record in lines:
             # Minimized schema: integrity fields present, no payload keys.
@@ -234,8 +267,7 @@ class TestHistoryAndExport:
         logger = AuditLogger(store=store)
         old = await _log(logger)
         # Backdate the event beyond retention.
-        aged = old.model_copy(update={
-            "occurred_at": datetime.now(UTC) - timedelta(days=400)})
+        aged = old.model_copy(update={"occurred_at": datetime.now(UTC) - timedelta(days=400)})
         store._events[(ORG, old.event_id)] = aged
         history = EventHistory(store, RetentionPolicy(retention_days=365))
         expired = await history.expired(ORG)
@@ -247,10 +279,9 @@ class TestHistoryAndExport:
         store = InMemoryAuditStore()
         logger = AuditLogger(store=store)
         e = await _log(logger, category=AuditCategory.TRUST)
-        aged = e.model_copy(update={
-            "occurred_at": datetime.now(UTC) - timedelta(days=400)})
+        aged = e.model_copy(update={"occurred_at": datetime.now(UTC) - timedelta(days=400)})
         store._events[(ORG, e.event_id)] = aged
         history = EventHistory(
-            store, RetentionPolicy(retention_days=365,
-                                   categories=(AuditCategory.AUTHORIZATION,)))
+            store, RetentionPolicy(retention_days=365, categories=(AuditCategory.AUTHORIZATION,))
+        )
         assert await history.expired(ORG) == []

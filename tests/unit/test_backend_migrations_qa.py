@@ -22,7 +22,9 @@ def _revisions() -> list[str]:
     for path in VERSIONS.glob("*.py"):
         text = path.read_text(encoding="utf-8")
         match = re.search(r'^revision(?::\s*str)?\s*=\s*["\']([^"\']+)["\']', text, re.MULTILINE)
-        down = re.search(r'^down_revision(?::\s*[^=]+)?\s*=\s*["\']([^"\']+)["\']', text, re.MULTILINE)
+        down = re.search(
+            r'^down_revision(?::\s*[^=]+)?\s*=\s*["\']([^"\']+)["\']', text, re.MULTILINE
+        )
         assert match, f"{path.name} lacks a revision id"
         revisions.append((match.group(1), down.group(1) if down else None, path.name))
     return revisions
@@ -35,7 +37,7 @@ class TestMigrationCompatibility:
         assert len(ids) == len(set(ids)), "duplicate revision ids"
         # Every down_revision (except the base) must reference an existing id.
         id_set = set(ids)
-        for rev, down, name in revisions:
+        for _rev, down, name in revisions:
             if down is not None:
                 assert down in id_set, f"{name} references missing parent {down}"
 

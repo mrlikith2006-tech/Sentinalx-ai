@@ -5,6 +5,7 @@ and timeout handling.
 
 All ports are deterministic in-memory doubles; documents synthetic.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -39,21 +40,32 @@ NOW = datetime(2026, 12, 6, tzinfo=UTC)
 
 def _doc(text="synthetic handbook entry", org=None, **kw):
     text = kw.pop("text", text)
-    base = {"organization_id": org or ORG, "collection_ref": COLLECTION,
-                "source_ref": SOURCE_REF, "document_ref": uuid4(), "text": text,
-                "digest": sha256(text.encode()).hexdigest()}
+    base = {
+        "organization_id": org or ORG,
+        "collection_ref": COLLECTION,
+        "source_ref": SOURCE_REF,
+        "document_ref": uuid4(),
+        "text": text,
+        "digest": sha256(text.encode()).hexdigest(),
+    }
     base.update(kw)
     return Document(**base)
 
 
 def _manifest(doc, **kw):
-    base = {"organization_id": doc.organization_id,
-                "collection_ref": doc.collection_ref, "source_ref": doc.source_ref,
-                "document_ref": doc.document_ref, "version": 1,
-                "provenance_ref": uuid4(), "digest": doc.digest,
-                "updated_at": NOW - timedelta(hours=1),
-                "expires_at": NOW + timedelta(days=1),
-                "verified": True, "source_active": True}
+    base = {
+        "organization_id": doc.organization_id,
+        "collection_ref": doc.collection_ref,
+        "source_ref": doc.source_ref,
+        "document_ref": doc.document_ref,
+        "version": 1,
+        "provenance_ref": uuid4(),
+        "digest": doc.digest,
+        "updated_at": NOW - timedelta(hours=1),
+        "expires_at": NOW + timedelta(days=1),
+        "verified": True,
+        "source_active": True,
+    }
     base.update(kw)
     return ContextManifest(**base)
 
@@ -65,23 +77,32 @@ AGENT = uuid4()
 
 
 class Harness:
-    def __init__(self, docs=None, deny_actions=(), privacy_ok=True,
-                 classify_finding=None, similarity=None,
-                 manifest_overrides=None, consistency_ok=True,
-                 identify_fail=False, retrieve_fail=False,
-                 publish_fail=False):
+    def __init__(
+        self,
+        docs=None,
+        deny_actions=(),
+        privacy_ok=True,
+        classify_finding=None,
+        similarity=None,
+        manifest_overrides=None,
+        consistency_ok=True,
+        identify_fail=False,
+        retrieve_fail=False,
+        publish_fail=False,
+    ):
         self.identity = Identity(organization_id=ORG, agent_ref=AGENT)
         self.docs = list(docs if docs is not None else [_doc()])
         self.manifests = {d.document_ref: _manifest(d) for d in self.docs}
         for ref, over in (manifest_overrides or {}).items():
             self.manifests[ref] = _manifest(
-                next(d for d in self.docs if d.document_ref == ref), **over)
+                next(d for d in self.docs if d.document_ref == ref), **over
+            )
         self.deny_actions = set(deny_actions)
         self.authz_calls = []
         self.privacy_ok = privacy_ok
         self.finding = classify_finding or DefensiveFinding(
-            category=SecurityCategory.BENIGN, confidence=0.9,
-            origin="model")
+            category=SecurityCategory.BENIGN, confidence=0.9, origin="model"
+        )
         self.similarity = similarity
         self.consistency_ok = consistency_ok
         self.identify_fail = identify_fail
@@ -97,8 +118,7 @@ class Harness:
         async def authorize(identity, request, action, refs):
             self.authz_calls.append((action, tuple(refs)))
             if action in self.deny_actions:
-                return Authorization(outcome="deny",
-                                     policy_version="test-v1")
+                return Authorization(outcome="deny", policy_version="test-v1")
             return Authorization(outcome="allow", policy_version="test-v1")
 
         async def retrieve(identity, request):
@@ -129,17 +149,26 @@ class Harness:
             self.published.append(event)
 
         self.ports = RetrievalPorts(
-            identify=identify, authorize=authorize, retrieve=retrieve,
-            manifest=manifest, privacy=privacy, classify=classify,
-            consistency=consistency, similarity=similarity,
-            publish=publish)
-        self.validator = RetrievalValidator(
-            self.ports, clock=lambda: NOW)
+            identify=identify,
+            authorize=authorize,
+            retrieve=retrieve,
+            manifest=manifest,
+            privacy=privacy,
+            classify=classify,
+            consistency=consistency,
+            similarity=similarity,
+            publish=publish,
+        )
+        self.validator = RetrievalValidator(self.ports, clock=lambda: NOW)
 
     def request(self, **kw):
-        base = {"request_id": uuid4(), "agent_ref": AGENT,
-                    "collection_ref": COLLECTION, "source_refs": (SOURCE_REF,),
-                    "query": "synthetic handbook"}
+        base = {
+            "request_id": uuid4(),
+            "agent_ref": AGENT,
+            "collection_ref": COLLECTION,
+            "source_refs": (SOURCE_REF,),
+            "query": "synthetic handbook",
+        }
         base.update(kw)
         return RagRequest(**base)
 
@@ -201,17 +230,24 @@ class TestAuthorizationEnforcement:
     def test_approval_required_is_not_allow(self):
         class P(Harness):
             pass
+
         h = Harness()
+
         async def authorize(identity, request, action, refs):
             h.authz_calls.append((action, tuple(refs)))
-            return Authorization(outcome="approval_required",
-                                 policy_version="test-v1")
+            return Authorization(outcome="approval_required", policy_version="test-v1")
+
         h.ports = RetrievalPorts(
-            identify=h.ports.identify, authorize=authorize,
-            retrieve=h.ports.retrieve, manifest=h.ports.manifest,
-            privacy=h.ports.privacy, classify=h.ports.classify,
-            consistency=h.ports.consistency, similarity=h.ports.similarity,
-            publish=h.ports.publish)
+            identify=h.ports.identify,
+            authorize=authorize,
+            retrieve=h.ports.retrieve,
+            manifest=h.ports.manifest,
+            privacy=h.ports.privacy,
+            classify=h.ports.classify,
+            consistency=h.ports.consistency,
+            similarity=h.ports.similarity,
+            publish=h.ports.publish,
+        )
         h.validator = RetrievalValidator(h.ports, clock=lambda: NOW)
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "authorization_approval_required"
@@ -262,46 +298,48 @@ class TestManifestAndIntegrity:
 
     def test_manifest_field_mismatch_denied(self):
         doc = _doc()
-        Harness(docs=[doc],
-                    manifest_overrides={doc.document_ref: {"version": 2}})
+        Harness(docs=[doc], manifest_overrides={doc.document_ref: {"version": 2}})
         # version isn't in the compared fields; use digest mismatch instead
-        h2 = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"digest": "0" * 64}})
+        h2 = Harness(docs=[doc], manifest_overrides={doc.document_ref: {"digest": "0" * 64}})
         out = _run(h2.validator.evaluate(h2.request(), "cred"))
         assert out.report.status == "manifest_mismatch"
 
     def test_unverified_document_denied(self):
         doc = _doc()
-        h = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"verified": False}})
+        h = Harness(docs=[doc], manifest_overrides={doc.document_ref: {"verified": False}})
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "document_unverified"
 
     def test_inactive_source_denied(self):
         doc = _doc()
-        h = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"source_active": False}})
+        h = Harness(docs=[doc], manifest_overrides={doc.document_ref: {"source_active": False}})
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "document_unverified"
 
     def test_stale_context_denied(self):
         doc = _doc()
-        h = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"updated_at": NOW - timedelta(days=2)}})
+        h = Harness(
+            docs=[doc],
+            manifest_overrides={doc.document_ref: {"updated_at": NOW - timedelta(days=2)}},
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "stale_context"
 
     def test_expired_context_denied(self):
         doc = _doc()
-        h = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"expires_at": NOW - timedelta(seconds=1)}})
+        h = Harness(
+            docs=[doc],
+            manifest_overrides={doc.document_ref: {"expires_at": NOW - timedelta(seconds=1)}},
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "stale_context"
 
     def test_future_manifest_denied(self):
         doc = _doc()
-        h = Harness(docs=[doc], manifest_overrides={
-            doc.document_ref: {"updated_at": NOW + timedelta(hours=1)}})
+        h = Harness(
+            docs=[doc],
+            manifest_overrides={doc.document_ref: {"updated_at": NOW + timedelta(hours=1)}},
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "stale_context"
 
@@ -334,8 +372,7 @@ class TestManifestAndIntegrity:
         docs = [_doc() for _ in range(3)]
         h = Harness(docs=docs)
         policy = RetrievalPolicy(max_candidates=2)
-        h.validator = RetrievalValidator(h.ports, policy=policy,
-                                         clock=lambda: NOW)
+        h.validator = RetrievalValidator(h.ports, policy=policy, clock=lambda: NOW)
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "candidate_limit"
 
@@ -353,43 +390,52 @@ class TestPrivacyClassificationSimilarity:
         assert out.report.status == "inconsistent_context"
 
     def test_non_benign_finding_blocks(self):
-        h = Harness(classify_finding=DefensiveFinding(
-            category=SecurityCategory.SUSPICIOUS_INPUT, confidence=0.9,
-            origin="model"))
+        h = Harness(
+            classify_finding=DefensiveFinding(
+                category=SecurityCategory.SUSPICIOUS_INPUT, confidence=0.9, origin="model"
+            )
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "context_needs_review"
 
     def test_low_confidence_finding_blocks(self):
-        h = Harness(classify_finding=DefensiveFinding(
-            category=SecurityCategory.BENIGN, confidence=0.1,
-            origin="model"))
+        h = Harness(
+            classify_finding=DefensiveFinding(
+                category=SecurityCategory.BENIGN, confidence=0.1, origin="model"
+            )
+        )
         policy = RetrievalPolicy(minimum_classifier_confidence=0.5)
-        h.validator = RetrievalValidator(h.ports, policy=policy,
-                                         clock=lambda: NOW)
+        h.validator = RetrievalValidator(h.ports, policy=policy, clock=lambda: NOW)
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "context_needs_review"
 
     def test_unavailable_classifier_fails_closed(self):
-        h = Harness(classify_finding=DefensiveFinding(
-            category=SecurityCategory.BENIGN, confidence=0.9,
-            origin="unavailable"))
+        h = Harness(
+            classify_finding=DefensiveFinding(
+                category=SecurityCategory.BENIGN, confidence=0.9, origin="unavailable"
+            )
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "classifier_unavailable"
 
     def test_mock_classifier_rejected_by_default(self):
-        h = Harness(classify_finding=DefensiveFinding(
-            category=SecurityCategory.BENIGN, confidence=0.9,
-            origin="mock"))
+        h = Harness(
+            classify_finding=DefensiveFinding(
+                category=SecurityCategory.BENIGN, confidence=0.9, origin="mock"
+            )
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "classifier_unavailable"
 
     def test_mock_classifier_allowed_when_policy_opts_in(self):
-        h = Harness(classify_finding=DefensiveFinding(
-            category=SecurityCategory.BENIGN, confidence=0.9,
-            origin="mock"))
+        h = Harness(
+            classify_finding=DefensiveFinding(
+                category=SecurityCategory.BENIGN, confidence=0.9, origin="mock"
+            )
+        )
         h.validator = RetrievalValidator(
-            h.ports, policy=RetrievalPolicy(allow_mock_classifier=True),
-            clock=lambda: NOW)
+            h.ports, policy=RetrievalPolicy(allow_mock_classifier=True), clock=lambda: NOW
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "completed"
         assert out.report.classification_origin == "mock"
@@ -399,8 +445,9 @@ class TestPrivacyClassificationSimilarity:
             from knowledge_security.rag_security.retrieval_validator import (
                 SimilarityAssessment,
             )
-            return SimilarityAssessment(
-                method="bad", document_refs=(), scores=())
+
+            return SimilarityAssessment(method="bad", document_refs=(), scores=())
+
         h = Harness(similarity=bad_similarity)
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "invalid_similarity"
@@ -410,10 +457,13 @@ class TestPrivacyClassificationSimilarity:
             from knowledge_security.rag_security.retrieval_validator import (
                 SimilarityAssessment,
             )
+
             return SimilarityAssessment(
-                method="zero", document_refs=tuple(
-                    d.document_ref for d in items),
-                scores=tuple(0.0 for _ in items))
+                method="zero",
+                document_refs=tuple(d.document_ref for d in items),
+                scores=tuple(0.0 for _ in items),
+            )
+
         h = Harness(similarity=zero_similarity)
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "missing_relevant_context"
@@ -441,18 +491,25 @@ class TestFailureModes:
 
     def test_timeout_returns_timeout_status(self):
         h = Harness()
+
         async def slow_identify(credential):
             await asyncio.sleep(60)
             return h.identity
+
         h.ports = RetrievalPorts(
-            identify=slow_identify, authorize=h.ports.authorize,
-            retrieve=h.ports.retrieve, manifest=h.ports.manifest,
-            privacy=h.ports.privacy, classify=h.ports.classify,
-            consistency=h.ports.consistency, similarity=h.ports.similarity,
-            publish=h.ports.publish)
+            identify=slow_identify,
+            authorize=h.ports.authorize,
+            retrieve=h.ports.retrieve,
+            manifest=h.ports.manifest,
+            privacy=h.ports.privacy,
+            classify=h.ports.classify,
+            consistency=h.ports.consistency,
+            similarity=h.ports.similarity,
+            publish=h.ports.publish,
+        )
         h.validator = RetrievalValidator(
-            h.ports, policy=RetrievalPolicy(timeout_seconds=0.05),
-            clock=lambda: NOW)
+            h.ports, policy=RetrievalPolicy(timeout_seconds=0.05), clock=lambda: NOW
+        )
         out = _run(h.validator.evaluate(h.request(), "cred"))
         assert out.report.status == "timeout"
         assert out.documents == ()
@@ -465,10 +522,11 @@ class TestEmbeddingSimilarity:
             vecs = []
             for t in texts:
                 v = [0.0] * 8
-                for i, ch in enumerate(t):
+                for ch in t:
                     v[ord(ch) % 8] += 1.0
                 vecs.append(tuple(v))
             return tuple(vecs)
+
         sim = EmbeddingSimilarity(encode, "test-revision")
         docs = (_doc("aaa"), _doc("bbb"))
         out = _run(sim("aaa", docs))
@@ -479,6 +537,7 @@ class TestEmbeddingSimilarity:
     def test_identical_texts_score_one(self):
         async def encode(texts):
             return tuple((1.0, 0.0) for _ in texts)
+
         sim = EmbeddingSimilarity(encode, "rev")
         out = _run(sim("q", (_doc("same"),)))
         assert out.scores[0] == pytest.approx(1.0)
@@ -486,6 +545,7 @@ class TestEmbeddingSimilarity:
     def test_invalid_embeddings_rejected(self):
         async def bad(texts):
             return ((1.0, 0.0), (float("nan"), 0.0))
+
         sim = EmbeddingSimilarity(bad, "rev")
         with pytest.raises(ValueError):
             _run(sim("q", (_doc("x"),)))
@@ -493,12 +553,14 @@ class TestEmbeddingSimilarity:
     def test_empty_revision_rejected(self):
         async def encode(texts):
             return tuple((1.0,) for _ in texts)
+
         with pytest.raises(ValueError):
             EmbeddingSimilarity(encode, "")
 
     def test_dimension_mismatch_rejected(self):
         async def encode(texts):
             return tuple((1.0, 0.0) if i == 0 else (1.0,) for i in range(len(texts)))
+
         sim = EmbeddingSimilarity(encode, "rev")
         with pytest.raises(ValueError):
             _run(sim("q", (_doc("x"),)))

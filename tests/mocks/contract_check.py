@@ -27,11 +27,7 @@ def iter_mock_modules() -> list[str]:
     """All mock service module names under tests/mocks/ (excluding helpers)."""
     import mocks
 
-    return [
-        m.name
-        for m in pkgutil.iter_modules(mocks.__path__)
-        if m.name.startswith("mock_")
-    ]
+    return [m.name for m in pkgutil.iter_modules(mocks.__path__) if m.name.startswith("mock_")]
 
 
 def service_classes() -> list[type]:
@@ -39,14 +35,14 @@ def service_classes() -> list[type]:
     found: list[type] = []
     for name in iter_mock_modules():
         module = importlib.import_module(f"{MOCKS_PACKAGE}.{name}")
-        for attr in vars(module).values():
-            if (
-                isinstance(attr, type)
-                and issubclass(attr, outcomes.OutcomeMixin)
-                and attr is not outcomes.OutcomeMixin
-                and attr.__module__ == module.__name__
-            ):
-                found.append(attr)
+        found += [
+            attr
+            for attr in vars(module).values()
+            if isinstance(attr, type)
+            and issubclass(attr, outcomes.OutcomeMixin)
+            and attr is not outcomes.OutcomeMixin
+            and attr.__module__ == module.__name__
+        ]
     return found
 
 
@@ -56,15 +52,15 @@ def validate_result(result: object, *, expected_service: str | None = None) -> l
     if not is_dataclass(result):
         return [f"{type(result).__name__} is not a dataclass result"]
     names = {f.name for f in fields(result)}
-    for required in ("service", "outcome", "synthetic"):
-        if required not in names:
-            violations.append(f"missing field '{required}'")
+    violations += [
+        f"missing field '{required}'"
+        for required in ("service", "outcome", "synthetic")
+        if required not in names
+    ]
     if "synthetic" in names and getattr(result, "synthetic", None) is not True:
         violations.append("synthetic flag is not True — mocks must be labeled")
     if "service" in names and expected_service and result.service != expected_service:
-        violations.append(
-            f"service mismatch: {result.service!r} != {expected_service!r}"
-        )
+        violations.append(f"service mismatch: {result.service!r} != {expected_service!r}")
     if "outcome" in names:
         outcome = result.outcome
         if not isinstance(outcome, MockOutcome):
@@ -79,9 +75,7 @@ def assert_production_not_ready() -> list[str]:
         module = importlib.import_module(f"{MOCKS_PACKAGE}.{name}")
         marker = getattr(module, "PRODUCTION_READY", None)
         if marker is not False:
-            violations.append(
-                f"mocks.{name} does not declare PRODUCTION_READY = False"
-            )
+            violations.append(f"mocks.{name} does not declare PRODUCTION_READY = False")
     return violations
 
 
@@ -90,8 +84,15 @@ def assert_no_production_imports() -> list[str]:
     import pathlib
 
     repo_root = pathlib.Path(__file__).resolve().parents[2]
-    prod_dirs = ["backend", "security", "ml_engine", "knowledge_security",
-                 "digital_twin", "integration", "frontend/src"]
+    prod_dirs = [
+        "backend",
+        "security",
+        "ml_engine",
+        "knowledge_security",
+        "digital_twin",
+        "integration",
+        "frontend/src",
+    ]
     violations = []
     needles = ("tests.mocks", "from mocks", "import mocks")
     for d in prod_dirs:
@@ -105,7 +106,9 @@ def assert_no_production_imports() -> list[str]:
                 text = path.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 continue
-            for needle in needles:
-                if needle in text:
-                    violations.append(f"{path.relative_to(repo_root)} imports test mocks")
+            violations += [
+                f"{path.relative_to(repo_root)} imports test mocks"
+                for needle in needles
+                if needle in text
+            ]
     return violations

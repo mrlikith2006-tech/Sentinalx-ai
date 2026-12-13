@@ -6,6 +6,7 @@ corpus.
 All personal data is fictional (@example.com, 555-01xx numbers,
 reserved-format identifiers). No real PII.
 """
+
 from __future__ import annotations
 
 import itertools
@@ -32,8 +33,7 @@ def detector(**kw):
     config = kw.pop("config", None)
     recognizers = kw.pop("recognizers", None)
     ner = kw.pop("ner_engines", None)
-    return PiiDetector(recognizers=recognizers, ner_engines=ner,
-                       config=config)
+    return PiiDetector(recognizers=recognizers, ner_engines=ner, config=config)
 
 
 # ---------- labeled corpus for P/R/F1 ----------
@@ -47,10 +47,10 @@ CORPUS = [
     ("IBAN GB29 NWBK 6016 1331 9268 19 attached.", {"FINANCIAL_ACCOUNT"}),
     ("Passport ZX123456 presented.", {"GOVERNMENT_ID"}),
     ("Doc ref: SX-2026-0042.", {"CONFIDENTIAL_DOC_IDENTIFIER"}),
-    ("api_key = \"fx_live_9K2mQ7vB4nP8sR3t\".", {"API_KEY"}),
+    ('api_key = "fx_live_9K2mQ7vB4nP8sR3t".', {"API_KEY"}),
     ("Attn: Bob Smith for review.", {"PERSONAL_NAME"}),
     ("Order 12345 shipped. Version 2.0.1.", set()),  # benign
-    ("The quick brown fox jumps.", set()),          # benign
+    ("The quick brown fox jumps.", set()),  # benign
     ("SSN 078-05-1120 on record.", {"GOVERNMENT_ID"}),
 ]
 
@@ -75,21 +75,22 @@ class TestDetectionMetrics:
                 per_type.setdefault(et, [0, 0, 0])[1] += 1
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
-        f1 = 2 * precision * recall / (precision + recall) \
-            if precision + recall else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         # Report actuals; corpus is small so thresholds are modest.
         assert recall >= 0.9, f"recall {recall} below target"
         assert f1 >= 0.85, f"F1 {f1} below target"
         # Per-type recall must be perfect on this curated corpus.
-        for et, (t, f_, n) in per_type.items():
+        for et, (t, _f, n) in per_type.items():
             if n:
                 assert t == n, f"{et} recall {t}/{n}"
 
     def test_latency_within_budget(self):
         d = detector()
-        text = ("Contact Jane Doe at jane.doe@example.com or "
-                "+1 (555) 010-0199. Card 4242 4242 4242 4242. "
-                "Password: hunter2xyz.") * 20
+        text = (
+            "Contact Jane Doe at jane.doe@example.com or "
+            "+1 (555) 010-0199. Card 4242 4242 4242 4242. "
+            "Password: hunter2xyz."
+        ) * 20
         start = time.perf_counter()
         reports = d.detect_batch([text] * 10)
         elapsed = time.perf_counter() - start
@@ -104,12 +105,12 @@ class TestEntitySchema:
         text = "Mail bob@example.com today."
         report = detector().detect(text)
         entity = report.entities[0]
-        assert entity.text == text[entity.start:entity.end]
+        assert entity.text == text[entity.start : entity.end]
         assert entity.start == text.index("bob@example.com")
         assert entity.end == entity.start + len("bob@example.com")
         import hashlib
-        assert entity.fingerprint == hashlib.sha256(
-            b"bob@example.com").hexdigest()
+
+        assert entity.fingerprint == hashlib.sha256(b"bob@example.com").hexdigest()
         assert entity.data_class == "restricted_pii"
 
     def test_entity_fields_closed_schema(self):
@@ -119,8 +120,7 @@ class TestEntitySchema:
         for forbidden in ("raw_value", "original", "plaintext"):
             assert forbidden not in dumped
         with pytest.raises(ValidationError):
-            type(entity).model_validate({**entity.model_dump(),
-                                         "extra": "x"})
+            type(entity).model_validate({**entity.model_dump(), "extra": "x"})
 
     def test_overlap_resolution_single_winner(self):
         # Aadhaar-shaped digits inside spaced IBAN: only FINANCIAL_ACCOUNT.
@@ -129,19 +129,34 @@ class TestEntitySchema:
         assert types == ["FINANCIAL_ACCOUNT"]
         # No overlapping spans in output.
         spans = sorted((e.start, e.end) for e in report.entities)
-        for (s1, e1), (s2, e2) in itertools.pairwise(spans):
+        for (_s1, e1), (s2, _e2) in itertools.pairwise(spans):
             assert e1 <= s2
 
     def test_higher_confidence_wins_overlap(self):
         # Custom recognizers emitting overlapping candidates: the higher
         # confidence entity must be retained.
-        low = RuleRecognizer("low", "1.0", (Rule(
-            "EMAIL", re.compile(r"[\w.]+@[\w.]+"), 0.5,
-            languages=frozenset({ALL_LANGUAGES})),))
-        high = RuleRecognizer("high", "1.0", (Rule(
-            "EMAIL", re.compile(r"[\w.]+@[\w.]+\.com"), 0.95,
-            languages=frozenset({ALL_LANGUAGES})),))
-        d = detector(recognizers=builtin_recognizers() + (low, high))
+        low = RuleRecognizer(
+            "low",
+            "1.0",
+            (
+                Rule(
+                    "EMAIL", re.compile(r"[\w.]+@[\w.]+"), 0.5, languages=frozenset({ALL_LANGUAGES})
+                ),
+            ),
+        )
+        high = RuleRecognizer(
+            "high",
+            "1.0",
+            (
+                Rule(
+                    "EMAIL",
+                    re.compile(r"[\w.]+@[\w.]+\.com"),
+                    0.95,
+                    languages=frozenset({ALL_LANGUAGES}),
+                ),
+            ),
+        )
+        d = detector(recognizers=(*builtin_recognizers(), low, high))
         report = d.detect("write a@b.com now")
         emails = [e for e in report.entities if e.entity_type == "EMAIL"]
         # Only one span survives; it must be the .com match (high conf).
@@ -151,12 +166,10 @@ class TestEntitySchema:
 
 class TestThresholdsAndLanguages:
     def test_per_type_threshold_override(self):
-        strict = detector(config=DetectorConfig(
-            thresholds={"TELEPHONE": 0.99}))
+        strict = detector(config=DetectorConfig(thresholds={"TELEPHONE": 0.99}))
         report = strict.detect("Call +1 (555) 010-0199 now.")
         assert "TELEPHONE" not in {e.entity_type for e in report.entities}
-        relaxed = detector(config=DetectorConfig(
-            thresholds={"TELEPHONE": 0.6}))
+        relaxed = detector(config=DetectorConfig(thresholds={"TELEPHONE": 0.6}))
         report = relaxed.detect("Call +1 (555) 010-0199 now.")
         assert "TELEPHONE" in {e.entity_type for e in report.entities}
 
@@ -164,17 +177,18 @@ class TestThresholdsAndLanguages:
         # English-context name rule must not fire under 'hi' even though
         # script-agnostic rules still apply.
         report = detector().detect("Attn: Bob Smith", language="hi")
-        assert "PERSONAL_NAME" not in {e.entity_type
-                                       for e in report.entities}
+        assert "PERSONAL_NAME" not in {e.entity_type for e in report.entities}
         # But script-agnostic email still detects under any language.
         report = detector().detect("mail a@b.co", language="hi")
         assert "EMAIL" in {e.entity_type for e in report.entities}
 
     def test_custom_recognizer_adds_language(self):
-        es_rule = RuleRecognizer("es-email", "1.0", (Rule(
-            "EMAIL", re.compile(r"[\w.]+@[\w.]+\.es"), 0.9,
-            languages=frozenset({"es"})),))
-        d = detector(recognizers=builtin_recognizers() + (es_rule,))
+        es_rule = RuleRecognizer(
+            "es-email",
+            "1.0",
+            (Rule("EMAIL", re.compile(r"[\w.]+@[\w.]+\.es"), 0.9, languages=frozenset({"es"})),),
+        )
+        d = detector(recognizers=(*builtin_recognizers(), es_rule))
         report = d.detect("escríbenos a usuario@dominio.es", language="es")
         assert "EMAIL" in {e.entity_type for e in report.entities}
         assert "es" in d.supported_languages()
@@ -229,17 +243,18 @@ class TestBatchAndLimits:
         assert report.entities == ()
 
     def test_recognizer_with_unknown_entity_type_rejected(self):
-        bad = RuleRecognizer("bad", "1.0", (Rule(
-            "NOT_A_TYPE", re.compile("x"), 0.9,
-            languages=frozenset({ALL_LANGUAGES})),))
+        bad = RuleRecognizer(
+            "bad",
+            "1.0",
+            (Rule("NOT_A_TYPE", re.compile("x"), 0.9, languages=frozenset({ALL_LANGUAGES})),),
+        )
         with pytest.raises(ValueError):
             detector(recognizers=(bad,))
 
 
 class TestPrivacySafeOutputs:
     def test_log_record_excludes_entity_text(self):
-        report = detector().detect(
-            "jane.doe@example.com and +1 (555) 010-0199")
+        report = detector().detect("jane.doe@example.com and +1 (555) 010-0199")
         record = report.log_record()
         dumped = str(record)
         assert "jane.doe@example.com" not in dumped
@@ -251,8 +266,10 @@ class TestPrivacySafeOutputs:
         report = detector().detect("Password: hunter2xyz")
         assessment = assess_privacy(report)
         assert "hunter2xyz" not in str(assessment)
-        assert assessment["has_credentials"] is True or \
-            assessment["counts_by_class"].get("credentials_secrets") == 1
+        assert (
+            assessment["has_credentials"] is True
+            or assessment["counts_by_class"].get("credentials_secrets") == 1
+        )
 
     def test_detection_report_is_frozen(self):
         report = detector().detect("a@b.co")
@@ -261,9 +278,11 @@ class TestPrivacySafeOutputs:
 
     def test_model_version_tracks_components(self):
         base = detector()
-        custom = RuleRecognizer("extra", "1.0.0", (Rule(
-            "EMAIL", re.compile(r"zzz@example\.com"), 0.9,
-            languages=frozenset({"en"})),))
-        other = detector(recognizers=builtin_recognizers() + (custom,))
+        custom = RuleRecognizer(
+            "extra",
+            "1.0.0",
+            (Rule("EMAIL", re.compile(r"zzz@example\.com"), 0.9, languages=frozenset({"en"})),),
+        )
+        other = detector(recognizers=(*builtin_recognizers(), custom))
         assert base.model_version != other.model_version
         assert base.model_version.startswith("pii-")

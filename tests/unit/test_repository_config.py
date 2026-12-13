@@ -85,7 +85,7 @@ class TestRequirementManifests:
                 line = raw.strip()
                 if not line or line.startswith("#"):
                     continue
-                if re.search(r"(latest|\*)\s*$", line) or " @ " in line and "https://" not in line:
+                if re.search(r"(latest|\*)\s*$", line) or (" @ " in line and "https://" not in line):
                     offenders.append(f"{manifest.relative_to(REPO_ROOT)}:{lineno}: {line}")
         assert not offenders, "unbounded dependency specs found:\n" + "\n".join(offenders)
 

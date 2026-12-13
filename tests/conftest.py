@@ -19,6 +19,7 @@ import json
 import os
 import platform
 import random
+import shutil
 import subprocess
 import sys
 import time
@@ -83,7 +84,7 @@ def _loopback_only(url: str) -> bool:
     from urllib.parse import urlparse
 
     host = urlparse(url).hostname or ""
-    return host in {"localhost", "127.0.0.1", "::1", "0.0.0.0", ""}
+    return host in {"localhost", "127.0.0.1", "::1"}
 
 
 def assert_safe_test_environment(
@@ -101,9 +102,7 @@ def assert_safe_test_environment(
     markers = markers or set()
 
     sentinel_env = env.get("SENTINEL_ENVIRONMENT", "").strip().lower()
-    if sentinel_env in _PRODUCTION_ENV_VALUES and (
-        env.get("SENTINEL_ALLOW_PROD_TESTS") != "1"
-    ):
+    if sentinel_env in _PRODUCTION_ENV_VALUES and (env.get("SENTINEL_ALLOW_PROD_TESTS") != "1"):
         raise AssertionError(
             f"refusing to run tests: SENTINEL_ENVIRONMENT={sentinel_env!r} "
             "looks like production. Set SENTINEL_ENVIRONMENT=test or "
@@ -343,8 +342,10 @@ def cleanup_registry() -> Iterator[list[Callable[[], None]]]:
 
 def docker_available() -> bool:
     try:
+        if shutil.which("docker") is None:
+            return False
         result = subprocess.run(
-            ["docker", "info", "--format", "{{.ServerVersion}}"],
+            [shutil.which("docker") or "docker", "info", "--format", "{{.ServerVersion}}"],
             check=False,
             capture_output=True,
             text=True,
@@ -364,9 +365,7 @@ def gpu_available() -> bool:
         return False
 
 
-requires_docker = pytest.mark.skipif(
-    not docker_available(), reason="Docker daemon not available"
-)
+requires_docker = pytest.mark.skipif(not docker_available(), reason="Docker daemon not available")
 requires_gpu = pytest.mark.skipif(not gpu_available(), reason="CUDA GPU not available")
 
 
@@ -384,14 +383,20 @@ def pytest_sessionstart(session: pytest.Session) -> None:
 
 def _git_revision() -> str:
     try:
-        return subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
-            check=False,
-            cwd=REPO_ROOT,
-            capture_output=True,
-            text=True,
-            timeout=15,
-        ).stdout.strip() or "unknown"
+        git = shutil.which("git")
+        if git is None:
+            return "unknown"
+        return (
+            subprocess.run(
+                [git, "rev-parse", "--short", "HEAD"],
+                check=False,
+                cwd=REPO_ROOT,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            ).stdout.strip()
+            or "unknown"
+        )
     except (OSError, subprocess.TimeoutExpired):
         return "unknown"
 
@@ -448,13 +453,17 @@ SERVICE_AUDIENCE = ZT_SERVICE_AUDIENCE
 ORG = ZT_ORG
 ORG_B = ZT_ORG_B
 
-AGENT_SCOPES = frozenset({
-    "agents.register", "agents.lifecycle", "agents.suspend",
-    "agents.credentials", "agents.read",
-})
+AGENT_SCOPES = frozenset(
+    {
+        "agents.register",
+        "agents.lifecycle",
+        "agents.suspend",
+        "agents.credentials",
+        "agents.read",
+    }
+)
 PERMISSION_SCOPES = frozenset({"permissions.manage", "permissions.approve"})
-POLICY_SCOPES = frozenset({"policy.propose", "policy.approve",
-                           "policy.activate", "policy.read"})
+POLICY_SCOPES = frozenset({"policy.propose", "policy.approve", "policy.activate", "policy.read"})
 APPROVAL_SCOPES = frozenset({"approvals.request", "approvals.review"})
 
 
@@ -472,23 +481,40 @@ class Actor:
 def _public_jwk(private_key, kid: str) -> dict:
     import jwt
 
-    jwk = json.loads(
-        jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key()))
+    jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key()))
     jwk.update({"kid": kid, "use": "sig", "alg": "RS256"})
     return jwk
 
 
-def mint_token(private_key, *, kid="qa-k1", issuer=ZT_ISSUER,
-               audience=ZT_AUDIENCE, typ="agent", sub=None, org=ZT_ORG,
-               agent_ref=None, scopes=(), ttl=300, jti=None,
-               extra_claims=None, omit=()):
+def mint_token(
+    private_key,
+    *,
+    kid="qa-k1",
+    issuer=ZT_ISSUER,
+    audience=ZT_AUDIENCE,
+    typ="agent",
+    sub=None,
+    org=ZT_ORG,
+    agent_ref=None,
+    scopes=(),
+    ttl=300,
+    jti=None,
+    extra_claims=None,
+    omit=(),
+):
     import jwt
 
     now = int(time.time())
     claims = {
-        "iss": issuer, "aud": audience, "sub": str(sub or uuid.uuid4()),
-        "org_id": str(org), "typ": typ, "iat": now, "exp": now + ttl,
-        "nbf": now - 5, "jti": jti or uuid.uuid4().hex,
+        "iss": issuer,
+        "aud": audience,
+        "sub": str(sub or uuid.uuid4()),
+        "org_id": str(org),
+        "typ": typ,
+        "iat": now,
+        "exp": now + ttl,
+        "nbf": now - 5,
+        "jti": jti or uuid.uuid4().hex,
         "scope": " ".join(scopes),
     }
     if agent_ref is not None:
@@ -497,8 +523,7 @@ def mint_token(private_key, *, kid="qa-k1", issuer=ZT_ISSUER,
         claims.update(extra_claims)
     for key in omit:
         claims.pop(key, None)
-    return jwt.encode(claims, private_key, algorithm="RS256",
-                      headers={"kid": kid, "typ": "JWT"})
+    return jwt.encode(claims, private_key, algorithm="RS256", headers={"kid": kid, "typ": "JWT"})
 
 
 @pytest.fixture(scope="session")
@@ -527,7 +552,8 @@ def verifier(jwks, registry):
     from security.identity.authentication import OidcIdentityVerifier
 
     return OidcIdentityVerifier(
-        issuer=ZT_ISSUER, audience=ZT_AUDIENCE, jwks=jwks, registry=registry)
+        issuer=ZT_ISSUER, audience=ZT_AUDIENCE, jwks=jwks, registry=registry
+    )
 
 
 @pytest.fixture
@@ -567,8 +593,7 @@ def policy_activator() -> Actor:
 
 @pytest.fixture
 def approval_requester() -> Actor:
-    return Actor(principal_kind="agent",
-                 scopes=frozenset({"approvals.request"}))
+    return Actor(principal_kind="agent", scopes=frozenset({"approvals.request"}))
 
 
 @pytest.fixture
@@ -578,8 +603,7 @@ def reviewer() -> Actor:
 
 @pytest.fixture
 def reviewer_b() -> Actor:
-    return Actor(subject_ref=uuid.uuid4(),
-                 scopes=frozenset({"approvals.review"}))
+    return Actor(subject_ref=uuid.uuid4(), scopes=frozenset({"approvals.review"}))
 
 
 @pytest.fixture
@@ -587,14 +611,18 @@ def approval_admin() -> Actor:
     return Actor(scopes=frozenset({"approvals.admin"}))
 
 
-async def register_active_agent(registry, actor, *, org=ZT_ORG, owner=None,
-                                capabilities=frozenset(), name="qa-agent"):
+async def register_active_agent(
+    registry, actor, *, org=ZT_ORG, owner=None, capabilities=frozenset(), name="qa-agent"
+):
     """Register + activate an agent; returns the AgentRecord."""
     from security.identity.agent_registry import AgentDraft
 
     draft = AgentDraft(
-        organization_id=org, owner_ref=owner or actor.subject_ref,
-        owner_kind="human", display_name=name,
-        declared_capabilities=capabilities)
+        organization_id=org,
+        owner_ref=owner or actor.subject_ref,
+        owner_kind="human",
+        display_name=name,
+        declared_capabilities=capabilities,
+    )
     record = await registry.register(actor, draft)
     return await registry.activate(actor, record.agent_ref)

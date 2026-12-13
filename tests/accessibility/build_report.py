@@ -41,8 +41,9 @@ def render_markdown(report: dict) -> str:
         "| Severity | Count |",
         "|---|---|",
     ]
-    for sev in ("CRITICAL", "SERIOUS", "MODERATE", "MINOR"):
-        lines.append(f"| {sev} | {counts.get(sev, 0)} |")
+    lines += [
+        f"| {sev} | {counts.get(sev, 0)} |" for sev in ("CRITICAL", "SERIOUS", "MODERATE", "MINOR")
+    ]
     lines += [
         "",
         f"> {s['note']}",
@@ -52,6 +53,7 @@ def render_markdown(report: dict) -> str:
         "| ID | Severity | Page | Component | Requirement | Finding | Status |",
         "|---|---|---|---|---|---|---|",
     ]
+
     def _finding_text(f: dict) -> str:
         detail = f.get("detail") or {}
         check = detail.get("check")
@@ -67,7 +69,7 @@ def render_markdown(report: dict) -> str:
         return base.replace("|", "\\|")[:160]
 
     for f in report["findings"]:
-        if f["severity"] in ("INFO",) and f["actual"] == "pass":
+        if f["severity"] == "INFO" and f["actual"] == "pass":
             continue
         lines.append(
             f"| {f['id']} | {f['severity']} | {f['page']} | {f['component']} | "

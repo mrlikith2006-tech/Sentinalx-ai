@@ -108,8 +108,7 @@ def _nullable(schema: dict[str, Any]) -> bool:
     if isinstance(t, list) and "null" in t:
         return True
     return "null" in str(schema.get("anyOf", "")) or any(
-        isinstance(v, dict) and v.get("type") == "null"
-        for v in schema.get("anyOf", [])
+        isinstance(v, dict) and v.get("type") == "null" for v in schema.get("anyOf", [])
     )
 
 
@@ -144,21 +143,25 @@ def diff_schemas(
     # Type change
     ot, nt = _type_of(old), _type_of(new)
     if ot != nt and ot != "any" and nt != "any":
-        changes.append({
-            "path": path or "$",
-            "kind": "type_change",
-            "severity": _BREAKING,
-            "detail": f"{ot} -> {nt}",
-        })
+        changes.append(
+            {
+                "path": path or "$",
+                "kind": "type_change",
+                "severity": _BREAKING,
+                "detail": f"{ot} -> {nt}",
+            }
+        )
 
     # Nullability tightening (non-null -> nullable is safe; reverse breaks)
     if _nullable(old) and not _nullable(new):
-        changes.append({
-            "path": path or "$",
-            "kind": "nullability_tightened",
-            "severity": _BREAKING,
-            "detail": "field no longer accepts null",
-        })
+        changes.append(
+            {
+                "path": path or "$",
+                "kind": "nullability_tightened",
+                "severity": _BREAKING,
+                "detail": "field no longer accepts null",
+            }
+        )
 
     # Enum changes
     oe, ne = set(old.get("enum", [])), set(new.get("enum", []))
@@ -166,66 +169,80 @@ def diff_schemas(
         removed = oe - ne
         added = ne - oe
         if removed:
-            changes.append({
-                "path": path or "$",
-                "kind": "enum_value_removed",
-                "severity": _BREAKING,
-                "detail": f"removed: {sorted(removed)}",
-            })
+            changes.append(
+                {
+                    "path": path or "$",
+                    "kind": "enum_value_removed",
+                    "severity": _BREAKING,
+                    "detail": f"removed: {sorted(removed)}",
+                }
+            )
         if added:
-            changes.append({
-                "path": path or "$",
-                "kind": "enum_value_added",
-                "severity": _MINOR,
-                "detail": f"added: {sorted(added)}",
-            })
+            changes.append(
+                {
+                    "path": path or "$",
+                    "kind": "enum_value_added",
+                    "severity": _MINOR,
+                    "detail": f"added: {sorted(added)}",
+                }
+            )
     elif oe and not ne:
-        changes.append({
-            "path": path or "$",
-            "kind": "enum_closed",
-            "severity": _MINOR,
-            "detail": "closed enum replaced by open type",
-        })
+        changes.append(
+            {
+                "path": path or "$",
+                "kind": "enum_closed",
+                "severity": _MINOR,
+                "detail": "closed enum replaced by open type",
+            }
+        )
 
     # Object property diffs
     if old.get("type") == "object" or "properties" in old or "properties" in new:
         op, np_ = old.get("properties", {}), new.get("properties", {})
         oreq, nreq = set(old.get("required", [])), set(new.get("required", []))
-        for name in sorted(set(op) - set(np_)):
-            changes.append({
+        changes += [
+            {
                 "path": f"{path}.{name}" if path else name,
                 "kind": "property_removed",
                 "severity": _BREAKING,
                 "detail": "property removed from schema",
-            })
+            }
+            for name in sorted(set(op) - set(np_))
+        ]
         for name in sorted(set(np_) - set(op)):
             sev = _BREAKING if name in nreq else _MINOR
-            changes.append({
-                "path": f"{path}.{name}" if path else name,
-                "kind": "property_added",
-                "severity": sev,
-                "detail": "new required property" if name in nreq else "new optional property",
-            })
+            changes.append(
+                {
+                    "path": f"{path}.{name}" if path else name,
+                    "kind": "property_added",
+                    "severity": sev,
+                    "detail": "new required property" if name in nreq else "new optional property",
+                }
+            )
         for name in sorted(set(op) & set(np_)):
             sub = f"{path}.{name}" if path else name
             changes.extend(
                 diff_schemas(op[name], np_[name], path=sub, defs_old=defs_old, defs_new=defs_new)
             )
-        for name in sorted(nreq - oreq):
-            if name in op:  # became required
-                changes.append({
-                    "path": f"{path}.{name}" if path else name,
-                    "kind": "required_added",
-                    "severity": _BREAKING,
-                    "detail": "optional property became required",
-                })
-        for name in sorted(oreq - nreq):
-            changes.append({
+        changes += [
+            {
+                "path": f"{path}.{name}" if path else name,
+                "kind": "required_added",
+                "severity": _BREAKING,
+                "detail": "optional property became required",
+            }
+            for name in sorted(nreq - oreq)
+            if name in op
+        ]  # became required
+        changes += [
+            {
                 "path": f"{path}.{name}" if path else name,
                 "kind": "required_removed",
                 "severity": _SAFE,
                 "detail": "required property became optional",
-            })
+            }
+            for name in sorted(oreq - nreq)
+        ]
 
     # Array item diffs
     if old.get("type") == "array" and new.get("type") == "array":

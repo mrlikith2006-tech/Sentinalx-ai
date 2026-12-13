@@ -1,5 +1,6 @@
 """Kubernetes manifest static QA — resource limits, pod security, network
 policies, secret handling, service exposure. No cluster/kubectl available."""
+
 from __future__ import annotations
 
 import re
@@ -38,17 +39,16 @@ class TestManifestParse:
 
 
 class TestPodSecurity:
-    @pytest.mark.parametrize(
-        "kind", ["Deployment", "StatefulSet"]
-    )
+    @pytest.mark.parametrize("kind", ["Deployment", "StatefulSet"])
     def test_workload_security_context(self, kind: str):
         found = False
         for path, doc in _docs():
             if doc.get("kind") != kind:
                 continue
             found = True
-            pod_sc = (((doc.get("spec") or {}).get("template") or {})
-                      .get("spec") or {}).get("securityContext") or {}
+            pod_sc = (((doc.get("spec") or {}).get("template") or {}).get("spec") or {}).get(
+                "securityContext"
+            ) or {}
             assert pod_sc.get("runAsNonRoot") is True, f"{path.name}:{doc['metadata']['name']}"
             assert pod_sc.get("seccompProfile", {}).get("type") == "RuntimeDefault"
             for c in _containers(doc):
@@ -65,7 +65,7 @@ class TestPodSecurity:
                 )
 
     def test_service_accounts_restricted(self):
-        for path, doc in _docs():
+        for _path, doc in _docs():
             if doc.get("kind") == "ServiceAccount":
                 assert doc.get("automountServiceAccountToken") is False
 
@@ -111,7 +111,7 @@ class TestSecretsHandling:
         for path, doc in _docs():
             if doc.get("kind") != "ConfigMap":
                 continue
-            for key in (doc.get("data") or {}):
+            for key in doc.get("data") or {}:
                 assert not SECRET_NAME_RE.search(key), (
                     f"{path.name}: ConfigMap key '{key}' looks secret"
                 )
@@ -128,8 +128,7 @@ class TestNetworkExposure:
             if doc.get("kind") != "Service":
                 continue
             assert doc["spec"].get("type", "ClusterIP") == "ClusterIP", (
-                f"{path.name}:{doc['metadata']['name']} type "
-                f"{doc['spec'].get('type')}"
+                f"{path.name}:{doc['metadata']['name']} type {doc['spec'].get('type')}"
             )
 
     def test_default_deny_network_policy(self):
@@ -142,16 +141,17 @@ class TestNetworkExposure:
 
     def test_data_tier_has_no_egress(self):
         for _, doc in _docs():
-            if doc.get("kind") == "NetworkPolicy" and \
-                    doc["metadata"]["name"] == "data-tier-policy":
+            if doc.get("kind") == "NetworkPolicy" and doc["metadata"]["name"] == "data-tier-policy":
                 assert doc["spec"].get("egress") == []
 
     def test_ingress_is_optional_reference(self):
         for path, doc in _docs():
             if doc.get("kind") == "Ingress":
-                assert "OPTIONAL" in path.read_text() or \
-                    "not applied" in path.read_text().lower() or \
-                    doc["metadata"]["name"] == "sentinel-edge"
+                assert (
+                    "OPTIONAL" in path.read_text()
+                    or "not applied" in path.read_text().lower()
+                    or doc["metadata"]["name"] == "sentinel-edge"
+                )
                 # only approved backends routed
                 for rule in doc["spec"].get("rules", []):
                     for p in (rule.get("http") or {}).get("paths", []):

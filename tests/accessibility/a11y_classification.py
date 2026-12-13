@@ -277,7 +277,7 @@ def build_report(raw: dict[str, Any]) -> dict[str, Any]:
         classify_manual(m, i) for i, m in enumerate(raw.get("manual", []))
     )
 
-    counts = {s: 0 for s in SEVERITIES}
+    counts = dict.fromkeys(SEVERITIES, 0)
     counts["INFO"] = 0
     for f in findings:
         counts[f.severity] = counts.get(f.severity, 0) + 1

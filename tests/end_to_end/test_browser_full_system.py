@@ -13,6 +13,7 @@ by GitHub Copilot against the frontend dev server only.
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -37,9 +38,12 @@ def _run_live_suite(suite: str, *extra: str) -> subprocess.CompletedProcess[str]
     """Invoke the Playwright runner in live mode against SENTINEL_E2E_URL."""
     env = dict(os.environ)
     url = os.environ["SENTINEL_E2E_URL"]
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node runtime not available for browser suite")
     return subprocess.run(
         [
-            "node",
+            node,
             str(RUNNER),
             "--mode",
             "live",

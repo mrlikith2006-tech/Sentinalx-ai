@@ -1,5 +1,6 @@
 """Backup/recovery + cross-platform script QA — bash syntax, approval gates,
 credential hygiene, script pairing, destructive-op guards."""
+
 from __future__ import annotations
 
 import re
@@ -23,12 +24,25 @@ SECRET_LITERAL_RE = re.compile(
 )
 # values that are clearly not credentials
 SAFE_VALUES = {
-    "${DATABASE_URL}", "${REDIS_URL}", "${POSTGRES_PASSWORD}",
-    "${REDIS_PASSWORD}", "${GRAFANA_ADMIN_PASSWORD}", "${MLFLOW_DB_PASSWORD}",
-    "${MLFLOW_S3_ACCESS_KEY}", "${MLFLOW_S3_SECRET_KEY}",
-    "{conn}", "{conn_env}", "$(POSTGRES_USER)", "$(REDIS_PASSWORD)",
-    "sentinel", "test", "admin-dev", "changeme", "placeholder",
-    "local-webhook", "http://localhost:5001/alerts",
+    "${DATABASE_URL}",
+    "${REDIS_URL}",
+    "${POSTGRES_PASSWORD}",
+    "${REDIS_PASSWORD}",
+    "${GRAFANA_ADMIN_PASSWORD}",
+    "${MLFLOW_DB_PASSWORD}",
+    "${MLFLOW_S3_ACCESS_KEY}",
+    "${MLFLOW_S3_SECRET_KEY}",
+    "{conn}",
+    "{conn_env}",
+    "$(POSTGRES_USER)",
+    "$(REDIS_PASSWORD)",
+    "sentinel",
+    "test",
+    "admin-dev",
+    "changeme",
+    "placeholder",
+    "local-webhook",
+    "http://localhost:5001/alerts",
 }
 
 
@@ -42,12 +56,14 @@ BASH_CANDIDATES = [
 
 def _bash() -> str | None:
     import shutil
+
     for c in BASH_CANDIDATES:
         if Path(c).exists() or shutil.which(c):
             # verify it is a real bash, not the WSL stub
             try:
-                r = subprocess.run([c, "-c", "echo ok"], check=False, capture_output=True,
-                                   text=True, timeout=10)
+                r = subprocess.run(
+                    [c, "-c", "echo ok"], check=False, capture_output=True, text=True, timeout=10
+                )
                 if r.returncode == 0 and "ok" in r.stdout:
                     return c
             except (OSError, subprocess.SubprocessError):
@@ -61,15 +77,21 @@ def _bash_syntax_ok(path: Path) -> bool:
         pytest.skip("no usable bash binary (WSL stub excluded)")
     proc = subprocess.run(
         [bash, "-n", path.relative_to(REPO_ROOT).as_posix()],
-        check=False, capture_output=True, text=True, timeout=30, cwd=REPO_ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        cwd=REPO_ROOT,
     )
     return proc.returncode == 0
 
 
 class TestShellSyntax:
-    @pytest.mark.parametrize("path", SH_SCRIPTS + [BACKUP / "scripts" / "backup.sh",
-                                                    BACKUP / "scripts" / "restore.sh"],
-                             ids=lambda p: p.name)
+    @pytest.mark.parametrize(
+        "path",
+        [*SH_SCRIPTS, BACKUP / "scripts" / "backup.sh", BACKUP / "scripts" / "restore.sh"],
+        ids=lambda p: p.name,
+    )
     def test_bash_n_passes(self, path: Path):
         assert _bash_syntax_ok(path), f"{path.name} fails bash -n"
 
@@ -77,8 +99,7 @@ class TestShellSyntax:
         sh_names = {p.stem for p in SH_SCRIPTS}
         ps1_names = {p.stem for p in PS1_SCRIPTS}
         assert sh_names == ps1_names, (
-            f"unpaired scripts: sh-only={sh_names - ps1_names} "
-            f"ps1-only={ps1_names - sh_names}"
+            f"unpaired scripts: sh-only={sh_names - ps1_names} ps1-only={ps1_names - sh_names}"
         )
 
 
@@ -144,8 +165,16 @@ class TestBackupConfig:
 
     def test_recovery_doc_covers_safety_rules(self):
         doc = (BACKUP / "RECOVERY.md").read_text()
-        for term in ("APPROVE", "approval", "isolated", "integrity",
-                     "credentials", "retention", "RPO", "RTO"):
+        for term in (
+            "APPROVE",
+            "approval",
+            "isolated",
+            "integrity",
+            "credentials",
+            "retention",
+            "RPO",
+            "RTO",
+        ):
             assert term.lower() in doc.lower(), f"RECOVERY.md missing {term}"
 
     def test_recovery_doc_documents_plaintext_gap(self):
@@ -159,16 +188,19 @@ class TestScriptHygiene:
         for path in scanned:
             if path.suffix.lower() not in {".sh", ".ps1", ".yaml", ".md"}:
                 continue
-            for i, line in enumerate(path.read_text(
-                    encoding="utf-8", errors="replace").splitlines(), 1):
+            for i, line in enumerate(
+                path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+            ):
                 if line.strip().startswith(("#", "//")):
                     continue
                 for m in SECRET_LITERAL_RE.finditer(line):
                     val = m.group(2)
-                    assert val in SAFE_VALUES or val.startswith("${") or \
-                        "dev-only" in line or "throwaway" in line, (
-                        f"{path.name}:{i} possible credential literal '{val}'"
-                    )
+                    assert (
+                        val in SAFE_VALUES
+                        or val.startswith("${")
+                        or "dev-only" in line
+                        or "throwaway" in line
+                    ), f"{path.name}:{i} possible credential literal '{val}'"
 
     def test_diag_redacts_env_values(self):
         text = (SCRIPTS / "diag.sh").read_text()
@@ -185,13 +217,13 @@ class TestScriptHygiene:
         assert "docker-compose.dev.yml" in text
         assert "--profile" in text
         # default profiles exclude gpu
-        assert "gpu" not in text.split("PROFILES=(")[1].split(")")[0] \
-            if "PROFILES=(" in text else True
+        assert (
+            "gpu" not in text.split("PROFILES=(")[1].split(")")[0] if "PROFILES=(" in text else True
+        )
 
 
 class TestCrossPlatformParity:
-    @pytest.mark.parametrize("stem", ["check-prereqs", "up", "down", "health",
-                                      "diag", "cleanup"])
+    @pytest.mark.parametrize("stem", ["check-prereqs", "up", "down", "health", "diag", "cleanup"])
     def test_pair_content_parity_markers(self, stem: str):
         sh = (SCRIPTS / f"{stem}.sh").read_text()
         ps1 = (SCRIPTS / f"{stem}.ps1").read_text()

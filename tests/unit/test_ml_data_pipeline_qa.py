@@ -4,6 +4,7 @@ handling, deduplication, label normalization, partitioning and leakage.
 All fixtures are tiny synthetic records built via ml_engine's own
 helpers — no external data, no downloads.
 """
+
 from __future__ import annotations
 
 import json
@@ -59,9 +60,7 @@ class TestDatasetIngestion:
     def test_jsonl_source_roundtrip(self, tmp_path: Path):
         path = tmp_path / "data.jsonl"
         rows = _records(3)
-        path.write_text(
-            "\n".join(json.dumps(r) for r in rows) + "\n",
-            encoding="utf-8")
+        path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
         source = JsonlDatasetSource(path, make_source(()).metadata)
         _, records = read_all(source)
         assert len(records) == 3
@@ -71,11 +70,10 @@ class TestDatasetIngestion:
         path = tmp_path / "data.csv"
         rows = _records(3)
         header = ",".join(rows[0].keys())
-        lines = [header]
-        for row in rows:
-            lines.append(",".join(
-                json.dumps(v) if isinstance(v, (dict, list)) else str(v)
-                for v in row.values()))
+        lines = [header] + [
+            ",".join(json.dumps(v) if isinstance(v, (dict, list)) else str(v) for v in row.values())
+            for row in rows
+        ]
         path.write_text("\n".join(lines), encoding="utf-8")
         source = CsvDatasetSource(path, make_source(()).metadata)
         _, records = read_all(source)
@@ -83,9 +81,9 @@ class TestDatasetIngestion:
 
     def test_missing_file_is_ingestion_error(self, tmp_path: Path):
         from ml_engine.training.sources import IngestionError
+
         with pytest.raises(IngestionError):
-            JsonlDatasetSource(tmp_path / "absent.jsonl",
-                               make_source(()).metadata)
+            JsonlDatasetSource(tmp_path / "absent.jsonl", make_source(()).metadata)
 
 
 class TestSchemaValidation:
@@ -97,22 +95,22 @@ class TestSchemaValidation:
         rows = _records(8)
         rows[0] = raw_record(0, include_text=False)
         result = PreprocessingPipeline().run(make_source(rows))
-        assert all(r.record_id != "fixture-0000"
-                   for r in _all(result))
+        assert all(r.record_id != "fixture-0000" for r in _all(result))
 
     def test_missing_text_error_policy_still_fails_closed(self):
         # "error" policies surface as per-record schema drops; the run only
         # hard-fails when usable records fall below min_records.
         rows = _records(8)
         rows[0] = raw_record(0, include_text=False)
-        result = PreprocessingPipeline(
-            PreprocessingConfig(missing_text="error")).run(make_source(rows))
+        result = PreprocessingPipeline(PreprocessingConfig(missing_text="error")).run(
+            make_source(rows)
+        )
         assert result.counters.accepted_records == 7
 
         with pytest.raises(DatasetError, match="minimum"):
-            PreprocessingPipeline(
-                PreprocessingConfig(missing_text="error",
-                                    min_records=8)).run(make_source(rows))
+            PreprocessingPipeline(PreprocessingConfig(missing_text="error", min_records=8)).run(
+                make_source(rows)
+            )
 
     def test_missing_label_unknown_policy(self):
         rows = _records(6)
@@ -125,31 +123,32 @@ class TestSchemaValidation:
     def test_missing_label_error_policy(self):
         rows = _records(8)
         rows[0] = raw_record(0, include_label=False)
-        result = PreprocessingPipeline(
-            PreprocessingConfig(missing_label="error")).run(make_source(rows))
+        result = PreprocessingPipeline(PreprocessingConfig(missing_label="error")).run(
+            make_source(rows)
+        )
         assert result.counters.accepted_records == 7
 
     def test_invalid_label_error_policy(self):
         rows = _records(8)
         rows[0]["label"] = "not-a-real-category"
-        result = PreprocessingPipeline(
-            PreprocessingConfig(invalid_label="error")).run(make_source(rows))
+        result = PreprocessingPipeline(PreprocessingConfig(invalid_label="error")).run(
+            make_source(rows)
+        )
         assert result.counters.accepted_records == 7
 
     def test_invalid_label_drop_policy(self):
         rows = _records(8)
         rows[0]["label"] = "bogus-label"
-        config = PreprocessingConfig(invalid_label="drop",
-                                     min_records=4)
+        config = PreprocessingConfig(invalid_label="drop", min_records=4)
         result = PreprocessingPipeline(config).run(make_source(rows))
-        assert all(r.record_id != "fixture-0000"
-                   for r in _all(result))
+        assert all(r.record_id != "fixture-0000" for r in _all(result))
 
     def test_unknown_fields_error_policy(self):
         rows = _records(8)
         rows[0]["surprise_field"] = "x"
-        result = PreprocessingPipeline(
-            PreprocessingConfig(unknown_fields="error")).run(make_source(rows))
+        result = PreprocessingPipeline(PreprocessingConfig(unknown_fields="error")).run(
+            make_source(rows)
+        )
         assert result.counters.accepted_records == 7
 
     def test_missing_group_defaults(self):
@@ -165,14 +164,13 @@ class TestSchemaValidation:
         for row in rows:
             row.pop("record_id", None)
         result = PreprocessingPipeline().run(make_source(rows))
-        assert len({r.record_id for r in _all(result)}) == \
-            len(_all(result))
+        assert len({r.record_id for r in _all(result)}) == len(_all(result))
 
     def test_ratios_must_sum_to_one(self):
         from pydantic import ValidationError
+
         with pytest.raises(ValidationError):
-            PreprocessingConfig(train_ratio=0.5, validation_ratio=0.2,
-                                test_ratio=0.2)
+            PreprocessingConfig(train_ratio=0.5, validation_ratio=0.2, test_ratio=0.2)
 
 
 class TestDeduplicationAndLabels:
@@ -195,13 +193,16 @@ class TestDeduplicationAndLabels:
         assert len(texts) != len(set(texts))
 
     def test_label_aliases_normalize(self):
-        for alias in ("prompt_injection", "Prompt Injection",
-                      "PROMPT-INJECTION", "suspicious_input"):
+        for alias in (
+            "prompt_injection",
+            "Prompt Injection",
+            "PROMPT-INJECTION",
+            "suspicious_input",
+        ):
             assert normalize_label(alias) is SecurityCategory.SUSPICIOUS_INPUT
 
     def test_label_from_any_unknown(self):
-        assert label_from_any("garbage", invalid="unknown") is \
-            SecurityCategory.UNKNOWN
+        assert label_from_any("garbage", invalid="unknown") is SecurityCategory.UNKNOWN
 
     def test_normalize_text_nfkc_and_casefold(self):
         out = normalize_text("  HELLO\u00a0 World  ")
@@ -214,8 +215,7 @@ class TestDeduplicationAndLabels:
         assert len(out.text) <= 20
 
     def test_redact_sensitive_masks_secrets(self):
-        out = redact_sensitive("key=sk-abcdef1234567890 and "
-                               "token ghp_abcdefghijklmnop")
+        out = redact_sensitive("key=sk-abcdef1234567890 and token ghp_abcdefghijklmnop")
         assert "sk-abcdef" not in out.text
         assert out.total >= 1
 
@@ -228,16 +228,20 @@ class TestDeduplicationAndLabels:
 class TestDatasetPartitioning:
     def _records(self, n=40):
         from ml_engine.training.schema import DatasetRecord
-        out = []
-        for i in range(n):
-            out.append(DatasetRecord(
+
+        return tuple(
+            DatasetRecord(
                 record_id=f"ds-{i:04d}",
                 text=f"event {i} " + ("injection attempt" if i % 2 else "ok"),
-                label=(SecurityCategory.BENIGN if i % 2 == 0
-                       else SecurityCategory.SUSPICIOUS_INPUT),
-                group_id=f"g-{i % 8}", source_id="test-source",
-                event_time=BASE_TIME + timedelta(hours=i)))
-        return tuple(out)
+                label=(
+                    SecurityCategory.BENIGN if i % 2 == 0 else SecurityCategory.SUSPICIOUS_INPUT
+                ),
+                group_id=f"g-{i % 8}",
+                source_id="test-source",
+                event_time=BASE_TIME + timedelta(hours=i),
+            )
+            for i in range(n)
+        )
 
     def test_stratified_split_covers_all(self):
         records = self._records()
@@ -264,16 +268,21 @@ class TestDatasetPartitioning:
             row["group_id"] = f"tg-{i % 5}"
             row["event_time"] = (BASE_TIME + timedelta(hours=i)).isoformat()
         from ml_engine.training.schema import DatasetRecord
+
         records = tuple(
             DatasetRecord(
-                record_id=r["record_id"], text=r["text"],
-                label=SecurityCategory.BENIGN, group_id=r["group_id"],
+                record_id=r["record_id"],
+                text=r["text"],
+                label=SecurityCategory.BENIGN,
+                group_id=r["group_id"],
                 source_id="test-source",
-                event_time=datetime.fromisoformat(r["event_time"]))
-            for r in rows)
-        config = SplitConfig(strategy="temporal", seed=1,
-                             train_ratio=0.6, validation_ratio=0.2,
-                             test_ratio=0.2)
+                event_time=datetime.fromisoformat(r["event_time"]),
+            )
+            for r in rows
+        )
+        config = SplitConfig(
+            strategy="temporal", seed=1, train_ratio=0.6, validation_ratio=0.2, test_ratio=0.2
+        )
         split = split_dataset(records, config)
         train_times = [r.event_time for r in split.train]
         test_times = [r.event_time for r in split.test]
@@ -283,45 +292,43 @@ class TestDatasetPartitioning:
 class TestLeakagePrevention:
     def _record(self, rid, text="t", group="g", split_hint=None):
         from ml_engine.training.schema import DatasetRecord
+
         return DatasetRecord(
-            record_id=rid, text=text,
-            label=SecurityCategory.BENIGN, group_id=group,
+            record_id=rid,
+            text=text,
+            label=SecurityCategory.BENIGN,
+            group_id=group,
             source_id="test-source",
-            event_time=BASE_TIME)
+            event_time=BASE_TIME,
+        )
 
     def test_duplicate_record_id_flagged(self):
         a = self._record("dup-1", text="alpha")
         b = self._record("dup-1", text="beta", group="g2")
-        report = check_leakage(
-            {"train": (a,), "test": (b,)}, strategy="stratified")
+        report = check_leakage({"train": (a,), "test": (b,)}, strategy="stratified")
         assert not report.clean
-        assert any(v.code == "duplicate_record_id"
-                   for v in report.violations)
+        assert any(v.code == "duplicate_record_id" for v in report.violations)
 
     def test_content_overlap_flagged(self):
         a = self._record("a-1", text="same content here")
         b = self._record("b-2", text="same content here", group="g2")
-        report = check_leakage(
-            {"train": (a,), "test": (b,)}, strategy="stratified")
+        report = check_leakage({"train": (a,), "test": (b,)}, strategy="stratified")
         assert any(v.code == "content_overlap" for v in report.violations)
 
     def test_group_overlap_flagged_unless_allowed(self):
         a = self._record("a-1", group="shared")
         b = self._record("b-2", group="shared")
-        report = check_leakage(
-            {"train": (a,), "test": (b,)}, strategy="group_stratified")
+        report = check_leakage({"train": (a,), "test": (b,)}, strategy="group_stratified")
         assert any(v.code == "group_overlap" for v in report.violations)
         allowed = check_leakage(
-            {"train": (a,), "test": (b,)}, strategy="group_stratified",
-            allow_group_overlap=True)
-        assert not any(v.code == "group_overlap"
-                       for v in allowed.violations)
+            {"train": (a,), "test": (b,)}, strategy="group_stratified", allow_group_overlap=True
+        )
+        assert not any(v.code == "group_overlap" for v in allowed.violations)
 
     def test_assert_clean_raises_on_violation(self):
         a = self._record("dup", text="x")
         b = self._record("dup", text="y", group="g2")
-        report = check_leakage(
-            {"train": (a,), "test": (b,)}, strategy="stratified")
+        report = check_leakage({"train": (a,), "test": (b,)}, strategy="stratified")
         with pytest.raises(LeakageError):
             report.assert_clean()
 

@@ -1,0 +1,23 @@
+# SentinelAI X — pre-commit hooks (was an empty stub; populated for QA).
+# Install: `pip install pre-commit && pre-commit install`.
+# These hooks mirror the CI quality gates; they do not replace them.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.6.2
+    hooks:
+      - id: prettier
+        files: ^frontend/.*\.(ts|tsx|js|jsx|mjs|cjs|json|css|md|ya?ml)$
+        additional_dependencies:
+          - prettier@3.6.2
+
+  # mypy is intentionally NOT a pre-commit hook: it needs the full project
+  # environment and is slow. Run `python -m mypy` via the quality report
+  # (tests/quality/run_quality.py) or CI instead.

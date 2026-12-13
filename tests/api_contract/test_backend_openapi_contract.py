@@ -70,7 +70,7 @@ class TestOpenApiSurface:
         app = create_app(Settings(environment="testing"))
         # WebSocket routes do not appear in openapi.json — assert on the app.
         ws = {r.path for r in app.routes if isinstance(r, WebSocketRoute)}
-        assert EXPECTED_WS_ROUTES <= ws, f"missing ws routes: {EXPECTED_WS_ROUTES - ws}"
+        assert ws >= EXPECTED_WS_ROUTES, f"missing ws routes: {EXPECTED_WS_ROUTES - ws}"
 
     def test_no_undocumented_api_routes(self) -> None:
         spec = openapi()

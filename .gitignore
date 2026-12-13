@@ -9,3 +9,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Generated static-analysis artifacts (regenerate via tests/quality/run_quality.py)
+tests/quality/results/

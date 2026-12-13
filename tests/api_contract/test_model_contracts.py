@@ -92,8 +92,8 @@ def _collect() -> dict[str, dict[str, type[BaseModel]]]:
         for mod_name in modules:
             try:
                 module = importlib.import_module(mod_name)
-            except Exception as exc:  # noqa: BLE001 - import may fail any way
-                raise RuntimeError(f"cannot import {mod_name}: {exc}")
+            except Exception as exc:  # import may fail any way
+                raise RuntimeError(f"cannot import {mod_name}: {exc}") from exc
             for _, obj in inspect.getmembers(module, inspect.isclass):
                 if (
                     issubclass(obj, BaseModel)
@@ -121,8 +121,7 @@ class TestModelDiscovery:
 
     def test_minimum_model_count(self):
         assert len(ALL_MODELS) >= 100, (
-            f"only {len(ALL_MODELS)} contract models discovered — "
-            "contract surface may have moved"
+            f"only {len(ALL_MODELS)} contract models discovered — contract surface may have moved"
         )
 
 
@@ -175,15 +174,36 @@ class TestModelHygiene:
         for name, prop in schema.get("properties", {}).items():
             if identifierish.search(name):
                 continue
-            if prop.get("type") == "string" and "format" not in prop \
-                    and "enum" not in prop and "const" not in prop \
-                    and "pattern" not in prop and "maxLength" not in prop \
-                    and "minLength" not in prop and "anyOf" not in prop \
-                    and "$ref" not in prop:
+            if (
+                prop.get("type") == "string"
+                and "format" not in prop
+                and "enum" not in prop
+                and "const" not in prop
+                and "pattern" not in prop
+                and "maxLength" not in prop
+                and "minLength" not in prop
+                and "anyOf" not in prop
+                and "$ref" not in prop
+            ):
                 offenders.append(name)
-        safe_names = {"text", "content", "body", "prompt", "query", "comment",
-                      "description", "message", "summary", "note", "value",
-                      "data", "payload", "details", "metadata", "tags"}
+        safe_names = {
+            "text",
+            "content",
+            "body",
+            "prompt",
+            "query",
+            "comment",
+            "description",
+            "message",
+            "summary",
+            "note",
+            "value",
+            "data",
+            "payload",
+            "details",
+            "metadata",
+            "tags",
+        }
         offenders = [o for o in offenders if o.lower() not in safe_names]
         # Free-text content fields in input DTOs are legitimate; flag only
         # fields that are neither identifierish nor known free-text.
@@ -200,6 +220,7 @@ class TestModelHygiene:
             candidates = list(args) if args else [ann]
             # Literal types appear as typing.Literal origin
             from typing import Literal, get_origin
+
             origin = get_origin(ann)
             if origin is Literal or any(get_origin(c) is Literal for c in candidates):
                 continue  # closed set — fine
@@ -219,8 +240,10 @@ class TestDomainContracts:
         assert {"subject", "organization_id"} & fields or fields, (
             f"VerifiedPrincipal fields: {sorted(fields)}"
         )
-        assert VerifiedPrincipal.model_config.get("frozen") or \
-            VerifiedPrincipal.model_config.get("extra") == "forbid"
+        assert (
+            VerifiedPrincipal.model_config.get("frozen")
+            or VerifiedPrincipal.model_config.get("extra") == "forbid"
+        )
 
     def test_session_and_agent_records_closed(self):
         from security.identity import agent_registry, session_manager
@@ -279,8 +302,11 @@ class TestDomainContracts:
         gaps = set()
         for mod in (tool_registry, tool_validator):
             for _, obj in inspect.getmembers(mod, inspect.isclass):
-                if (issubclass(obj, BaseModel) and obj.__module__ == mod.__name__
-                        and obj.model_config.get("extra") not in ("forbid", "ignore")):
+                if (
+                    issubclass(obj, BaseModel)
+                    and obj.__module__ == mod.__name__
+                    and obj.model_config.get("extra") not in ("forbid", "ignore")
+                ):
                     gaps.add(obj.__name__)
         assert gaps == expected_gap, (
             f"extra-policy gaps changed: {sorted(gaps)} (expected {sorted(expected_gap)})"
@@ -297,7 +323,8 @@ class TestDomainContracts:
         from security.audit import audit_logger
 
         models = [
-            obj for _, obj in inspect.getmembers(audit_logger, inspect.isclass)
+            obj
+            for _, obj in inspect.getmembers(audit_logger, inspect.isclass)
             if issubclass(obj, BaseModel) and obj.__module__ == audit_logger.__name__
         ]
         assert models, "no audit models"
@@ -307,17 +334,23 @@ class TestDomainContracts:
             if m.__name__.endswith(("Decision", "Detail", "Issue", "Factor")):
                 continue
             fields = set(m.model_fields)
-            assert fields & {"hash", "sequence", "prev_hash", "correlation_id",
-                             "event_id", "request_id", "id"}, (
-                f"{m.__name__} lacks integrity/correlation field"
-            )
+            assert fields & {
+                "hash",
+                "sequence",
+                "prev_hash",
+                "correlation_id",
+                "event_id",
+                "request_id",
+                "id",
+            }, f"{m.__name__} lacks integrity/correlation field"
 
     # --- ML inference / intelligence ---
     def test_ml_contracts_module_models(self):
         from ml_engine.multi_agent import contracts as mc
 
         models = [
-            obj for _, obj in inspect.getmembers(mc, inspect.isclass)
+            obj
+            for _, obj in inspect.getmembers(mc, inspect.isclass)
             if issubclass(obj, BaseModel) and obj.__module__ == mc.__name__
         ]
         assert len(models) >= 10, f"only {len(models)} ml contract models"
@@ -340,9 +373,13 @@ class TestDomainContracts:
     def test_twin_api_request_schemas_forbid_extra(self):
         from digital_twin.api import schemas as ts
 
-        for name in ("CreateSimulationRequest", "SimulationConfigRequest",
-                     "DatasetGenerateRequest", "PolicySimulateRequest",
-                     "BenchmarkRequest"):
+        for name in (
+            "CreateSimulationRequest",
+            "SimulationConfigRequest",
+            "DatasetGenerateRequest",
+            "PolicySimulateRequest",
+            "BenchmarkRequest",
+        ):
             cls = getattr(ts, name, None)
             assert cls is not None, name
             assert cls.model_config.get("extra") == "forbid", name
@@ -372,9 +409,16 @@ class TestDomainContracts:
     def test_analysis_request_family_closed(self):
         from backend.contracts import rest
 
-        for cls_name in ("AnalysisRequest", "BehaviorRequest", "GraphRequest",
-                         "ExplanationRequest", "ToolReviewRequest",
-                         "RetrievalRequest", "PrivacyRequest",
-                         "SimulationRequest", "ReportRequest"):
+        for cls_name in (
+            "AnalysisRequest",
+            "BehaviorRequest",
+            "GraphRequest",
+            "ExplanationRequest",
+            "ToolReviewRequest",
+            "RetrievalRequest",
+            "PrivacyRequest",
+            "SimulationRequest",
+            "ReportRequest",
+        ):
             cls = getattr(rest, cls_name)
             assert cls.model_config.get("extra") == "forbid", cls_name

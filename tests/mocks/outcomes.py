@@ -25,7 +25,7 @@ import enum
 from dataclasses import dataclass
 
 
-class MockOutcome(str, enum.Enum):
+class MockOutcome(enum.StrEnum):
     SUCCESS = "success"
     VALIDATION_FAILURE = "validation_failure"
     AUTHORIZATION_DENIED = "authorization_denied"

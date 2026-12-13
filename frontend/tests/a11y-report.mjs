@@ -74,7 +74,11 @@ const AREA_COVERAGE = {
   5: ["check:feedback/error-messaging", "axe:aria-valid-attr-value"],
   6: ["check:keyboard/focus-indicator", "manual:kbd-skip-link"],
   7: ["check:keyboard/focus-indicator", "axe:focus-order-semantics"],
-  8: ["check:dialogs/focus-on-open", "check:dialogs/focus-return", "manual:kbd-dialog-trap"],
+  8: [
+    "check:dialogs/focus-on-open",
+    "check:dialogs/focus-return",
+    "manual:kbd-dialog-trap",
+  ],
   9: ["axe:aria-*/svg-img-alt/link-name", "manual:sr-announce-live"],
   10: ["axe:bypass/landmark-*", "check:semantics/skip-link"],
   11: ["axe:color-contrast (both themes)"],
@@ -83,14 +87,24 @@ const AREA_COVERAGE = {
   14: ["check:feedback/status-regions (role=status/progressbar)"],
   15: ["check:data/table-semantics", "axe:td-headers-attr/th-has-data-cells"],
   16: ["check:data/chart-alternatives", "manual:sr-reading-order"],
-  17: ["check:data/chart-alternatives (details.DataTable)", "e2e:report/chart flows"],
+  17: [
+    "check:data/chart-alternatives (details.DataTable)",
+    "e2e:report/chart flows",
+  ],
   18: ["check:motion/reduced-motion", "context:reducedMotion=reduce"],
   19: ["check:responsive/text-scaling-200pct", "manual:zoom-200-browser"],
   20: ["check:mobile/touch-targets", "manual:physical-touch"],
-  21: ["suite:accessibility-browser.mjs mobile drawer", "manual:kbd-dialog-trap"],
+  21: [
+    "suite:accessibility-browser.mjs mobile drawer",
+    "manual:kbd-dialog-trap",
+  ],
   22: ["axe scans in dark+light themes", "manual:forced-colors"],
   23: ["check:dialogs/confirmation-semantics", "e2e:twin cancel alertdialog"],
-  24: ["check:dialogs focus checks on search", "manual:kbd-search-combobox", "e2e:global-search"],
+  24: [
+    "check:dialogs focus checks on search",
+    "manual:kbd-search-combobox",
+    "e2e:global-search",
+  ],
   25: ["check:controls/simulation-controls", "e2e:twin lifecycle controls"],
 };
 
@@ -147,7 +161,10 @@ async function checkPageBasics(page, path) {
   // Area 2/3: heading hierarchy + page title.
   const basics = await page.evaluate(() => {
     const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(
-      (h) => ({ level: Number(h.tagName[1]), text: h.textContent?.trim() ?? "" }),
+      (h) => ({
+        level: Number(h.tagName[1]),
+        text: h.textContent?.trim() ?? "",
+      }),
     );
     return {
       title: document.title,
@@ -168,9 +185,7 @@ async function checkPageBasics(page, path) {
     path,
     "document",
     "WCAG 2.4.2 Page Titled / 1.3.1 Info and Relationships",
-    basics.title && basics.title !== "SentinelAI X"
-      ? "pass"
-      : "review",
+    basics.title && basics.title !== "SentinelAI X" ? "pass" : "review",
     { title: basics.title },
   );
   record(
@@ -179,10 +194,12 @@ async function checkPageBasics(page, path) {
     path,
     "document",
     "WCAG 1.3.1 Info and Relationships / 2.4.6 Headings and Labels",
-    basics.h1Count === 1 && basics.hasMain
-      ? "pass"
-      : "fail",
-    { h1Count: basics.h1Count, hasMain: basics.hasMain, headings: basics.headings.slice(0, 12) },
+    basics.h1Count === 1 && basics.hasMain ? "pass" : "fail",
+    {
+      h1Count: basics.h1Count,
+      hasMain: basics.hasMain,
+      headings: basics.headings.slice(0, 12),
+    },
   );
   record(
     "semantics",
@@ -277,7 +294,9 @@ async function checkTablesCharts(page, path) {
       hasTh: Boolean(t.querySelector("th")),
       hasCaption: Boolean(t.querySelector("caption")),
       scope: [...t.querySelectorAll("th")].every((th) =>
-        ["col", "row", "colgroup", "rowgroup"].includes(th.getAttribute("scope") ?? ""),
+        ["col", "row", "colgroup", "rowgroup"].includes(
+          th.getAttribute("scope") ?? "",
+        ),
       ),
     })),
   );
@@ -303,11 +322,14 @@ async function checkTablesCharts(page, path) {
         s.getAttribute("role") === "img" &&
         (s.getAttribute("aria-label") || s.getAttribute("aria-labelledby")),
     ).length;
-    const alternatives =
-      document.querySelectorAll(
-        "details table, details.dash-chart-table, .tm-chart-grid table, figure + table",
-      ).length;
-    return { svgCharts: svgs.length, namedCharts: named, dataTables: alternatives };
+    const alternatives = document.querySelectorAll(
+      "details table, details.dash-chart-table, .tm-chart-grid table, figure + table",
+    ).length;
+    return {
+      svgCharts: svgs.length,
+      namedCharts: named,
+      dataTables: alternatives,
+    };
   });
   const chartActual =
     charts.svgCharts === 0
@@ -340,7 +362,14 @@ async function checkTouchTargets(page, path) {
     const out = [];
     // WCAG 2.5.8 exempts targets inside a sentence/block of text.
     const INLINE_PARENTS = new Set([
-      "P", "LI", "TD", "TH", "BLOCKQUOTE", "DD", "DT", "FIGCAPTION",
+      "P",
+      "LI",
+      "TD",
+      "TH",
+      "BLOCKQUOTE",
+      "DD",
+      "DT",
+      "FIGCAPTION",
     ]);
     for (const el of document.querySelectorAll(sel)) {
       if (el.tagName === "A" && INLINE_PARENTS.has(el.parentElement?.tagName))
@@ -396,7 +425,15 @@ async function checkDialogFocus(page, path, theme) {
   // Areas 8/23: dialog focus management + confirmation semantics.
   const search = page.getByRole("button", { name: "Search SentinelAI X" });
   if (!(await search.isVisible().catch(() => false))) {
-    record("dialogs", "focus-trap", path, "global search", "WCAG 2.4.3 Focus Order", "review", { reason: "trigger not visible" });
+    record(
+      "dialogs",
+      "focus-trap",
+      path,
+      "global search",
+      "WCAG 2.4.3 Focus Order",
+      "review",
+      { reason: "trigger not visible" },
+    );
     return;
   }
   await search.click();
@@ -415,13 +452,16 @@ async function checkDialogFocus(page, path, theme) {
   );
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => {});
-  const focusReturned = await page.waitForFunction(
-    () =>
-      document.activeElement?.getAttribute("aria-label") ===
-      "Search SentinelAI X",
-    null,
-    { timeout: 5_000 },
-  ).then(() => true).catch(() => false);
+  const focusReturned = await page
+    .waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("aria-label") ===
+        "Search SentinelAI X",
+      null,
+      { timeout: 5_000 },
+    )
+    .then(() => true)
+    .catch(() => false);
   record(
     "dialogs",
     "focus-return",
@@ -440,14 +480,16 @@ async function checkDialogFocus(page, path, theme) {
     "confirmation dialogs",
     "WCAG 4.1.2 Name, Role, Value — alertdialog on destructive actions",
     "review",
-    { note: "asserted interactively in e2e digital-twin/settings flows; static role check deferred to component tests" },
+    {
+      note: "asserted interactively in e2e digital-twin/settings flows; static role check deferred to component tests",
+    },
   );
 }
 
 async function checkReducedMotion(page, path) {
   // Area 18.
-  const reduce = await page.evaluate(() =>
-    matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const reduce = await page.evaluate(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const smooth = await page.evaluate(() => {
     const el = document.createElement("div");
@@ -480,7 +522,10 @@ async function checkTextScaling(page, path) {
     "document",
     "WCAG 1.4.4 Resize Text / 1.4.10 Reflow",
     overflow <= 1 ? "pass" : "fail",
-    { horizontalOverflowPx: overflow, note: "640px viewport proxies 200% zoom of 1280px" },
+    {
+      horizontalOverflowPx: overflow,
+      note: "640px viewport proxies 200% zoom of 1280px",
+    },
   );
   await page.setViewportSize({ width: 1366, height: 768 });
 }
@@ -492,7 +537,9 @@ async function checkSimulationControls(page, path) {
     [...document.querySelectorAll("button")]
       .filter((b) => /start|pause|resume|cancel/i.test(b.textContent ?? ""))
       .map((b) => ({
-        name: (b.getAttribute("aria-label") ?? b.textContent ?? "").trim().slice(0, 60),
+        name: (b.getAttribute("aria-label") ?? b.textContent ?? "")
+          .trim()
+          .slice(0, 60),
         disabled: b.disabled,
       })),
   );
@@ -558,8 +605,7 @@ async function run() {
     // Seed the persisted display preference so both public and protected
     // routes render the requested theme deterministically.
     await context.addInitScript(
-      ([key, prefs]) =>
-        window.localStorage.setItem(key, JSON.stringify(prefs)),
+      ([key, prefs]) => window.localStorage.setItem(key, JSON.stringify(prefs)),
       [THEME_KEY, { ...BASE_PREFS, theme }],
     );
     const page = await context.newPage();
@@ -589,9 +635,7 @@ async function run() {
         continue;
       }
       if (route === "/workspace") {
-        await page
-          .getByRole("button", { name: /user profile menu/i })
-          .click();
+        await page.getByRole("button", { name: /user profile menu/i }).click();
         await page.getByRole("link", { name: "Workspace identity" }).click();
         await page.waitForURL("**/workspace", { timeout: 15_000 });
       } else {
@@ -636,7 +680,8 @@ async function run() {
       requirement: "WCAG 2.4.3 Focus Order",
       steps: "Enter on Open navigation (390px) → Tab/Shift+Tab/Escape",
       expected: "Focus trapped, Escape closes, focus returns to trigger",
-      result: "pass (automated assertions in accessibility-browser.mjs + a11y-report.mjs)",
+      result:
+        "pass (automated assertions in accessibility-browser.mjs + a11y-report.mjs)",
       status: "verified-automated",
     },
     {

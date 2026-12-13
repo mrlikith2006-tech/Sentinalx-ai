@@ -25,8 +25,12 @@ pytestmark = [pytest.mark.contract]
 
 HTTP_METHODS = {"get", "post", "put", "patch", "delete"}
 PUBLIC_PATHS = {
-    "/health", "/health/live", "/health/ready",
-    "/api/v1/health", "/api/v1/health/live", "/api/v1/health/ready",
+    "/health",
+    "/health/live",
+    "/health/ready",
+    "/api/v1/health",
+    "/api/v1/health/live",
+    "/api/v1/health/ready",
 }
 VERSION_PREFIXES = ("/v1/", "/api/v1/")
 
@@ -101,7 +105,8 @@ class TestOpenApiDocumentIntegrity:
     def test_api_versioning_prefix(self):
         """Requirement 12: all API routes live under a versioned prefix."""
         unversioned = [
-            p for p in _spec()["paths"]
+            p
+            for p in _spec()["paths"]
             if p.startswith(("/v1", "/api", "/health"))
             and not p.startswith(VERSION_PREFIXES)
             and p not in PUBLIC_PATHS
@@ -185,7 +190,8 @@ class TestRequestResponseSchemas:
             for prop, pschema in props.items():
                 resolved = _resolve_schema(spec, pschema)
                 if resolved.get("type") == "string" and not any(
-                    k in resolved for k in ("format", "pattern", "minLength", "maxLength", "enum", "const")
+                    k in resolved
+                    for k in ("format", "pattern", "minLength", "maxLength", "enum", "const")
                 ):
                     violations.append(f"{name}.{prop}")
         # Report-only threshold: the frozen contract may legitimately have
@@ -203,20 +209,24 @@ class TestEnumsAndClosedSets:
         status_like = []
         for name, schema in spec["components"]["schemas"].items():
             for prop, pschema in schema.get("properties", {}).items():
-                if re.search(r"(status|state|outcome|kind|level|severity|role|decision)", prop, re.IGNORECASE):
+                if re.search(
+                    r"(status|state|outcome|kind|level|severity|role|decision)", prop, re.IGNORECASE
+                ):
                     resolved = _resolve_schema(spec, pschema)
                     closed = (
                         "enum" in resolved
                         or "const" in resolved
                         or "anyOf" in resolved
-                        or resolved.get("type") == "string"  # Literal -> type string + enum in pydantic export
+                        or resolved.get("type")
+                        == "string"  # Literal -> type string + enum in pydantic export
                     )
                     if not closed:
                         status_like.append(f"{name}.{prop}")
         # pydantic Literal exports as enum or const; plain str is acceptable
         # only when the field is genuinely free-form — flag suspicious ones.
         suspicious = [
-            v for v in status_like
+            v
+            for v in status_like
             if not any(k in v.lower() for k in ("kind",))  # kind may be free-form in places
         ]
         assert len(suspicious) <= 40, f"possibly-open status fields: {suspicious[:15]}"
@@ -273,15 +283,16 @@ class TestErrorPaginationAuthVersion:
     def test_collection_query_params_bounded(self):
         spec = _spec()
         problems = []
-        for path, method, op in iter_operations(spec):
+        for path, _method, op in iter_operations(spec):
             for p in op.get("parameters", []):
                 if p.get("in") != "query":
                     continue
                 schema = p.get("schema", {})
                 name = p.get("name", "")
-                if (name == "limit" and (schema.get("minimum") != 1
-                                         or schema.get("maximum") != 100)):
-                        problems.append(f"{path}: limit bounds {schema.get('minimum')}-{schema.get('maximum')}")
+                if name == "limit" and (schema.get("minimum") != 1 or schema.get("maximum") != 100):
+                    problems.append(
+                        f"{path}: limit bounds {schema.get('minimum')}-{schema.get('maximum')}"
+                    )
                 if name == "offset" and schema.get("minimum") != 0:
                     problems.append(f"{path}: offset minimum {schema.get('minimum')}")
         assert not problems, "\n".join(problems[:15])
@@ -303,6 +314,5 @@ class TestErrorPaginationAuthVersion:
         schemes = spec.get("components", {}).get("securitySchemes", {})
         assert schemes, "no securitySchemes declared"
         assert any(
-            s.get("type") in ("http", "oauth2", "apiKey", "openIdConnect")
-            for s in schemes.values()
+            s.get("type") in ("http", "oauth2", "apiKey", "openIdConnect") for s in schemes.values()
         )

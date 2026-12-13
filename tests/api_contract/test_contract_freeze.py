@@ -66,14 +66,13 @@ def _manifest_drift() -> str:
     manifest = read(HERE / "freeze.json")
     expected = manifest["sha256_lf_utf8"]
     actual = fingerprints()
-    lines = []
-    for name in sorted(set(actual) - set(expected)):
-        lines.append(f"  added after freeze: {name}")
-    for name in sorted(set(expected) - set(actual)):
-        lines.append(f"  missing vs freeze:   {name}")
-    for name in sorted(set(expected) & set(actual)):
-        if actual[name] != expected[name]:
-            lines.append(f"  content changed:    {name}")
+    lines = [f"  added after freeze: {name}" for name in sorted(set(actual) - set(expected))]
+    lines += [f"  missing vs freeze:   {name}" for name in sorted(set(expected) - set(actual))]
+    lines += [
+        f"  content changed:    {name}"
+        for name in sorted(set(expected) & set(actual))
+        if actual[name] != expected[name]
+    ]
     return "\n".join(lines) if lines else "(no drift)"
 
 
