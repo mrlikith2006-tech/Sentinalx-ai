@@ -16,7 +16,8 @@
     "test:performance": "node tests/performance-browser.mjs",
     "generate:api-types": "openapi-typescript ../backend/contracts/openapi.yaml -o src/types/generated-api.ts",
     "test": "tsc -p tsconfig.test.json && node -r ./tests/setup-dom.cjs --test \".test-dist/tests/*.test.js\"",
-    "test:coverage": "tsc -p tsconfig.test.json && node scripts/core-coverage.mjs"
+    "test:coverage": "tsc -p tsconfig.test.json && node scripts/core-coverage.mjs",
+    "test:e2e": "node tests/e2e/run.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.6",

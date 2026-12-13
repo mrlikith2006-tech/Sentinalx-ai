@@ -22,3 +22,9 @@ owns the assembled suite.
 `test_full_system_smoke.py` is a deliberate placeholder: it skips by
 default and fails loudly if someone sets `SENTINEL_E2E_URL` before the
 real suite exists, so a green run can never be faked.
+
+`test_browser_full_system.py` drives the Playwright harness in
+`frontend/tests/e2e/` in `--mode=live` (no route mocks) against
+`SENTINEL_E2E_URL`. Phase 7 mock-mode browser coverage is executed by
+Copilot via `npm run test:e2e` in `frontend/`; see
+`docs/developer/browser-e2e-qa-evidence.md`.
