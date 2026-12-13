@@ -1,20 +1,34 @@
 name: Security scan
 
-# Defensive security validation of the repository itself: secrets, SAST,
-# dependency vulnerabilities, container filesystem. Findings are artifacts;
-# high/critical unreviewed findings fail the gate.
+# Defensive security scanning of the repository itself: secrets, SAST,
+# dependency vulnerabilities, container/IaC configuration, infrastructure
+# validation, mandatory security invariants, and a centralized
+# severity-classified, deduplicated, exception-aware quality gate.
+#
+# Gate policy (enforced by tests/security_scan/aggregate.py):
+#   FAIL on any gitleaks finding, bandit HIGH/HIGH, trivy CRITICAL,
+#   npm-audit critical, any failed scan job, or failed security invariants.
+#   pip-audit findings are advisory pending owner dispositions in
+#   tests/supply_chain/exceptions.yaml (reported + exception-tracked).
+#
+# Plan availability: CodeQL requires GitHub Advanced Security on private
+# repositories. The job is gated on vars.ENABLE_CODEQL and self-skips —
+# it is never fake-passed. security-events: write is scoped to that job.
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   schedule:
     - cron: "17 3 * * 1"  # weekly, Monday 03:17 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
-  security-events: write  # only needed if CodeQL is enabled on this plan
+
+concurrency:
+  group: security-scan-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   gitleaks:
@@ -43,6 +57,7 @@ jobs:
           name: gitleaks-report-${{ github.sha }}
           path: gitleaks.sarif
           if-no-files-found: ignore
+          retention-days: 30
 
   bandit:
     name: Python SAST (bandit)
@@ -82,9 +97,10 @@ jobs:
           name: bandit-reports-${{ github.sha }}
           path: bandit-*.json
           if-no-files-found: ignore
+          retention-days: 30
 
   pip-audit:
-    name: Python dependency audit (pip-audit)
+    name: Python dependency audit (pip-audit) — advisory
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -107,7 +123,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: pip-audit ${{ matrix.manifest }} (advisory — findings triaged via PR review until a disposition baseline exists)
+      - name: pip-audit ${{ matrix.manifest }} (advisory — dispositions via exceptions.yaml)
         run: |
           pip install pip-audit
           pip-audit -r "${{ matrix.manifest }}" --desc --skip-editable \
@@ -116,12 +132,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pip-audit-${{ strategy.job-index }}
+          name: pip-audit-${{ strategy.job-index }}-${{ github.sha }}
           path: pip-audit-*.json
           if-no-files-found: ignore
+          retention-days: 30
 
   npm-audit:
-    name: Frontend dependency audit
+    name: Frontend dependency audit (advisory)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -140,14 +157,15 @@ jobs:
           name: npm-audit-${{ github.sha }}
           path: frontend/npm-audit.json
           if-no-files-found: ignore
+          retention-days: 30
 
-  trivy:
-    name: Filesystem vulnerability scan (trivy)
+  trivy-fs:
+    name: Filesystem vulnerability scan (trivy fs)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Trivy filesystem scan
+      - name: Trivy filesystem scan (HIGH/CRITICAL gate)
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
@@ -155,34 +173,208 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           exit-code: "1"
-      - name: Trivy JSON report
+      - name: Trivy fs JSON report (all severities for aggregation)
         if: always()
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
           scan-ref: .
-          severity: HIGH,CRITICAL
+          severity: LOW,MEDIUM,HIGH,CRITICAL
           format: json
-          output: trivy-results.json
+          output: trivy-fs-results.json
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: trivy-report-${{ github.sha }}
-          path: trivy-results.json
+          name: trivy-fs-report-${{ github.sha }}
+          path: trivy-fs-results.json
           if-no-files-found: ignore
+          retention-days: 30
+
+  trivy-config:
+    name: Container/IaC configuration scan (trivy config)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy misconfiguration scan (Dockerfile/compose/IaC)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: LOW,MEDIUM,HIGH,CRITICAL
+          format: table
+          exit-code: "0"  # aggregated by the security gate (CRITICAL fails there)
+      - name: Trivy config JSON report
+        if: always()
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: LOW,MEDIUM,HIGH,CRITICAL
+          format: json
+          output: trivy-config-results.json
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-config-report-${{ github.sha }}
+          path: trivy-config-results.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  infra-validation:
+    name: Infrastructure configuration validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file validation
+        run: |
+          set -e
+          for f in docker-compose.yml infrastructure/docker/docker-compose.*.yml infrastructure/mlflow/docker-compose.mlflow.yml; do
+            [ -f "$f" ] || continue
+            echo "== $f"
+            docker compose -f "$f" config -q
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Infrastructure YAML parse check
+        run: |
+          pip install pyyaml
+          python - <<'EOF'
+          import pathlib, sys, yaml
+          files = list(pathlib.Path("infrastructure").rglob("*.y*ml"))
+          files += list(pathlib.Path(".github/workflows").glob("*.y*ml"))
+          bad = []
+          for f in files:
+              try:
+                  list(yaml.safe_load_all(f.read_text(encoding="utf-8", errors="replace")))
+              except Exception as e:
+                  bad.append(f"{f}: {e}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print(f"{len(files)} YAML files parsed")
+          EOF
+
+  security-invariants:
+    name: Mandatory security invariants (SR matrix)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
+            ml_engine/requirements.txt
+            ml_engine/requirements-dev.txt
+            knowledge_security/requirements.txt
+            digital_twin/requirements.txt
+            pyproject.toml
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-test.txt
+          pip install -r security/requirements.txt
+          pip install -r ml_engine/requirements.txt -r ml_engine/requirements-dev.txt
+          pip install -r knowledge_security/requirements.txt
+          pip install -r digital_twin/requirements.txt
+          pip install pytest pytest-asyncio pytest-xdist pyyaml
+      - name: Security requirements contract tests
+        run: python -m pytest tests/security_regression tests/authorization -q --junitxml=junit-sr.xml
+      - name: Mandatory security requirements matrix (56 target files)
+        run: python tests/security_regression/build_matrix.py
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-invariants-${{ github.sha }}
+          path: |
+            junit-sr.xml
+            docs/developer/security-requirements-matrix.md
+          if-no-files-found: ignore
+          retention-days: 30
 
   codeql:
-    name: CodeQL (requires GHAS on private repos)
+    name: CodeQL (GHAS-gated — never fake-passed)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # CodeQL on private repositories requires GitHub Advanced Security.
-    # This job self-skips when the plan does not permit it; it never
-    # fake-passes — the skip is reported as skipped evidence.
+    # Gated on vars.ENABLE_CODEQL; when the plan does not permit it the job
+    # reports skipped — the security gate records that honestly.
     if: ${{ vars.ENABLE_CODEQL == 'true' }}
+    permissions:
+      contents: read
+      security-events: write  # required only for code-scanning upload
     steps:
       - uses: actions/checkout@v4
       - uses: github/codeql-action/init@v3
         with:
           languages: python, javascript-typescript
       - uses: github/codeql-action/analyze@v3
+
+  # ---------------------------------------------------------------
+  # Centralized gate: severity classification, dedup, exceptions,
+  # release-readiness verdict.
+  # ---------------------------------------------------------------
+  security-gate:
+    name: Security quality gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    if: always()
+    needs:
+      - gitleaks
+      - bandit
+      - pip-audit
+      - npm-audit
+      - trivy-fs
+      - trivy-config
+      - infra-validation
+      - security-invariants
+      - codeql
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Download all scan artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-${{ github.sha }}"
+          merge-multiple: true
+          path: artifacts
+      - name: Aggregate, classify, dedup, gate
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          needs = json.loads(os.environ["NEEDS"])
+          scans = ["gitleaks", "bandit", "pip-audit", "npm-audit",
+                   "trivy-fs", "trivy-config", "infra-validation"]
+          scans_ok = all(needs.get(j, {}).get("result") == "success" for j in scans)
+          invariants_ok = needs.get("security-invariants", {}).get("result") == "success"
+          codeql = needs.get("codeql", {}).get("result", "skipped")
+          print(f"scans_ok={scans_ok} invariants_ok={invariants_ok} codeql={codeql}")
+          flags = ""
+          flags += " --scans-ok" if scans_ok else ""
+          flags += " --invariants-ok" if invariants_ok else ""
+          open("gate-flags.txt", "w").write(flags)
+          EOF
+          FLAGS=$(cat gate-flags.txt)
+          python tests/security_scan/aggregate.py artifacts $FLAGS \
+            --out security-report.md --gate-out gate-result.json
+      - name: Upload security report + gate result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report-${{ github.sha }}
+          path: |
+            security-report.md
+            gate-result.json
+          retention-days: 90
