@@ -1,0 +1,22 @@
+# Approved dependency-security exceptions — SentinelAI X.
+#
+# An exception requires: owner approval, expiry date, documented
+# justification, and a compensating control. Entries here suppress a
+# finding from the *blocking* column of the dependency report only —
+# the finding is still listed. No exception may waive a known
+# vulnerability in a runtime-facing dependency without a documented
+# compensating control.
+#
+# Schema per entry:
+#   - id: DX-YYYY-NNN
+#     package: <name>
+#     manifest: <path or "*">
+#     vuln_id: <PYSEC/GHSA/id or "*">
+#     reason: <why this is acceptable>
+#     compensating_control: <what limits exposure>
+#     owner: <agent>
+#     approved: <date>
+#     expires: <date>
+#
+# Current approved exceptions: NONE.
+exceptions: []

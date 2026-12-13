@@ -12,3 +12,4 @@ __pycache__/
 
 # Generated static-analysis artifacts (regenerate via tests/quality/run_quality.py)
 tests/quality/results/
+tests/supply_chain/results/
