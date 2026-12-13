@@ -4,7 +4,7 @@
  * Usage:
  *   node tests/e2e/run.mjs [--base-url http://localhost:3118]
  *                          [--mode mock|live] [--suite smoke|workflows|all]
- *                          [--browser chrome|msedge|firefox|webkit]
+ *                          [--browser chrome|msedge|chromium|firefox|webkit]
  *                          [--viewport desktop|laptop|tablet|mobile]
  *                          [--artifacts <dir>]
  *
@@ -71,10 +71,11 @@ const VIEWPORTS = {
 const BROWSER_LAUNCH = {
   chrome: () => chromium.launch({ channel: "chrome" }),
   msedge: () => chromium.launch({ channel: "msedge" }),
+  chromium: () => chromium.launch(),
   firefox: () => firefox.launch(),
   webkit: () => webkit.launch(),
 };
-const IS_CHROMIUM = new Set(["chrome", "msedge"]);
+const IS_CHROMIUM = new Set(["chrome", "msedge", "chromium"]);
 
 // Execution plan: which browser×viewport combinations run which suite tier.
 const PLAN = [
@@ -83,6 +84,12 @@ const PLAN = [
   { browser: "chrome", viewport: "tablet", suite: "smoke" },
   { browser: "chrome", viewport: "mobile", suite: "all" },
   { browser: "msedge", viewport: "desktop", suite: "smoke" },
+  // Bundled chromium — used on CI where branded Chrome/Edge channels do
+  // not exist. Mirrors the chrome viewport coverage.
+  { browser: "chromium", viewport: "desktop", suite: "all" },
+  { browser: "chromium", viewport: "laptop", suite: "smoke" },
+  { browser: "chromium", viewport: "tablet", suite: "smoke" },
+  { browser: "chromium", viewport: "mobile", suite: "all" },
   { browser: "firefox", viewport: "desktop", suite: "all" },
   { browser: "webkit", viewport: "desktop", suite: "smoke" },
 ];

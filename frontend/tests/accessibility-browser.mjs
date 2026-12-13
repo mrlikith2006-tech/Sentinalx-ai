@@ -34,9 +34,10 @@ const routes = [
 ];
 const filter = process.argv.slice(2);
 const selected = (path) => !filter.length || filter.includes(path);
+const channel = process.env.SENTINEL_BROWSER_CHANNEL;
 const browser = process.env.SENTINEL_A11Y_CDP
   ? await chromium.connectOverCDP(process.env.SENTINEL_A11Y_CDP)
-  : await chromium.launch({ channel: "chrome" });
+  : await chromium.launch(channel ? { channel } : {});
 const reflow = [];
 const accessibility = [];
 const runtime = [];

@@ -4,7 +4,10 @@ import { chromium } from "playwright-core";
 // Only localhost and in-browser synthetic route handlers are used.
 const origin = process.env.SENTINEL_SECURITY_URL ?? "http://127.0.0.1:3110";
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
-const browser = await chromium.launch({ channel: "chrome" });
+// SENTINEL_BROWSER_CHANNEL selects a branded channel ("chrome"/"msedge");
+// unset launches the bundled chromium — required on CI runners.
+const channel = process.env.SENTINEL_BROWSER_CHANNEL;
+const browser = await chromium.launch(channel ? { channel } : {});
 const context = await browser.newContext({ baseURL: origin });
 const page = await context.newPage();
 const firstRef = "00000000-0000-4000-8000-000000000011";

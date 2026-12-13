@@ -1,8 +1,17 @@
 name: Frontend tests
 
-# OpenCode-owned frontend gates, reproduced from frontend/COPILOT_QA_HANDOFF.md.
-# All browser tests run against a production build served on loopback with
-# bounded synthetic fixtures. No production credentials in this job.
+# OpenCode-owned frontend gates plus the Phase 7/QA browser suites.
+# All browser tests run against locally built apps on loopback with
+# deterministic synthetic mocks — mock-based results are labelled as such
+# and genuine full-system browser tests remain Phase 8 scope
+# (tests/end_to_end/test_browser_full_system.py, requires_integrated_system).
+#
+# Verified npm scripts used (frontend/package.json):
+#   typecheck, lint, format:check, scan:secrets, test, test:coverage,
+#   test:workflows, test:security, test:accessibility, test:e2e,
+#   generate:api-types, build, start
+# Browser harnesses (tests/*.mjs, tests/e2e/run.mjs) are invoked through
+# those scripts or directly with node — no invented npm commands.
 
 on:
   pull_request:
@@ -11,7 +20,7 @@ on:
       - "backend/contracts/openapi.yaml"
       - ".github/workflows/frontend-tests.yml"
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
     paths:
       - "frontend/**"
       - "backend/contracts/openapi.yaml"
@@ -20,15 +29,40 @@ on:
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: frontend
+concurrency:
+  group: frontend-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  static-and-unit:
-    name: Typecheck, lint, unit + coverage
+  changes:
+    name: Detect frontend changes
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - "frontend/**"
+              - "backend/contracts/openapi.yaml"
+              - ".github/workflows/frontend-tests.yml"
+
+  # ---------------------------------------------------------------
+  # Static quality: Node setup, lockfile install, types, lint, format
+  # ---------------------------------------------------------------
+  static-quality:
+    name: "Static: typecheck / ESLint / Prettier / secret scan"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,14 +74,34 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
-      - run: npm run test
-      - name: Core coverage (>=85% lines gate is inside the script scope)
-        run: npm run test:coverage
-      - name: Dependency audit
-        run: npm audit --audit-level=high
-        continue-on-error: true  # advisory; dispositions recorded in security-scan workflow
-      - name: Secret scan
+      - name: Secret scan (repo script)
         run: npm run scan:secrets
+
+  # ---------------------------------------------------------------
+  # Component unit tests (node:test + React Testing Library + jsdom),
+  # API-client/service contracts, session/state logic, data integrity —
+  # all inside the verified `npm run test` / `test:coverage` scripts.
+  # ---------------------------------------------------------------
+  unit-coverage:
+    name: "Unit + RTL + service/state tests + coverage"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run test
+      - name: Core coverage
+        run: npm run test:coverage
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,9 +109,15 @@ jobs:
           name: frontend-coverage-${{ github.sha }}
           path: frontend/coverage/
           if-no-files-found: ignore
+          retention-days: 30
 
+  # ---------------------------------------------------------------
+  # OpenAPI contract drift gate
+  # ---------------------------------------------------------------
   contract-drift:
-    name: OpenAPI contract drift
+    name: "OpenAPI contract drift"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -80,10 +140,127 @@ jobs:
           }
         working-directory: frontend
 
-  browser:
-    name: Playwright browser suites (fixtures)
+  # ---------------------------------------------------------------
+  # Production build validation
+  # ---------------------------------------------------------------
+  production-build:
+    name: "Production build"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # Non-secret public route configuration required by the auth
+      # provider and live-events adapter (same values as .env.example).
+      NEXT_PUBLIC_AUTH_SESSION_PATH: /auth/session
+      NEXT_PUBLIC_AUTH_LOGIN_PATH: /auth/login
+      NEXT_PUBLIC_AUTH_LOGOUT_PATH: /auth/logout
+      NEXT_PUBLIC_AUTH_ORGANIZATION_PATH: /auth/organization
+      NEXT_PUBLIC_API_BASE_URL: /api/v1
+      NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
+      TWIN_VERIFIED_PROXY_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  # ---------------------------------------------------------------
+  # Mock-based browser suites: workflows, security, accessibility.
+  # Fixture-mode production build; synthetic in-browser route mocks only.
+  # ---------------------------------------------------------------
+  browser-fixture-suites:
+    name: "Browser suites (mock fixtures): workflows / security / a11y"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_PUBLIC_SENTINEL_FIXTURE_MODE: "1"
+      NEXT_PUBLIC_AUTH_SESSION_PATH: /auth/session
+      NEXT_PUBLIC_AUTH_LOGIN_PATH: /auth/login
+      NEXT_PUBLIC_AUTH_LOGOUT_PATH: /auth/logout
+      NEXT_PUBLIC_AUTH_ORGANIZATION_PATH: /auth/organization
+      NEXT_PUBLIC_API_BASE_URL: /api/v1
+      NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
+      TWIN_VERIFIED_PROXY_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Install Playwright browsers (chromium/firefox/webkit)
+        run: npx playwright-core install --with-deps chromium firefox webkit
+      - name: Build fixture app
+        run: npm run build
+      - name: Start fixture server
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:3100/ >/dev/null && break
+            sleep 1
+          done
+      - name: Browser workflow suite (mock)
+        run: npm run test:workflows
+        env:
+          SENTINEL_VERIFY_URL: http://127.0.0.1:3100
+          SENTINEL_BROWSER: chromium
+      - name: Browser security suite (mock)
+        run: npm run test:security
+        env:
+          SENTINEL_SECURITY_URL: http://127.0.0.1:3100
+      - name: Accessibility suite (mock)
+        run: npm run test:accessibility
+        env:
+          SENTINEL_A11Y_URL: http://127.0.0.1:3100
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-fixture-evidence-${{ github.sha }}
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Phase 7 e2e harness — MOCK MODE ONLY.
+  # Covers app startup, login/logout/session expiry, dashboard nav, org
+  # switching, and the 26-area workflow matrix across chromium (4
+  # viewports = responsive coverage), firefox and webkit (compatibility).
+  # --mode=live is Phase 8 scope and is NOT run here.
+  # ---------------------------------------------------------------
+  browser-e2e-mock:
+    name: "E2E browser matrix (MOCK MODE — Phase 7 scope)"
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_PUBLIC_AUTH_SESSION_PATH: /auth/session
+      NEXT_PUBLIC_AUTH_LOGIN_PATH: /auth/login
+      NEXT_PUBLIC_AUTH_LOGOUT_PATH: /auth/logout
+      NEXT_PUBLIC_AUTH_ORGANIZATION_PATH: /auth/organization
+      NEXT_PUBLIC_API_BASE_URL: /api/v1
+      NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
+      TWIN_VERIFIED_PROXY_ENABLED: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -93,36 +270,84 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: Build production fixture app
+        run: npx playwright-core install --with-deps chromium firefox webkit
+      - name: Build app (e2e public env inlined at build time)
         run: npm run build
-        env:
-          NEXT_PUBLIC_SENTINEL_FIXTURE_MODE: "1"
-      - name: Start fixture server
+      - name: Start server
         run: |
-          npm run start -- --hostname 127.0.0.1 --port 3100 &
+          npm run start -- --hostname 127.0.0.1 --port 3118 &
           for i in $(seq 1 60); do
-            curl -sf http://127.0.0.1:3100/ >/dev/null && break
+            curl -sf http://127.0.0.1:3118/ >/dev/null && break
             sleep 1
           done
-      - name: Browser workflow suite
-        run: npm run test:workflows
-        env:
-          SENTINEL_BASE_URL: http://127.0.0.1:3100
-      - name: Browser security suite
-        run: npm run test:security
-        env:
-          SENTINEL_BASE_URL: http://127.0.0.1:3100
-      - name: Accessibility suite
-        run: npm run test:accessibility
-        env:
-          SENTINEL_BASE_URL: http://127.0.0.1:3100
-      - name: Upload browser evidence
+      - name: E2E — chromium (desktop/laptop/tablet/mobile)
+        run: node tests/e2e/run.mjs --mode mock --browser chromium --base-url http://127.0.0.1:3118
+      - name: E2E — firefox (desktop)
+        run: node tests/e2e/run.mjs --mode mock --browser firefox --base-url http://127.0.0.1:3118
+      - name: E2E — webkit (desktop)
+        run: node tests/e2e/run.mjs --mode mock --browser webkit --base-url http://127.0.0.1:3118
+      - name: Upload e2e artifacts (screenshots/traces/report — captured only from real runs)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: frontend-browser-evidence-${{ github.sha }}
-          path: |
-            frontend/test-results/
-            frontend/playwright-report/
+          name: e2e-mock-artifacts-${{ github.sha }}
+          path: frontend/test-artifacts/
           if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Reporting
+  # ---------------------------------------------------------------
+  test-report:
+    name: "Frontend test report"
+    needs:
+      - static-quality
+      - unit-coverage
+      - contract-drift
+      - production-build
+      - browser-fixture-suites
+      - browser-e2e-mock
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Aggregate job results
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          needs = json.loads(os.environ["RESULTS"])
+          for k, v in sorted(needs.items()):
+              print(f"{k:28s} {v['result']}")
+          failed = {k: v["result"] for k, v in needs.items()
+                    if v["result"] not in ("success", "skipped")}
+          print("---")
+          if failed:
+              print("FAILING:", failed); sys.exit(1)
+          print("frontend quality gate inputs: PASS")
+          EOF
+      - name: Download published artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "frontend-*-${{ github.sha }}"
+          merge-multiple: true
+          path: artifacts
+      - name: Write report index
+        if: always()
+        run: |
+          python - <<'EOF'
+          import pathlib
+          files = sorted(p for p in pathlib.Path("artifacts").rglob("*") if p.is_file())
+          lines = ["# Frontend test artifacts", ""]
+          lines += [f"- `{p.relative_to('artifacts')}`" for p in files[:200]]
+          pathlib.Path("frontend-test-report.md").write_text("\n".join(lines), encoding="utf-8")
+          EOF
+      - name: Publish report index
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-report-${{ github.sha }}
+          path: frontend-test-report.md
+          if-no-files-found: ignore
+          retention-days: 30
