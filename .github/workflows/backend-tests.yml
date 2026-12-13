@@ -1,47 +1,151 @@
 name: Backend tests
 
-# Codex-owned backend suite plus Devin-owned security suite.
-# pytest.ini testpaths covers backend/tests and security/tests.
-# Postgres-backed tests run against a disposable service container.
+# Dedicated backend automated testing workflow covering backend/, security/,
+# ml_engine/, knowledge_security/, digital_twin/ and the centralized tests/
+# QA tree. Complements ci.yml (which orchestrates all stages) and
+# python-services-tests.yml (path-scoped owner suites).
+#
+# Design rules:
+#   - CPU-compatible lightweight profiles: ml_engine runs on base+dev
+#     requirements only — transformer/graph stacks (torch, transformers) are
+#     deliberately NOT installed; GPU tests and training experiments are out
+#     of routine CI scope (see ml_engine/docs and experiments/).
+#   - Service dependency sets are never merged: each job installs only the
+#     pinned requirements of the service under test.
+#   - Only disposable local services are used (PostgreSQL for backend DB
+#     tests). No Redis service is required — backend tests run against the
+#     in-memory/fake paths already used by the suite. No paid external APIs;
+#     all fixtures are deterministic and synthetic. Nothing touches
+#     production resources.
+#   - Mandatory tests are never silently excluded: path filters only skip
+#     jobs whose owned paths did not change on PRs; every collected test
+#     runs, and skips are reported with reasons (pytest -rs / -ra).
 
 on:
   pull_request:
     paths:
       - "backend/**"
       - "security/**"
+      - "ml_engine/**"
+      - "knowledge_security/**"
+      - "digital_twin/**"
+      - "infrastructure/**"
       - "tests/**"
       - "pytest.ini"
+      - "pyproject.toml"
       - ".github/workflows/backend-tests.yml"
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
     paths:
       - "backend/**"
       - "security/**"
+      - "ml_engine/**"
+      - "knowledge_security/**"
+      - "digital_twin/**"
+      - "infrastructure/**"
       - "tests/**"
       - "pytest.ini"
+      - "pyproject.toml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: backend-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
-    name: Ruff
+  changes:
+    name: Detect changed areas
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      security: ${{ steps.filter.outputs.security }}
+      ml: ${{ steps.filter.outputs.ml }}
+      kb: ${{ steps.filter.outputs.kb }}
+      twin: ${{ steps.filter.outputs.twin }}
+      qa: ${{ steps.filter.outputs.qa }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - "backend/**"
+            security:
+              - "security/**"
+            ml:
+              - "ml_engine/**"
+            kb:
+              - "knowledge_security/**"
+            twin:
+              - "digital_twin/**"
+              - "infrastructure/**"
+            qa:
+              - "tests/**"
+              - "pytest.ini"
+              - "pyproject.toml"
+
+  # ---------------------------------------------------------------
+  # Static validation (syntax, lint, types) — all Python trees
+  # ---------------------------------------------------------------
+  static-checks:
+    name: "Static: syntax / ruff / mypy"
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.security == 'true' || needs.changes.outputs.ml == 'true' || needs.changes.outputs.kb == 'true' || needs.changes.outputs.twin == 'true' || needs.changes.outputs.qa == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruff
-      - name: Ruff check (backend + security)
-        run: |
-          ruff check backend security
-        continue-on-error: true  # advisory until owner baselines land; findings reported, not hidden
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
+            pyproject.toml
+      - run: python -m pip install --upgrade pip ruff mypy pyyaml
+      - run: pip install -r backend/requirements.txt -r security/requirements.txt
 
-  backend-tests:
-    name: Backend tests (py3.12, PostgreSQL)
+      - name: Python syntax validation (compileall)
+        run: >-
+          python -m compileall -q
+          backend security ml_engine knowledge_security
+          digital_twin integration tests
+
+      - name: Ruff — Copilot-owned tests/ tree (gate)
+        run: ruff check tests/
+
+      - name: Ruff — service trees (advisory until owner baselines)
+        continue-on-error: true
+        run: ruff check backend security ml_engine knowledge_security digital_twin integration --statistics | tee ruff-services.txt || true
+
+      - name: Mypy — backend + security (advisory baseline)
+        continue-on-error: true
+        run: mypy backend security --ignore-missing-imports 2>&1 | tee mypy.txt || true
+
+      - name: Upload static reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-checks-${{ github.sha }}
+          path: |
+            ruff-services.txt
+            mypy.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Backend unit tests (PostgreSQL service container — required)
+  # ---------------------------------------------------------------
+  backend-unit:
+    name: "Backend unit tests"
+    needs: changes
+    if: needs.changes.outputs.backend == 'true' || github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
@@ -70,7 +174,7 @@ jobs:
           pip install -r backend/requirements.txt -r backend/requirements-test.txt pytest-cov pytest-asyncio
       - name: Backend tests with coverage
         run: >-
-          python -m pytest backend/tests -q
+          python -m pytest backend/tests -q -rs
           --cov=backend/core --cov=backend/llm_providers
           --cov-report=term-missing --cov-report=xml
           --junitxml=junit-backend.xml
@@ -78,13 +182,21 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: backend-test-results-${{ github.sha }}
+          name: backend-unit-${{ github.sha }}
           path: |
             junit-backend.xml
             coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
 
-  security-tests:
-    name: Security tests (py3.12)
+  # ---------------------------------------------------------------
+  # Zero Trust: identity, policy, permissions, trust, audit
+  # (security/tests minus MCP/approval files covered by dedicated jobs)
+  # ---------------------------------------------------------------
+  zero-trust-tests:
+    name: "Zero Trust / identity / audit tests"
+    needs: changes
+    if: needs.changes.outputs.security == 'true' || github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -93,20 +205,461 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: security/requirements.txt
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
       - run: |
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt -r security/requirements.txt pytest pytest-asyncio pytest-cov
-      - name: Security tests with coverage
+      - name: Zero Trust suite
         run: >-
-          python -m pytest security/tests -q
+          python -m pytest -q -rs
+          security/tests/test_agent_registry.py
+          security/tests/test_authentication.py
+          security/tests/test_session_manager.py
+          security/tests/test_trust_score.py
+          security/tests/test_policy_engine.py
+          security/tests/test_policy_config.py
+          security/tests/test_permissions.py
+          security/tests/test_audit.py
           --cov=security --cov-report=term-missing --cov-report=xml
-          --junitxml=junit-security.xml
+          --junitxml=junit-zero-trust.xml
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: security-test-results-${{ github.sha }}
+          name: zero-trust-${{ github.sha }}
           path: |
-            junit-security.xml
+            junit-zero-trust.xml
             coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Authorization regression (centralized tests/authorization suite)
+  # ---------------------------------------------------------------
+  authorization-regression:
+    name: "Authorization regression tests"
+    needs: changes
+    if: (needs.changes.outputs.security == 'true' || needs.changes.outputs.qa == 'true') && github.event_name == 'pull_request' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: Authorization regression suite
+        run: >-
+          python -m pytest tests/authorization -q -rs
+          --cov=security --cov-report=xml
+          --junitxml=junit-authz.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authorization-regression-${{ github.sha }}
+          path: |
+            junit-authz.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # MCP security + human approval dedicated suites
+  # ---------------------------------------------------------------
+  mcp-security-tests:
+    name: "MCP security tests"
+    needs: changes
+    if: (needs.changes.outputs.security == 'true' || needs.changes.outputs.qa == 'true') && github.event_name == 'pull_request' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: MCP gateway + MCP authorization regression
+        run: >-
+          python -m pytest -q -rs
+          security/tests/test_mcp_gateway.py
+          tests/authorization/test_mcp_tool_authorization.py
+          tests/authorization/test_mcp_approval_regression.py
+          --cov=security --cov-report=xml
+          --junitxml=junit-mcp.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-security-${{ github.sha }}
+          path: |
+            junit-mcp.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  human-approval-tests:
+    name: "Human approval tests"
+    needs: changes
+    if: (needs.changes.outputs.security == 'true' || needs.changes.outputs.qa == 'true') && github.event_name == 'pull_request' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: Human approval engine + workflow + QA approvals
+        run: >-
+          python -m pytest -q -rs
+          security/tests/test_human_approval.py
+          tests/authorization/test_approvals.py
+          --cov=security --cov-report=xml
+          --junitxml=junit-approval.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-approval-${{ github.sha }}
+          path: |
+            junit-approval.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # ML smoke tests — CPU profile, no torch/transformers install
+  # ---------------------------------------------------------------
+  ml-smoke-tests:
+    name: "ML smoke tests (CPU profile)"
+    needs: changes
+    if: needs.changes.outputs.ml == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            ml_engine/requirements.txt
+            ml_engine/requirements-dev.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r ml_engine/requirements.txt -r ml_engine/requirements-dev.txt pytest-cov pytest-asyncio
+      - name: ml_engine tests (CPU-compatible; GPU/training experiments excluded by design)
+        run: >-
+          python -m pytest ml_engine/tests -q -rs
+          --cov=ml_engine --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-ml.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-smoke-${{ github.sha }}
+          path: |
+            junit-ml.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Knowledge security: RAG, privacy, multimodal — dedicated scopes
+  # ---------------------------------------------------------------
+  rag-security-tests:
+    name: "RAG security tests"
+    needs: changes
+    if: needs.changes.outputs.kb == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: knowledge_security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r knowledge_security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: RAG / retrieval / vector / document-integrity suite
+        run: >-
+          python -m pytest -q -rs
+          knowledge_security/tests/test_rag_gateway.py
+          knowledge_security/tests/test_retrieval_validator.py
+          knowledge_security/tests/test_vector_store.py
+          knowledge_security/tests/test_citation_verifier.py
+          knowledge_security/tests/test_document_integrity.py
+          knowledge_security/tests/test_source_trust.py
+          knowledge_security/tests/test_access_manager.py
+          knowledge_security/tests/test_text_validator.py
+          --cov=knowledge_security --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-rag.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-security-${{ github.sha }}
+          path: |
+            junit-rag.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  privacy-tests:
+    name: "Privacy tests (knowledge_security + tests/privacy)"
+    needs: changes
+    if: needs.changes.outputs.kb == 'true' || needs.changes.outputs.qa == 'true' && github.event_name == 'pull_request' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            knowledge_security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r knowledge_security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: PII / redaction / retention / governance + QA privacy suite
+        run: >-
+          python -m pytest -q -rs
+          knowledge_security/tests/test_pii_detector.py
+          knowledge_security/tests/test_privacy_engine.py
+          knowledge_security/tests/test_data_redactor.py
+          knowledge_security/tests/test_data_retention.py
+          knowledge_security/tests/test_dataset_governance.py
+          tests/privacy
+          --cov=knowledge_security --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-privacy.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-${{ github.sha }}
+          path: |
+            junit-privacy.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  multimodal-tests:
+    name: "Multimodal validation tests"
+    needs: changes
+    if: needs.changes.outputs.kb == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: knowledge_security/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r knowledge_security/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: Image / document / classification validation suite
+        run: >-
+          python -m pytest -q -rs
+          knowledge_security/tests/test_image_validator.py
+          knowledge_security/tests/test_document_scanner.py
+          knowledge_security/tests/test_classification_adapter.py
+          --cov=knowledge_security --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-multimodal.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-${{ github.sha }}
+          path: |
+            junit-multimodal.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Digital twin tests
+  # ---------------------------------------------------------------
+  digital-twin-tests:
+    name: "Digital twin tests"
+    needs: changes
+    if: needs.changes.outputs.twin == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: digital_twin/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r digital_twin/requirements.txt pytest pytest-asyncio pytest-cov pyyaml
+      - name: digital_twin tests with coverage
+        run: >-
+          python -m pytest digital_twin/tests -q -rs
+          --cov=digital_twin --cov-report=term-missing --cov-report=xml
+          --junitxml=junit-twin.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digital-twin-${{ github.sha }}
+          path: |
+            junit-twin.xml
+            coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # API contract tests — needs every service importable
+  # ---------------------------------------------------------------
+  api-contract-tests:
+    name: "API contract tests"
+    needs: changes
+    if: needs.changes.outputs.qa == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.security == 'true' || needs.changes.outputs.ml == 'true' || needs.changes.outputs.kb == 'true' || needs.changes.outputs.twin == 'true' || github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-test.txt
+            security/requirements.txt
+            ml_engine/requirements.txt
+            ml_engine/requirements-dev.txt
+            knowledge_security/requirements.txt
+            digital_twin/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-test.txt
+          pip install -r security/requirements.txt
+          pip install -r ml_engine/requirements.txt -r ml_engine/requirements-dev.txt
+          pip install -r knowledge_security/requirements.txt
+          pip install -r digital_twin/requirements.txt
+          pip install pytest pytest-asyncio pytest-xdist pyyaml
+      - name: Contract suites
+        run: >-
+          python -m pytest tests/api_contract -q -rs
+          --junitxml=junit-contracts.xml
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-contracts-${{ github.sha }}
+          path: junit-contracts.xml
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ---------------------------------------------------------------
+  # Reporting: aggregate junit + coverage artifacts, skip/block summary
+  # ---------------------------------------------------------------
+  test-report:
+    name: "Test report & coverage publication"
+    needs:
+      - static-checks
+      - backend-unit
+      - zero-trust-tests
+      - authorization-regression
+      - mcp-security-tests
+      - human-approval-tests
+      - ml-smoke-tests
+      - rag-security-tests
+      - privacy-tests
+      - multimodal-tests
+      - digital-twin-tests
+      - api-contract-tests
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download all test artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-*${{ github.sha }}"
+          merge-multiple: true
+          path: artifacts
+      - name: Aggregate JUnit results + skip/block report
+        run: |
+          python - <<'EOF'
+          import pathlib, sys
+          import xml.etree.ElementTree as ET
+          rows = []
+          total = fails = errs = skips = 0
+          for jf in sorted(pathlib.Path("artifacts").rglob("junit-*.xml")):
+              try:
+                  root = ET.parse(jf).getroot()
+              except ET.ParseError:
+                  continue
+              suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
+              t = sum(int(s.get("tests", 0)) for s in suites)
+              f = sum(int(s.get("failures", 0)) for s in suites)
+              e = sum(int(s.get("errors", 0)) for s in suites)
+              sk = sum(int(s.get("skipped", 0)) for s in suites)
+              total += t; fails += f; errs += e; skips += sk
+              rows.append((jf.name, t, f, e, sk))
+          lines = [
+              "# Backend test report", "",
+              "| Suite artifact | Tests | Failures | Errors | Skipped |",
+              "|---|---|---|---|---|",
+          ]
+          lines += [f"| {n} | {t} | {f} | {e} | {s} |" for n, t, f, e, s in rows]
+          lines += [
+              "", f"**Total:** {total} tests, {fails} failures, {errs} errors, {skips} skipped",
+              "",
+              "Skipped tests carry their reason in the per-suite JUnit XML "
+              "(`-rs`/`-ra` output in job logs). Environment-gated suites "
+              "(requires_integrated_system / requires_gpu / requires_docker) "
+              "are Phase-8 scope and intentionally excluded here.",
+          ]
+          text = "\n".join(lines)
+          pathlib.Path("test-report.md").write_text(text, encoding="utf-8")
+          print(text)
+          with open("report.md", "w", encoding="utf-8") as fh:
+              fh.write(text)
+          EOF
+      - name: Publish report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-report-${{ github.sha }}
+          path: |
+            test-report.md
+            report.md
+          if-no-files-found: ignore
+          retention-days: 30
