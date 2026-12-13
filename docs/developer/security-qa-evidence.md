@@ -109,3 +109,36 @@ non-blocking defects, pinned as strict xfails:
    dependency port (identity, approval, executor) fails closed; the
    authorizer port propagates raw exceptions. Fix belongs to Devin:
    wrap `authorizer.authorize()` in try/except → `authorization_unavailable`.
+
+## Centralized security regression framework (SR-01..SR-28)
+
+`tests/security_regression/requirements_registry.py` defines 28 security
+requirements covering authentication, independent authorization,
+default-deny, least privilege, org isolation, session expiry, revocation,
+human approval, MCP authorization, privacy, document integrity, retrieval
+restrictions, safe processing, schema validation (in/out), masking, safe
+logging, audit integrity, model artifact integrity, model promotion,
+simulation isolation, resource limits, failure handling, frontend sessions,
+mock isolation, config defaults, dependency integrity and env separation.
+Each entry records: module, expected behavior, severity-if-failed,
+remediation owner, and concrete pytest targets (harmless fixtures only —
+no exploit payloads, scanning or offensive automation).
+
+`build_matrix.py` executes every mapped target in an isolated pytest
+process (per-file isolation is required because several suites import
+bare `conftest` and a combined run binds the name to the wrong module —
+a pre-existing repo constraint), parses junit XML, and renders
+`docs/developer/security-requirements-matrix.md` with per-requirement
+status, actual per-file results, severity and owner. Exit code is
+non-zero when any mandatory requirement fails — this is the release gate.
+
+Latest executed run: **27 PASS, 1 DELEGATED (SR-24 frontend sessions —
+verified via the frontend npm suite, see frontend-qa-evidence.md), 0 FAIL**
+across 56 target files. `test_security_requirements.py` contract-tests the
+registry itself (exactly SR-01..28, complete fields, existing targets,
+documented external evidence).
+
+Honest scope: regression evidence demonstrates engineering invariants; it
+does not constitute a security certification or proof of absolute
+security. Known pinned defects (D-MCP-1/2, D-TWIN-*, D-CONTRACT-*) remain
+tracked as strict xfails owned by their agents.
