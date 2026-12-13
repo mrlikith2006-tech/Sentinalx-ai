@@ -28,3 +28,14 @@ real suite exists, so a green run can never be faked.
 `SENTINEL_E2E_URL`. Phase 7 mock-mode browser coverage is executed by
 Copilot via `npm run test:e2e` in `frontend/`; see
 `docs/developer/browser-e2e-qa-evidence.md`.
+
+## Acceptance suite (18 workflows)
+
+`acceptance_registry.py` defines ACC-01..ACC-18 — full-system acceptance
+workflows with objective, required services/fixtures, initial state,
+expected behavior/authorization/audit/UI outcomes, cleanup and pass/fail
+criteria. `test_acceptance_workflows.py` gates each on
+`requires_integrated_system` + `SENTINEL_E2E_URL`; bodies are `_pending()`
+loud-fail stubs until Claude Code implements them in Phase 8.
+`test_acceptance_registry.py` validates contract completeness without a
+system. Execution runbook: `docs/developer/acceptance-test-instructions.md`.
