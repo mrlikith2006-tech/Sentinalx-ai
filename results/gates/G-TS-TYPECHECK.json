@@ -1,0 +1,8 @@
+{
+  "gate": "G-TS-TYPECHECK",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "tsc --noEmit clean",
+  "timestamp": "2026-12-13T15:14:51+00:00"
+}

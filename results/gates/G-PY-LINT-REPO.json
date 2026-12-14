@@ -1,0 +1,8 @@
+{
+  "gate": "G-PY-LINT-REPO",
+  "status": "failure",
+  "actual": "backend=17 security=30 ml_engine=238 knowledge_security=153 digital_twin=9 ruff violations (owner baselines, advisory)",
+  "target": null,
+  "detail": "advisory \u2014 per-owner remediation tracked in code-quality-report.md",
+  "timestamp": "2026-12-13T15:52:17+00:00"
+}

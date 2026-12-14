@@ -1,0 +1,8 @@
+{
+  "gate": "G-DEP-CONSISTENCY",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "53 python specs parse; npm lockfile consistent",
+  "timestamp": "2026-12-13T15:15:20+00:00"
+}

@@ -1,15 +1,15 @@
 # Quality gate report
 
-Generated: 2026-12-13T15:52:25+00:00
+Generated: 2026-12-14T13:54:21+00:00
 
 Gate states: **PASSED / FAILED / BLOCKED / NOT_RUN / NOT_APPLICABLE**
 
 | State | Count |
 |---|---|
-| PASSED | 12 |
-| FAILED | 4 |
+| PASSED | 17 |
+| FAILED | 5 |
 | BLOCKED | 0 |
-| NOT_RUN | 9 |
+| NOT_RUN | 3 |
 | NOT_APPLICABLE | 0 |
 
 ## Phase 7 — component-level gates
@@ -30,12 +30,12 @@ Gate states: **PASSED / FAILED / BLOCKED / NOT_RUN / NOT_APPLICABLE**
 | `G-DEP-CONSISTENCY` | Dependency specification & lockfile consistency | Copilot | gate | **PASSED** | — | 53 python specs parse; npm lockfile consistent |
 | `G-API-CONTRACT` | API contract compatibility | Copilot | gate | **FAILED** | — | 1133 passed, 323 skipped, 1 failed: R-09 intentional frozen-contract drift (Codex-owned) |
 | `G-SEC-INVARIANTS` | Mandatory security invariants (SR-01..SR-28) | Copilot | gate | **PASSED** | — | security_regression 73 passed; SR matrix green |
-| `G-COV-BACKEND` | Core backend logic coverage | Codex | proposed | **NOT_RUN** | — | no coverage measurement produced |
-| `G-COV-AUTHORIZATION` | Critical authorization logic coverage | Devin | proposed | **NOT_RUN** | — | no coverage measurement produced |
-| `G-COV-ML` | Core ML application logic coverage | DeepSeek | proposed | **NOT_RUN** | — | no coverage measurement produced |
-| `G-COV-KNOWLEDGE` | Core knowledge security logic coverage | Qwen | proposed | **NOT_RUN** | — | no coverage measurement produced |
-| `G-COV-PRIVACY-RETRIEVAL` | Critical privacy and retrieval authorization coverage | Qwen | proposed | **NOT_RUN** | — | no coverage measurement produced |
-| `G-COV-TWIN` | Core digital twin logic coverage | Cline | proposed | **NOT_RUN** | — | no coverage measurement produced |
+| `G-COV-BACKEND` | Core backend logic coverage | Codex | proposed | **PASSED** | 87.9% | target 85% (met) — proposed, pending human approval |
+| `G-COV-AUTHORIZATION` | Critical authorization logic coverage | Devin | proposed | **PASSED** | 90.1% | target 90% (met) — proposed, pending human approval |
+| `G-COV-ML` | Core ML application logic coverage | DeepSeek | proposed | **FAILED** | 75.6% | target 85% (NOT met) — proposed, pending human approval |
+| `G-COV-KNOWLEDGE` | Core knowledge security logic coverage | Qwen | proposed | **PASSED** | 85.4% | target 85% (met) — proposed, pending human approval |
+| `G-COV-PRIVACY-RETRIEVAL` | Critical privacy and retrieval authorization coverage | Qwen | proposed | **PASSED** | 91.3% | target 90% (met) — proposed, pending human approval |
+| `G-COV-TWIN` | Core digital twin logic coverage | Cline | proposed | **PASSED** | 89.5% | target 85% (met) — proposed, pending human approval |
 | `G-COV-FRONTEND` | Core frontend logic coverage | OpenCode | proposed | **PASSED** | 92.18% lines / 85.68% branches (all files); core modules >=85% enforced |  |
 | `G-BUILD-PYTHON` | Python package/deploy artifact validation | per-owner | advisory | **NOT_RUN** | — | container builds require docker; no daemon in Phase 7 env — cd.yml covers post-build |
 | `G-BUILD-FRONTEND` | Frontend production build | OpenCode | gate | **PASSED** | — | next build OK (Next 16.5.0 Turbopack, 68 routes) |
@@ -53,12 +53,12 @@ These coverage targets are acceptance criteria proposed for release; they are me
 
 | Gate | Target | Actual | State |
 |---|---|---|---|
-| `G-COV-BACKEND` | 85% | — | NOT_RUN |
-| `G-COV-AUTHORIZATION` | 90% | — | NOT_RUN |
-| `G-COV-ML` | 85% | — | NOT_RUN |
-| `G-COV-KNOWLEDGE` | 85% | — | NOT_RUN |
-| `G-COV-PRIVACY-RETRIEVAL` | 90% | — | NOT_RUN |
-| `G-COV-TWIN` | 85% | — | NOT_RUN |
+| `G-COV-BACKEND` | 85% | 87.9% | PASSED |
+| `G-COV-AUTHORIZATION` | 90% | 90.1% | PASSED |
+| `G-COV-ML` | 85% | 75.6% | FAILED |
+| `G-COV-KNOWLEDGE` | 85% | 85.4% | PASSED |
+| `G-COV-PRIVACY-RETRIEVAL` | 90% | 91.3% | PASSED |
+| `G-COV-TWIN` | 85% | 89.5% | PASSED |
 | `G-COV-FRONTEND` | 85% | 92.18% lines / 85.68% branches (all files); core modules >=85% enforced | PASSED |
 
 ## Verdict

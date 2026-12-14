@@ -1,0 +1,8 @@
+{
+  "gate": "G-PY-FORMAT",
+  "status": "failure",
+  "actual": "414 files would be reformatted (ruff format --check, advisory)",
+  "target": null,
+  "detail": "",
+  "timestamp": "2026-12-13T15:52:17+00:00"
+}

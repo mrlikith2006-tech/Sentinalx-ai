@@ -1,0 +1,8 @@
+{
+  "gate": "G-COV-FRONTEND",
+  "status": "success",
+  "actual": "92.18% lines / 85.68% branches (all files); core modules >=85% enforced",
+  "target": "85%",
+  "detail": "",
+  "timestamp": "2026-12-13T15:15:32+00:00"
+}

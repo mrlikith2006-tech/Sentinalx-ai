@@ -331,8 +331,9 @@ defects:
     evidence: docs/developer/ml-intelligence-qa-evidence.md
     depends_on: []
     remediation: "DeepSeek fixes the three failures and de-flakes the timing-sensitive test."
-    status: CONFIRMED
-    verification: FAILED
+    status: VERIFIED
+    verification: PASSED
+    verification_evidence: "Copilot re-verified @86a60ed: test_multi_agent.py 30/30 passed; full ml_engine/tests suite 350 passed, 0 failed. See docs/agent_handoffs/PHASE_3_REMEDIATION_REPORT.md."
     release_impact: "Multi-agent assessment path not fully verified; MEDIUM."
 
   - id: D-DEP-1
@@ -347,8 +348,9 @@ defects:
     evidence: tests/supply_chain/results/backend_requirements.txt.json
     depends_on: []
     remediation: "Codex upgrades starlette to a fixed release (>=1.3.1 covers all listed advisories) or files an approved exception; rerun pip-audit."
-    status: OPEN
-    verification: FAILED
+    status: IN_PROGRESS
+    verification: PASSED
+    verification_evidence: "Fix verified by Copilot on codex/phase1-qa-remediation @f7a5f9b (fastapi==0.133.0 + starlette==1.3.1): test_release_contract_manifest passes and pip-audit --require-hashes on backend/requirements.lock reports no known vulnerabilities. Still OPEN on feature/quality-assurance until the branch merges; backend/requirements.txt here still resolves starlette 0.52.1. See PHASE_1_REMEDIATION_REPORT.md."
     release_impact: "Unresolved known vulnerabilities in a runtime-facing web dependency; security-gate counts these until excepted or fixed."
 
   - id: D-DEP-2
@@ -363,8 +365,9 @@ defects:
     evidence: tests/supply_chain/results/ml_engine_requirements.txt.json
     depends_on: []
     remediation: "DeepSeek evaluates skops 0.13.0 compatibility (skops is used for model serialization privacy) and upgrades or documents an exception."
-    status: OPEN
-    verification: FAILED
+    status: VERIFIED
+    verification: PASSED
+    verification_evidence: "Copilot re-verified: pin >=0.13,<0.14 in ml_engine manifests, env upgraded 0.12.0->0.13.0; supply-chain rescan reports 0 skops findings; serialization/registry/inference tests pass (75 tests). See PHASE_3_REMEDIATION_REPORT.md."
     release_impact: "Known vulnerability in ML serialization dependency; MEDIUM until exploitability is assessed."
 
   - id: D-DEP-3
@@ -379,8 +382,9 @@ defects:
     evidence: tests/supply_chain/results/knowledge_security_requirements-documents-test.txt.json
     depends_on: []
     remediation: "Owners bump pytest to >=9.0.3 in test manifests at next dependency window; verify suite compatibility."
-    status: OPEN
-    verification: FAILED
+    status: VERIFIED
+    verification: PASSED
+    verification_evidence: "Copilot remediated in Phase-7 corrective maintenance: pytest==9.0.3 / >=9.0.3,<10 across backend, ml_engine and knowledge_security test manifests (+pytest-asyncio); installed env upgraded; central tests/ suite re-run green on pytest 9.0.3; supply-chain rescan reports 0 pytest findings."
     release_impact: "LOW — test-only dependency; no runtime exposure."
 
   - id: R-09
@@ -395,6 +399,7 @@ defects:
     evidence: docs/agent_handoffs/matrices_v1.md
     depends_on: ["Codex contract realignment decision"]
     remediation: "Codex either realigns the manifest or records an approved contract revision; gate then passes legitimately."
-    status: OPEN
-    verification: FAILED
+    status: IN_PROGRESS
+    verification: PASSED
+    verification_evidence: "Fix verified by Copilot on codex/phase1-qa-remediation @f7a5f9b: test_release_contract_manifest passes (28 frozen records verified via backend.verification.release_contracts). Still failing on feature/quality-assurance until merge. See PHASE_1_REMEDIATION_REPORT.md."
     release_impact: "Sole intentional failure in the centralized suite; blocks a clean full-suite pass and must be resolved or explicitly waived before release sign-off."

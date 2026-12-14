@@ -1,0 +1,8 @@
+{
+  "gate": "G-API-CONTRACT",
+  "status": "failure",
+  "actual": null,
+  "target": null,
+  "detail": "1133 passed, 323 skipped, 1 failed: R-09 intentional frozen-contract drift (Codex-owned)",
+  "timestamp": "2026-12-13T15:14:51+00:00"
+}

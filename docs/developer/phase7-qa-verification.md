@@ -217,3 +217,22 @@ cannot start acceptance until:
 - First real CI execution still pending for docker/trivy/codeql paths.
 - Dependabot execution unverified (config statically validated only).
 - `Makefile` is a 0-byte stub; no make targets exist.
+
+## 11. Corrective maintenance update (post-3bd065e)
+
+Following owner remediations, Phase-7 QA re-verified every prior finding.
+Full detail: [PHASE_7_FINAL_REMEDIATION_REPORT.md](../agent_handoffs/PHASE_7_FINAL_REMEDIATION_REPORT.md).
+
+| Finding | Prior state | Verified state |
+|---|---|---|
+| R-09 contract drift | FAILED (intentional) | Fix verified on `codex/phase1-qa-remediation` @f7a5f9b — `test_release_contract_manifest` passes there; still failing on this branch pending merge |
+| D-ML-2 (3 multi_agent failures) | FAILED | VERIFIED — `test_multi_agent.py` 30/30, ml_engine suite 350 passed @86a60ed |
+| D-DEP-1 starlette 0.52.1 | OPEN | Fix verified on codex branch (fastapi 0.133.0 + starlette 1.3.1, lock pip-audit clean); unmerged — still flagged on this branch |
+| D-DEP-2 skops 0.12.0 | OPEN | VERIFIED — pin >=0.13,<0.14, rescan 0 findings, serialization tests pass |
+| D-DEP-3 pytest 8.4.2 | OPEN | VERIFIED — pytest 9.0.3 across test manifests, suites re-run green, rescan 0 findings |
+| Coverage gates | NOT_RUN | MEASURED — see quality-gate-report.md (ml_engine 75.6% below proposed 85%) |
+| Container builds | NOT_RUN | NOT_RUN — no docker daemon |
+| gitleaks/trivy/pdflatex | NOT_RUN | NOT_RUN — binaries unavailable locally |
+
+Register now: 24 defects — D-ML-2/D-DEP-2/D-DEP-3 VERIFIED, D-DEP-1/R-09
+IN_PROGRESS (fix verified on owner branch, awaiting merge approval).

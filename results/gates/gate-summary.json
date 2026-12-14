@@ -1,0 +1,61 @@
+{
+  "states": {
+    "PASSED": 17,
+    "FAILED": 5,
+    "BLOCKED": 0,
+    "NOT_RUN": 3,
+    "NOT_APPLICABLE": 0
+  },
+  "phase7_blocking_failures": [
+    "G-API-CONTRACT"
+  ],
+  "phase8_pending": [
+    "G-E2E-ACCEPTANCE",
+    "G-INTEGRATED-CONTRACTS"
+  ],
+  "proposed_targets": [
+    {
+      "gate": "G-COV-BACKEND",
+      "target": 85.0,
+      "actual": "87.9%",
+      "state": "PASSED"
+    },
+    {
+      "gate": "G-COV-AUTHORIZATION",
+      "target": 90.0,
+      "actual": "90.1%",
+      "state": "PASSED"
+    },
+    {
+      "gate": "G-COV-ML",
+      "target": 85.0,
+      "actual": "75.6%",
+      "state": "FAILED"
+    },
+    {
+      "gate": "G-COV-KNOWLEDGE",
+      "target": 85.0,
+      "actual": "85.4%",
+      "state": "PASSED"
+    },
+    {
+      "gate": "G-COV-PRIVACY-RETRIEVAL",
+      "target": 90.0,
+      "actual": "91.3%",
+      "state": "PASSED"
+    },
+    {
+      "gate": "G-COV-TWIN",
+      "target": 85.0,
+      "actual": "89.5%",
+      "state": "PASSED"
+    },
+    {
+      "gate": "G-COV-FRONTEND",
+      "target": 85.0,
+      "actual": "92.18% lines / 85.68% branches (all files); core modules >=85% enforced",
+      "state": "PASSED"
+    }
+  ],
+  "generated": "2026-12-14T13:54:21+00:00"
+}

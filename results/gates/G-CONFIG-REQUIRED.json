@@ -1,0 +1,8 @@
+{
+  "gate": "G-CONFIG-REQUIRED",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "8 files verified",
+  "timestamp": "2026-12-13T15:14:46+00:00"
+}

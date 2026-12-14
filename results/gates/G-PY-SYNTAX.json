@@ -1,0 +1,8 @@
+{
+  "gate": "G-PY-SYNTAX",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "compileall clean on 7 trees",
+  "timestamp": "2026-12-13T15:14:51+00:00"
+}

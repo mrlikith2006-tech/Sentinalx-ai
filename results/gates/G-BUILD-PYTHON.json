@@ -1,0 +1,8 @@
+{
+  "gate": "G-BUILD-PYTHON",
+  "status": "skipped",
+  "actual": null,
+  "target": null,
+  "detail": "container builds require docker; no daemon in Phase 7 env \u2014 cd.yml covers post-build",
+  "timestamp": "2026-12-13T15:52:18+00:00"
+}

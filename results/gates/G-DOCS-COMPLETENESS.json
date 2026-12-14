@@ -1,0 +1,8 @@
+{
+  "gate": "G-DOCS-COMPLETENESS",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "14 non-empty qa-evidence docs (min 10)",
+  "timestamp": "2026-12-13T15:14:46+00:00"
+}

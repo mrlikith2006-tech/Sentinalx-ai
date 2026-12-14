@@ -71,7 +71,7 @@ def test_docker_covers_every_dockerfile_directory():
     dockerfiles = {
         str(p.parent.relative_to(ROOT)).replace("\\", "/")
         for p in ROOT.rglob("Dockerfile*")
-        if "node_modules" not in p.parts and ".venv" not in p.parts
+        if "node_modules" not in p.parts and ".venv" not in p.parts and ".worktrees" not in p.parts
     }
     assert dockerfiles == EXPECTED_DOCKERFILE_DIRS
 

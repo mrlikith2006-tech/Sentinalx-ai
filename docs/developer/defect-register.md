@@ -8,7 +8,7 @@ Total defects: **24**
 |---|---|---|---|---|---|---|---|
 | D-CONTRACT-1 | Outcome vocabulary split: security.zero_trust vs frozen Decision.outcome | `backend/contracts + security/zero_trust` | Codex | HIGH | P1 | CONFIRMED | FAILED |
 | D-CONTRACT-4 | Twin SimulationState vocabulary diverges from API contract | `digital_twin + backend/api` | Cline | HIGH | P1 | CONFIRMED | FAILED |
-| D-DEP-1 | starlette 0.52.1 has known vulnerabilities (PYSEC-2026-161/2280/2281/249/248) in backend runtime dependency | `backend dependencies` | Codex | HIGH | P1 | OPEN | FAILED |
+| D-DEP-1 | starlette 0.52.1 has known vulnerabilities (PYSEC-2026-161/2280/2281/249/248) in backend runtime dependency | `backend dependencies` | Codex | HIGH | P1 | IN_PROGRESS | PASSED |
 | D-ML-1 | behavioral_analysis module is empty stubs — capability unavailable | `ml_engine/behavioral_analysis` | DeepSeek V4 Flash | HIGH | P1 | CONFIRMED | FAILED |
 | D-TWIN-1 | pause() mid-run crashes run(): paused -> completed invalid transition | `digital_twin` | Cline | HIGH | P1 | CONFIRMED | XFAIL_PINNED |
 | D-TWIN-2 | cancel() mid-run double-transitions and crashes | `digital_twin` | Cline | HIGH | P1 | CONFIRMED | XFAIL_PINNED |
@@ -17,16 +17,16 @@ Total defects: **24**
 | D-CONTRACT-5 | Intra-security outcome split: require_approval vs approval_required | `security/zero_trust + security/mcp_gateway + security/audit` | Devin | MEDIUM | P2 | CONFIRMED | FAILED |
 | D-CONTRACT-6 | Twin benchmark zod contract not diffed against BenchmarkRequest/ResultView | `frontend ↔ digital_twin` | Cline + OpenCode | MEDIUM | P2 | BLOCKED | NOT_RUN |
 | D-CONTRACT-7 | integration/contracts/*.yaml are 0-byte placeholder files | `integration/contracts` | Claude Code | MEDIUM | P2 | BLOCKED | NOT_RUN |
-| D-DEP-2 | skops 0.12.0 vulnerable (PYSEC-2026-1925) in ml_engine manifests | `ml_engine dependencies` | DeepSeek V4 Flash | MEDIUM | P2 | OPEN | FAILED |
+| D-DEP-2 | skops 0.12.0 vulnerable (PYSEC-2026-1925) in ml_engine manifests | `ml_engine dependencies` | DeepSeek V4 Flash | MEDIUM | P2 | VERIFIED | PASSED |
 | D-INFRA-1 | security/Dockerfile and knowledge_security/Dockerfile are 0-byte stubs | `infrastructure` | Devin / Qwen | MEDIUM | P2 | CONFIRMED | FAILED |
 | D-MCP-1 | schema_is_safe() is dead code — remote-$ref tool schemas escape validation | `security/mcp_gateway` | Devin | MEDIUM | P2 | CONFIRMED | XFAIL_PINNED |
 | D-MCP-2 | McpGateway.invoke() does not contain authorizer exceptions | `security/mcp_gateway` | Devin | MEDIUM | P2 | CONFIRMED | XFAIL_PINNED |
-| D-ML-2 | multi_agent owner suite has 3 failures + 1 timing-flaky test | `ml_engine/multi_agent` | DeepSeek V4 Flash | MEDIUM | P2 | CONFIRMED | FAILED |
+| D-ML-2 | multi_agent owner suite has 3 failures + 1 timing-flaky test | `ml_engine/multi_agent` | DeepSeek V4 Flash | MEDIUM | P2 | VERIFIED | PASSED |
 | D-TWIN-3 | _Fictional.fictional flag accepted at construction; only caught post-hoc | `digital_twin` | Cline | MEDIUM | P2 | CONFIRMED | XFAIL_PINNED |
 | D-TWIN-5 | Privacy source_trust scenario raises ValidationError — inconclusive | `digital_twin` | Cline | MEDIUM | P2 | CONFIRMED | XFAIL_PINNED |
 | D-TWIN-6 | POST /v1/policy/simulate leaks ValidationError as HTTP 500 | `digital_twin/api` | Cline | MEDIUM | P2 | CONFIRMED | XFAIL_PINNED |
-| R-09 | Frozen-contract drift gate intentionally failing (release manifest freeze check) | `backend/verification + tests/api_contract` | Codex | MEDIUM | P2 | OPEN | FAILED |
-| D-DEP-3 | pytest 8.4.2 vulnerable (PYSEC-2026-1845) in test-only manifests | `test dependencies (knowledge_security, ml_engine dev)` | Qwen / DeepSeek V4 Flash | LOW | P3 | OPEN | FAILED |
+| R-09 | Frozen-contract drift gate intentionally failing (release manifest freeze check) | `backend/verification + tests/api_contract` | Codex | MEDIUM | P2 | IN_PROGRESS | PASSED |
+| D-DEP-3 | pytest 8.4.2 vulnerable (PYSEC-2026-1845) in test-only manifests | `test dependencies (knowledge_security, ml_engine dev)` | Qwen / DeepSeek V4 Flash | LOW | P3 | VERIFIED | PASSED |
 | D-INFRA-2 | ml_engine Dockerfile has no HEALTHCHECK | `infrastructure` | DeepSeek V4 Flash | LOW | P3 | CONFIRMED | MANUAL_REVIEW |
 | D-INFRA-3 | docker-compose.prod.yml ml_engine_gpu lacks cpu/memory limits | `infrastructure` | Cline | LOW | P3 | CONFIRMED | FAILED |
 | D-TWIN-4 | PrivacyScenarioResult.reproducibility_hash never populated | `digital_twin` | Cline | LOW | P3 | CONFIRMED | XFAIL_PINNED |
@@ -63,7 +63,7 @@ Total defects: **24**
 
 - **Module:** `backend dependencies` — **Agent:** Codex
 - **Severity / Priority:** HIGH / P1
-- **Status:** OPEN — **Verification:** FAILED
+- **Status:** IN_PROGRESS — **Verification:** PASSED
 - **Repro:** `tests/supply_chain/test_supply_chain.py`
 - **Expected:** No known vulnerabilities in runtime-facing dependencies, or an approved exception with compensating control.
 - **Actual:** pip-audit reports multiple PYSEC advisories against starlette 0.52.1 (fix versions 1.0.1/1.3.x); exceptions.yaml contains no approved exceptions, so findings are unresolved.
@@ -180,7 +180,7 @@ Total defects: **24**
 
 - **Module:** `ml_engine dependencies` — **Agent:** DeepSeek V4 Flash
 - **Severity / Priority:** MEDIUM / P2
-- **Status:** OPEN — **Verification:** FAILED
+- **Status:** VERIFIED — **Verification:** PASSED
 - **Repro:** `tests/supply_chain/test_supply_chain.py`
 - **Expected:** ML dependencies free of known vulnerabilities or excepted with justification.
 - **Actual:** pip-audit flags skops 0.12.0 (fix 0.13.0) in requirements.txt, requirements-dev.txt and requirements-graph.txt; no approved exception on file.
@@ -232,7 +232,7 @@ Total defects: **24**
 
 - **Module:** `ml_engine/multi_agent` — **Agent:** DeepSeek V4 Flash
 - **Severity / Priority:** MEDIUM / P2
-- **Status:** CONFIRMED — **Verification:** FAILED
+- **Status:** VERIFIED — **Verification:** PASSED
 - **Repro:** `ml_engine/tests/test_multi_agent.py::test_agent_interface_is_standardized_and_advisory`
 - **Expected:** All multi_agent tests pass deterministically.
 - **Actual:** test_agent_interface_is_standardized_and_advisory, test_aggregator_confidence_weighting_and_coverage, test_binary_metrics_account_for_unknowns fail; one additional timing-flaky test.
@@ -284,7 +284,7 @@ Total defects: **24**
 
 - **Module:** `backend/verification + tests/api_contract` — **Agent:** Codex
 - **Severity / Priority:** MEDIUM / P2
-- **Status:** OPEN — **Verification:** FAILED
+- **Status:** IN_PROGRESS — **Verification:** PASSED
 - **Repro:** `tests/api_contract/test_compatibility_matrix.py::test_release_contract_manifest`
 - **Expected:** Frozen v1 contract manifest matches released contract surface.
 - **Actual:** Intentional drift detected — gate fails by design until contract realignment is recorded.
@@ -297,7 +297,7 @@ Total defects: **24**
 
 - **Module:** `test dependencies (knowledge_security, ml_engine dev)` — **Agent:** Qwen / DeepSeek V4 Flash
 - **Severity / Priority:** LOW / P3
-- **Status:** OPEN — **Verification:** FAILED
+- **Status:** VERIFIED — **Verification:** PASSED
 - **Repro:** `tests/supply_chain/test_supply_chain.py`
 - **Expected:** Test tooling free of known vulnerabilities or excepted.
 - **Actual:** pip-audit flags pytest 8.4.2 (fix 9.0.3) in requirements-documents-test.txt and requirements-dev.txt; test-only exposure, no approved exception.

@@ -32,7 +32,7 @@ def test_all_requirement_manifests_inventoried():
     on_disk = {
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("requirements*.txt")
-        if "node_modules" not in p.parts
+        if "node_modules" not in p.parts and ".worktrees" not in p.parts
     }
     assert set(manifests) == on_disk
     assert specs, "no python specs parsed"
@@ -60,7 +60,7 @@ def test_docker_bases_cover_all_dockerfiles():
     dockerfiles = {
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("Dockerfile")
-        if "node_modules" not in p.parts
+        if "node_modules" not in p.parts and ".worktrees" not in p.parts
     }
     covered = {b.dockerfile for b in bases}
     # every Dockerfile with a FROM is represented

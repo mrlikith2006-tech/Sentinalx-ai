@@ -1,0 +1,8 @@
+{
+  "gate": "G-PY-LINT",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "ruff check tests/ clean",
+  "timestamp": "2026-12-13T15:14:51+00:00"
+}

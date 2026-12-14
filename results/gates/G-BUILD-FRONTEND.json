@@ -1,0 +1,8 @@
+{
+  "gate": "G-BUILD-FRONTEND",
+  "status": "success",
+  "actual": null,
+  "target": null,
+  "detail": "next build OK (Next 16.5.0 Turbopack, 68 routes)",
+  "timestamp": "2026-12-13T15:15:32+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "gate": "G-PY-TYPING",
+  "status": "failure",
+  "actual": "mypy: backend+security=75, mlks+dt=502, tests=701 errors (advisory)",
+  "target": null,
+  "detail": "",
+  "timestamp": "2026-12-13T15:52:18+00:00"
+}

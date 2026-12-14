@@ -1,6 +1,6 @@
 # Dependency Security & Supply-Chain Report
 
-Generated 2026-12-13 16:46 UTC by `tests/supply_chain/build_report.py`. Static inventory + available scanners only — absence of reported vulnerabilities does NOT guarantee security.
+Generated 2026-12-14 13:48 UTC by `tests/supply_chain/build_report.py`. Static inventory + available scanners only — absence of reported vulnerabilities does NOT guarantee security.
 
 ## Scanner availability & freshness
 
@@ -18,10 +18,10 @@ Generated 2026-12-13 16:46 UTC by `tests/supply_chain/build_report.py`. Static i
 
 ## Inventory summary
 
-- Python spec entries: **53** across 13 manifests
-- Pinned (`==`) specs: **30** / 53
+- Python spec entries: **56** across 13 manifests
+- Pinned (`==`) specs: **30** / 56
 - npm components (direct + transitive): **305**
-- Docker base images: **10** (0 digest-pinned)
+- Docker base images: **5** (0 digest-pinned)
 - GitHub Actions `uses:` refs: **208** (0 SHA-pinned)
 - Model artifact files/registries: **4**
 
@@ -29,7 +29,6 @@ Generated 2026-12-13 16:46 UTC by `tests/supply_chain/build_report.py`. Static i
 
 | Package | Installed | Vulnerability | Fix versions | Source | Owner |
 |---|---|---|---|---|---|
-| pytest | 8.4.2 | PYSEC-2026-1845 | 9.0.3 | backend/requirements-test.txt | Codex |
 | starlette | 0.52.1 | PYSEC-2026-161 | 1.0.1 | backend/requirements-test.txt | Codex |
 | starlette | 0.52.1 | PYSEC-2026-2281 | 1.1.0 | backend/requirements-test.txt | Codex |
 | starlette | 0.52.1 | PYSEC-2026-2280 | 1.1.0 | backend/requirements-test.txt | Codex |
@@ -40,8 +39,6 @@ Generated 2026-12-13 16:46 UTC by `tests/supply_chain/build_report.py`. Static i
 | starlette | 0.52.1 | PYSEC-2026-2280 | 1.1.0 | backend/requirements.txt | Codex |
 | starlette | 0.52.1 | PYSEC-2026-249 | 1.3.1 | backend/requirements.txt | Codex |
 | starlette | 0.52.1 | PYSEC-2026-248 | 1.3.0 | backend/requirements.txt | Codex |
-| pytest | 8.4.2 | PYSEC-2026-1845 | 9.0.3 | ml_engine/requirements-dev.txt | DeepSeek |
-| pytest | 8.4.2 | PYSEC-2026-1845 | 9.0.3 | knowledge_security/requirements-documents-test.txt | Qwen |
 
 ### Potentially relevant (not confirmed affected)
 
@@ -55,15 +52,15 @@ Cross-manifest spec divergence (review for compatibility, do NOT auto-upgrade ma
 - `fastapi`: ['==0.128.8', '==0.162.7'] across backend/requirements.txt, digital_twin/requirements.txt
 - `numpy`: ['==1.26.4', '>=1.26,<3'] across digital_twin/requirements.txt, knowledge_security/requirements-retrieval-research.txt, ml_engine/requirements-transformer.txt, ml_engine/requirements.txt
 - `pydantic`: ['==2.12.5', '>=2.7,<3'] across backend/requirements.txt, digital_twin/requirements.txt, knowledge_security/requirements-documents.txt, knowledge_security/requirements-retrieval-research.txt, ml_engine/requirements-transformer.txt, ml_engine/requirements.txt, security/requirements.txt
-- `pytest`: ['==8.4.2', '>=8.0,<9'] across backend/requirements-test.txt, knowledge_security/requirements-documents-test.txt, ml_engine/requirements-dev.txt
+- `pytest`: ['==9.0.3', '>=9.0.3,<10'] across backend/requirements-test.txt, knowledge_security/requirements-documents-test.txt, ml_engine/requirements-dev.txt
 - `scikit-learn`: ['==1.9.1', '>=1.5,<2'] across knowledge_security/requirements-retrieval-research.txt, ml_engine/requirements.txt
 - `scipy`: ['==1.15.3', '==1.16.3', '>=1.11,<2'] across digital_twin/requirements.txt, knowledge_security/requirements-retrieval-research.txt, ml_engine/requirements-transformer.txt, ml_engine/requirements.txt
 - `torch`: ['>=2.2,<3', '>=2.3'] across ml_engine/requirements-graph.txt, ml_engine/requirements-transformer.txt
 
 ## Pinning assessment
 
-- Python: 23 range/unpinned specs (mostly ml_engine `>=` ranges — reproducibility risk; owner: DeepSeek).
-- Docker: 10/10 base images lack digest pinning (`python:3.12-slim` is tag-only — mutable reference; owner: Cline).
+- Python: 26 range/unpinned specs (mostly ml_engine `>=` ranges — reproducibility risk; owner: DeepSeek).
+- Docker: 5/5 base images lack digest pinning (`python:3.12-slim` is tag-only — mutable reference; owner: Cline).
 - GitHub Actions: 208/208 `uses:` refs are tag-pinned, not SHA-pinned (owner: Copilot; recommend SHA pinning for supply-chain integrity).
 
 ## Model artifact provenance
@@ -86,7 +83,6 @@ None approved. `tests/supply_chain/exceptions.yaml` is the registry; entries req
 
 | Finding | Owner | Status |
 |---|---|---|
-| pytest PYSEC-2026-1845 | Codex | open — fix 9.0.3 (compatibility test required before upgrade) |
 | starlette PYSEC-2026-161 | Codex | open — fix 1.0.1 (compatibility test required before upgrade) |
 | starlette PYSEC-2026-2281 | Codex | open — fix 1.1.0 (compatibility test required before upgrade) |
 | starlette PYSEC-2026-2280 | Codex | open — fix 1.1.0 (compatibility test required before upgrade) |
@@ -97,8 +93,6 @@ None approved. `tests/supply_chain/exceptions.yaml` is the registry; entries req
 | starlette PYSEC-2026-2280 | Codex | open — fix 1.1.0 (compatibility test required before upgrade) |
 | starlette PYSEC-2026-249 | Codex | open — fix 1.3.1 (compatibility test required before upgrade) |
 | starlette PYSEC-2026-248 | Codex | open — fix 1.3.0 (compatibility test required before upgrade) |
-| pytest PYSEC-2026-1845 | DeepSeek | open — fix 9.0.3 (compatibility test required before upgrade) |
-| pytest PYSEC-2026-1845 | Qwen | open — fix 9.0.3 (compatibility test required before upgrade) |
 
 ## SBOM
 

@@ -163,7 +163,7 @@ def npm_inventory() -> list[NpmDep]:
 def docker_inventory() -> list[DockerBase]:
     bases = []
     for df in sorted(ROOT.rglob("Dockerfile")):
-        if "node_modules" in df.parts:
+        if "node_modules" in df.parts or ".worktrees" in df.parts:
             continue
         rel = df.relative_to(ROOT).as_posix()
         lines = df.read_text(encoding="utf-8", errors="replace").splitlines()

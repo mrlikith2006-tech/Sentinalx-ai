@@ -1,13 +1,13 @@
 # Secret Scanning & Repository Configuration Report
 
-Generated: 2026-12-13T15:08:06+00:00
+Generated: 2026-12-13T16:59:46+00:00
 
 ## Coverage
 
 | Scanner | Scope | Result |
 |---|---|---|
 | detect-secrets 1.5.0 (all plugins) | HEAD working tree, 403 live + 25 allowlisted findings | low: 403 |
-| git-history high-signal patterns | 56 revisions, 0 findings | none |
+| git-history high-signal patterns | 59 revisions, 0 findings | none |
 | Secure-config checks | 7 check groups (RC-1..RC-8) | see below |
 
 Exclusions: node_modules, .venv, .git, .next, test-artifacts, __pycache__, results dirs, package-lock.json, *.lock, *.min.js/css. Lockfile integrity hashes are not secrets.
