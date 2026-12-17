@@ -10,7 +10,7 @@
 torch>=2.3
 transformers>=4.48,<6
 safetensors>=0.4
-tokenizers>=0.19
+tokenizers>=0.23.3
 sentencepiece>=0.2
 # DeBERTa-v3 publishes only ``spm.model``. When the sentencepiece native
 # extension cannot load on a host, transformers converts that file with a
