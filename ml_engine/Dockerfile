@@ -4,7 +4,7 @@
 # This image does not serve a production inference API and does not train or
 # promote a model. It is a packaging aid for the Phase 3 pipeline and was not
 # built in the current development environment.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
