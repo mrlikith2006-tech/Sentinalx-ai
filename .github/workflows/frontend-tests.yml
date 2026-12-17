@@ -41,8 +41,8 @@ jobs:
     outputs:
       frontend: ${{ steps.filter.outputs.frontend }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
@@ -64,8 +64,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -92,8 +92,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -104,7 +104,7 @@ jobs:
         run: npm run test:coverage
       - name: Upload coverage
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-coverage-${{ github.sha }}
           path: frontend/coverage/
@@ -121,8 +121,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -163,8 +163,8 @@ jobs:
       NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
       TWIN_VERIFIED_PROXY_ENABLED: "true"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -198,8 +198,8 @@ jobs:
       NEXT_PUBLIC_EVENTS_WS_PATH: /api/v1/events/ws
       TWIN_VERIFIED_PROXY_ENABLED: "true"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -249,7 +249,7 @@ jobs:
           SENTINEL_BROWSER_CHANNEL: chromium
       - name: Upload browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-fixture-evidence-${{ github.sha }}
           path: |
@@ -290,8 +290,8 @@ jobs:
       NEXT_PUBLIC_ENABLE_MOCK_AUTH: "false"
       TWIN_VERIFIED_PROXY_ENABLED: "true"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -316,7 +316,7 @@ jobs:
         run: node tests/e2e/run.mjs --mode mock --browser webkit --base-url http://127.0.0.1:3118
       - name: Upload e2e artifacts (screenshots/traces/report — captured only from real runs)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-mock-artifacts-${{ github.sha }}
           path: frontend/test-artifacts/
@@ -356,7 +356,7 @@ jobs:
           print("frontend quality gate inputs: PASS")
           EOF
       - name: Download published artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: "frontend-*-${{ github.sha }}"
           merge-multiple: true
@@ -373,7 +373,7 @@ jobs:
           EOF
       - name: Publish report index
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-test-report-${{ github.sha }}
           path: frontend-test-report.md
