@@ -47,7 +47,7 @@ jobs:
       environment: ${{ steps.meta.outputs.environment }}
       rc_id: ${{ steps.meta.outputs.rc_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate version and environment
         id: meta
         run: |
@@ -88,7 +88,7 @@ jobs:
             "production_release": false
           }
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-manifest-${{ github.sha }}
           path: release/release-manifest.json
@@ -126,8 +126,8 @@ jobs:
     timeout-minutes: 20
     needs: [release-initiation]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -138,7 +138,7 @@ jobs:
         run: python -m pytest tests/supply_chain -q
       - name: Regenerate masked secret-scan report artifact
         run: python tests/secret_scanning/build_report.py docs/developer/secret-scan-report.md || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: security-evidence-${{ github.sha }}
@@ -157,7 +157,7 @@ jobs:
       matrix:
         service: [backend, security, ml_engine, knowledge_security, digital_twin, frontend]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build image
         run: |
           VERSION="${{ inputs.version || github.ref_name }}"
@@ -171,12 +171,12 @@ jobs:
            "built_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
           EOF
       - name: Trivy image scan (HIGH/CRITICAL fail)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: sentinelai-x-${{ matrix.service }}:${{ inputs.version || github.ref_name }}
           severity: HIGH,CRITICAL
           exit-code: "1"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-image-${{ matrix.service }}-${{ github.sha }}
           path: release-images/
@@ -189,8 +189,8 @@ jobs:
     timeout-minutes: 10
     needs: [release-initiation]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pyyaml
@@ -204,7 +204,7 @@ jobs:
           out = write_sbom(build_inventory())
           print("SBOM:", out)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom-${{ github.sha }}
           path: docs/developer/sbom.cdx.json
@@ -217,7 +217,7 @@ jobs:
     timeout-minutes: 5
     needs: [release-initiation]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Require changelog section for release version
         run: |
           VERSION="${{ inputs.version || github.ref_name }}"
@@ -245,8 +245,8 @@ jobs:
     timeout-minutes: 10
     needs: [release-initiation]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pyyaml
@@ -295,16 +295,16 @@ jobs:
     timeout-minutes: 15
     needs: [release-initiation, build-images, sbom, changelog-validation]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: release-image-*
           path: release-images
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sbom-${{ github.sha }}
           path: sbom
@@ -378,7 +378,7 @@ jobs:
           EOF
           tar -czf "release-${VERSION}.tar.gz" -C release "${VERSION}"
           sha256sum "release-${VERSION}.tar.gz" > "release-${VERSION}.tar.gz.sha256"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-candidate-${{ inputs.version || github.ref_name }}-${{ github.sha }}
           path: |
@@ -397,7 +397,7 @@ jobs:
     # has protection rules configured (repo Settings → Environments).
     environment: ${{ inputs.environment || 'staging' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Record approval context
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -424,7 +424,7 @@ jobs:
           else
             echo "Publication not requested or GHCR_PUBLISH unset — no-op."
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: approval-record-${{ github.sha }}
           path: approval-record.md
@@ -493,7 +493,7 @@ jobs:
           print("\n".join(lines))
           EOF
           cat release-status.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-status-${{ github.sha }}
           path: release-status.md

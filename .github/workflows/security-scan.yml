@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # full history on scheduled/main runs
       - name: Install gitleaks
@@ -52,7 +52,7 @@ jobs:
           fi
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gitleaks-report-${{ github.sha }}
           path: gitleaks.sarif
@@ -64,8 +64,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install bandit[toml]
@@ -92,7 +92,7 @@ jobs:
           EOF
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bandit-reports-${{ github.sha }}
           path: bandit-*.json
@@ -119,8 +119,8 @@ jobs:
           - knowledge_security/requirements-retrieval-research.txt
           - digital_twin/requirements.txt
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: pip-audit ${{ matrix.manifest }} (advisory — dispositions via exceptions.yaml)
@@ -130,7 +130,7 @@ jobs:
             --format json --output "pip-audit-$(echo ${{ matrix.manifest }} | tr '/' '_').json" || true
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pip-audit-${{ strategy.job-index }}-${{ github.sha }}
           path: pip-audit-*.json
@@ -145,14 +145,14 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - run: npm audit --json > npm-audit.json || true
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: npm-audit-${{ github.sha }}
           path: frontend/npm-audit.json
@@ -164,9 +164,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy filesystem scan (HIGH/CRITICAL gate)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -175,7 +175,7 @@ jobs:
           exit-code: "1"
       - name: Trivy fs JSON report (all severities for aggregation)
         if: always()
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -184,7 +184,7 @@ jobs:
           output: trivy-fs-results.json
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-fs-report-${{ github.sha }}
           path: trivy-fs-results.json
@@ -196,9 +196,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy misconfiguration scan (Dockerfile/compose/IaC)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: .
@@ -207,7 +207,7 @@ jobs:
           exit-code: "0"  # aggregated by the security gate (CRITICAL fails there)
       - name: Trivy config JSON report
         if: always()
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: .
@@ -216,7 +216,7 @@ jobs:
           output: trivy-config-results.json
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-config-report-${{ github.sha }}
           path: trivy-config-results.json
@@ -228,7 +228,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compose file validation
         run: |
           set -e
@@ -237,7 +237,7 @@ jobs:
             echo "== $f"
             docker compose -f "$f" config -q
           done
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Infrastructure YAML parse check
@@ -263,8 +263,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -290,7 +290,7 @@ jobs:
         run: python tests/security_regression/build_matrix.py
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-invariants-${{ github.sha }}
           path: |
@@ -311,7 +311,7 @@ jobs:
       contents: read
       security-events: write  # required only for code-scanning upload
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v3
         with:
           languages: python, javascript-typescript
@@ -337,13 +337,13 @@ jobs:
       - security-invariants
       - codeql
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Download all scan artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: "*-${{ github.sha }}"
           merge-multiple: true
@@ -371,7 +371,7 @@ jobs:
             --out security-report.md --gate-out gate-result.json
       - name: Upload security report + gate result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report-${{ github.sha }}
           path: |
