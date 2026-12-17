@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-12-17T15:06:21.701396+00:00",
+  "profile": "lightweight (NOT the complete integrated platform)",
+  "host": {
+    "python": "3.11.9",
+    "platform": "win32",
+    "cpu_count": 24
+  },
+  "services": [
+    {
+      "name": "backend",
+      "command": [
+        "C:/Users/Lenovo/AppData/Local/Temp/claude/s/568478997419/scratchpad/venv-backend/Scripts/python.exe",
+        "-m",
+        "uvicorn",
+        "backend.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18000",
+        "--no-access-log",
+        "--timeout-graceful-shutdown",
+        "10"
+      ],
+      "port": 18000,
+      "started": true,
+      "startup_seconds": 3.62,
+      "shutdown_seconds": 0.23,
+      "exit_code": 3,
+      "probes": [
+        {
+          "name": "liveness",
+          "method": "GET",
+          "url": "http://127.0.0.1:18000/api/v1/health/live",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "{\"data\":{\"status\":\"live\"},\"request_id\":\"24893226-4e38-4e29-8c00-876967f6ff16\"}"
+        },
+        {
+          "name": "readiness",
+          "method": "GET",
+          "url": "http://127.0.0.1:18000/api/v1/health/ready",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "{\"data\":{\"status\":\"ready\"},\"request_id\":\"19609820-e82a-479b-98f1-61c94292f4e5\"}"
+        },
+        {
+          "name": "openapi",
+          "method": "GET",
+          "url": "http://127.0.0.1:18000/openapi.json",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"SentinelAI X Gateway\",\"version\":\"1.0.0\"},\"paths\":{\"/health/live\":{\"get\":{\"tags\":[\"health\"],\"summary\":\"Live\",\"operationId\":\"live_health_live_get\",\"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/s"
+        },
+        {
+          "name": "unauthenticated risk submit is rejected",
+          "method": "POST",
+          "url": "http://127.0.0.1:18000/v1/risk-assessments",
+          "status": 401,
+          "ok": true,
+          "expectation": "401/403/422, never 2xx",
+          "detail": "{\"error\":{\"code\":\"unauthenticated\",\"message\":\"Bearer credential required\",\"request_id\":\"ba8aaf85-a0a2-4243-8b79-4d7d23f9b3df\",\"retryable\":false}}"
+        },
+        {
+          "name": "websocket upgrade without credentials",
+          "method": "GET(Upgrade)",
+          "url": "ws://127.0.0.1:18000/api/v1/events/ws",
+          "status": 403,
+          "ok": true,
+          "expectation": "rejected (not 101)",
+          "detail": "HTTP/1.1 403 Forbidden"
+        }
+      ],
+      "log_tail": [
+        "INFO:     Started server process [15336]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)",
+        "{\"event\": \"http.request\", \"request_id\": \"d60e720a-e0b9-4114-8929-2055c8eadfb5\", \"route\": \"/api/v1/health/ready\", \"status\": 200, \"duration_ms\": 16.0}",
+        "{\"event\": \"http.request\", \"request_id\": \"24893226-4e38-4e29-8c00-876967f6ff16\", \"route\": \"/api/v1/health/live\", \"status\": 200, \"duration_ms\": 0.0}",
+        "{\"event\": \"http.request\", \"request_id\": \"19609820-e82a-479b-98f1-61c94292f4e5\", \"route\": \"/api/v1/health/ready\", \"status\": 200, \"duration_ms\": 0.0}",
+        "{\"event\": \"http.request\", \"request_id\": \"26c4f751-ffaf-48d7-ab48-d402182169df\", \"route\": \"unmatched\", \"status\": 200, \"duration_ms\": 437.0}",
+        "{\"event\": \"http.request\", \"request_id\": \"ba8aaf85-a0a2-4243-8b79-4d7d23f9b3df\", \"route\": \"/v1/risk-assessments\", \"status\": 401, \"duration_ms\": 0.0}",
+        "INFO:     127.0.0.1:54604 - \"WebSocket /api/v1/events/ws\" 403",
+        "INFO:     connection rejected (403 Forbidden)",
+        "INFO:     Shutting down",
+        "INFO:     Waiting for application shutdown.",
+        "INFO:     Application shutdown complete.",
+        "INFO:     Finished server process [15336]"
+      ],
+      "error": ""
+    },
+    {
+      "name": "backend-restart",
+      "command": [
+        "C:/Users/Lenovo/AppData/Local/Temp/claude/s/568478997419/scratchpad/venv-backend/Scripts/python.exe",
+        "-m",
+        "uvicorn",
+        "backend.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18000",
+        "--no-access-log",
+        "--timeout-graceful-shutdown",
+        "10"
+      ],
+      "port": 18000,
+      "started": true,
+      "startup_seconds": 3.61,
+      "shutdown_seconds": 0.23,
+      "exit_code": 3,
+      "probes": [
+        {
+          "name": "readiness after restart",
+          "method": "GET",
+          "url": "http://127.0.0.1:18000/api/v1/health/ready",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "{\"data\":{\"status\":\"ready\"},\"request_id\":\"fdab54d7-1296-47d0-85e8-c5eed008f184\"}"
+        }
+      ],
+      "log_tail": [
+        "INFO:     Started server process [35740]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)",
+        "{\"event\": \"http.request\", \"request_id\": \"df5a7edb-39e1-4358-890d-62f35006d064\", \"route\": \"/api/v1/health/ready\", \"status\": 200, \"duration_ms\": 0.0}",
+        "{\"event\": \"http.request\", \"request_id\": \"fdab54d7-1296-47d0-85e8-c5eed008f184\", \"route\": \"/api/v1/health/ready\", \"status\": 200, \"duration_ms\": 0.0}",
+        "INFO:     Shutting down",
+        "INFO:     Waiting for application shutdown.",
+        "INFO:     Application shutdown complete.",
+        "INFO:     Finished server process [35740]"
+      ],
+      "error": ""
+    },
+    {
+      "name": "digital_twin",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "uvicorn",
+        "digital_twin.api.app:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18010",
+        "--timeout-graceful-shutdown",
+        "10"
+      ],
+      "port": 18010,
+      "started": true,
+      "startup_seconds": 3.08,
+      "shutdown_seconds": 0.16,
+      "exit_code": 3,
+      "probes": [
+        {
+          "name": "health",
+          "method": "GET",
+          "url": "http://127.0.0.1:18010/health",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "{\"status\":\"healthy\",\"version\":\"0.1.0\",\"uptime_seconds\":1.09,\"checks\":{\"engine\":true,\"job_manager\":true,\"scenarios\":true,\"benchmarks\":true}}"
+        },
+        {
+          "name": "metrics",
+          "method": "GET",
+          "url": "http://127.0.0.1:18010/metrics",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "# TYPE http_requests_total counter http_requests_total{method=\"GET\",route=\"health\",status=\"2xx\"} 2.0 # TYPE http_requests_total counter http_requests_total{service=\"digital_twin\",status_class=\"2xx\"} 2.0 # TYPE http_request_duration_seconds histogram http_request_duration_seconds_bucket{method=\"GET\","
+        },
+        {
+          "name": "simulations list without credentials",
+          "method": "GET",
+          "url": "http://127.0.0.1:18010/v1/simulations",
+          "status": 401,
+          "ok": true,
+          "expectation": "recorded as observed (tenant enforcement is a Phase 8 open item)",
+          "detail": "{\"code\":\"twin.unauthorized\",\"message\":\"missing_or_invalid_credentials\",\"correlation_id\":null}"
+        }
+      ],
+      "log_tail": [
+        "INFO:     Started server process [34652]",
+        "INFO:     Waiting for application startup.",
+        "INFO:     Application startup complete.",
+        "INFO:     Uvicorn running on http://127.0.0.1:18010 (Press CTRL+C to quit)",
+        "INFO:     127.0.0.1:54616 - \"GET /health HTTP/1.1\" 200 OK",
+        "INFO:     127.0.0.1:54617 - \"GET /health HTTP/1.1\" 200 OK",
+        "INFO:     127.0.0.1:54618 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "INFO:     127.0.0.1:54619 - \"GET /v1/simulations HTTP/1.1\" 401 Unauthorized",
+        "INFO:     Shutting down",
+        "INFO:     Waiting for application shutdown.",
+        "INFO:     Application shutdown complete.",
+        "INFO:     Finished server process [34652]"
+      ],
+      "error": ""
+    },
+    {
+      "name": "frontend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "dev",
+        "--",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "13000"
+      ],
+      "port": 13000,
+      "started": true,
+      "startup_seconds": 10.39,
+      "shutdown_seconds": 0.06,
+      "exit_code": 3221225786,
+      "probes": [
+        {
+          "name": "login page",
+          "method": "GET",
+          "url": "http://127.0.0.1:13000/login",
+          "status": 200,
+          "ok": true,
+          "expectation": "200",
+          "detail": "<!DOCTYPE html><html lang=\"en\" data-theme=\"dark\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/src_1tq8klpqz4t8q._.css\" data-precedence=\"next_static/chunks/src_1tq8klpqz4t8q._.css\"/><link rel=\"prelo"
+        }
+      ],
+      "log_tail": [
+        "",
+        "> sentinelai-x-frontend@0.1.0 dev",
+        "> next dev --hostname 127.0.0.1 --port 13000",
+        "",
+        "\u25b2 Next.js 16.5.0 (Turbopack)",
+        "- Local:         http://127.0.0.1:13000",
+        "- Network:       http://127.0.0.1:13000",
+        "- Environments: .env.local",
+        "\u2713 Ready in 1655ms",
+        "\u2713 Running next.config.ts took 2.6s",
+        "",
+        " GET /login 200 in 1457ms (next.js: 542ms, application-code: 915ms)",
+        "^CTerminate batch job (Y/N)? "
+      ],
+      "error": ""
+    }
+  ],
+  "not_run": {
+    "postgresql": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "alembic migrations": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "redis": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "qdrant": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "security service (no HTTP service; library only)": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "ml inference service": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "knowledge_security service": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "nginx reverse proxy": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "prometheus": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "grafana": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "alertmanager": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)",
+    "mlflow": "NOT_RUN \u2014 not started in the lightweight profile (no Docker on host)"
+  }
+}

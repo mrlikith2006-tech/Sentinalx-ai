@@ -1,0 +1,13 @@
+
+> sentinelai-x-frontend@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 13000
+
+▲ Next.js 16.5.0 (Turbopack)
+- Local:         http://127.0.0.1:13000
+- Network:       http://127.0.0.1:13000
+- Environments: .env.local
+✓ Ready in 1655ms
+✓ Running next.config.ts took 2.6s
+
+ GET /login 200 in 1457ms (next.js: 542ms, application-code: 915ms)
+^CTerminate batch job (Y/N)? 
