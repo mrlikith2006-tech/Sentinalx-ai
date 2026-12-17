@@ -7,7 +7,7 @@
 #   python -m pip install -r ml_engine/requirements-transformer.txt
 #
 # The experiment records the exact versions it ran with in every report.
-torch>=2.3
+torch>=2.15.0
 transformers>=4.48,<6
 safetensors>=0.4
 tokenizers>=0.19
