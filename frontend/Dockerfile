@@ -1,4 +1,4 @@
-FROM node:24.16.0-bookworm-slim AS base
+FROM node:26.15.0-bookworm-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
