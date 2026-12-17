@@ -16,7 +16,7 @@ sentencepiece>=0.2
 # extension cannot load on a host, transformers converts that file with a
 # pure-Python protobuf reader, which needs a runtime at least as new as the
 # bundled sentencepiece model definition.
-protobuf>=7.36
+protobuf>=7.36.2
 peft>=0.13
 accelerate>=1.0
 numpy>=1.26,<3
