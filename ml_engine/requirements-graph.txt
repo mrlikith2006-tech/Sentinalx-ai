@@ -6,4 +6,4 @@
 
 networkx>=3.2,<4
 torch>=2.2,<3
-torch_geometric>=2.5,<3
+torch_geometric>=2.8.1,<3
