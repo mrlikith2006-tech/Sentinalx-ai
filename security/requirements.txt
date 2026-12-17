@@ -1,4 +1,4 @@
 PyJWT[crypto]==2.15.1
-cryptography==50.0.2
+cryptography==51.0.1
 httpx==0.28.1
 pydantic==2.12.5
