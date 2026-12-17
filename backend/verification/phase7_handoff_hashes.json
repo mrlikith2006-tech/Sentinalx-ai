@@ -1,0 +1,14 @@
+{
+  "docs/agent_handoffs/PHASE_1_COMPLETION_REPORT.md": "d2acc863c7ac1bfb5aa4c91515c8f6703c7ee9715107a0f658e6eb4300ee4017",
+  "docs/agent_handoffs/PHASE_1_REMEDIATION_REPORT.md": "b30a87a54e04a3441c661ab40681ede0db33d963d6bd602f25e84b7a9836ae0b",
+  "docs/agent_handoffs/PHASE_2_COMPLETION_REPORT.md": "91d40aac62bc1e04444293213d28fcaa7a7fbaa1cfecc190f13c716d45923c8f",
+  "docs/agent_handoffs/PHASE_5_COMPLETION_REPORT.md": "fea581a73c099f54193bfe8ca6fe9a55bd212648a5fc7b915e1ac9cf7eabc7aa",
+  "docs/agent_handoffs/PHASE_6_COMPLETION_REPORT.md": "e4b4175c299d7b3836ea4afd650e112c0a48731f573e401127a1ea3187e8fccf",
+  "docs/agent_handoffs/handoff_phase5_claude_code.md": "e990e34f688fdc966dfa37091a3f0de02f1bd637eb7dd69ecb5d00205a406155",
+  "docs/agent_handoffs/handoff_phase5_copilot.md": "f1257b13c2f12911d05ad4c8a4f82ed7beda8a361c98428c2d0564977cc9aae9",
+  "docs/agent_handoffs/handoff_phase5_opencode.md": "68f922a89bc56feccd7831db7c7f21c954fa8207eaed43743cc05122032edde5",
+  "docs/agent_handoffs/phase_02_devin.md": "d76f1f4a3c75db35135120c0a6dbd1bc7431aed7f6735f24ee023983f9a98fca",
+  "docs/agent_handoffs/phase_05_cline.md": "ebb7156753c79115520918979154e4b6e95f566cb0baba6709e6aaccc1b4883e",
+  "docs/agent_handoffs/phase_06_opencode.md": "29d021962e0d7ccdd6079181f2788b6c52b2625119ebf601adec03e8a8b7228d",
+  "docs/agent_handoffs/twin_api_integration.md": "4d64154011949a2b4c23bc5228790398fd5b3051b7f3cc1d39e23b0dec776739"
+}
