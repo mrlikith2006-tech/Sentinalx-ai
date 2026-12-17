@@ -4,6 +4,6 @@
 #   python -m pip install -r requirements-graph.txt
 -r requirements.txt
 
-networkx>=3.2,<4
+networkx>=3.7,<4
 torch>=2.2,<3
 torch_geometric>=2.5,<3
