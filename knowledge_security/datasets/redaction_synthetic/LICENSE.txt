@@ -1,0 +1,18 @@
+LicenseRef-SentinelAI-Redaction-Fixtures-1.0
+
+Scope: the original synthetic records, fictional entity values and labels
+defined in knowledge_security/research/redaction_evaluation.py and reproduced
+in knowledge_security/research/results/redaction_synthetic_v1.json. All names,
+emails, phone numbers, addresses, identifiers, credentials and document
+references are fictional, placeholders or reserved-format test values
+(example.* domains, 555-01xx numbers, Stripe-style test cards, canonical fake
+IBAN, documentation example keys). This license does not cover third-party
+libraries or pretrained models.
+
+Permission is granted to use, copy, modify and distribute these synthetic
+fixtures for research, evaluation, training and commercial purposes, provided
+this permission notice and the attribution "SentinelAI X synthetic redaction
+fixtures" are preserved.
+
+THE FIXTURES ARE PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND. THEY CONTAIN NO
+REAL PERSONAL IDENTIFIERS, CONFIDENTIAL RECORDS OR CREDENTIALS.

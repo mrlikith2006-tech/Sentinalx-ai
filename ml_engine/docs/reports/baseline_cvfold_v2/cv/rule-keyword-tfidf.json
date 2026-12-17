@@ -1,0 +1,22 @@
+{
+  "backend": "rule_based",
+  "best_params": {},
+  "cv_feature_fits": [],
+  "cv_mean_macro_f1": null,
+  "cv_results": [],
+  "cv_scores": [],
+  "cv_std_macro_f1": null,
+  "early_stopped": false,
+  "fallback_reason": null,
+  "fit_peak_bytes": 0,
+  "n_candidates": 1,
+  "n_splits": 0,
+  "n_trials_requested": 0,
+  "optimization_schema_version": "1.0.0",
+  "search_seconds": 0.0,
+  "strategy": "none",
+  "timeout_seconds": null,
+  "trials": [],
+  "warnings": [],
+  "weighting_applied": false
+}

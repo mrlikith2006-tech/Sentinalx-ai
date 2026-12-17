@@ -1,0 +1,340 @@
+{
+  "comparisons": [],
+  "duration_seconds": 0.8395306000002165,
+  "error": null,
+  "experiment_id": "exp09-xai-fidelity-stability-overhead",
+  "meta": {
+    "config": {
+      "background_size": 16,
+      "experiment_id": "exp09-xai-fidelity-stability-overhead",
+      "ig_steps": 8,
+      "kernel_samples": 64,
+      "max_seconds": 5.0,
+      "n_background_resamples": 2,
+      "n_features": 6,
+      "n_instances": 8,
+      "n_perturbations": 2,
+      "perturbation_sigma": 0.05,
+      "random_subsets": 4,
+      "seed": 110,
+      "top_k": 3
+    },
+    "config_fingerprint": "sha256:f78af6d79c32c85af58a3c37eb4f21294ed5f80caa4383390f16f647279b7723",
+    "decision_surface_names": [
+      "behavioral",
+      "detector",
+      "graph"
+    ],
+    "global_result_count": 7,
+    "guidance": {
+      "detector_ensemble": {
+        "method": "occlusion",
+        "reason": "Ensemble members are already the explanation unit; detector contributions are reported directly rather than re-attributed."
+      },
+      "graph_neural_network": {
+        "method": "occlusion",
+        "reason": "Graph attributions must be expressed over nodes and edges. Occluding a neighbour is the unit of evidence a reviewer can act on."
+      },
+      "linear_additive": {
+        "method": "exact_shapley",
+        "reason": "6 features fit within exact enumeration (2**6 coalitions), so the no-sampling-error method is used instead of linear_additive."
+      },
+      "neural_network": {
+        "method": "exact_shapley",
+        "reason": "6 features fit within exact enumeration (2**6 coalitions), so the no-sampling-error method is used instead of integrated_gradients."
+      },
+      "sequence_transformer": {
+        "method": "exact_shapley",
+        "reason": "6 features fit within exact enumeration (2**6 coalitions), so the no-sampling-error method is used instead of integrated_gradients."
+      },
+      "tree_ensemble": {
+        "method": "exact_shapley",
+        "reason": "6 features fit within exact enumeration (2**6 coalitions), so the no-sampling-error method is used instead of kernel_shap."
+      }
+    },
+    "limitations": [
+      "All models and inputs are synthetic. The results describe explanation mechanics on these models, not production security data.",
+      "Exact Shapley is affordable only because the synthetic models have six features. At production width, KernelSHAP or integrated gradients would be the practical methods and their sampling error would matter.",
+      "Stability and fidelity are model-behaviour measurements. They do not establish that an explanation is useful to a human reviewer or that it identifies a causal driver.",
+      "Detector, behavioural and graph surfaces are evaluated on structured synthetic evidence. Their contribution rankings are definitional, not independent evidence that the underlying risk score is correct.",
+      "No result here grants, denies or changes a permission. Every explanation is advisory and has authorization_effect='none'."
+    ],
+    "local_result_count": 12,
+    "models": [
+      {
+        "differentiable": true,
+        "family": "linear_additive",
+        "feature_names": [
+          "network_volume",
+          "privilege_level",
+          "session_age",
+          "resource_sensitivity",
+          "request_rate",
+          "peer_deviation"
+        ],
+        "model_id": "synthetic-linear",
+        "model_version": "1.0.0",
+        "n_features": 6
+      },
+      {
+        "differentiable": false,
+        "family": "tree_ensemble",
+        "feature_names": [
+          "network_volume",
+          "privilege_level",
+          "session_age",
+          "resource_sensitivity",
+          "request_rate",
+          "peer_deviation"
+        ],
+        "model_id": "synthetic-tree",
+        "model_version": "1.0.0",
+        "n_features": 6
+      },
+      {
+        "differentiable": true,
+        "family": "neural_network",
+        "feature_names": [
+          "network_volume",
+          "privilege_level",
+          "session_age",
+          "resource_sensitivity",
+          "request_rate",
+          "peer_deviation"
+        ],
+        "model_id": "synthetic-neural",
+        "model_version": "1.0.0",
+        "n_features": 6
+      }
+    ],
+    "run_id": "exp09-xai-fidelity-stability-overhead"
+  },
+  "seed": 110,
+  "status": "completed",
+  "systems": {
+    "global:linear_coefficient": {
+      "meta": {
+        "method": "linear_coefficient",
+        "n_models": 1,
+        "scope": "global"
+      },
+      "metrics": {
+        "additivity_ratio_mean": null,
+        "comprehensiveness_mean": 0.35898588104665685,
+        "elapsed_ms_mean": 0.0,
+        "elapsed_ms_median": 0.0,
+        "fidelity_ratio_mean": 2.1267251687201587,
+        "fidelity_ratio_median": 2.1267251687201587,
+        "method": "linear_coefficient",
+        "model_evaluations_mean": 1.0,
+        "n_models": 1,
+        "scope": "global",
+        "spearman_vs_exact_mean": 1.0,
+        "stability_jaccard_mean": 1.0,
+        "stability_min_spearman_mean": 1.0,
+        "stability_perturbation_jaccard_mean": null,
+        "stability_perturbation_spearman_mean": null,
+        "stability_spearman_mean": 1.0,
+        "sufficiency_mean": 0.8383909882332012,
+        "top_k_jaccard_vs_exact_mean": 1.0
+      },
+      "system_id": "global:linear_coefficient"
+    },
+    "global:mean_abs_shap": {
+      "meta": {
+        "method": "mean_abs_shap",
+        "n_models": 3,
+        "scope": "global"
+      },
+      "metrics": {
+        "additivity_ratio_mean": null,
+        "comprehensiveness_mean": 0.5032020864180076,
+        "elapsed_ms_mean": 0.0,
+        "elapsed_ms_median": 0.0,
+        "fidelity_ratio_mean": 1.6242114597994943,
+        "fidelity_ratio_median": 1.9149000715962003,
+        "method": "mean_abs_shap",
+        "model_evaluations_mean": 1.0,
+        "n_models": 3,
+        "scope": "global",
+        "spearman_vs_exact_mean": 0.7142857142857144,
+        "stability_jaccard_mean": 0.8333333333333334,
+        "stability_min_spearman_mean": 0.7904761904761904,
+        "stability_perturbation_jaccard_mean": null,
+        "stability_perturbation_spearman_mean": null,
+        "stability_spearman_mean": 0.9066666666666667,
+        "sufficiency_mean": 0.731655108348257,
+        "top_k_jaccard_vs_exact_mean": 0.6666666666666666
+      },
+      "system_id": "global:mean_abs_shap"
+    },
+    "global:permutation": {
+      "meta": {
+        "method": "permutation",
+        "n_models": 3,
+        "scope": "global"
+      },
+      "metrics": {
+        "additivity_ratio_mean": null,
+        "comprehensiveness_mean": 0.5715071282855515,
+        "elapsed_ms_mean": 3.9218333331518807,
+        "elapsed_ms_median": 4.108799999812618,
+        "fidelity_ratio_mean": 1.3487712146936595,
+        "fidelity_ratio_median": 1.4580159074636305,
+        "method": "permutation",
+        "model_evaluations_mean": 190.0,
+        "n_models": 3,
+        "scope": "global",
+        "spearman_vs_exact_mean": 0.30215380310604334,
+        "stability_jaccard_mean": 0.49,
+        "stability_min_spearman_mean": -0.20725333369478816,
+        "stability_perturbation_jaccard_mean": null,
+        "stability_perturbation_spearman_mean": null,
+        "stability_spearman_mean": 0.2739251708163429,
+        "sufficiency_mean": 0.4926593767281822,
+        "top_k_jaccard_vs_exact_mean": 0.39999999999999997
+      },
+      "system_id": "global:permutation"
+    },
+    "local:exact_shapley": {
+      "meta": {
+        "method": "exact_shapley",
+        "n_models": 3,
+        "scope": "local"
+      },
+      "metrics": {
+        "additivity_ratio_mean": 6.929683476905866e-16,
+        "comprehensiveness_mean": 0.9626426451576119,
+        "elapsed_ms_mean": 1.896237499901569,
+        "elapsed_ms_median": 2.3033999998460786,
+        "fidelity_ratio_mean": 43.08011902626174,
+        "fidelity_ratio_median": 1.8662934653909642,
+        "method": "exact_shapley",
+        "model_evaluations_mean": 1056.0,
+        "n_models": 3,
+        "scope": "local",
+        "spearman_vs_exact_mean": 1.0,
+        "stability_jaccard_mean": 0.8333333333333334,
+        "stability_min_spearman_mean": 0.5428571428571428,
+        "stability_perturbation_jaccard_mean": 0.9625,
+        "stability_perturbation_spearman_mean": 0.9642857142857144,
+        "stability_spearman_mean": 0.8976190476190476,
+        "sufficiency_mean": 0.4706817273729374,
+        "top_k_jaccard_vs_exact_mean": 1.0
+      },
+      "system_id": "local:exact_shapley"
+    },
+    "local:integrated_gradients": {
+      "meta": {
+        "method": "integrated_gradients",
+        "n_models": 2,
+        "scope": "local"
+      },
+      "metrics": {
+        "additivity_ratio_mean": 0.0013508373004738905,
+        "comprehensiveness_mean": 1.4719937432825008,
+        "elapsed_ms_mean": 0.20007500040719606,
+        "elapsed_ms_median": 0.20007500040719606,
+        "fidelity_ratio_mean": 1.6842361938331776,
+        "fidelity_ratio_median": 1.6842361938331776,
+        "method": "integrated_gradients",
+        "model_evaluations_mean": 10.0,
+        "n_models": 2,
+        "scope": "local",
+        "spearman_vs_exact_mean": 0.9214285714285715,
+        "stability_jaccard_mean": 0.85,
+        "stability_min_spearman_mean": 0.2285714285714286,
+        "stability_perturbation_jaccard_mean": 0.953125,
+        "stability_perturbation_spearman_mean": 0.9839285714285715,
+        "stability_spearman_mean": 0.8714285714285714,
+        "sufficiency_mean": 0.6657169650935713,
+        "top_k_jaccard_vs_exact_mean": 0.95
+      },
+      "system_id": "local:integrated_gradients"
+    },
+    "local:kernel_shap": {
+      "meta": {
+        "method": "kernel_shap",
+        "n_models": 3,
+        "scope": "local"
+      },
+      "metrics": {
+        "additivity_ratio_mean": 4.397177708577371e-16,
+        "comprehensiveness_mean": 0.9571962382608321,
+        "elapsed_ms_mean": 2.3014000000027104,
+        "elapsed_ms_median": 2.159137499802455,
+        "fidelity_ratio_mean": 42.95437263435405,
+        "fidelity_ratio_median": 1.7369500112038412,
+        "method": "kernel_shap",
+        "model_evaluations_mean": 1120.0,
+        "n_models": 3,
+        "scope": "local",
+        "spearman_vs_exact_mean": 0.9785714285714286,
+        "stability_jaccard_mean": 0.8333333333333334,
+        "stability_min_spearman_mean": 0.6952380952380953,
+        "stability_perturbation_jaccard_mean": 0.9583333333333334,
+        "stability_perturbation_spearman_mean": 0.9642857142857143,
+        "stability_spearman_mean": 0.9285714285714285,
+        "sufficiency_mean": 0.4871871226749443,
+        "top_k_jaccard_vs_exact_mean": 0.9375
+      },
+      "system_id": "local:kernel_shap"
+    },
+    "local:linear_additive": {
+      "meta": {
+        "method": "linear_additive",
+        "n_models": 1,
+        "scope": "local"
+      },
+      "metrics": {
+        "additivity_ratio_mean": 3.5491385955886447e-16,
+        "comprehensiveness_mean": 1.198272443464237,
+        "elapsed_ms_mean": 0.0740500004212663,
+        "elapsed_ms_median": 0.0740500004212663,
+        "fidelity_ratio_mean": 1.7487092800656134,
+        "fidelity_ratio_median": 1.7487092800656134,
+        "method": "linear_additive",
+        "model_evaluations_mean": 1.0,
+        "n_models": 1,
+        "scope": "local",
+        "spearman_vs_exact_mean": 1.0,
+        "stability_jaccard_mean": 0.875,
+        "stability_min_spearman_mean": 0.37142857142857144,
+        "stability_perturbation_jaccard_mean": 0.9375,
+        "stability_perturbation_spearman_mean": 0.9428571428571428,
+        "stability_spearman_mean": 0.9035714285714287,
+        "sufficiency_mean": 0.8620350175913918,
+        "top_k_jaccard_vs_exact_mean": 1.0
+      },
+      "system_id": "local:linear_additive"
+    },
+    "local:occlusion": {
+      "meta": {
+        "method": "occlusion",
+        "n_models": 3,
+        "scope": "local"
+      },
+      "metrics": {
+        "additivity_ratio_mean": null,
+        "comprehensiveness_mean": 0.9420891525834857,
+        "elapsed_ms_mean": 0.4966250000961736,
+        "elapsed_ms_median": 0.46803750024082547,
+        "fidelity_ratio_mean": 42.783899701773855,
+        "fidelity_ratio_median": 1.373024323084024,
+        "method": "occlusion",
+        "model_evaluations_mean": 144.0,
+        "n_models": 3,
+        "scope": "local",
+        "spearman_vs_exact_mean": 0.9761904761904762,
+        "stability_jaccard_mean": 0.8645833333333334,
+        "stability_min_spearman_mean": 0.561904761904762,
+        "stability_perturbation_jaccard_mean": 0.96875,
+        "stability_perturbation_spearman_mean": 0.9845238095238096,
+        "stability_spearman_mean": 0.9226190476190478,
+        "sufficiency_mean": 0.44431160242791146,
+        "top_k_jaccard_vs_exact_mean": 0.9583333333333334
+      },
+      "system_id": "local:occlusion"
+    }
+  }
+}

@@ -1,0 +1,217 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 61%]
+....FFF...........F..................................................... [ 82%]
+..............................................................           [100%]
+================================== FAILURES ===================================
+________________ test_agent_timeout_and_exception_are_isolated ________________
+
+    
+    
+    def test_agent_timeout_and_exception_are_isolated():
+        case = _case()
+        slow = _SlowAgent(_runtime_config(AgentRole.THREAT))
+        timed_out = asyncio.run(
+            slow.assess(case.threat, _context(case, timeout=0.01))
+>       )
+E       AssertionError: assert 'agent_execution_timeout' in ('agent_deadline_exceeded',)
+E        +  where ('agent_deadline_exceeded',) = AgentAssessment(assessment_id=UUID('82995655-6cd7-4c5b-85fb-031f385cd3bb'), schema_version='1.0.0', agent_id='threat_d...6d2f12b3744a6f42ed7d913b', model_id='runtime-agent', model_version='1.0.0', advisory=True, authorization_effect='none').reasons
+
+ml_engine\tests\test_multi_agent.py:649: AssertionError
+______________ test_agent_interface_is_standardized_and_advisory ______________
+
+    
+    
+    def test_agent_interface_is_standardized_and_advisory():
+        agents = _agents()
+        for role, agent in agents.items():
+            assert isinstance(agent, AssessmentAgent)
+            assert agent.role is role
+            info = agent.info()
+>           assert info["advisory"] is True
+                   ^^^^^^^^^^^^^^^^^
+E           KeyError: 'can_block'
+
+ml_engine\tests\test_multi_agent.py:667: KeyError
+______________ test_aggregator_confidence_weighting_and_coverage ______________
+
+    
+    
+    def test_aggregator_confidence_weighting_and_coverage():
+        case = _case()
+        config = AggregationConfig(
+            weights={AgentRole.THREAT: 0.5, AgentRole.GRAPH: 0.5},
+        )
+        messages = (
+            _message(AgentRole.THREAT, _ok(AgentRole.THREAT, 0.2, 0.9)),
+            _message(AgentRole.GRAPH, _ok(AgentRole.GRAPH, 0.8, 0.1)),
+        )
+        aggregate = _aggregate(case, messages, config)
+>       assert aggregate.coverage == pytest.approx(0.5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert <RiskLabel.UNKNOWN: 'UNKNOWN'> is <RiskLabel.BENIGN: 'BENIGN'>
+E        +  where <RiskLabel.UNKNOWN: 'UNKNOWN'> = AggregateAssessment(assessment_id=UUID('61ddec7a-a97a-4b87-ae55-5b0f207be71d'), schema_version='1.0.0', workflow_id=UU...isory=True, authorization_effect='none', authorization_evaluated=False, decision_authority='external_security_gateway').label
+E        +  and   <RiskLabel.BENIGN: 'BENIGN'> = RiskLabel.BENIGN
+
+ml_engine\tests\test_multi_agent.py:689: AssertionError
+__________________ test_binary_metrics_account_for_unknowns ___________________
+
+    
+    
+    def test_binary_metrics_account_for_unknowns():
+        metrics = binary_metrics(
+            [1, 0, 1, 0, 1],
+            [0.9, 0.1, None, None, None],
+        )
+>       assert metrics["true_positive"] == 1
+E       assert 0 == 1
+
+ml_engine\tests\test_multi_agent.py:1064: AssertionError
+============================== warnings summary ===============================
+C:\Users\Lenovo\AppData\Roaming\Python\Python311\site-packages\coverage\core.py:108
+  C:\Users\Lenovo\AppData\Roaming\Python\Python311\site-packages\coverage\core.py:108: CoverageWarning: Couldn't import C tracer: DLL load failed while importing tracer: An Application Control policy has blocked this file. (no-ctracer); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-no-ctracer
+    warn(f"Couldn't import C tracer: {IMPORT_ERROR}", slug="no-ctracer", once=True)
+
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\jit\_script.py:1491
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: D:\SentinelAI-X\ml_engine\docs\reports\verification_v1\tests.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                                                             Stmts   Miss  Cover
+------------------------------------------------------------------------------------
+ml_engine\__init__.py                                                1      0   100%
+ml_engine\adaptive_learning\adaptive_threshold.py                  287     56    80%
+ml_engine\adaptive_learning\drift_detector.py                      812     70    91%
+ml_engine\adaptive_learning\experiment.py                          451    176    61%
+ml_engine\adaptive_learning\model_update.py                        740    116    84%
+ml_engine\adaptive_learning\rollback_manager.py                    170     29    83%
+ml_engine\explainable_ai\decision_explainer.py                     818     47    94%
+ml_engine\explainable_ai\experiment.py                             459     29    94%
+ml_engine\explainable_ai\feature_importance.py                     293     31    89%
+ml_engine\explainable_ai\shap_explainer.py                         520    129    75%
+ml_engine\federated_learning\aggregation.py                        253     24    91%
+ml_engine\federated_learning\client.py                             240     21    91%
+ml_engine\federated_learning\server.py                             403    106    74%
+ml_engine\graph_intelligence\gnn_model.py                          598     48    92%
+ml_engine\graph_intelligence\graph_builder.py                      998    109    89%
+ml_engine\graph_intelligence\graph_risk_analyzer.py                800     57    93%
+ml_engine\inference\inference_service.py                          1560    332    79%
+ml_engine\inference\model_registry.py                              751    171    77%
+ml_engine\models\__init__.py                                         0      0   100%
+ml_engine\models\baseline\__init__.py                                2      0   100%
+ml_engine\models\baseline\config.py                                177     19    89%
+ml_engine\models\baseline\data.py                                  154     17    89%
+ml_engine\models\baseline\experiment.py                            378     49    87%
+ml_engine\models\baseline\features.py                              219     19    91%
+ml_engine\models\baseline\metrics.py                               188     20    89%
+ml_engine\models\baseline\registry.py                               96      2    98%
+ml_engine\models\baseline\rules.py                                 100      8    92%
+ml_engine\models\baseline\serialization.py                         212     23    89%
+ml_engine\models\baseline\training.py                              237     48    80%
+ml_engine\models\transformer\artifacts.py                          255     69    73%
+ml_engine\models\transformer\calibration.py                        108     36    67%
+ml_engine\models\transformer\catalog.py                             19      4    79%
+ml_engine\models\transformer\config.py                             148     14    91%
+ml_engine\models\transformer\data.py                                97     10    90%
+ml_engine\models\transformer\dependencies.py                        54     40    26%
+ml_engine\models\transformer\experiment.py                         488    356    27%
+ml_engine\models\transformer\metrics.py                            194     20    90%
+ml_engine\models\transformer\modeling.py                           176    142    19%
+ml_engine\models\transformer\registry.py                           109      9    92%
+ml_engine\models\transformer\runtime.py                             84     10    88%
+ml_engine\models\transformer\tokenization.py                        72     52    28%
+ml_engine\models\transformer\training.py                           191    138    28%
+ml_engine\models\transformer\uncertainty.py                        120     12    90%
+ml_engine\multi_agent\agent_base.py                                 94      7    93%
+ml_engine\multi_agent\behavior_analysis_agent.py                    60      3    95%
+ml_engine\multi_agent\contracts.py                                 526     41    92%
+ml_engine\multi_agent\decision_aggregator.py                       398     43    89%
+ml_engine\multi_agent\experiment.py                                319     62    81%
+ml_engine\multi_agent\risk_analysis_agent.py                        58      7    88%
+ml_engine\multi_agent\threat_detection_agent.py                     59      6    90%
+ml_engine\research_evaluation\__init__.py                            3      3     0%
+ml_engine\research_evaluation\__main__.py                          121    121     0%
+ml_engine\research_evaluation\adapters\__init__.py                  14     14     0%
+ml_engine\research_evaluation\adapters\agent_adapter.py             34     34     0%
+ml_engine\research_evaluation\adapters\classifier_adapter.py        66     66     0%
+ml_engine\research_evaluation\adapters\federated_adapter.py         22     22     0%
+ml_engine\research_evaluation\adapters\frozen_adapter.py           124    124     0%
+ml_engine\research_evaluation\adapters\shared.py                    74     74     0%
+ml_engine\research_evaluation\adapters\structural_adapter.py        61     61     0%
+ml_engine\research_evaluation\adapters\xai_adapter.py               24     24     0%
+ml_engine\research_evaluation\charts.py                            201    201     0%
+ml_engine\research_evaluation\common.py                            136    136     0%
+ml_engine\research_evaluation\config.py                             22     22     0%
+ml_engine\research_evaluation\metrics.py                           155    155     0%
+ml_engine\research_evaluation\reporting.py                         415    415     0%
+ml_engine\research_evaluation\stats.py                              95     95     0%
+ml_engine\tests\__init__.py                                          0      0   100%
+ml_engine\tests\conftest.py                                         10      0   100%
+ml_engine\tests\helpers.py                                          36      4    89%
+ml_engine\tests\hybrid\hybrid_test_helpers.py                       55      2    96%
+ml_engine\tests\hybrid\test_hybrid_adapters.py                     139      0   100%
+ml_engine\tests\hybrid\test_hybrid_contracts.py                     76      0   100%
+ml_engine\tests\hybrid\test_hybrid_engine.py                       206      0   100%
+ml_engine\tests\test_adaptive_learning.py                          338      3    99%
+ml_engine\tests\test_baseline_config_data.py                        68      0   100%
+ml_engine\tests\test_baseline_experiment.py                         75      0   100%
+ml_engine\tests\test_baseline_features_rules.py                     86      0   100%
+ml_engine\tests\test_baseline_metrics.py                            71      0   100%
+ml_engine\tests\test_baseline_serialization_registry.py            109      0   100%
+ml_engine\tests\test_catalog_license.py                             55      0   100%
+ml_engine\tests\test_explainable_ai.py                             335      1    99%
+ml_engine\tests\test_federated_learning.py                         218      0   100%
+ml_engine\tests\test_graph_intelligence.py                         282      0   100%
+ml_engine\tests\test_inference_service.py                          389      1    99%
+ml_engine\tests\test_ingestion.py                                   56      0   100%
+ml_engine\tests\test_multi_agent.py                                462    111    76%
+ml_engine\tests\test_preprocessing.py                              162      0   100%
+ml_engine\tests\test_quality_versioning.py                          68      0   100%
+ml_engine\tests\test_schema_artifact.py                             46      0   100%
+ml_engine\tests\test_schema_normalization.py                        67      0   100%
+ml_engine\tests\test_splitting.py                                  131      0   100%
+ml_engine\tests\test_training_pipeline.py                          208      0   100%
+ml_engine\tests\transformer\test_transformer_artifacts.py           88      0   100%
+ml_engine\tests\transformer\test_transformer_config_catalog.py      54      0   100%
+ml_engine\tests\transformer\test_transformer_data_metrics.py        98      0   100%
+ml_engine\tests\transformer\test_transformer_experiment.py          33      0   100%
+ml_engine\tests\transformer\test_transformer_runtime.py             99      0   100%
+ml_engine\threat_detection\anomaly_detector.py                      63      9    86%
+ml_engine\threat_detection\hybrid_adapters.py                      271     44    84%
+ml_engine\threat_detection\hybrid_contracts.py                     365     30    92%
+ml_engine\threat_detection\hybrid_detector.py                      326     40    88%
+ml_engine\threat_detection\input_classifier.py                      30      5    83%
+ml_engine\threat_detection\prompt_injection_detector.py             97     19    80%
+ml_engine\training\__init__.py                                       2      0   100%
+ml_engine\training\catalog.py                                      118      5    96%
+ml_engine\training\checkpointing.py                                211     50    76%
+ml_engine\training\evaluate.py                                     126     44    65%
+ml_engine\training\hyperparameter_tuning.py                        134    134     0%
+ml_engine\training\monitoring.py                                   103     27    74%
+ml_engine\training\normalization.py                                118     18    85%
+ml_engine\training\optimization.py                                 215    138    36%
+ml_engine\training\pipeline.py                                     347     61    82%
+ml_engine\training\preprocessing.py                                308     51    83%
+ml_engine\training\profiles.py                                     169     29    83%
+ml_engine\training\quality.py                                      167      6    96%
+ml_engine\training\schema.py                                       256     18    93%
+ml_engine\training\sources.py                                       60      5    92%
+ml_engine\training\splitting.py                                    279     15    95%
+ml_engine\training\synthetic.py                                     41      3    93%
+ml_engine\training\tokenization.py                                  68      7    90%
+ml_engine\training\tracking.py                                     251     74    71%
+ml_engine\training\train.py                                        117     27    77%
+ml_engine\training\versioning.py                                   118     11    91%
+------------------------------------------------------------------------------------
+TOTAL                                                            25593   5396    79%
+Coverage JSON written to file ml_engine/docs/reports/verification_v1/coverage.json
+=========================== short test summary info ===========================
+FAILED ml_engine/tests/test_multi_agent.py::test_agent_timeout_and_exception_are_isolated
+FAILED ml_engine/tests/test_multi_agent.py::test_agent_interface_is_standardized_and_advisory
+FAILED ml_engine/tests/test_multi_agent.py::test_aggregator_confidence_weighting_and_coverage
+FAILED ml_engine/tests/test_multi_agent.py::test_binary_metrics_account_for_unknowns
+4 failed, 346 passed, 2 warnings in 608.51s (0:10:08)

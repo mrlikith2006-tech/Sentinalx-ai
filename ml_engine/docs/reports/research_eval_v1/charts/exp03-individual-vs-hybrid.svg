@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="chart-title">
+<title id="chart-title">Frozen hybrid versus individual detectors: test macro-F1</title>
+<desc>Single frozen artifact, grouped test split.</desc>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="24" y="28" font-size="17" font-weight="700" fill="#172033">Frozen hybrid versus individual detectors: test macro-F1</text>
+<line x1="72.0" y1="408.0" x2="892.0" y2="408.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="412.0" text-anchor="end" font-size="11" fill="#5c667a">-0.02</text>
+<line x1="72.0" y1="326.5" x2="892.0" y2="326.5" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="330.5" text-anchor="end" font-size="11" fill="#5c667a">0.08</text>
+<line x1="72.0" y1="245.0" x2="892.0" y2="245.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="249.0" text-anchor="end" font-size="11" fill="#5c667a">0.18</text>
+<line x1="72.0" y1="163.5" x2="892.0" y2="163.5" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="167.5" text-anchor="end" font-size="11" fill="#5c667a">0.27</text>
+<line x1="72.0" y1="82.0" x2="892.0" y2="82.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="86.0" text-anchor="end" font-size="11" fill="#5c667a">0.37</text>
+<line x1="72.0" y1="82.0" x2="72.0" y2="408.0" stroke="#5c667a" stroke-width="1"/>
+<line x1="72.0" y1="408.0" x2="892.0" y2="408.0" stroke="#5c667a" stroke-width="1"/>
+<text x="482.0" y="486" text-anchor="middle" font-size="12" fill="#5c667a">System</text>
+<text x="18" y="245.0" text-anchor="middle" font-size="12" fill="#5c667a" transform="rotate(-90 18 245.0)">Macro-F1</text>
+<rect x="72.0" y="43.0" width="11" height="11" rx="2" fill="#2f6fed"/><text x="88.0" y="52.0" font-size="12" fill="#172033">Test macro-F1</text>
+<rect x="84.9" y="332.7" width="88.4" height="75.3" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="129.1" y="327.7" text-anchor="middle" font-size="9" fill="#5c667a">0.071</text>
+<text x="130.6" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 130.6 428.0)">hybrid:full</text>
+<rect x="202.0" y="287.3" width="88.4" height="120.7" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="246.2" y="282.3" text-anchor="middle" font-size="9" fill="#5c667a">0.125</text>
+<text x="247.7" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 247.7 428.0)">ind:rule_keyword</text>
+<rect x="319.2" y="287.3" width="88.4" height="120.7" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="363.4" y="282.3" text-anchor="middle" font-size="9" fill="#5c667a">0.125</text>
+<text x="364.9" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 364.9 428.0)">ind:statistical_anomaly</text>
+<rect x="436.3" y="96.8" width="88.4" height="311.2" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="480.5" y="94.0" text-anchor="middle" font-size="9" fill="#5c667a">0.350</text>
+<text x="482.0" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 482.0 428.0)">ind:traditional_ml</text>
+<rect x="553.5" y="122.5" width="88.4" height="285.5" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="597.6" y="117.5" text-anchor="middle" font-size="9" fill="#5c667a">0.320</text>
+<text x="599.1" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 599.1 428.0)">ind:transformer</text>
+<rect x="670.6" y="332.7" width="88.4" height="75.3" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="714.8" y="327.7" text-anchor="middle" font-size="9" fill="#5c667a">0.071</text>
+<text x="716.3" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 716.3 428.0)">ind:verified_context</text>
+<rect x="787.7" y="171.9" width="88.4" height="236.1" rx="2" fill="#2f6fed" opacity="0.9"/>
+<text x="831.9" y="166.9" text-anchor="middle" font-size="9" fill="#5c667a">0.261</text>
+<text x="833.4" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 833.4 428.0)">single:transformer</text>
+</svg>

@@ -241,3 +241,8 @@ paths. MLflow and Optuna live integrations remain unexercised.
 - The local tracker appends `metrics.jsonl` and `artifacts.jsonl` on resume but
   rewrites `tracking/run.json` for the new session; `training_run.json` is the
   authoritative final record.
+
+
+## Phase 3 final review disposition
+
+Final review: local training automation is implemented; production scheduling and promotion are not established. Reproduce exact configurations and preserve train/validation/test isolation. See reproducibility.md and the Phase 3 completion report for blocked acceptance gates.

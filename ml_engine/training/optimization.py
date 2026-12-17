@@ -2,15 +2,16 @@
 
 Optuna is optional. ``auto`` uses Optuna when it is importable and otherwise
 falls back to a deterministic, seed-shuffled evaluation of the configured grid.
-``grid`` preserves the original scikit-learn ``GridSearchCV`` behaviour used by
-the baseline experiment.
+``grid`` evaluates the configured parameter grid deterministically through the
+same fold-local preprocessing path used by the baseline experiment.
 
-All search and early stopping happens on the training split with group-aware
-cross-validation. The validation split is reserved for calibration and the test
-split is never touched here.
+All search and early stopping happens on the training split with group-aware,
+fold-local feature preprocessing. The validation split is reserved for
+calibration and the test split is never touched here.
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import random
 import time
@@ -23,7 +24,7 @@ from sklearn.metrics import f1_score
 
 from ml_engine.models.baseline.config import ModelFamily, ModelSpec
 from ml_engine.models.baseline.data import FoldAssignment
-from ml_engine.models.baseline.features import FeatureBundle
+from ml_engine.models.baseline.features import FeatureBundle, build_feature_bundle
 from ml_engine.models.baseline.training import (
     BalancedWeightClassifier,
     TuningResult,
@@ -130,17 +131,25 @@ def _evaluate_candidate(
     spec: ModelSpec,
     params: dict[str, Any],
 ) -> tuple[list[float], bool]:
-    X = features.transform(records)
     y = np.asarray(labels, dtype=object)
     scores: list[float] = []
     weighting_applied = True
-    for train_indices, validation_indices in folds.as_sklearn():
+    for fold in folds.folds:
+        fold_train = [records[index] for index in fold.train_indices]
+        fold_validation = [records[index] for index in fold.validation_indices]
+        fold_features = build_feature_bundle(
+            features.feature_set, features.config, fold_train
+        )
+        X_train = fold_features.transform(fold_train)
+        X_validation = fold_features.transform(fold_validation)
+        train_indices = np.asarray(fold.train_indices, dtype=int)
+        validation_indices = np.asarray(fold.validation_indices, dtype=int)
         estimator = build_estimator(spec)
         if params:
             estimator.set_params(**params)
         wrapper = BalancedWeightClassifier(estimator)
-        wrapper.fit(X[train_indices], y[train_indices])
-        predictions = wrapper.predict(X[validation_indices])
+        wrapper.fit(X_train, y[train_indices])
+        predictions = wrapper.predict(X_validation)
         scores.append(
             float(
                 f1_score(
@@ -155,6 +164,37 @@ def _evaluate_candidate(
             getattr(wrapper, "weighting_applied_", False)
         )
     return scores, weighting_applied
+
+
+def _cv_feature_fit_manifest(
+    features: FeatureBundle,
+    records: tuple[ProcessedRecord, ...] | list[ProcessedRecord],
+    folds: FoldAssignment,
+) -> tuple[dict[str, Any], ...]:
+    """Describe the feature pipelines fitted exclusively within CV folds."""
+    manifests: list[dict[str, Any]] = []
+    for fold in folds.folds:
+        fold_train = [records[index] for index in fold.train_indices]
+        fitted = build_feature_bundle(features.feature_set, features.config, fold_train)
+        manifests.append(
+            {
+                "fold": fold.index,
+                "training_records": len(fold_train),
+                "validation_records": len(fold.validation_indices),
+                "training_groups": len(fold.train_groups),
+                "validation_groups": len(fold.validation_groups),
+                "feature_set": fitted.feature_set.value,
+                "n_features": fitted.n_features,
+                "tfidf_vocabulary_size": fitted.tfidf_vocabulary_size,
+                "vocabulary_hash": fitted.vocabulary_hash,
+                "fit_record_ids_sha256": hashlib.sha256(
+                    "\n".join(record.record_id for record in fold_train).encode(
+                        "utf-8"
+                    )
+                ).hexdigest(),
+            }
+        )
+    return tuple(manifests)
 
 
 def _fit_best(
@@ -228,6 +268,7 @@ def _result_from_trials(
     search_seconds: float,
     fit_peak_bytes: int,
     warnings: list[str],
+    folds: FoldAssignment,
 ) -> OptimizationResult:
     estimator, weighting_applied = _fit_best(
         features, records, labels, spec, dict(best_trial["params"])
@@ -248,6 +289,7 @@ def _result_from_trials(
         search_seconds=float(search_seconds),
         cv_results=tuple(dict(item) for item in ranked),
         warnings=tuple(dict.fromkeys(warnings)),
+        cv_feature_fits=_cv_feature_fit_manifest(features, records, folds),
         strategy=strategy,
         backend=backend,
         trials=tuple(dict(item) for item in ranked),
@@ -340,6 +382,7 @@ def _optimize_local(
         search_seconds=time.perf_counter() - start,
         fit_peak_bytes=peak,
         warnings=warnings,
+        folds=folds,
     )
 
 
@@ -466,6 +509,7 @@ def _optimize_optuna(
         search_seconds=time.perf_counter() - start,
         fit_peak_bytes=peak,
         warnings=warnings,
+        folds=folds,
     )
 
 
@@ -497,6 +541,7 @@ def optimize_model(
             search_seconds=base.search_seconds,
             cv_results=base.cv_results,
             warnings=base.warnings,
+            cv_feature_fits=base.cv_feature_fits,
             strategy="none",
             backend="rule_based",
             trials=(),
@@ -520,6 +565,7 @@ def optimize_model(
             search_seconds=base.search_seconds,
             cv_results=base.cv_results,
             warnings=base.warnings,
+            cv_feature_fits=base.cv_feature_fits,
             strategy="grid",
             backend="sklearn_grid_search",
             trials=tuple(dict(item) for item in base.cv_results),

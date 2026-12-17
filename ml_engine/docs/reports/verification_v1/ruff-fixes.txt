@@ -1,0 +1,2183 @@
+F841 Local variable `graph_mean` is assigned to but never used
+   --> ml_engine\multi_agent\experiment.py:214:13
+    |
+212 |             threat_mean = 0.55 - 0.25 * config.signal_strength
+213 |             behavior_mean = max(0.1, 1.1 - 0.5 * config.signal_strength)
+214 |             graph_mean = 0.58 - 0.25 * config.signal_strength
+    |             ^^^^^^^^^^
+215 |         threat_signals = tuple(
+216 |             ThreatSignal(
+    |
+help: Remove assignment to unused variable `graph_mean`
+    |
+213 |             behavior_mean = max(0.1, 1.1 - 0.5 * config.signal_strength)
+    -             graph_mean = 0.58 - 0.25 * config.signal_strength
+214 +             0.58 - 0.25 * config.signal_strength
+215 |         threat_signals = tuple(
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:756:9
+    |
+754 |           "## Protocol",
+755 |           "",
+756 | /         f"- Seed {record['config']['seed']}, {record['config']['n_cases']} synthetic cases, "
+757 | |         f"positive rate {record['config']['positive_rate']:.2f}.",
+    | |_________________________________________________________________^
+758 |           f"- {record['config']['n_signals']} signals per evidence family, "
+759 |           f"{record['config']['graph_nodes']} graph nodes per case.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+755 |         "",
+    -         f"- Seed {record['config']['seed']}, {record['config']['n_cases']} synthetic cases, "
+    -         f"positive rate {record['config']['positive_rate']:.2f}.",
+756 +         (f"- Seed {record['config']['seed']}, {record['config']['n_cases']} synthetic cases, "
+757 +         f"positive rate {record['config']['positive_rate']:.2f}."),
+758 |         f"- {record['config']['n_signals']} signals per evidence family, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:758:9
+    |
+756 |           f"- Seed {record['config']['seed']}, {record['config']['n_cases']} synthetic cases, "
+757 |           f"positive rate {record['config']['positive_rate']:.2f}.",
+758 | /         f"- {record['config']['n_signals']} signals per evidence family, "
+759 | |         f"{record['config']['graph_nodes']} graph nodes per case.",
+    | |__________________________________________________________________^
+760 |           "- Each single-agent baseline sees only its own evidence slice.",
+761 |           "- The collaborative system runs the same three agents independently and",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+757 |         f"positive rate {record['config']['positive_rate']:.2f}.",
+    -         f"- {record['config']['n_signals']} signals per evidence family, "
+    -         f"{record['config']['graph_nodes']} graph nodes per case.",
+758 +         (f"- {record['config']['n_signals']} signals per evidence family, "
+759 +         f"{record['config']['graph_nodes']} graph nodes per case."),
+760 |         "- Each single-agent baseline sees only its own evidence slice.",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:828:17
+    |
+826 |           lines.extend(
+827 |               [
+828 | /                 f"- Best single agent: `{best_single['scenario']}` with F1 "
+829 | |                 f"{single_f1:.4f} and AUROC {single_auroc:.4f}.",
+    | |________________________________________________________________^
+830 |                   f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+831 |                   f"{multi_auroc:.4f}.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+827 |             [
+    -                 f"- Best single agent: `{best_single['scenario']}` with F1 "
+    -                 f"{single_f1:.4f} and AUROC {single_auroc:.4f}.",
+828 +                 (f"- Best single agent: `{best_single['scenario']}` with F1 "
+829 +                 f"{single_f1:.4f} and AUROC {single_auroc:.4f}."),
+830 |                 f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:830:17
+    |
+828 |                   f"- Best single agent: `{best_single['scenario']}` with F1 "
+829 |                   f"{single_f1:.4f} and AUROC {single_auroc:.4f}.",
+830 | /                 f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+831 | |                 f"{multi_auroc:.4f}.",
+    | |_____________________________________^
+832 |                   f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+833 |                   f"{multi_auroc - single_auroc:+.4f}.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+829 |                 f"{single_f1:.4f} and AUROC {single_auroc:.4f}.",
+    -                 f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+    -                 f"{multi_auroc:.4f}.",
+830 +                 (f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+831 +                 f"{multi_auroc:.4f}."),
+832 |                 f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:832:17
+    |
+830 |                   f"- Collaborative `multi_all`: F1 {multi_f1:.4f} and AUROC "
+831 |                   f"{multi_auroc:.4f}.",
+832 | /                 f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+833 | |                 f"{multi_auroc - single_auroc:+.4f}.",
+    | |_____________________________________________________^
+834 |                   f"- Severe disagreement rate: "
+835 |                   f"{multi['severe_disagreement_rate']:.4f}; mean maximum pairwise "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+831 |                 f"{multi_auroc:.4f}.",
+    -                 f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+    -                 f"{multi_auroc - single_auroc:+.4f}.",
+832 +                 (f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+833 +                 f"{multi_auroc - single_auroc:+.4f}."),
+834 |                 f"- Severe disagreement rate: "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:834:17
+    |
+832 |                   f"- Collaboration delta: F1 {multi_f1 - single_f1:+.4f}, AUROC "
+833 |                   f"{multi_auroc - single_auroc:+.4f}.",
+834 | /                 f"- Severe disagreement rate: "
+835 | |                 f"{multi['severe_disagreement_rate']:.4f}; mean maximum pairwise "
+836 | |                 f"delta {_fmt(multi['mean_max_pairwise_delta'])}.",
+    | |__________________________________________________________________^
+837 |                   f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+838 |                   f"{multi['review_rate']:.4f}.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+833 |                 f"{multi_auroc - single_auroc:+.4f}.",
+    -                 f"- Severe disagreement rate: "
+834 +                 (f"- Severe disagreement rate: "
+835 |                 f"{multi['severe_disagreement_rate']:.4f}; mean maximum pairwise "
+    -                 f"delta {_fmt(multi['mean_max_pairwise_delta'])}.",
+836 +                 f"delta {_fmt(multi['mean_max_pairwise_delta'])}."),
+837 |                 f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:837:17
+    |
+835 |                   f"{multi['severe_disagreement_rate']:.4f}; mean maximum pairwise "
+836 |                   f"delta {_fmt(multi['mean_max_pairwise_delta'])}.",
+837 | /                 f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+838 | |                 f"{multi['review_rate']:.4f}.",
+    | |______________________________________________^
+839 |                   f"- Multi-agent invokes "
+840 |                   f"{multi['agent_invocations_per_case']:.2f} agents per case and "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+836 |                 f"delta {_fmt(multi['mean_max_pairwise_delta'])}.",
+    -                 f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+    -                 f"{multi['review_rate']:.4f}.",
+837 +                 (f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+838 +                 f"{multi['review_rate']:.4f}."),
+839 |                 f"- Multi-agent invokes "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:839:17
+    |
+837 |                   f"- Mean coverage {multi['mean_coverage']:.4f}; review rate "
+838 |                   f"{multi['review_rate']:.4f}.",
+839 | /                 f"- Multi-agent invokes "
+840 | |                 f"{multi['agent_invocations_per_case']:.2f} agents per case and "
+841 | |                 f"emits {multi['messages_per_case']:.2f} messages per case.",
+    | |____________________________________________________________________________^
+842 |                   "",
+843 |                   "The measured benefit is conditional on the synthetic design: the",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+838 |                 f"{multi['review_rate']:.4f}.",
+    -                 f"- Multi-agent invokes "
+839 +                 (f"- Multi-agent invokes "
+840 |                 f"{multi['agent_invocations_per_case']:.2f} agents per case and "
+    -                 f"emits {multi['messages_per_case']:.2f} messages per case.",
+841 +                 f"emits {multi['messages_per_case']:.2f} messages per case."),
+842 |                 "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:868:9
+    |
+866 |           f"- Reproducibility digest: `{record['reproducibility_digest']}`",
+867 |           f"- Dataset hash: `{record['dataset_hash']}`",
+868 | /         f"- {record['config']['n_cases']} synthetic cases, seed "
+869 | |         f"{record['config']['seed']}",
+    | |_____________________________________^
+870 |           f"- Environment: {record['environment']['python']}, NumPy "
+871 |           f"{record['environment']['numpy']}, {record['environment']['platform']}",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+867 |         f"- Dataset hash: `{record['dataset_hash']}`",
+    -         f"- {record['config']['n_cases']} synthetic cases, seed "
+    -         f"{record['config']['seed']}",
+868 +         (f"- {record['config']['n_cases']} synthetic cases, seed "
+869 +         f"{record['config']['seed']}"),
+870 |         f"- Environment: {record['environment']['python']}, NumPy "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:870:9
+    |
+868 |           f"- {record['config']['n_cases']} synthetic cases, seed "
+869 |           f"{record['config']['seed']}",
+870 | /         f"- Environment: {record['environment']['python']}, NumPy "
+871 | |         f"{record['environment']['numpy']}, {record['environment']['platform']}",
+    | |________________________________________________________________________________^
+872 |           "",
+873 |           "| File | Contents |",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+869 |         f"{record['config']['seed']}",
+    -         f"- Environment: {record['environment']['python']}, NumPy "
+    -         f"{record['environment']['numpy']}, {record['environment']['platform']}",
+870 +         (f"- Environment: {record['environment']['python']}, NumPy "
+871 +         f"{record['environment']['numpy']}, {record['environment']['platform']}"),
+872 |         "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:875:9
+    |
+873 |           "| File | Contents |",
+874 |           "|---|---|",
+875 | /         "| `report.md` | Generated protocol, classification, disagreement, "
+876 | |         "latency, overhead, findings and limitations. |",
+    | |________________________________________________________^
+877 |           "| `run.json` | Configuration, dataset summary, scenario metrics and "
+878 |           "digest. |",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+874 |         "|---|---|",
+    -         "| `report.md` | Generated protocol, classification, disagreement, "
+    -         "latency, overhead, findings and limitations. |",
+875 +         ("| `report.md` | Generated protocol, classification, disagreement, "
+876 +         "latency, overhead, findings and limitations. |"),
+877 |         "| `run.json` | Configuration, dataset summary, scenario metrics and "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:877:9
+    |
+875 |           "| `report.md` | Generated protocol, classification, disagreement, "
+876 |           "latency, overhead, findings and limitations. |",
+877 | /         "| `run.json` | Configuration, dataset summary, scenario metrics and "
+878 | |         "digest. |",
+    | |___________________^
+879 |           "| `config.json` | The exact experiment configuration. |",
+880 |           "",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+876 |         "latency, overhead, findings and limitations. |",
+    -         "| `run.json` | Configuration, dataset summary, scenario metrics and "
+    -         "digest. |",
+877 +         ("| `run.json` | Configuration, dataset summary, scenario metrics and "
+878 +         "digest. |"),
+879 |         "| `config.json` | The exact experiment configuration. |",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:888:17
+    |
+886 |           lines.extend(
+887 |               [
+888 | /                 f"- `multi_all` F1 {_fmt(metrics['f1'])}, AUROC "
+889 | |                 f"{_fmt(metrics['auroc'])}, unknown rate "
+890 | |                 f"{_fmt(metrics['unknown_rate'])}.",
+    | |___________________________________________________^
+891 |                   f"- Severe disagreement rate "
+892 |                   f"{_fmt(multi['severe_disagreement_rate'])}, mean coverage "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+887 |             [
+    -                 f"- `multi_all` F1 {_fmt(metrics['f1'])}, AUROC "
+888 +                 (f"- `multi_all` F1 {_fmt(metrics['f1'])}, AUROC "
+889 |                 f"{_fmt(metrics['auroc'])}, unknown rate "
+    -                 f"{_fmt(metrics['unknown_rate'])}.",
+890 +                 f"{_fmt(metrics['unknown_rate'])}."),
+891 |                 f"- Severe disagreement rate "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:891:17
+    |
+889 |                   f"{_fmt(metrics['auroc'])}, unknown rate "
+890 |                   f"{_fmt(metrics['unknown_rate'])}.",
+891 | /                 f"- Severe disagreement rate "
+892 | |                 f"{_fmt(multi['severe_disagreement_rate'])}, mean coverage "
+893 | |                 f"{_fmt(multi['mean_coverage'])}.",
+    | |__________________________________________________^
+894 |                   f"- Mean latency {_fmt(multi['latency_ms']['mean'], 2)} ms, "
+895 |                   f"p95 {_fmt(multi['latency_ms']['p95'], 2)} ms.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+890 |                 f"{_fmt(metrics['unknown_rate'])}.",
+    -                 f"- Severe disagreement rate "
+891 +                 (f"- Severe disagreement rate "
+892 |                 f"{_fmt(multi['severe_disagreement_rate'])}, mean coverage "
+    -                 f"{_fmt(multi['mean_coverage'])}.",
+893 +                 f"{_fmt(multi['mean_coverage'])}."),
+894 |                 f"- Mean latency {_fmt(multi['latency_ms']['mean'], 2)} ms, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\multi_agent\experiment.py:894:17
+    |
+892 |                   f"{_fmt(multi['severe_disagreement_rate'])}, mean coverage "
+893 |                   f"{_fmt(multi['mean_coverage'])}.",
+894 | /                 f"- Mean latency {_fmt(multi['latency_ms']['mean'], 2)} ms, "
+895 | |                 f"p95 {_fmt(multi['latency_ms']['p95'], 2)} ms.",
+    | |________________________________________________________________^
+896 |               ]
+897 |           )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+893 |                 f"{_fmt(multi['mean_coverage'])}.",
+    -                 f"- Mean latency {_fmt(multi['latency_ms']['mean'], 2)} ms, "
+    -                 f"p95 {_fmt(multi['latency_ms']['p95'], 2)} ms.",
+894 +                 (f"- Mean latency {_fmt(multi['latency_ms']['mean'], 2)} ms, "
+895 +                 f"p95 {_fmt(multi['latency_ms']['p95'], 2)} ms."),
+896 |             ]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+BLE001 Do not catch blind exception: `Exception`
+  --> ml_engine\research_evaluation\__main__.py:78:16
+   |
+76 |             }
+77 |             print(f"[{spec.order:02}] seed {seed}: skipped ({exc})", flush=True)
+78 |         except Exception as exc:  # retain failure evidence and continue the suite
+   |                ^^^^^^^^^
+79 |             result = {
+80 |                 "experiment_id": spec.experiment_id,
+   |
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\agent_adapter.py:172:9
+    |
+170 |       },
+171 |       limitations=(
+172 | /         "The behavioral proxy is the multi-agent behavior agent, not a "
+173 | |         "standalone behavioral-analysis module.",
+    | |________________________________________________^
+174 |           "All evidence is synthetic; the agents are advisory and do not change "
+175 |           "permissions.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+171 |     limitations=(
+    -         "The behavioral proxy is the multi-agent behavior agent, not a "
+    -         "standalone behavioral-analysis module.",
+172 +         ("The behavioral proxy is the multi-agent behavior agent, not a "
+173 +         "standalone behavioral-analysis module."),
+174 |         "All evidence is synthetic; the agents are advisory and do not change "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\agent_adapter.py:174:9
+    |
+172 |           "The behavioral proxy is the multi-agent behavior agent, not a "
+173 |           "standalone behavioral-analysis module.",
+174 | /         "All evidence is synthetic; the agents are advisory and do not change "
+175 | |         "permissions.",
+    | |______________________^
+176 |       ),
+177 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+173 |         "standalone behavioral-analysis module.",
+    -         "All evidence is synthetic; the agents are advisory and do not change "
+    -         "permissions.",
+174 +         ("All evidence is synthetic; the agents are advisory and do not change "
+175 +         "permissions."),
+176 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\agent_adapter.py:223:9
+    |
+221 |       },
+222 |       limitations=(
+223 | /         "The hard regime was selected with one probe seed, so it is a "
+224 | |         "researcher degree of freedom.",
+    | |_______________________________________^
+225 |           "Three unrelated tests in ml_engine/multi_agent were failing before "
+226 |           "this research harness was added; the probe runs themselves completed.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+222 |     limitations=(
+    -         "The hard regime was selected with one probe seed, so it is a "
+    -         "researcher degree of freedom.",
+223 +         ("The hard regime was selected with one probe seed, so it is a "
+224 +         "researcher degree of freedom."),
+225 |         "Three unrelated tests in ml_engine/multi_agent were failing before "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\agent_adapter.py:225:9
+    |
+223 |           "The hard regime was selected with one probe seed, so it is a "
+224 |           "researcher degree of freedom.",
+225 | /         "Three unrelated tests in ml_engine/multi_agent were failing before "
+226 | |         "this research harness was added; the probe runs themselves completed.",
+    | |_______________________________________________________________________________^
+227 |           "All cases and agents are synthetic and advisory.",
+228 |       ),
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+224 |         "researcher degree of freedom.",
+    -         "Three unrelated tests in ml_engine/multi_agent were failing before "
+    -         "this research harness was added; the probe runs themselves completed.",
+225 +         ("Three unrelated tests in ml_engine/multi_agent were failing before "
+226 +         "this research harness was added; the probe runs themselves completed."),
+227 |         "All cases and agents are synthetic and advisory.",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\federated_adapter.py:149:9
+    |
+147 |       },
+148 |       limitations=(
+149 | /         "The federation is simulated in-process; it does not exercise network "
+150 | |         "transport, authentication or a real distributed deployment.",
+    | |_____________________________________________________________________^
+151 |           "All clients and labels are synthetic.",
+152 |           "Communication byte counters are zero because no network envelopes are "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+148 |     limitations=(
+    -         "The federation is simulated in-process; it does not exercise network "
+    -         "transport, authentication or a real distributed deployment.",
+149 +         ("The federation is simulated in-process; it does not exercise network "
+150 +         "transport, authentication or a real distributed deployment."),
+151 |         "All clients and labels are synthetic.",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\federated_adapter.py:152:9
+    |
+150 |           "transport, authentication or a real distributed deployment.",
+151 |           "All clients and labels are synthetic.",
+152 | /         "Communication byte counters are zero because no network envelopes are "
+153 | |         "created in this local simulation.",
+    | |___________________________________________^
+154 |       ),
+155 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+151 |         "All clients and labels are synthetic.",
+    -         "Communication byte counters are zero because no network envelopes are "
+    -         "created in this local simulation.",
+152 +         ("Communication byte counters are zero because no network envelopes are "
+153 +         "created in this local simulation."),
+154 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `n_records` is never used
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:203:33
+    |
+201 |             baseline_dir / "predictions" / f"{model_id}.test.jsonl"
+202 |         )
+203 |         y_true, pred_a, pred_b, n_records = _aligned_rows(
+    |                                 ^^^^^^^^^
+204 |             transformer_predictions, baseline_predictions
+205 |         )
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+202 |         )
+    -         y_true, pred_a, pred_b, n_records = _aligned_rows(
+203 +         y_true, pred_a, pred_b, _n_records = _aligned_rows(
+204 |             transformer_predictions, baseline_predictions
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:406:9
+    |
+404 |       },
+405 |       limitations=(
+406 | /         "transformers is not installed, so transformer training and inference "
+407 | |         "were not rerun; only committed predictions and metrics are used.",
+    | |__________________________________________________________________________^
+408 |           "The frozen test split has 12 records; one changed prediction moves "
+409 |           "accuracy by about 0.083.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+405 |     limitations=(
+    -         "transformers is not installed, so transformer training and inference "
+    -         "were not rerun; only committed predictions and metrics are used.",
+406 +         ("transformers is not installed, so transformer training and inference "
+407 +         "were not rerun; only committed predictions and metrics are used."),
+408 |         "The frozen test split has 12 records; one changed prediction moves "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:408:9
+    |
+406 |           "transformers is not installed, so transformer training and inference "
+407 |           "were not rerun; only committed predictions and metrics are used.",
+408 | /         "The frozen test split has 12 records; one changed prediction moves "
+409 | |         "accuracy by about 0.083.",
+    | |__________________________________^
+410 |           "The transformer validation predictions were not committed, so "
+411 |           "record-level validation comparisons are unavailable.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+407 |         "were not rerun; only committed predictions and metrics are used.",
+    -         "The frozen test split has 12 records; one changed prediction moves "
+    -         "accuracy by about 0.083.",
+408 +         ("The frozen test split has 12 records; one changed prediction moves "
+409 +         "accuracy by about 0.083."),
+410 |         "The transformer validation predictions were not committed, so "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:410:9
+    |
+408 |           "The frozen test split has 12 records; one changed prediction moves "
+409 |           "accuracy by about 0.083.",
+410 | /         "The transformer validation predictions were not committed, so "
+411 | |         "record-level validation comparisons are unavailable.",
+    | |______________________________________________________________^
+412 |       ),
+413 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+409 |         "accuracy by about 0.083.",
+    -         "The transformer validation predictions were not committed, so "
+    -         "record-level validation comparisons are unavailable.",
+410 +         ("The transformer validation predictions were not committed, so "
+411 +         "record-level validation comparisons are unavailable."),
+412 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:446:9
+    |
+444 |       },
+445 |       limitations=(
+446 | /         "The hybrid run is a single frozen artifact; no seed-level interval or "
+447 | |         "training-variance estimate is available.",
+    | |__________________________________________________^
+448 |           "Validation and test splits contain 12 records each.",
+449 |           "Several candidates emit UNKNOWN for most records, so selective and "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+445 |     limitations=(
+    -         "The hybrid run is a single frozen artifact; no seed-level interval or "
+    -         "training-variance estimate is available.",
+446 +         ("The hybrid run is a single frozen artifact; no seed-level interval or "
+447 +         "training-variance estimate is available."),
+448 |         "Validation and test splits contain 12 records each.",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\frozen_adapter.py:449:9
+    |
+447 |           "training-variance estimate is available.",
+448 |           "Validation and test splits contain 12 records each.",
+449 | /         "Several candidates emit UNKNOWN for most records, so selective and "
+450 | |         "full-coverage metrics tell different stories.",
+    | |_______________________________________________________^
+451 |       ),
+452 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+448 |         "Validation and test splits contain 12 records each.",
+    -         "Several candidates emit UNKNOWN for most records, so selective and "
+    -         "full-coverage metrics tell different stories.",
+449 +         ("Several candidates emit UNKNOWN for most records, so selective and "
+450 +         "full-coverage metrics tell different stories."),
+451 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+  --> ml_engine\research_evaluation\adapters\structural_adapter.py:92:13
+   |
+90 |           non_graph_model=non_graph,
+91 |           limitations=(
+92 | /             "Reduced graph protocol: 4 train / 2 validation / 4 test "
+93 | |             "organizations, one snapshot and 8 epochs.",
+   | |_______________________________________________________^
+94 |               "All graph risk estimates are advisory and synthetic.",
+95 |           ),
+   |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+   |
+91 |         limitations=(
+   -             "Reduced graph protocol: 4 train / 2 validation / 4 test "
+   -             "organizations, one snapshot and 8 epochs.",
+92 +             ("Reduced graph protocol: 4 train / 2 validation / 4 test "
+93 +             "organizations, one snapshot and 8 epochs."),
+94 |             "All graph risk estimates are advisory and synthetic.",
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\structural_adapter.py:306:9
+    |
+304 |       limitations=(
+305 |           "The graph protocol is reduced to keep repeated seeds affordable.",
+306 | /         "Synthetic graph ground truth is generated by a latent process and is "
+307 | |         "not a measure of real compromise.",
+    | |___________________________________________^
+308 |       ),
+309 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+305 |         "The graph protocol is reduced to keep repeated seeds affordable.",
+    -         "Synthetic graph ground truth is generated by a latent process and is "
+    -         "not a measure of real compromise.",
+306 +         ("Synthetic graph ground truth is generated by a latent process and is "
+307 +         "not a measure of real compromise."),
+308 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\structural_adapter.py:371:9
+    |
+369 |       },
+370 |       limitations=(
+371 | /         "The reduced adaptive protocol uses 1,800 samples and 150 epochs to "
+372 | |         "keep five seeds affordable.",
+    | |_____________________________________^
+373 |           "A negative or near-zero gap-closure result is a real measured outcome, "
+374 |           "not a reason to tune the protocol after seeing test results.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+370 |     limitations=(
+    -         "The reduced adaptive protocol uses 1,800 samples and 150 epochs to "
+    -         "keep five seeds affordable.",
+371 +         ("The reduced adaptive protocol uses 1,800 samples and 150 epochs to "
+372 +         "keep five seeds affordable."),
+373 |         "A negative or near-zero gap-closure result is a real measured outcome, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\structural_adapter.py:373:9
+    |
+371 |           "The reduced adaptive protocol uses 1,800 samples and 150 epochs to "
+372 |           "keep five seeds affordable.",
+373 | /         "A negative or near-zero gap-closure result is a real measured outcome, "
+374 | |         "not a reason to tune the protocol after seeing test results.",
+    | |______________________________________________________________________^
+375 |           "The drift streams are synthetic.",
+376 |       ),
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+372 |         "keep five seeds affordable.",
+    -         "A negative or near-zero gap-closure result is a real measured outcome, "
+    -         "not a reason to tune the protocol after seeing test results.",
+373 +         ("A negative or near-zero gap-closure result is a real measured outcome, "
+374 +         "not a reason to tune the protocol after seeing test results."),
+375 |         "The drift streams are synthetic.",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\xai_adapter.py:161:9
+    |
+159 |       },
+160 |       limitations=(
+161 | /         "The synthetic models have only six features, which makes exact Shapley "
+162 | |         "affordable; production-width models would need sampling methods.",
+    | |__________________________________________________________________________^
+163 |           "Explanation quality is measured by deletion and perturbation tests, "
+164 |           "not by human usefulness.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+160 |     limitations=(
+    -         "The synthetic models have only six features, which makes exact Shapley "
+    -         "affordable; production-width models would need sampling methods.",
+161 +         ("The synthetic models have only six features, which makes exact Shapley "
+162 +         "affordable; production-width models would need sampling methods."),
+163 |         "Explanation quality is measured by deletion and perturbation tests, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\xai_adapter.py:163:9
+    |
+161 |           "The synthetic models have only six features, which makes exact Shapley "
+162 |           "affordable; production-width models would need sampling methods.",
+163 | /         "Explanation quality is measured by deletion and perturbation tests, "
+164 | |         "not by human usefulness.",
+    | |__________________________________^
+165 |           "No SHAP, transformers or matplotlib packages are available in this "
+166 |           "environment; the study uses the module's own implementations.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+162 |         "affordable; production-width models would need sampling methods.",
+    -         "Explanation quality is measured by deletion and perturbation tests, "
+    -         "not by human usefulness.",
+163 +         ("Explanation quality is measured by deletion and perturbation tests, "
+164 +         "not by human usefulness."),
+165 |         "No SHAP, transformers or matplotlib packages are available in this "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\adapters\xai_adapter.py:165:9
+    |
+163 |           "Explanation quality is measured by deletion and perturbation tests, "
+164 |           "not by human usefulness.",
+165 | /         "No SHAP, transformers or matplotlib packages are available in this "
+166 | |         "environment; the study uses the module's own implementations.",
+    | |_______________________________________________________________________^
+167 |       ),
+168 |   )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+164 |         "not by human usefulness.",
+    -         "No SHAP, transformers or matplotlib packages are available in this "
+    -         "environment; the study uses the module's own implementations.",
+165 +         ("No SHAP, transformers or matplotlib packages are available in this "
+166 +         "environment; the study uses the module's own implementations."),
+167 |     ),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\charts.py:109:9
+    |
+107 |   ) -> tuple[list[str], float]:
+108 |       parts = [
+109 | /         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+110 | |         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="chart-title">',
+    | |___________________________________________________________________________________^
+111 |           f"<title id=\"chart-title\">{escape(title)}</title>",
+112 |           f"<desc>{escape(description)}</desc>",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+108 |     parts = [
+    -         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+    -         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="chart-title">',
+109 +         (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+110 +         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="chart-title">'),
+111 |         f"<title id=\"chart-title\">{escape(title)}</title>",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\charts.py:114:9
+    |
+112 |           f"<desc>{escape(description)}</desc>",
+113 |           f'<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>',
+114 | /         f'<text x="24" y="28" font-size="17" font-weight="700" fill="{INK}">'
+115 | |         f"{escape(title)}</text>",
+    | |_________________________________^
+116 |       ]
+117 |       ticks = _ticks(low, high)
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+113 |         f'<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>',
+    -         f'<text x="24" y="28" font-size="17" font-weight="700" fill="{INK}">'
+    -         f"{escape(title)}</text>",
+114 +         (f'<text x="24" y="28" font-size="17" font-weight="700" fill="{INK}">'
+115 +         f"{escape(title)}</text>"),
+116 |     ]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PIE810 Call `startswith` once with a `tuple`
+   --> ml_engine\research_evaluation\reporting.py:494:17
+    |
+492 |               if item.endswith("@test")
+493 |               and (
+494 | /                 item.startswith("hybrid:")
+495 | |                 or item.startswith("individual:")
+496 | |                 or item == "single:transformer@test"
+    | |____________________________________________________^
+497 |               )
+498 |           ]
+    |
+help: Merge into a single `startswith` call
+    |
+493 |             and (
+    -                 item.startswith("hybrid:")
+    -                 or item.startswith("individual:")
+    -                 or item == "single:transformer@test"
+494 +                 item.startswith(("hybrid:", "individual:")) or item == "single:transformer@test"
+495 |             )
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:765:9
+    |
+763 |           "# Phase 3 research evaluation - measured results",
+764 |           "",
+765 | /         "All numbers in this file are generated from trial records written by the "
+766 | |         "research-evaluation harness. Frozen studies are labelled; skipped or "
+767 | |         "failed trials are not replaced with synthetic values.",
+    | |_______________________________________________________________^
+768 |           "",
+769 |           "## Overall status",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+764 |         "",
+    -         "All numbers in this file are generated from trial records written by the "
+765 +         ("All numbers in this file are generated from trial records written by the "
+766 |         "research-evaluation harness. Frozen studies are labelled; skipped or "
+    -         "failed trials are not replaced with synthetic values.",
+767 +         "failed trials are not replaced with synthetic values."),
+768 |         "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F841 Local variable `interval` is assigned to but never used
+   --> ml_engine\research_evaluation\reporting.py:780:9
+    |
+778 |         low = _number(primary.get("ci_low"))
+779 |         high = _number(primary.get("ci_high"))
+780 |         interval = (
+    |         ^^^^^^^^
+781 |             f"{_fmt(low, 4)} to {_fmt(high, 4)}"
+782 |             if low is not None and high is not None
+    |
+help: Remove assignment to unused variable `interval`
+    |
+779 |         high = _number(primary.get("ci_high"))
+    -         interval = (
+780 +         (
+781 |             f"{_fmt(low, 4)} to {_fmt(high, 4)}"
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:800:13
+    |
+798 |               "## Statistical reading guide",
+799 |               "",
+800 | /             "- Seed-level comparisons use a two-sided paired t interval over seeds. "
+801 | |             "Wilcoxon signed-rank is reported as a secondary check.",
+    | |____________________________________________________________________^
+802 |               "- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+803 |               "reach p<0.05. A non-significant result is not evidence of equivalence.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+799 |             "",
+    -             "- Seed-level comparisons use a two-sided paired t interval over seeds. "
+    -             "Wilcoxon signed-rank is reported as a secondary check.",
+800 +             ("- Seed-level comparisons use a two-sided paired t interval over seeds. "
+801 +             "Wilcoxon signed-rank is reported as a secondary check."),
+802 |             "- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:802:13
+    |
+800 |               "- Seed-level comparisons use a two-sided paired t interval over seeds. "
+801 |               "Wilcoxon signed-rank is reported as a secondary check.",
+802 | /             "- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+803 | |             "reach p<0.05. A non-significant result is not evidence of equivalence.",
+    | |____________________________________________________________________________________^
+804 |               "- Frozen studies use paired record bootstrap and exact McNemar. These "
+805 |               "are descriptive because the artifact represents one training seed.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+801 |             "Wilcoxon signed-rank is reported as a secondary check.",
+    -             "- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+    -             "reach p<0.05. A non-significant result is not evidence of equivalence.",
+802 +             ("- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+803 +             "reach p<0.05. A non-significant result is not evidence of equivalence."),
+804 |             "- Frozen studies use paired record bootstrap and exact McNemar. These "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:804:13
+    |
+802 |               "- With five paired seeds, an exact two-sided Wilcoxon test cannot "
+803 |               "reach p<0.05. A non-significant result is not evidence of equivalence.",
+804 | /             "- Frozen studies use paired record bootstrap and exact McNemar. These "
+805 | |             "are descriptive because the artifact represents one training seed.",
+    | |________________________________________________________________________________^
+806 |               "- Multiple seed-level comparisons within an experiment receive a Holm "
+807 |               "adjustment; the unadjusted paired t p-value remains the primary row.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+803 |             "reach p<0.05. A non-significant result is not evidence of equivalence.",
+    -             "- Frozen studies use paired record bootstrap and exact McNemar. These "
+    -             "are descriptive because the artifact represents one training seed.",
+804 +             ("- Frozen studies use paired record bootstrap and exact McNemar. These "
+805 +             "are descriptive because the artifact represents one training seed."),
+806 |             "- Multiple seed-level comparisons within an experiment receive a Holm "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:806:13
+    |
+804 |               "- Frozen studies use paired record bootstrap and exact McNemar. These "
+805 |               "are descriptive because the artifact represents one training seed.",
+806 | /             "- Multiple seed-level comparisons within an experiment receive a Holm "
+807 | |             "adjustment; the unadjusted paired t p-value remains the primary row.",
+    | |__________________________________________________________________________________^
+808 |               "",
+809 |           ]
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+805 |             "are descriptive because the artifact represents one training seed.",
+    -             "- Multiple seed-level comparisons within an experiment receive a Holm "
+    -             "adjustment; the unadjusted paired t p-value remains the primary row.",
+806 +             ("- Multiple seed-level comparisons within an experiment receive a Holm "
+807 +             "adjustment; the unadjusted paired t p-value remains the primary row."),
+808 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:818:9
+    |
+816 |           "# Research evaluation protocol (v1)",
+817 |           "",
+818 | /         "This protocol was fixed before the full run. It reuses the existing "
+819 | |         "Phase 3 experiment modules under a shared measurement and reporting "
+820 | |         "layer. The harness does not modify detectors, weights, policies or "
+821 | |         "authorization behaviour.",
+    | |__________________________________^
+822 |           "",
+823 |           "## Data and isolation",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+817 |         "",
+    -         "This protocol was fixed before the full run. It reuses the existing "
+818 +         ("This protocol was fixed before the full run. It reuses the existing "
+819 |         "Phase 3 experiment modules under a shared measurement and reporting "
+820 |         "layer. The harness does not modify detectors, weights, policies or "
+    -         "authorization behaviour.",
+821 +         "authorization behaviour."),
+822 |         "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:825:9
+    |
+823 |           "## Data and isolation",
+824 |           "",
+825 | /         "- Evaluation is synthetic-only. No approved external public dataset was "
+826 | |         "supplied, so no external claim is made.",
+    | |_________________________________________________^
+827 |           "- Baseline-family studies use the project's 72-record synthetic "
+828 |           "template corpus with grouped, leakage-checked train/validation/test "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+824 |         "",
+    -         "- Evaluation is synthetic-only. No approved external public dataset was "
+    -         "supplied, so no external claim is made.",
+825 +         ("- Evaluation is synthetic-only. No approved external public dataset was "
+826 +         "supplied, so no external claim is made."),
+827 |         "- Baseline-family studies use the project's 72-record synthetic "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:827:9
+    |
+825 |           "- Evaluation is synthetic-only. No approved external public dataset was "
+826 |           "supplied, so no external claim is made.",
+827 | /         "- Baseline-family studies use the project's 72-record synthetic "
+828 | |         "template corpus with grouped, leakage-checked train/validation/test "
+829 | |         "splits. The frozen transformer and hybrid studies use seed 42.",
+    | |________________________________________________________________________^
+830 |           "- Test isolation: the baseline runner writes a selection lock after "
+831 |           "validation selection and calibration, then scores the test split. The "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+826 |         "supplied, so no external claim is made.",
+    -         "- Baseline-family studies use the project's 72-record synthetic "
+827 +         ("- Baseline-family studies use the project's 72-record synthetic "
+828 |         "template corpus with grouped, leakage-checked train/validation/test "
+    -         "splits. The frozen transformer and hybrid studies use seed 42.",
+829 +         "splits. The frozen transformer and hybrid studies use seed 42."),
+830 |         "- Test isolation: the baseline runner writes a selection lock after "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:830:9
+    |
+828 |           "template corpus with grouped, leakage-checked train/validation/test "
+829 |           "splits. The frozen transformer and hybrid studies use seed 42.",
+830 | /         "- Test isolation: the baseline runner writes a selection lock after "
+831 | |         "validation selection and calibration, then scores the test split. The "
+832 | |         "harness never feeds test metrics back into selection.",
+    | |_______________________________________________________________^
+833 |           "- The graph, adaptive, multi-agent, federated and XAI studies generate "
+834 |           "their own seeded synthetic data and use their module's documented "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+829 |         "splits. The frozen transformer and hybrid studies use seed 42.",
+    -         "- Test isolation: the baseline runner writes a selection lock after "
+830 +         ("- Test isolation: the baseline runner writes a selection lock after "
+831 |         "validation selection and calibration, then scores the test split. The "
+    -         "harness never feeds test metrics back into selection.",
+832 +         "harness never feeds test metrics back into selection."),
+833 |         "- The graph, adaptive, multi-agent, federated and XAI studies generate "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:833:9
+    |
+831 |           "validation selection and calibration, then scores the test split. The "
+832 |           "harness never feeds test metrics back into selection.",
+833 | /         "- The graph, adaptive, multi-agent, federated and XAI studies generate "
+834 | |         "their own seeded synthetic data and use their module's documented "
+835 | |         "selection or no-selection procedure.",
+    | |______________________________________________^
+836 |           "",
+837 |           "## Seeds",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+832 |         "harness never feeds test metrics back into selection.",
+    -         "- The graph, adaptive, multi-agent, federated and XAI studies generate "
+833 +         ("- The graph, adaptive, multi-agent, federated and XAI studies generate "
+834 |         "their own seeded synthetic data and use their module's documented "
+    -         "selection or no-selection procedure.",
+835 +         "selection or no-selection procedure."),
+836 |         "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:851:13
+    |
+849 |           [
+850 |               "",
+851 | /             "Repeated-trial counts: five seeds for the expensive baseline, graph "
+852 | |             "and adaptive studies; ten seeds for the cheaper multi-agent, "
+853 | |             "federated and XAI studies; three seeds for the resource study. "
+854 | |             "Frozen studies use the committed artifact's seed and are not "
+855 | |             "presented as repeated training runs.",
+    | |__________________________________________________^
+856 |               "",
+857 |               "## Shared metrics",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+850 |             "",
+    -             "Repeated-trial counts: five seeds for the expensive baseline, graph "
+851 +             ("Repeated-trial counts: five seeds for the expensive baseline, graph "
+852 |             "and adaptive studies; ten seeds for the cheaper multi-agent, "
+853 |             "federated and XAI studies; three seeds for the resource study. "
+854 |             "Frozen studies use the committed artifact's seed and are not "
+    -             "presented as repeated training runs.",
+855 +             "presented as repeated training runs."),
+856 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:859:13
+    |
+857 |               "## Shared metrics",
+858 |               "",
+859 | /             "- Classification: accuracy, macro precision, macro recall, macro-F1, "
+860 | |             "weighted-F1, macro FPR, macro FNR, PR-AUC, ROC-AUC, log loss and "
+861 | |             "top-label/classwise ECE where probabilities exist.",
+    | |________________________________________________________________^
+862 |               "- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+863 |               "accuracy and selective macro-F1 where the module emits UNKNOWN.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+858 |             "",
+    -             "- Classification: accuracy, macro precision, macro recall, macro-F1, "
+859 +             ("- Classification: accuracy, macro precision, macro recall, macro-F1, "
+860 |             "weighted-F1, macro FPR, macro FNR, PR-AUC, ROC-AUC, log loss and "
+    -             "top-label/classwise ECE where probabilities exist.",
+861 +             "top-label/classwise ECE where probabilities exist."),
+862 |             "- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:862:13
+    |
+860 |               "weighted-F1, macro FPR, macro FNR, PR-AUC, ROC-AUC, log loss and "
+861 |               "top-label/classwise ECE where probabilities exist.",
+862 | /             "- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+863 | |             "accuracy and selective macro-F1 where the module emits UNKNOWN.",
+    | |_____________________________________________________________________________^
+864 |               "- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+865 |               "peak allocation, artifact bytes, wall time and agent calls per case.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+861 |             "top-label/classwise ECE where probabilities exist.",
+    -             "- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+    -             "accuracy and selective macro-F1 where the module emits UNKNOWN.",
+862 +             ("- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+863 +             "accuracy and selective macro-F1 where the module emits UNKNOWN."),
+864 |             "- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:864:13
+    |
+862 |               "- Selective behaviour: UNKNOWN rate, prediction coverage, selective "
+863 |               "accuracy and selective macro-F1 where the module emits UNKNOWN.",
+864 | /             "- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+865 | |             "peak allocation, artifact bytes, wall time and agent calls per case.",
+    | |__________________________________________________________________________________^
+866 |               "- Drift: detector delay in samples, false-alarm episodes, retrain "
+867 |               "count, pre-drift and post-drift macro-F1 and recovery samples when "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+863 |             "accuracy and selective macro-F1 where the module emits UNKNOWN.",
+    -             "- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+    -             "peak allocation, artifact bytes, wall time and agent calls per case.",
+864 +             ("- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+865 +             "peak allocation, artifact bytes, wall time and agent calls per case."),
+866 |             "- Drift: detector delay in samples, false-alarm episodes, retrain "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:866:13
+    |
+864 |               "- Cost: measured per-record and batch latency, throughput, `tracemalloc` "
+865 |               "peak allocation, artifact bytes, wall time and agent calls per case.",
+866 | /             "- Drift: detector delay in samples, false-alarm episodes, retrain "
+867 | |             "count, pre-drift and post-drift macro-F1 and recovery samples when "
+868 | |             "the module reports a finite value.",
+    | |________________________________________________^
+869 |               "- Explanations: fidelity ratio, background and perturbation stability, "
+870 |               "top-k Jaccard, comprehensiveness, sufficiency, elapsed milliseconds "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+865 |             "peak allocation, artifact bytes, wall time and agent calls per case.",
+    -             "- Drift: detector delay in samples, false-alarm episodes, retrain "
+866 +             ("- Drift: detector delay in samples, false-alarm episodes, retrain "
+867 |             "count, pre-drift and post-drift macro-F1 and recovery samples when "
+    -             "the module reports a finite value.",
+868 +             "the module reports a finite value."),
+869 |             "- Explanations: fidelity ratio, background and perturbation stability, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:869:13
+    |
+867 |               "count, pre-drift and post-drift macro-F1 and recovery samples when "
+868 |               "the module reports a finite value.",
+869 | /             "- Explanations: fidelity ratio, background and perturbation stability, "
+870 | |             "top-k Jaccard, comprehensiveness, sufficiency, elapsed milliseconds "
+871 | |             "and model evaluations.",
+    | |____________________________________^
+872 |               "",
+873 |               "## Statistical analysis",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+868 |             "the module reports a finite value.",
+    -             "- Explanations: fidelity ratio, background and perturbation stability, "
+869 +             ("- Explanations: fidelity ratio, background and perturbation stability, "
+870 |             "top-k Jaccard, comprehensiveness, sufficiency, elapsed milliseconds "
+    -             "and model evaluations.",
+871 +             "and model evaluations."),
+872 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:875:13
+    |
+873 |               "## Statistical analysis",
+874 |               "",
+875 | /             "- Seed-level: two-sided paired t test and t-based 95% interval on the "
+876 | |             "per-seed metric difference; Wilcoxon signed-rank as a secondary test; "
+877 | |             "Cohen's dz as an effect size.",
+    | |___________________________________________^
+878 |               "- Frozen splits: paired record bootstrap (2,000 resamples) for the "
+879 |               "macro-F1 difference and exact McNemar for paired correctness. These "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+874 |             "",
+    -             "- Seed-level: two-sided paired t test and t-based 95% interval on the "
+875 +             ("- Seed-level: two-sided paired t test and t-based 95% interval on the "
+876 |             "per-seed metric difference; Wilcoxon signed-rank as a secondary test; "
+    -             "Cohen's dz as an effect size.",
+877 +             "Cohen's dz as an effect size."),
+878 |             "- Frozen splits: paired record bootstrap (2,000 resamples) for the "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:878:13
+    |
+876 |               "per-seed metric difference; Wilcoxon signed-rank as a secondary test; "
+877 |               "Cohen's dz as an effect size.",
+878 | /             "- Frozen splits: paired record bootstrap (2,000 resamples) for the "
+879 | |             "macro-F1 difference and exact McNemar for paired correctness. These "
+880 | |             "are descriptive, not a substitute for independent seeds.",
+    | |______________________________________________________________________^
+881 |           "- Multiplicity: Holm step-down adjustment is applied within each "
+882 |           "experiment's seed-level comparison family and within each frozen "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+877 |             "Cohen's dz as an effect size.",
+    -             "- Frozen splits: paired record bootstrap (2,000 resamples) for the "
+878 +             ("- Frozen splits: paired record bootstrap (2,000 resamples) for the "
+879 |             "macro-F1 difference and exact McNemar for paired correctness. These "
+    -             "are descriptive, not a substitute for independent seeds.",
+880 +             "are descriptive, not a substitute for independent seeds."),
+881 |         "- Multiplicity: Holm step-down adjustment is applied within each "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:881:9
+    |
+879 |               "macro-F1 difference and exact McNemar for paired correctness. These "
+880 |               "are descriptive, not a substitute for independent seeds.",
+881 | /         "- Multiplicity: Holm step-down adjustment is applied within each "
+882 | |         "experiment's seed-level comparison family and within each frozen "
+883 | |         "record-level split family. Exact McNemar p-values are also reported "
+884 | |         "but are not multiplicity-adjusted.",
+    | |____________________________________________^
+885 |               "- Negative and inconclusive results are reported with the same "
+886 |               "prominence as positive results.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+880 |             "are descriptive, not a substitute for independent seeds.",
+    -         "- Multiplicity: Holm step-down adjustment is applied within each "
+881 +         ("- Multiplicity: Holm step-down adjustment is applied within each "
+882 |         "experiment's seed-level comparison family and within each frozen "
+883 |         "record-level split family. Exact McNemar p-values are also reported "
+    -         "but are not multiplicity-adjusted.",
+884 +         "but are not multiplicity-adjusted."),
+885 |             "- Negative and inconclusive results are reported with the same "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:885:13
+    |
+883 |           "record-level split family. Exact McNemar p-values are also reported "
+884 |           "but are not multiplicity-adjusted.",
+885 | /             "- Negative and inconclusive results are reported with the same "
+886 | |             "prominence as positive results.",
+    | |_____________________________________________^
+887 |               "",
+888 |               "## Reduced configurations",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+884 |         "but are not multiplicity-adjusted.",
+    -             "- Negative and inconclusive results are reported with the same "
+    -             "prominence as positive results.",
+885 +             ("- Negative and inconclusive results are reported with the same "
+886 +             "prominence as positive results."),
+887 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:892:13
+    |
+890 |               "| Study | Reduced choice | Reason |",
+891 |               "|---|---|---|",
+892 | /             "| Experiment 5 graph | 4 train / 2 validation / 4 test organizations, "
+893 | |             "1 snapshot, 8 epochs, patience 4, GCN width 32 | Keep five seeds "
+894 | |             "affordable while preserving organization-held-out splits |",
+    | |________________________________________________________________________^
+895 |               "| Experiment 6 adaptive | 1,800 samples, 500 reference, 300 bootstrap, "
+896 |               "batch 100, 300 minimum post-drift, 200 retrain evaluation, 150 epochs "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+891 |             "|---|---|---|",
+    -             "| Experiment 5 graph | 4 train / 2 validation / 4 test organizations, "
+892 +             ("| Experiment 5 graph | 4 train / 2 validation / 4 test organizations, "
+893 |             "1 snapshot, 8 epochs, patience 4, GCN width 32 | Keep five seeds "
+    -             "affordable while preserving organization-held-out splits |",
+894 +             "affordable while preserving organization-held-out splits |"),
+895 |             "| Experiment 6 adaptive | 1,800 samples, 500 reference, 300 bootstrap, "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:895:13
+    |
+893 |               "1 snapshot, 8 epochs, patience 4, GCN width 32 | Keep five seeds "
+894 |               "affordable while preserving organization-held-out splits |",
+895 | /             "| Experiment 6 adaptive | 1,800 samples, 500 reference, 300 bootstrap, "
+896 | |             "batch 100, 300 minimum post-drift, 200 retrain evaluation, 150 epochs "
+897 | |             "| Keep five seeds affordable; module minima respected |",
+    | |_____________________________________________________________________^
+898 |               "| Experiment 7 multi-agent | signal 0.55, noise 1.1, 200 cases | "
+899 |               "Avoid the saturated default regime; chosen with one probe seed and "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+894 |             "affordable while preserving organization-held-out splits |",
+    -             "| Experiment 6 adaptive | 1,800 samples, 500 reference, 300 bootstrap, "
+895 +             ("| Experiment 6 adaptive | 1,800 samples, 500 reference, 300 bootstrap, "
+896 |             "batch 100, 300 minimum post-drift, 200 retrain evaluation, 150 epochs "
+    -             "| Keep five seeds affordable; module minima respected |",
+897 +             "| Keep five seeds affordable; module minima respected |"),
+898 |             "| Experiment 7 multi-agent | signal 0.55, noise 1.1, 200 cases | "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:898:13
+    |
+896 |               "batch 100, 300 minimum post-drift, 200 retrain evaluation, 150 epochs "
+897 |               "| Keep five seeds affordable; module minima respected |",
+898 | /             "| Experiment 7 multi-agent | signal 0.55, noise 1.1, 200 cases | "
+899 | |             "Avoid the saturated default regime; chosen with one probe seed and "
+900 | |             "therefore exploratory |",
+    | |_____________________________________^
+901 |               "| Experiment 9 XAI | 6 features, 16 background, 8 instances, 64 "
+902 |               "KernelSHAP samples, 8 IG steps | Keep ten seeds affordable; exact "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+897 |             "| Keep five seeds affordable; module minima respected |",
+    -             "| Experiment 7 multi-agent | signal 0.55, noise 1.1, 200 cases | "
+898 +             ("| Experiment 7 multi-agent | signal 0.55, noise 1.1, 200 cases | "
+899 |             "Avoid the saturated default regime; chosen with one probe seed and "
+    -             "therefore exploratory |",
+900 +             "therefore exploratory |"),
+901 |             "| Experiment 9 XAI | 6 features, 16 background, 8 instances, 64 "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:901:13
+    |
+899 |               "Avoid the saturated default regime; chosen with one probe seed and "
+900 |               "therefore exploratory |",
+901 | /             "| Experiment 9 XAI | 6 features, 16 background, 8 instances, 64 "
+902 | |             "KernelSHAP samples, 8 IG steps | Keep ten seeds affordable; exact "
+903 | |             "Shapley remains enumerable |",
+    | |__________________________________________^
+904 |               "| Experiment 10 resource | 8 repeated passes, 2 text models, 3 seeds | "
+905 |               "Measure the thread-count effect without a long benchmark |",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+900 |             "therefore exploratory |",
+    -             "| Experiment 9 XAI | 6 features, 16 background, 8 instances, 64 "
+901 +             ("| Experiment 9 XAI | 6 features, 16 background, 8 instances, 64 "
+902 |             "KernelSHAP samples, 8 IG steps | Keep ten seeds affordable; exact "
+    -             "Shapley remains enumerable |",
+903 +             "Shapley remains enumerable |"),
+904 |             "| Experiment 10 resource | 8 repeated passes, 2 text models, 3 seeds | "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:904:13
+    |
+902 |               "KernelSHAP samples, 8 IG steps | Keep ten seeds affordable; exact "
+903 |               "Shapley remains enumerable |",
+904 | /             "| Experiment 10 resource | 8 repeated passes, 2 text models, 3 seeds | "
+905 | |             "Measure the thread-count effect without a long benchmark |",
+    | |________________________________________________________________________^
+906 |               "",
+907 |               "## Frozen artifacts",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+903 |             "Shapley remains enumerable |",
+    -             "| Experiment 10 resource | 8 repeated passes, 2 text models, 3 seeds | "
+    -             "Measure the thread-count effect without a long benchmark |",
+904 +             ("| Experiment 10 resource | 8 repeated passes, 2 text models, 3 seeds | "
+905 +             "Measure the thread-count effect without a long benchmark |"),
+906 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:911:13
+    |
+909 |               "| Artifact | Role | Policy |",
+910 |               "|---|---|---|",
+911 | /             "| `baseline-v1-20261201T031226Z-27ad1293` | Traditional ML reference "
+912 | |             "for Experiments 1-2 | Committed predictions and metrics; not retrained "
+913 | |             "for the frozen comparison |",
+    | |_________________________________________^
+914 |               "| `transformer-v1-20261201T152139Z-aaafd37b` | Transformer comparison "
+915 |               "for Experiment 2 | Committed predictions and metrics; `transformers` "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+910 |             "|---|---|---|",
+    -             "| `baseline-v1-20261201T031226Z-27ad1293` | Traditional ML reference "
+911 +             ("| `baseline-v1-20261201T031226Z-27ad1293` | Traditional ML reference "
+912 |             "for Experiments 1-2 | Committed predictions and metrics; not retrained "
+    -             "for the frozen comparison |",
+913 +             "for the frozen comparison |"),
+914 |             "| `transformer-v1-20261201T152139Z-aaafd37b` | Transformer comparison "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:914:13
+    |
+912 |               "for Experiments 1-2 | Committed predictions and metrics; not retrained "
+913 |               "for the frozen comparison |",
+914 | /             "| `transformer-v1-20261201T152139Z-aaafd37b` | Transformer comparison "
+915 | |             "for Experiment 2 | Committed predictions and metrics; `transformers` "
+916 | |             "is not installed, so no fresh transformer run is claimed |",
+    | |________________________________________________________________________^
+917 |               "| `hybrid-v1-20261201T154500Z-measured` | Individual/hybrid comparison "
+918 |               "for Experiment 3 | Committed validation and test predictions for all "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+913 |             "for the frozen comparison |",
+    -             "| `transformer-v1-20261201T152139Z-aaafd37b` | Transformer comparison "
+914 +             ("| `transformer-v1-20261201T152139Z-aaafd37b` | Transformer comparison "
+915 |             "for Experiment 2 | Committed predictions and metrics; `transformers` "
+    -             "is not installed, so no fresh transformer run is claimed |",
+916 +             "is not installed, so no fresh transformer run is claimed |"),
+917 |             "| `hybrid-v1-20261201T154500Z-measured` | Individual/hybrid comparison "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:917:13
+    |
+915 |               "for Experiment 2 | Committed predictions and metrics; `transformers` "
+916 |               "is not installed, so no fresh transformer run is claimed |",
+917 | /             "| `hybrid-v1-20261201T154500Z-measured` | Individual/hybrid comparison "
+918 | |             "for Experiment 3 | Committed validation and test predictions for all "
+919 | |             "candidates |",
+    | |__________________________^
+920 |               "",
+921 |               "## Deviations and researcher degrees of freedom",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+916 |             "is not installed, so no fresh transformer run is claimed |",
+    -             "| `hybrid-v1-20261201T154500Z-measured` | Individual/hybrid comparison "
+917 +             ("| `hybrid-v1-20261201T154500Z-measured` | Individual/hybrid comparison "
+918 |             "for Experiment 3 | Committed validation and test predictions for all "
+    -             "candidates |",
+919 +             "candidates |"),
+920 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:923:13
+    |
+921 |               "## Deviations and researcher degrees of freedom",
+922 |               "",
+923 | /             "- Experiment 7's hard regime was selected after one probe seed. The "
+924 | |             "selection is recorded, and the result is labelled exploratory.",
+    | |____________________________________________________________________________^
+925 |               "- Experiment 4 uses the multi-agent behavior agent because the "
+926 |               "`ml_engine/behavioral_analysis` implementation files are empty.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+922 |             "",
+    -             "- Experiment 7's hard regime was selected after one probe seed. The "
+    -             "selection is recorded, and the result is labelled exploratory.",
+923 +             ("- Experiment 7's hard regime was selected after one probe seed. The "
+924 +             "selection is recorded, and the result is labelled exploratory."),
+925 |             "- Experiment 4 uses the multi-agent behavior agent because the "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:925:13
+    |
+923 |               "- Experiment 7's hard regime was selected after one probe seed. The "
+924 |               "selection is recorded, and the result is labelled exploratory.",
+925 | /             "- Experiment 4 uses the multi-agent behavior agent because the "
+926 | |             "`ml_engine/behavioral_analysis` implementation files are empty.",
+    | |_____________________________________________________________________________^
+927 |               "- The transformer and hybrid studies cannot be retrained in this "
+928 |               "environment; their results are frozen evidence.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+924 |             "selection is recorded, and the result is labelled exploratory.",
+    -             "- Experiment 4 uses the multi-agent behavior agent because the "
+    -             "`ml_engine/behavioral_analysis` implementation files are empty.",
+925 +             ("- Experiment 4 uses the multi-agent behavior agent because the "
+926 +             "`ml_engine/behavioral_analysis` implementation files are empty."),
+927 |             "- The transformer and hybrid studies cannot be retrained in this "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:927:13
+    |
+925 |               "- Experiment 4 uses the multi-agent behavior agent because the "
+926 |               "`ml_engine/behavioral_analysis` implementation files are empty.",
+927 | /             "- The transformer and hybrid studies cannot be retrained in this "
+928 | |             "environment; their results are frozen evidence.",
+    | |_____________________________________________________________^
+929 |               "- The federated study is an in-process simulation; communication byte "
+930 |               "counters are measured as zero rather than modeled.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+926 |             "`ml_engine/behavioral_analysis` implementation files are empty.",
+    -             "- The transformer and hybrid studies cannot be retrained in this "
+    -             "environment; their results are frozen evidence.",
+927 +             ("- The transformer and hybrid studies cannot be retrained in this "
+928 +             "environment; their results are frozen evidence."),
+929 |             "- The federated study is an in-process simulation; communication byte "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:929:13
+    |
+927 |               "- The transformer and hybrid studies cannot be retrained in this "
+928 |               "environment; their results are frozen evidence.",
+929 | /             "- The federated study is an in-process simulation; communication byte "
+930 | |             "counters are measured as zero rather than modeled.",
+    | |________________________________________________________________^
+931 |               "",
+932 |               "## Reproduction",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+928 |             "environment; their results are frozen evidence.",
+    -             "- The federated study is an in-process simulation; communication byte "
+    -             "counters are measured as zero rather than modeled.",
+929 +             ("- The federated study is an in-process simulation; communication byte "
+930 +             "counters are measured as zero rather than modeled."),
+931 |             "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:952:9
+    |
+950 |           "# Measured findings",
+951 |           "",
+952 | /         "Each bullet is a direct reading of the generated comparison records. "
+953 | |         "No finding is a production security claim, and no citation or external "
+954 | |         "baseline is implied.",
+    | |______________________________^
+955 |           "",
+956 |           "## Confirmed measurements",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+951 |         "",
+    -         "Each bullet is a direct reading of the generated comparison records. "
+952 +         ("Each bullet is a direct reading of the generated comparison records. "
+953 |         "No finding is a production security claim, and no citation or external "
+    -         "baseline is implied.",
+954 +         "baseline is implied."),
+955 |         "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:972:17
+    |
+970 |           lines.extend(
+971 |               [
+972 | /                 "No seed-level comparison met the pre-registered alpha=0.05 "
+973 | |                 "criterion. This is a measured outcome, not a reason to change "
+974 | |                 "the test or drop experiments.",
+    | |_______________________________________________^
+975 |                   "",
+976 |               ]
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+971 |             [
+    -                 "No seed-level comparison met the pre-registered alpha=0.05 "
+972 +                 ("No seed-level comparison met the pre-registered alpha=0.05 "
+973 |                 "criterion. This is a measured outcome, not a reason to change "
+    -                 "the test or drop experiments.",
+974 +                 "the test or drop experiments."),
+975 |                 "",
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:991:13
+    |
+989 |               "## What the evaluation does not establish",
+990 |               "",
+991 | /             "- It does not establish real-world detection performance: all data "
+992 | |             "and models are synthetic or project-authored.",
+    | |___________________________________________________________^
+993 |               "- It does not establish causal effects of architecture, graph "
+994 |               "structure or collaboration; those are measured associations under "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+990 |             "",
+    -             "- It does not establish real-world detection performance: all data "
+    -             "and models are synthetic or project-authored.",
+991 +             ("- It does not establish real-world detection performance: all data "
+992 +             "and models are synthetic or project-authored."),
+993 |             "- It does not establish causal effects of architecture, graph "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> ml_engine\research_evaluation\reporting.py:993:13
+    |
+991 |               "- It does not establish real-world detection performance: all data "
+992 |               "and models are synthetic or project-authored.",
+993 | /             "- It does not establish causal effects of architecture, graph "
+994 | |             "structure or collaboration; those are measured associations under "
+995 | |             "one protocol.",
+    | |___________________________^
+996 |               "- It does not establish that any explanation is useful to a human "
+997 |               "reviewer or causally faithful beyond the deletion/perturbation "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+992 |             "and models are synthetic or project-authored.",
+    -             "- It does not establish causal effects of architecture, graph "
+993 +             ("- It does not establish causal effects of architecture, graph "
+994 |             "structure or collaboration; those are measured associations under "
+    -             "one protocol.",
+995 +             "one protocol."),
+996 |             "- It does not establish that any explanation is useful to a human "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:996:13
+     |
+ 994 |               "structure or collaboration; those are measured associations under "
+ 995 |               "one protocol.",
+ 996 | /             "- It does not establish that any explanation is useful to a human "
+ 997 | |             "reviewer or causally faithful beyond the deletion/perturbation "
+ 998 | |             "measurements used here.",
+     | |_____________________________________^
+ 999 |               "- It does not establish production latency, throughput or memory: "
+1000 |               "measurements are in-process on one host.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+995 |             "one protocol.",
+    -             "- It does not establish that any explanation is useful to a human "
+996 +             ("- It does not establish that any explanation is useful to a human "
+997 |             "reviewer or causally faithful beyond the deletion/perturbation "
+    -             "measurements used here.",
+998 +             "measurements used here."),
+999 |             "- It does not establish production latency, throughput or memory: "
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:999:13
+     |
+ 997 |               "reviewer or causally faithful beyond the deletion/perturbation "
+ 998 |               "measurements used here.",
+ 999 | /             "- It does not establish production latency, throughput or memory: "
+1000 | |             "measurements are in-process on one host.",
+     | |______________________________________________________^
+1001 |               "- It does not authorize, deny or change any permission. Every signal "
+1002 |               "remains advisory.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+998  |             "measurements used here.",
+     -             "- It does not establish production latency, throughput or memory: "
+     -             "measurements are in-process on one host.",
+999  +             ("- It does not establish production latency, throughput or memory: "
+1000 +             "measurements are in-process on one host."),
+1001 |             "- It does not authorize, deny or change any permission. Every signal "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1001:13
+     |
+ 999 |               "- It does not establish production latency, throughput or memory: "
+1000 |               "measurements are in-process on one host.",
+1001 | /             "- It does not authorize, deny or change any permission. Every signal "
+1002 | |             "remains advisory.",
+     | |_______________________________^
+1003 |               "",
+1004 |           ]
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1000 |             "measurements are in-process on one host.",
+     -             "- It does not authorize, deny or change any permission. Every signal "
+     -             "remains advisory.",
+1001 +             ("- It does not authorize, deny or change any permission. Every signal "
+1002 +             "remains advisory."),
+1003 |             "",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1015:9
+     |
+1013 |           "## Shared",
+1014 |           "",
+1015 | /         "- Synthetic data only. No approved external dataset was available, so "
+1016 | |         "no external validity claim is made.",
+     | |_____________________________________________^
+1017 |           "- The baseline-family test split has 12 records; intervals are wide and "
+1018 |           "one changed prediction moves accuracy by about 0.083.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1014 |         "",
+     -         "- Synthetic data only. No approved external dataset was available, so "
+     -         "no external validity claim is made.",
+1015 +         ("- Synthetic data only. No approved external dataset was available, so "
+1016 +         "no external validity claim is made."),
+1017 |         "- The baseline-family test split has 12 records; intervals are wide and "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1017:9
+     |
+1015 |           "- Synthetic data only. No approved external dataset was available, so "
+1016 |           "no external validity claim is made.",
+1017 | /         "- The baseline-family test split has 12 records; intervals are wide and "
+1018 | |         "one changed prediction moves accuracy by about 0.083.",
+     | |_______________________________________________________________^
+1019 |           "- The synthetic corpus is balanced by construction; deployment "
+1020 |           "prevalence, adversarial drift and label noise are not represented.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1016 |         "no external validity claim is made.",
+     -         "- The baseline-family test split has 12 records; intervals are wide and "
+     -         "one changed prediction moves accuracy by about 0.083.",
+1017 +         ("- The baseline-family test split has 12 records; intervals are wide and "
+1018 +         "one changed prediction moves accuracy by about 0.083."),
+1019 |         "- The synthetic corpus is balanced by construction; deployment "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1019:9
+     |
+1017 |           "- The baseline-family test split has 12 records; intervals are wide and "
+1018 |           "one changed prediction moves accuracy by about 0.083.",
+1019 | /         "- The synthetic corpus is balanced by construction; deployment "
+1020 | |         "prevalence, adversarial drift and label noise are not represented.",
+     | |____________________________________________________________________________^
+1021 |           "- Latency and memory are in-process, single-host measurements. They "
+1022 |           "exclude network, queueing, batching under load and concurrent tenants.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1018 |         "one changed prediction moves accuracy by about 0.083.",
+     -         "- The synthetic corpus is balanced by construction; deployment "
+     -         "prevalence, adversarial drift and label noise are not represented.",
+1019 +         ("- The synthetic corpus is balanced by construction; deployment "
+1020 +         "prevalence, adversarial drift and label noise are not represented."),
+1021 |         "- Latency and memory are in-process, single-host measurements. They "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1021:9
+     |
+1019 |           "- The synthetic corpus is balanced by construction; deployment "
+1020 |           "prevalence, adversarial drift and label noise are not represented.",
+1021 | /         "- Latency and memory are in-process, single-host measurements. They "
+1022 | |         "exclude network, queueing, batching under load and concurrent tenants.",
+     | |________________________________________________________________________________^
+1023 |           "- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+1024 |           "with five pairs; t intervals and effect sizes are reported alongside.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1020 |         "prevalence, adversarial drift and label noise are not represented.",
+     -         "- Latency and memory are in-process, single-host measurements. They "
+     -         "exclude network, queueing, batching under load and concurrent tenants.",
+1021 +         ("- Latency and memory are in-process, single-host measurements. They "
+1022 +         "exclude network, queueing, batching under load and concurrent tenants."),
+1023 |         "- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1023:9
+     |
+1021 |           "- Latency and memory are in-process, single-host measurements. They "
+1022 |           "exclude network, queueing, batching under load and concurrent tenants.",
+1023 | /         "- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+1024 | |         "with five pairs; t intervals and effect sizes are reported alongside.",
+     | |_______________________________________________________________________________^
+1025 |           "- Multiple comparisons are exploratory. Holm adjustment is reported, "
+1026 |           "but the evaluation was not a confirmatory clinical-style trial.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1022 |         "exclude network, queueing, batching under load and concurrent tenants.",
+     -         "- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+     -         "with five pairs; t intervals and effect sizes are reported alongside.",
+1023 +         ("- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+1024 +         "with five pairs; t intervals and effect sizes are reported alongside."),
+1025 |         "- Multiple comparisons are exploratory. Holm adjustment is reported, "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1025:9
+     |
+1023 |           "- Five paired seeds give low power. Exact Wilcoxon cannot reach p<0.05 "
+1024 |           "with five pairs; t intervals and effect sizes are reported alongside.",
+1025 | /         "- Multiple comparisons are exploratory. Holm adjustment is reported, "
+1026 | |         "but the evaluation was not a confirmatory clinical-style trial.",
+     | |_________________________________________________________________________^
+1027 |           "",
+1028 |           "## Per experiment",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1024 |         "with five pairs; t intervals and effect sizes are reported alongside.",
+     -         "- Multiple comparisons are exploratory. Holm adjustment is reported, "
+     -         "but the evaluation was not a confirmatory clinical-style trial.",
+1025 +         ("- Multiple comparisons are exploratory. Holm adjustment is reported, "
+1026 +         "but the evaluation was not a confirmatory clinical-style trial."),
+1027 |         "",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1041:13
+     |
+1039 |               "## Explicitly unavailable capabilities",
+1040 |               "",
+1041 | /             "- `transformers` is not installed, so transformer training and "
+1042 | |             "inference were not rerun.",
+     | |_______________________________________^
+1043 |               "- `ml_engine/behavioral_analysis` contains no implementation modules, "
+1044 |               "so Experiment 4 uses the multi-agent behavior agent as a proxy.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1040 |             "",
+     -             "- `transformers` is not installed, so transformer training and "
+     -             "inference were not rerun.",
+1041 +             ("- `transformers` is not installed, so transformer training and "
+1042 +             "inference were not rerun."),
+1043 |             "- `ml_engine/behavioral_analysis` contains no implementation modules, "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1043:13
+     |
+1041 |               "- `transformers` is not installed, so transformer training and "
+1042 |               "inference were not rerun.",
+1043 | /             "- `ml_engine/behavioral_analysis` contains no implementation modules, "
+1044 | |             "so Experiment 4 uses the multi-agent behavior agent as a proxy.",
+     | |_____________________________________________________________________________^
+1045 |               "- `shap`, `matplotlib`, `pandas`, `statsmodels`, `optuna` and `mlflow` "
+1046 |               "are not installed. The harness uses the module implementations, "
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1042 |             "inference were not rerun.",
+     -             "- `ml_engine/behavioral_analysis` contains no implementation modules, "
+     -             "so Experiment 4 uses the multi-agent behavior agent as a proxy.",
+1043 +             ("- `ml_engine/behavioral_analysis` contains no implementation modules, "
+1044 +             "so Experiment 4 uses the multi-agent behavior agent as a proxy."),
+1045 |             "- `shap`, `matplotlib`, `pandas`, `statsmodels`, `optuna` and `mlflow` "
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1045:13
+     |
+1043 |               "- `ml_engine/behavioral_analysis` contains no implementation modules, "
+1044 |               "so Experiment 4 uses the multi-agent behavior agent as a proxy.",
+1045 | /             "- `shap`, `matplotlib`, `pandas`, `statsmodels`, `optuna` and `mlflow` "
+1046 | |             "are not installed. The harness uses the module implementations, "
+1047 | |             "pure-Python statistics and pure-SVG charts.",
+     | |_________________________________________________________^
+1048 |               "- No human evaluation of explanations was performed.",
+1049 |               "",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1044 |             "so Experiment 4 uses the multi-agent behavior agent as a proxy.",
+     -             "- `shap`, `matplotlib`, `pandas`, `statsmodels`, `optuna` and `mlflow` "
+1045 +             ("- `shap`, `matplotlib`, `pandas`, `statsmodels`, `optuna` and `mlflow` "
+1046 |             "are not installed. The harness uses the module implementations, "
+     -             "pure-Python statistics and pure-SVG charts.",
+1047 +             "pure-Python statistics and pure-SVG charts."),
+1048 |             "- No human evaluation of explanations was performed.",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1065:9
+     |
+1063 |           "# Phase 3 research evaluation evidence bundle",
+1064 |           "",
+1065 | /         "This directory is generated by `ml_engine.research_evaluation`. It "
+1066 | |         "contains the protocol, measured trial records, aggregate result tables, "
+1067 | |         "comparisons, findings, limitations, pure-SVG charts and a manifest.",
+     | |_____________________________________________________________________________^
+1068 |           "",
+1069 |           f"- Accepted trials: {accepted} / {requested} requested.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1064 |         "",
+     -         "This directory is generated by `ml_engine.research_evaluation`. It "
+1065 +         ("This directory is generated by `ml_engine.research_evaluation`. It "
+1066 |         "contains the protocol, measured trial records, aggregate result tables, "
+     -         "comparisons, findings, limitations, pure-SVG charts and a manifest.",
+1067 +         "comparisons, findings, limitations, pure-SVG charts and a manifest."),
+1068 |         "",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1075:9
+     |
+1073 |           "## Files",
+1074 |           "",
+1075 | /         "- `protocol.md` - pre-registered choices, seeds, metrics, reduced "
+1076 | |         "configurations and deviations.",
+     | |________________________________________^
+1077 |           "- `results.md` - measured systems, comparisons and per-experiment notes.",
+1078 |           "- `findings.md` - confirmed, negative and inconclusive readings.",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1074 |         "",
+     -         "- `protocol.md` - pre-registered choices, seeds, metrics, reduced "
+     -         "configurations and deviations.",
+1075 +         ("- `protocol.md` - pre-registered choices, seeds, metrics, reduced "
+1076 +         "configurations and deviations."),
+1077 |         "- `results.md` - measured systems, comparisons and per-experiment notes.",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1109:13
+     |
+1107 |               "```",
+1108 |               "",
+1109 | /             "Use `--seeds 101,102` to override the seed list for a smoke run. "
+1110 | |             "Do not compare a quick run's numbers with the full protocol.",
+     | |__________________________________________________________________________^
+1111 |               "",
+1112 |               "## Boundary",
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1108 |             "",
+     -             "Use `--seeds 101,102` to override the seed list for a smoke run. "
+     -             "Do not compare a quick run's numbers with the full protocol.",
+1109 +             ("Use `--seeds 101,102` to override the seed list for a smoke run. "
+1110 +             "Do not compare a quick run's numbers with the full protocol."),
+1111 |             "",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1114:13
+     |
+1112 |               "## Boundary",
+1113 |               "",
+1114 | /             "Every result is advisory. No experiment grants, denies or changes a "
+1115 | |             "permission, and no result is a production security benchmark.",
+     | |___________________________________________________________________________^
+1116 |               "",
+1117 |           ]
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1113 |             "",
+     -             "Every result is advisory. No experiment grants, denies or changes a "
+     -             "permission, and no result is a production security benchmark.",
+1114 +             ("Every result is advisory. No experiment grants, denies or changes a "
+1115 +             "permission, and no result is a production security benchmark."),
+1116 |             "",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+ISC004 Unparenthesized implicit string concatenation in collection
+    --> ml_engine\research_evaluation\reporting.py:1244:13
+     |
+1242 |           "files": [],
+1243 |           "notes": [
+1244 | /             "All results are advisory and synthetic-data-based unless a frozen "
+1245 | |             "artifact is explicitly identified.",
+     | |________________________________________________^
+1246 |               "Manifest hashes cover every generated file except manifest.json itself.",
+1247 |           ],
+     |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+     |
+1243 |         "notes": [
+     -             "All results are advisory and synthetic-data-based unless a frozen "
+     -             "artifact is explicitly identified.",
+1244 +             ("All results are advisory and synthetic-data-based unless a frozen "
+1245 +             "artifact is explicitly identified."),
+1246 |             "Manifest hashes cover every generated file except manifest.json itself.",
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 116 errors (23 fixed, 93 remaining).
+92 unsafe fixes available with `--fix --unsafe-fixes`.

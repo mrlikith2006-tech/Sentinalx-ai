@@ -120,3 +120,8 @@ runtime and are therefore not repeated here.
 
 Regenerate the statistics with the commands in
 [reproducibility.md](reproducibility.md).
+
+
+## Phase 3 final review disposition
+
+Final review: only the 72-record synthetic corpus supports the text comparison evidence. External datasets remain metadata-only or prohibited. See public_datasets.md. Behavioral and graph research cohorts are separate synthetic generators; do not pool their metrics with text classification.

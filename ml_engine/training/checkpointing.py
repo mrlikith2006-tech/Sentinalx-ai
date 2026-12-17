@@ -374,6 +374,7 @@ def reconstruct_model_results(
             search_seconds=float(cv_payload.get("search_seconds", 0.0) or 0.0),
             cv_results=tuple(cv_payload.get("cv_results", ()) or ()),
             warnings=tuple(cross_validation.get("warnings", ()) or ()),
+            cv_feature_fits=tuple(cv_payload.get("cv_feature_fits", ()) or ()),
         )
         validation_metrics = dict(manifest.validation_metrics)
         validation_before = (

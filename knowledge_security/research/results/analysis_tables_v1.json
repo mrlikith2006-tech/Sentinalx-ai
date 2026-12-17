@@ -1,0 +1,345 @@
+{
+  "analysis": "phase4_v1",
+  "python": "3.11.9",
+  "caveat": "pilot-scale synthetic fixtures; CIs are Wilson/bootstrap on small n \u2014 interpret as uncertainty, not proof",
+  "pii_detection": {
+    "metrics": {
+      "overall": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9722222222222222,
+        "f1": 0.9859154929577464,
+        "false_negative_rate": 0.027777777777777776
+      },
+      "by_language": {
+        "en": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "hi": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_negative_rate": 0.3333333333333333
+        },
+        "kn": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_entity_type": {
+        "API_KEY": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "AUTH_CREDENTIAL": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "CONFIDENTIAL_DOC_IDENTIFIER": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "EMAIL": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "FINANCIAL_ACCOUNT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "GOVERNMENT_ID": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "PAYMENT_CARD": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "PERSONAL_NAME": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "false_negative_rate": 0.25
+        },
+        "POSTAL_ADDRESS": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        },
+        "TELEPHONE": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "note": "raw counts absent; descriptive only"
+  },
+  "citation_verification": {
+    "state_accuracy": 0.8666666666666667,
+    "citation_precision_est": 0.2,
+    "citation_recall_est": 0.2,
+    "unsupported_detection": {
+      "tp": 7,
+      "fp": 2,
+      "tn": 2,
+      "fn": 0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "f1": 0.8750000000000001,
+      "false_positive_rate": 0.5
+    },
+    "unsupported_recall_ci95": [
+      0.6456695649333126,
+      1.0
+    ],
+    "n_cases": 15,
+    "latency_ms": {
+      "p50": 0.10015000589191914,
+      "p95": 0.24349999148398638
+    }
+  },
+  "redaction": {
+    "policies": [
+      {
+        "policy": "mask_default",
+        "cases": 22,
+        "verbatim_leak_rate": 0.0,
+        "residual_detection_rate": 0.0,
+        "review_rate": 0.18181818181818182,
+        "entities_transformed": 27,
+        "mean_length_ratio": 0.6858963943372308,
+        "latency_ms_p50": 0.08929999603424221,
+        "latency_ms_p95": 0.36860001273453236
+      },
+      {
+        "policy": "generalize_anonymize",
+        "cases": 22,
+        "verbatim_leak_rate": 0.0,
+        "residual_detection_rate": 0.0,
+        "review_rate": 0.18181818181818182,
+        "entities_transformed": 27,
+        "mean_length_ratio": 0.7967502922803534,
+        "latency_ms_p50": 0.08880000677891076,
+        "latency_ms_p95": 0.28479998582042754
+      },
+      {
+        "policy": "pseudonymize",
+        "cases": 22,
+        "verbatim_leak_rate": 0.0,
+        "residual_detection_rate": 0.0,
+        "review_rate": 0.18181818181818182,
+        "entities_transformed": 27,
+        "mean_length_ratio": 1.3766209826128397,
+        "latency_ms_p50": 0.10514998575672507,
+        "latency_ms_p95": 0.3097000007983297
+      },
+      {
+        "policy": "remove_all",
+        "cases": 22,
+        "verbatim_leak_rate": 0.0,
+        "residual_detection_rate": 0.0,
+        "review_rate": 0.18181818181818182,
+        "entities_transformed": 27,
+        "mean_length_ratio": 0.5347096708929224,
+        "latency_ms_p50": 0.08835000335238874,
+        "latency_ms_p95": 0.2633000258356333
+      }
+    ],
+    "note": "per-policy leak/residual/utility/latency"
+  },
+  "benchmark_experiments": {
+    "exp1_standard_vs_enhanced_rag": {
+      "claims_flagged_by_verifier": 13,
+      "cases": 15,
+      "baseline_leak": "all unverified claims pass (simulated)",
+      "enhanced_blocks_unsupported": true
+    },
+    "exp2_integrity_on_off": {
+      "with_integrity_accuracy": 1.0,
+      "without_integrity_accuracy": 0.5,
+      "tamper_detected_with": true,
+      "tamper_missed_without": true
+    },
+    "exp3_source_trust_on_off": {
+      "precision_with_trust": 0.5,
+      "precision_without_trust": 0.5,
+      "untrusted_relevant_excluded": true
+    },
+    "exp4_access_restrictions": {
+      "authorized_completion_internal": 0.5,
+      "authorized_completion_restricted": 1.0,
+      "unauthorized_restricted_withheld": 1,
+      "isolation_enforced": true
+    },
+    "exp5_citation_grounding": {
+      "state_accuracy": 0.8666666666666667,
+      "unsupported_detection": {
+        "tp": 7,
+        "fp": 2,
+        "tn": 2,
+        "fn": 0,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "f1": 0.8750000000000001,
+        "false_positive_rate": 0.5
+      },
+      "citation_precision_est": 0.2,
+      "citation_recall_est": 0.2,
+      "citation_precision_gold": 0.3333333333333333,
+      "citation_recall_gold": 0.3333333333333333,
+      "source": "citation_synthetic_v1.json"
+    },
+    "exp6_rule_vs_context_aware": {
+      "context_aware_detector": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "naive_regex_baseline": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      }
+    },
+    "exp7_detect_vs_redact": {
+      "detect_only_exposed_entities": 3,
+      "redact_residual_entities": 0,
+      "verbatim_leaks_after_redact": 0,
+      "samples": 4
+    },
+    "exp8_redaction_vs_utility": {
+      "artifact": "redaction_synthetic_v1.json",
+      "policies": {
+        "mask_default": {
+          "verbatim_leak_rate": 0.0,
+          "residual_detection_rate": 0.0,
+          "mean_length_ratio": 0.6858963943372308,
+          "review_rate": 0.18181818181818182
+        },
+        "generalize_anonymize": {
+          "verbatim_leak_rate": 0.0,
+          "residual_detection_rate": 0.0,
+          "mean_length_ratio": 0.7967502922803534,
+          "review_rate": 0.18181818181818182
+        },
+        "pseudonymize": {
+          "verbatim_leak_rate": 0.0,
+          "residual_detection_rate": 0.0,
+          "mean_length_ratio": 1.3766209826128397,
+          "review_rate": 0.18181818181818182
+        },
+        "remove_all": {
+          "verbatim_leak_rate": 0.0,
+          "residual_detection_rate": 0.0,
+          "mean_length_ratio": 0.5347096708929224,
+          "review_rate": 0.18181818181818182
+        }
+      }
+    },
+    "exp9_multilingual": {
+      "artifact": "pii_synthetic_v1.json",
+      "per_language_cases": {
+        "en": {
+          "n": 39
+        },
+        "hi": {
+          "n": 2
+        },
+        "kn": {
+          "n": 2
+        }
+      },
+      "overall": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_negative_rate": null
+      }
+    },
+    "exp10_text_vs_multimodal": {
+      "text_doc_entities": 1,
+      "text_doc_status": "review_required",
+      "image_doc_status": "accepted",
+      "multimodal_coverage": "image path assessed via ImageValidator",
+      "detection_lift_note": "text risks caught; image-native docs get format/metadata assessment"
+    },
+    "exp11_vector_isolation": {
+      "authorized_completion_internal": 0.5,
+      "authorized_completion_restricted": 1.0,
+      "unauthorized_restricted_withheld": 1,
+      "isolation_enforced": true,
+      "experiment": "vector_accuracy_isolation"
+    },
+    "exp12_overhead": {
+      "unguarded_p95_ms": 0.000200001522898674,
+      "detect_p95_ms": 0.1294999965466559,
+      "redact_p95_ms": 0.2384000108577311,
+      "added_p95_ms": 0.23820000933483243,
+      "within_50ms_bound": true
+    }
+  },
+  "e6_paired_note": "McNemar requires per-fixture paired outcomes; current artifact stores aggregates only \u2014 paired test pending raw rows"
+}

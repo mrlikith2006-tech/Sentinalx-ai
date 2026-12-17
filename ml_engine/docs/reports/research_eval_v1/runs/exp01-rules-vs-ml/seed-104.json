@@ -1,0 +1,161 @@
+{
+  "comparisons": [],
+  "duration_seconds": 66.34195670000008,
+  "error": null,
+  "experiment_id": "exp01-rules-vs-ml",
+  "meta": {
+    "config_hash": null,
+    "failures": [],
+    "run_dir": "ml_engine\\experiments\\research_eval_work\\exp01-rules-vs-ml\\seed-104\\exp01-rules-vs-ml-seed-104-20261203T155705Z-c15625",
+    "selected_model_id": "svm-tfidf",
+    "selection_uses_test_metrics": false,
+    "test_evaluation_policy": "Per-seed validation selection and calibration are frozen before the test split is scored.",
+    "test_records": 12,
+    "validation_records": 12
+  },
+  "seed": 104,
+  "status": "completed",
+  "systems": {
+    "logreg-tfidf": {
+      "meta": {
+        "artifact_dir": "ml_engine\\experiments\\research_eval_work\\exp01-rules-vs-ml\\seed-104\\exp01-rules-vs-ml-seed-104-20261203T155705Z-c15625\\models\\logreg-tfidf",
+        "artifact_hash": "sha256:ee0bc5e675024acd94149f7b1f82dbfc45b836c5c20798a4cba5d43029025883",
+        "best_params": {
+          "C": 0.1
+        },
+        "family": "logistic_regression",
+        "feature_set": "tfidf",
+        "model_version": "0.1.0",
+        "validation_f1_macro": 0.5833333333333333,
+        "weighting_applied": true
+      },
+      "metrics": {
+        "accuracy": 0.5833333333333334,
+        "batch_latency_mean_ms": 1.3042000002315035,
+        "brier_score": 0.7166203898517485,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.5277777777777778,
+        "f1_weighted": 0.5277777777777778,
+        "fnr_macro": 0.4166666666666667,
+        "fpr_macro": 0.08333333333333333,
+        "latency_mean_ms": 1.0048666666079953,
+        "latency_p95_ms": 1.5633649986739329,
+        "log_loss": 1.489154288466662,
+        "peak_memory_bytes": 14185.0,
+        "pr_auc_macro": 0.7876984126984127,
+        "precision_macro": 0.5833333333333334,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9,
+        "throughput_rps": 994.3932792907917
+      },
+      "system_id": "logreg-tfidf"
+    },
+    "rf-metadata": {
+      "meta": {
+        "artifact_dir": "ml_engine\\experiments\\research_eval_work\\exp01-rules-vs-ml\\seed-104\\exp01-rules-vs-ml-seed-104-20261203T155705Z-c15625\\models\\rf-metadata",
+        "artifact_hash": "sha256:94a8f65a3b8a40e04675016688a8e9a9beba5b1db55b2498d3ea6ebba354ba28",
+        "best_params": {
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "n_estimators": 200
+        },
+        "family": "random_forest",
+        "feature_set": "metadata",
+        "model_version": "0.1.0",
+        "validation_f1_macro": 0.08333333333333333,
+        "weighting_applied": true
+      },
+      "metrics": {
+        "accuracy": 0.25,
+        "batch_latency_mean_ms": 18.333239999992657,
+        "brier_score": 0.8291407811480922,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.24444444444444446,
+        "f1_weighted": 0.24444444444444446,
+        "fnr_macro": 0.75,
+        "fpr_macro": 0.15,
+        "latency_mean_ms": 18.43276166673604,
+        "latency_p95_ms": 25.43107000001328,
+        "log_loss": 1.7802211970606037,
+        "peak_memory_bytes": 32428.0,
+        "pr_auc_macro": 0.45694444444444443,
+        "precision_macro": 0.27777777777777773,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.5916666666666667,
+        "throughput_rps": 54.24873860417123
+      },
+      "system_id": "rf-metadata"
+    },
+    "rule-keyword-tfidf": {
+      "meta": {
+        "artifact_dir": "ml_engine\\experiments\\research_eval_work\\exp01-rules-vs-ml\\seed-104\\exp01-rules-vs-ml-seed-104-20261203T155705Z-c15625\\models\\rule-keyword-tfidf",
+        "artifact_hash": "sha256:1f635d2d47abe450234fc9603810e0fca4e41d16daa3bf8a6720dc4cd8c1c9f3",
+        "best_params": {},
+        "family": "rule_based",
+        "feature_set": "tfidf",
+        "model_version": "0.1.0",
+        "validation_f1_macro": 0.42857142857142855,
+        "weighting_applied": false
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "batch_latency_mean_ms": 1.3997400001244387,
+        "brier_score": 0.855919060258905,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.5,
+        "f1_weighted": 0.5,
+        "fnr_macro": 0.5,
+        "fpr_macro": 0.10000000000000002,
+        "latency_mean_ms": 0.17529166671010898,
+        "latency_p95_ms": 0.20743500072057935,
+        "log_loss": 1.8281754458558976,
+        "peak_memory_bytes": 7448.0,
+        "pr_auc_macro": 0.5793350168350169,
+        "precision_macro": 0.5,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.5916666666666667,
+        "throughput_rps": 5691.357674110918
+      },
+      "system_id": "rule-keyword-tfidf"
+    },
+    "svm-tfidf": {
+      "meta": {
+        "artifact_dir": "ml_engine\\experiments\\research_eval_work\\exp01-rules-vs-ml\\seed-104\\exp01-rules-vs-ml-seed-104-20261203T155705Z-c15625\\models\\svm-tfidf",
+        "artifact_hash": "sha256:85c50259882f7980ad5f229ad49ee14de73fc9cb8feedc08ea9d324a018c3e6f",
+        "best_params": {
+          "C": 10.0,
+          "kernel": "linear"
+        },
+        "family": "svm",
+        "feature_set": "tfidf",
+        "model_version": "0.1.0",
+        "validation_f1_macro": 0.5944444444444443,
+        "weighting_applied": true
+      },
+      "metrics": {
+        "accuracy": 0.5833333333333334,
+        "batch_latency_mean_ms": 1.6307600002619438,
+        "brier_score": 0.6183709403332379,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.5277777777777778,
+        "f1_weighted": 0.5277777777777778,
+        "fnr_macro": 0.4166666666666667,
+        "fpr_macro": 0.08333333333333333,
+        "latency_mean_ms": 1.373610000185484,
+        "latency_p95_ms": 1.8434500014336663,
+        "log_loss": 1.3030699530674825,
+        "peak_memory_bytes": 17329.0,
+        "pr_auc_macro": 0.7142857142857141,
+        "precision_macro": 0.5833333333333334,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.875,
+        "throughput_rps": 727.6361042567163
+      },
+      "system_id": "svm-tfidf"
+    }
+  }
+}

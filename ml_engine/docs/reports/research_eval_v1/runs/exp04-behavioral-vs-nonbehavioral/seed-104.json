@@ -1,0 +1,169 @@
+{
+  "comparisons": [],
+  "duration_seconds": 3.0212444999997388,
+  "error": null,
+  "experiment_id": "exp04-behavioral-vs-nonbehavioral",
+  "meta": {
+    "behavioral_proxy": "The behavior agent inside the multi-agent study is the closest available behavioral proxy; ml_engine/behavioral_analysis contains no implementation modules.",
+    "config": {
+      "agent_timeout_seconds": 0.5,
+      "behavior_weight": 0.25,
+      "disagreement_threshold": 0.35,
+      "experiment_id": "exp04-behavioral-vs-nonbehavioral",
+      "graph_nodes": 5,
+      "graph_weight": 0.35,
+      "max_age_seconds": 300.0,
+      "min_coverage": 0.5,
+      "n_cases": 200,
+      "n_signals": 4,
+      "noise": 1.1,
+      "positive_rate": 0.45,
+      "review_confidence_floor": 0.5,
+      "review_coverage": 0.8,
+      "seed": 104,
+      "signal_strength": 0.55,
+      "stale_offset_seconds": 900.0,
+      "threat_weight": 0.4,
+      "workflow_timeout_seconds": 2.0
+    },
+    "config_hash": "sha256:b6a317f7e99087a82e8aa0985d7fbf560f8ba6378caa705396659f6d9d3db10b",
+    "dataset_hash": "sha256:2b097972f4d95d79e3d77ee4e3836b749ac46e0eeb6b29cab0ec44e2b604a718",
+    "regime": {
+      "n_cases": 200,
+      "noise": 1.1,
+      "signal_strength": 0.55
+    }
+  },
+  "seed": 104,
+  "status": "completed",
+  "systems": {
+    "behavior_only": {
+      "meta": {
+        "agent_invocations": 200,
+        "cases": 200,
+        "kind": "single",
+        "messages": 200,
+        "scenario": "behavior_only",
+        "threshold": 0.5,
+        "wall_seconds": 0.0
+      },
+      "metrics": {
+        "accuracy": 0.855,
+        "agent_invocations_per_case": 1.0,
+        "auroc": 0.963521254145312,
+        "f1_macro": 0.861244019138756,
+        "fail_closed_accuracy": 0.855,
+        "fail_open_accuracy": 0.855,
+        "latency_mean_ms": 0.6021285000224452,
+        "latency_p95_ms": 0.8405999997194158,
+        "mean_confidence": 0.0,
+        "mean_coverage": 1.0,
+        "mean_max_pairwise_delta": 0.0,
+        "messages_per_case": 1.0,
+        "precision_macro": 0.7758620689655172,
+        "recall_macro": 0.967741935483871,
+        "review_rate": 0.58,
+        "scored_fraction": 1.0,
+        "severe_disagreement_rate": 0.0,
+        "unknown_rate": 0.0
+      },
+      "system_id": "behavior_only"
+    },
+    "graph_only": {
+      "meta": {
+        "agent_invocations": 200,
+        "cases": 200,
+        "kind": "single",
+        "messages": 200,
+        "scenario": "graph_only",
+        "threshold": 0.5,
+        "wall_seconds": 0.0
+      },
+      "metrics": {
+        "accuracy": 0.88,
+        "agent_invocations_per_case": 1.0,
+        "auroc": 0.9995980303487086,
+        "f1_macro": 0.8857142857142858,
+        "fail_closed_accuracy": 0.88,
+        "fail_open_accuracy": 0.88,
+        "latency_mean_ms": 0.5866104999586241,
+        "latency_p95_ms": 0.8255999982793583,
+        "mean_confidence": 0.0,
+        "mean_coverage": 1.0,
+        "mean_max_pairwise_delta": 0.0,
+        "messages_per_case": 1.0,
+        "precision_macro": 0.7948717948717948,
+        "recall_macro": 1.0,
+        "review_rate": 0.585,
+        "scored_fraction": 1.0,
+        "severe_disagreement_rate": 0.0,
+        "unknown_rate": 0.0
+      },
+      "system_id": "graph_only"
+    },
+    "multi_all": {
+      "meta": {
+        "agent_invocations": 600,
+        "cases": 200,
+        "kind": "multi",
+        "messages": 600,
+        "scenario": "multi_all",
+        "threshold": 0.5,
+        "wall_seconds": 0.5775738000011188
+      },
+      "metrics": {
+        "accuracy": 0.9432989690721649,
+        "agent_invocations_per_case": 3.0,
+        "auroc": 1.0,
+        "f1_macro": 0.9424083769633509,
+        "fail_closed_accuracy": 0.93,
+        "fail_open_accuracy": 0.93,
+        "latency_mean_ms": 2.883158500007994,
+        "latency_p95_ms": 4.527799999777926,
+        "mean_confidence": 0.8191061143699777,
+        "mean_coverage": 0.8746094434699002,
+        "mean_max_pairwise_delta": 0.17994444971102797,
+        "messages_per_case": 3.0,
+        "precision_macro": 0.8910891089108911,
+        "recall_macro": 1.0,
+        "review_rate": 0.97,
+        "scored_fraction": 0.97,
+        "severe_disagreement_rate": 0.03,
+        "unknown_rate": 0.03
+      },
+      "system_id": "multi_all"
+    },
+    "threat_only": {
+      "meta": {
+        "agent_invocations": 200,
+        "cases": 200,
+        "kind": "single",
+        "messages": 200,
+        "scenario": "threat_only",
+        "threshold": 0.5,
+        "wall_seconds": 0.0
+      },
+      "metrics": {
+        "accuracy": 0.845,
+        "agent_invocations_per_case": 1.0,
+        "auroc": 0.9966837503768465,
+        "f1_macro": 0.8571428571428571,
+        "fail_closed_accuracy": 0.845,
+        "fail_open_accuracy": 0.845,
+        "latency_mean_ms": 0.4545329999655223,
+        "latency_p95_ms": 0.6879000011394965,
+        "mean_confidence": 0.0,
+        "mean_coverage": 1.0,
+        "mean_max_pairwise_delta": 0.0,
+        "messages_per_case": 1.0,
+        "precision_macro": 0.75,
+        "recall_macro": 1.0,
+        "review_rate": 0.62,
+        "scored_fraction": 1.0,
+        "severe_disagreement_rate": 0.0,
+        "unknown_rate": 0.0
+      },
+      "system_id": "threat_only"
+    }
+  }
+}

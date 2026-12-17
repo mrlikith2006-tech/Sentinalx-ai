@@ -1,0 +1,16 @@
+\section{Related Work}
+\label{sec:related}
+\subsection{LLM and agent security}
+Indirect prompt injection compromises LLM-integrated applications by hiding instructions in retrieved data \cite{greshake2023indirect}. Universal adversarial suffixes transfer across aligned models \cite{zou2023universal}, and AgentPoison demonstrates backdoor poisoning of agent memory and RAG knowledge bases with $\geq$80\% attack success \cite{zou2024agentpoison}. InjecAgent benchmarks indirect injections in tool-using agents \cite{zhan2024injecagent}; HarmBench and related benchmarks standardize harmfulness evaluation \cite{mazeika2024harmbench,andriushchenko2025agenticharm}. Multi-agent frameworks such as AutoGen and CAMEL enable the collaborative topologies our framework must secure \cite{wu2023autogen,li2023camel}.
+
+\subsection{Retrieval and knowledge integrity}
+RAG improves knowledge-intensive generation \cite{lewis2020rag} but introduces failure points including retrieval, grounding, and citation errors \cite{barnett2024ragfailures}; corrective and graph-based variants address some of these \cite{yan2024crag,edge2024graphrag}. PoisonedRAG shows knowledge-corruption attacks on retrieval corpora \cite{zou2024poisonedrag}.
+
+\subsection{Privacy and governance}
+Sensitive-information detection and redaction are prerequisites for privacy-preserving AI; our work composes rule-based detection with optional NER and redaction/anonymization, consistent with privacy-by-design expectations in the NIST AI RMF and GenAI Profile \cite{nist2023airmf,nist2024genai} and the EU AI Act's record-keeping duties \cite{eu2024aiact}. OWASP's 2025 LLM Top 10 identifies prompt injection and sensitive-information disclosure as leading risks \cite{owasp2025llm}.
+
+\subsection{Zero Trust and human oversight}
+NIST SP 800-207 defines Zero Trust Architecture around continuous verification and least privilege \cite{nist2020zerotrust}; our framework applies this to agent actions rather than network flows. Human-in-the-loop authorization follows established HCI guidance \cite{amershi2019guidelines}.
+
+\subsection{Research gaps}
+Evidence-supported gaps: (i) integrated evaluation of detection, integrity, trust, privacy, and access control as one pipeline is rare; (ii) most agent-security work evaluates attacks, not defensive control composition; (iii) multilingual and multimodal privacy coverage is thin in published benchmarks; (iv) overhead-vs-effectiveness trade-offs are under-measured. Whether our framework fills these gaps is an empirical question addressed by our experiments, not an assertion.

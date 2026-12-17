@@ -1,0 +1,13 @@
+\section{Results}
+\label{sec:results}
+Pilot-scale measurements on synthetic fixtures (Python 3.11.9); artifacts in \texttt{research/results/}.
+
+\textbf{Detection/grounding (E1,E5,E6).} Citation verifier flagged 13/15 cases; pilot state accuracy 86.7\%, unsupported-detection recall 1.0, FPR 0.5 (n=4 supported, underpowered). PII detection: precision 1.0, recall 0.972, F1 0.986; en perfect, hi recall 0.667.
+
+\textbf{Integrity/trust/access (E2--E4,E11).} Integrity: 100\% vs 50\% tamper detection with/without check. Source trust excluded untrusted source but no precision gain (inconclusive, n=4). Access restrictions withheld restricted docs; completion 50\%/100\% by clearance.
+
+\textbf{Privacy (E7--E9).} Detect-only: 3 exposed entities/4 samples; detect+redact: 0 residual, 0 verbatim leaks. Redaction length ratios 0.53--1.38; review $\approx$18\%. Multilingual: en 1.0, hi 0.667, kn probe-only.
+
+\textbf{Multimodal/overhead (E10,E12).} PII text $\to$ review; image docs assessed via image validator. Component microbenchmark: +0.17\,ms p95; end-to-end latency pending.
+
+\textbf{Pending.} Digital-twin simulations (Phase 5), RQ3/RQ4 controlled comparisons, behavioral/graph ablations, full-system benchmarks, and confirmatory runs on expanded datasets are pending and not reported.

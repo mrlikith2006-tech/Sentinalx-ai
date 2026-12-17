@@ -461,7 +461,7 @@ def _render_experiment_report(
         "",
         "## Protocol",
         "",
-        "1. Fit TF-IDF vocabularies and numeric scalers on the training split only.",
+        "1. Fit TF-IDF vocabularies and numeric scalers within each CV training fold; refit on the full training split after model selection.",
         "2. Select hyperparameters with group-aware CV on the training split only.",
         "3. Fit temperature calibration on the validation split.",
         "4. Rank models by validation macro-F1 and write a selection lock.",

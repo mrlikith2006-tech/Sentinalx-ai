@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="chart-title">
+<title id="chart-title">Inference throughput by thread condition</title>
+<desc>Mean per-record throughput with 95% t intervals.</desc>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="24" y="28" font-size="17" font-weight="700" fill="#172033">Inference throughput by thread condition</text>
+<line x1="72.0" y1="408.0" x2="892.0" y2="408.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="412.0" text-anchor="end" font-size="11" fill="#5c667a">-58.95</text>
+<line x1="72.0" y1="326.5" x2="892.0" y2="326.5" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="330.5" text-anchor="end" font-size="11" fill="#5c667a">383.21</text>
+<line x1="72.0" y1="245.0" x2="892.0" y2="245.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="249.0" text-anchor="end" font-size="11" fill="#5c667a">825.36</text>
+<line x1="72.0" y1="163.5" x2="892.0" y2="163.5" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="167.5" text-anchor="end" font-size="11" fill="#5c667a">1267.52</text>
+<line x1="72.0" y1="82.0" x2="892.0" y2="82.0" stroke="#dde3ec" stroke-width="1"/>
+<text x="62.0" y="86.0" text-anchor="end" font-size="11" fill="#5c667a">1709.68</text>
+<line x1="72.0" y1="82.0" x2="72.0" y2="408.0" stroke="#5c667a" stroke-width="1"/>
+<line x1="72.0" y1="408.0" x2="892.0" y2="408.0" stroke="#5c667a" stroke-width="1"/>
+<text x="482.0" y="486" text-anchor="middle" font-size="12" fill="#5c667a">System</text>
+<text x="18" y="245.0" text-anchor="middle" font-size="12" fill="#5c667a" transform="rotate(-90 18 245.0)">Records per second</text>
+<rect x="72.0" y="43.0" width="11" height="11" rx="2" fill="#2f6fed"/><text x="88.0" y="52.0" font-size="12" fill="#172033">Records/second</text>
+<rect x="94.5" y="179.8" width="156.9" height="228.2" rx="2" fill="#2f6fed" opacity="0.9"/>
+<line x1="173.0" y1="94.1" x2="173.0" y2="265.5" stroke="#172033" stroke-width="1.1"/>
+<line x1="169.0" y1="94.1" x2="177.0" y2="94.1" stroke="#172033" stroke-width="1.1"/>
+<line x1="169.0" y1="265.5" x2="177.0" y2="265.5" stroke="#172033" stroke-width="1.1"/>
+<text x="173.0" y="174.8" text-anchor="middle" font-size="9" fill="#5c667a">1178.963</text>
+<text x="174.5" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 174.5 428.0)">logreg-tfidf:default-th…</text>
+<rect x="299.6" y="235.7" width="156.9" height="172.3" rx="2" fill="#2f6fed" opacity="0.9"/>
+<line x1="378.0" y1="211.0" x2="378.0" y2="260.4" stroke="#172033" stroke-width="1.1"/>
+<line x1="374.0" y1="211.0" x2="382.0" y2="211.0" stroke="#172033" stroke-width="1.1"/>
+<line x1="374.0" y1="260.4" x2="382.0" y2="260.4" stroke="#172033" stroke-width="1.1"/>
+<text x="378.0" y="230.7" text-anchor="middle" font-size="9" fill="#5c667a">875.992</text>
+<text x="379.5" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 379.5 428.0)">logreg-tfidf:one-thread</text>
+<rect x="504.6" y="259.0" width="156.9" height="149.0" rx="2" fill="#2f6fed" opacity="0.9"/>
+<line x1="583.0" y1="222.4" x2="583.0" y2="295.7" stroke="#172033" stroke-width="1.1"/>
+<line x1="579.0" y1="222.4" x2="587.0" y2="222.4" stroke="#172033" stroke-width="1.1"/>
+<line x1="579.0" y1="295.7" x2="587.0" y2="295.7" stroke="#172033" stroke-width="1.1"/>
+<text x="583.0" y="254.0" text-anchor="middle" font-size="9" fill="#5c667a">749.182</text>
+<text x="584.5" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 584.5 428.0)">svm-tfidf:default-threa…</text>
+<rect x="709.5" y="279.1" width="156.9" height="128.9" rx="2" fill="#2f6fed" opacity="0.9"/>
+<line x1="788.0" y1="258.8" x2="788.0" y2="299.5" stroke="#172033" stroke-width="1.1"/>
+<line x1="784.0" y1="258.8" x2="792.0" y2="258.8" stroke="#172033" stroke-width="1.1"/>
+<line x1="784.0" y1="299.5" x2="792.0" y2="299.5" stroke="#172033" stroke-width="1.1"/>
+<text x="788.0" y="274.1" text-anchor="middle" font-size="9" fill="#5c667a">640.226</text>
+<text x="789.5" y="428.0" text-anchor="end" font-size="11" fill="#172033" transform="rotate(-24 789.5 428.0)">svm-tfidf:one-thread</text>
+</svg>

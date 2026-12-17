@@ -1,0 +1,58 @@
+{
+  "synthetic_only": true,
+  "license_id": "LicenseRef-SentinelAI-Redaction-Fixtures-1.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "detector_version": "pii-cae13cedb49aa569",
+  "policies": [
+    {
+      "policy": "mask_default",
+      "cases": 22,
+      "verbatim_leak_rate": 0.0,
+      "residual_detection_rate": 0.0,
+      "review_rate": 0.18181818181818182,
+      "entities_transformed": 27,
+      "mean_length_ratio": 0.6858963943372308,
+      "latency_ms_p50": 0.08929999603424221,
+      "latency_ms_p95": 0.36860001273453236
+    },
+    {
+      "policy": "generalize_anonymize",
+      "cases": 22,
+      "verbatim_leak_rate": 0.0,
+      "residual_detection_rate": 0.0,
+      "review_rate": 0.18181818181818182,
+      "entities_transformed": 27,
+      "mean_length_ratio": 0.7967502922803534,
+      "latency_ms_p50": 0.08880000677891076,
+      "latency_ms_p95": 0.28479998582042754
+    },
+    {
+      "policy": "pseudonymize",
+      "cases": 22,
+      "verbatim_leak_rate": 0.0,
+      "residual_detection_rate": 0.0,
+      "review_rate": 0.18181818181818182,
+      "entities_transformed": 27,
+      "mean_length_ratio": 1.3766209826128397,
+      "latency_ms_p50": 0.10514998575672507,
+      "latency_ms_p95": 0.3097000007983297
+    },
+    {
+      "policy": "remove_all",
+      "cases": 22,
+      "verbatim_leak_rate": 0.0,
+      "residual_detection_rate": 0.0,
+      "review_rate": 0.18181818181818182,
+      "entities_transformed": 27,
+      "mean_length_ratio": 0.5347096708929224,
+      "latency_ms_p50": 0.08835000335238874,
+      "latency_ms_p95": 0.2633000258356333
+    }
+  ],
+  "notes": [
+    "verbatim_leak_rate measures exact sensitive substrings surviving; residual_detection_rate re-runs the detector on outputs.",
+    "GENERALIZE/MASK may retain email domains by policy choice; PSEUDONYMIZE is reversible via the vault and is not anonymization.",
+    "Utility is approximated by length ratio; semantic adequacy was not human-rated."
+  ]
+}

@@ -1,0 +1,10 @@
+\section{Methodology}
+\label{sec:method}
+\subsection{Architecture and trust boundaries}
+A pipeline of typed, independently verifiable controls processes untrusted inputs. Trust boundaries: (1) ingestion of untrusted bytes; (2) assessment by trusted code over untrusted content; (3) org-scoped metadata-only storage; (4) filtered retrieval with post-verification; (5) independent authorization decisions. Controls: PII/sensitive-information detection, document integrity, source trust, citation verification, privacy assessment, redaction/anonymization, multimodal document/image validation, and vector-store isolation.
+
+\subsection{Methodologies}
+\textbf{Zero Trust}: per-resource authentication/authorization, no implicit trust. \textbf{Adaptive ML}: configurable thresholds, context-aware scoring, human-review-gated versioned configs. \textbf{Multi-agent}: bounded detector/verifier/authorizer roles. \textbf{RAG security}: citation verification separating existence from support; similarity is never proof. \textbf{Privacy}: layered detection, five redaction methods, residual assessment, metadata-only reports. \textbf{Multimodal}: bounded parsing, active-content quarantine, no embedded execution.
+
+\subsection{Experimental design}
+Twelve controlled experiments (E1--E12) compare reduced baselines with the full pipeline on identical synthetic fixtures/seeds. Metrics: precision, recall, macro-F1, FPR/FNR, Precision@K/Recall@K/MRR/nDCG@K, citation correctness/completeness, grounding accuracy, residual sensitive-information rate, utility preservation, authorized-completion and unauthorized-prevention rates, latency, throughput, memory. Statistics: Wilson/bootstrap CIs; paired t/Wilcoxon/McNemar/Friedman; Holm-Bonferroni correction.

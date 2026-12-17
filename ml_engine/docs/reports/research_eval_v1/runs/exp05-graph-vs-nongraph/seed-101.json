@@ -1,0 +1,200 @@
+{
+  "comparisons": [],
+  "duration_seconds": 30.639125499999864,
+  "error": null,
+  "experiment_id": "exp05-graph-vs-nongraph",
+  "meta": {
+    "anomaly_graph_auroc": null,
+    "config": {
+      "anomaly": {
+        "clip_z": 6.0,
+        "method": "robust_zscore",
+        "top_k": 5,
+        "top_node_fraction": 0.1
+      },
+      "anomaly_weight": 0.15,
+      "config_version": "1.0.0",
+      "dataset": {
+        "duration_days": 5,
+        "generator_version": "1.0.0",
+        "seed": 101,
+        "snapshots_per_organization": 1,
+        "start_time": "2026-01-01T00:00:00Z",
+        "test_organizations": 4,
+        "train_organizations": 4,
+        "validation_organizations": 2
+      },
+      "experiment_id": "exp05-graph-vs-nongraph",
+      "limitations": [
+        "Reduced graph protocol: 4 train / 2 validation / 4 test organizations, one snapshot and 8 epochs.",
+        "All graph risk estimates are advisory and synthetic."
+      ],
+      "min_confidence": 0.45,
+      "models": [
+        {
+          "architecture": "gcn",
+          "balanced_class_weights": true,
+          "dropout": 0.3,
+          "epochs": 8,
+          "feature_mode": "full",
+          "gat_heads": 4,
+          "hidden_channels": 32,
+          "learning_rate": 0.005,
+          "min_confidence": 0.45,
+          "model_id": "gcn-v1",
+          "num_layers": 2,
+          "patience": 4,
+          "seed": 101,
+          "weight_decay": 0.0005
+        }
+      ],
+      "non_graph_model": {
+        "balanced_class_weights": true,
+        "dropout": 0.3,
+        "epochs": 8,
+        "hidden_channels": 32,
+        "learning_rate": 0.005,
+        "min_confidence": 0.45,
+        "model_id": "non-graph-mlp-v1",
+        "num_layers": 2,
+        "patience": 4,
+        "seed": 101,
+        "weight_decay": 0.0005
+      }
+    },
+    "leakage_audit": {
+      "edge_id_disjoint": true,
+      "issues": [],
+      "labels_outside_graph": true,
+      "no_future_records": true,
+      "node_id_disjoint": true,
+      "organization_disjoint": true,
+      "selection_uses_validation_only": true,
+      "synthetic_only": true,
+      "temporal_monotonic": true,
+      "train_only_feature_fit": true,
+      "valid": true
+    },
+    "reduced_protocol": true,
+    "run_dir": "ml_engine\\experiments\\research_eval_work\\exp05-graph-vs-nongraph\\seed-101\\graph-research-seed-101-20261203T160029Z-b900b3",
+    "selected_candidate": "graph_statistical",
+    "validation_ranking": [
+      "graph_statistical",
+      "gcn-v1",
+      "degree_heuristic",
+      "non_graph_mlp"
+    ]
+  },
+  "seed": 101,
+  "status": "completed",
+  "systems": {
+    "degree_heuristic": {
+      "meta": {
+        "artifact_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "candidate_id": "degree_heuristic",
+        "family": "degree_heuristic",
+        "model_id": "degree-centrality-heuristic",
+        "notes": [
+          "Non-learned degree/clustering centrality heuristic. Probabilities are illustrative one-hot encodings."
+        ],
+        "validation_edge_auroc": 0.8023199023199024,
+        "validation_f1_macro": 0.34814063556457064
+      },
+      "metrics": {
+        "accuracy": 0.48868778280542985,
+        "balanced_accuracy": 0.3699229691876751,
+        "ece_top_label": 0.3113122171945702,
+        "edge_auroc": 0.7989731437598736,
+        "f1_macro": 0.334655838104114,
+        "false_benign_on_high_risk": 24.0,
+        "high_risk_auroc": 0.5057520851308599,
+        "log_loss": 1.286387416517022,
+        "mean_confidence": 0.8,
+        "selective_accuracy": 0.48868778280542985,
+        "selective_f1_macro": 0.334655838104114,
+        "unknown_rate": 0.0
+      },
+      "system_id": "degree_heuristic"
+    },
+    "graph:gcn-v1": {
+      "meta": {
+        "artifact_hash": "sha256:7a9c2656755f307ba52d862ccf2df96a641810bb1d7a5ddadc5e61de4a73e8ae",
+        "candidate_id": "gcn-v1",
+        "family": "gnn",
+        "model_id": "gcn-v1",
+        "notes": [],
+        "validation_edge_auroc": 0.8824175824175824,
+        "validation_f1_macro": 0.4048736865638274
+      },
+      "metrics": {
+        "accuracy": 0.4253393665158371,
+        "balanced_accuracy": 0.41285889355742295,
+        "ece_top_label": 0.044282010332276814,
+        "edge_auroc": 0.9008384979948961,
+        "f1_macro": 0.3851641679510532,
+        "false_benign_on_high_risk": 16.0,
+        "high_risk_auroc": 0.5552200172562554,
+        "log_loss": 1.072700803983859,
+        "mean_confidence": 0.4045325308459552,
+        "selective_accuracy": 0.7105263157894737,
+        "selective_f1_macro": 0.27692307692307694,
+        "unknown_rate": 0.8280542986425339
+      },
+      "system_id": "graph:gcn-v1"
+    },
+    "graph_statistical": {
+      "meta": {
+        "artifact_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "candidate_id": "graph_statistical",
+        "family": "graph_statistical",
+        "model_id": "graph-statistical-logistic",
+        "notes": [
+          "NetworkX structural features plus a pure-NumPy multinomial logistic model; no message passing."
+        ],
+        "validation_edge_auroc": 0.8612942612942613,
+        "validation_f1_macro": 0.4119183612915531
+      },
+      "metrics": {
+        "accuracy": 0.4072398190045249,
+        "balanced_accuracy": 0.3932763895031697,
+        "ece_top_label": 0.1474823941489506,
+        "edge_auroc": 0.8710657431036578,
+        "f1_macro": 0.3676537687757884,
+        "false_benign_on_high_risk": 13.0,
+        "high_risk_auroc": 0.5759275237273511,
+        "log_loss": 1.1388789419814722,
+        "mean_confidence": 0.5547222131534756,
+        "selective_accuracy": 0.42948717948717946,
+        "selective_f1_macro": 0.3578383742020587,
+        "unknown_rate": 0.2941176470588235
+      },
+      "system_id": "graph_statistical"
+    },
+    "nongraph:non-graph-mlp-v1": {
+      "meta": {
+        "artifact_hash": "sha256:2ee5b71e2662434dd4a75d6fa801e47e01183549c9a8c71efeb1c62a97f04e18",
+        "candidate_id": "non_graph_mlp",
+        "family": "non_graph_mlp",
+        "model_id": "non-graph-mlp-v1",
+        "notes": [],
+        "validation_edge_auroc": 0.8561660561660561,
+        "validation_f1_macro": 0.34045486851457
+      },
+      "metrics": {
+        "accuracy": 0.502262443438914,
+        "balanced_accuracy": 0.3867043527937491,
+        "ece_top_label": 0.055194134716582854,
+        "edge_auroc": 0.8918762911653907,
+        "f1_macro": 0.36621726062687854,
+        "false_benign_on_high_risk": 22.0,
+        "high_risk_auroc": 0.5146678170836928,
+        "log_loss": 1.0347219323068848,
+        "mean_confidence": 0.46260545604013964,
+        "selective_accuracy": 0.5043478260869565,
+        "selective_f1_macro": 0.34674453817867185,
+        "unknown_rate": 0.4796380090497737
+      },
+      "system_id": "nongraph:non-graph-mlp-v1"
+    }
+  }
+}

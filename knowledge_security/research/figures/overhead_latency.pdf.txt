@@ -1,0 +1,1 @@
+PDF export requires a renderer; SVG is canonical.

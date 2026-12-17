@@ -6,8 +6,7 @@ the Phase 3 dataset ingestion and preprocessing pipeline under
 `ml_engine/training/` and an experimental baseline-model package under
 `ml_engine/models/baseline/`. The baseline work trains, calibrates and evaluates
 models on the approved synthetic dataset only. It does **not** promote,
-authorize, serve, or claim production readiness for any model. The other
-`ml_engine/` directories remain scaffolds for later phases.
+authorize, serve, or claim production readiness for any model. Additional Phase 3 modules are implemented as described in docs/phase3_architecture.md; standalone behavioral analysis remains incomplete.
 
 ## Status
 
@@ -40,8 +39,7 @@ Implemented:
 
 Not implemented or claimed:
 
-- production model promotion, authorization, serving or an online inference
-  service; the baseline models are experimental only;
+- production deployment or authorization; the local inference foundation is implemented, while baseline models remain experimental;
 - downloading, bundling or approving any external benchmark dataset;
 - durable dataset storage, catalog service or backend integration;
 - legal clearance of any public benchmark licence;
@@ -116,3 +114,8 @@ This package targets Python 3.12; the current environment is Python 3.11.9.
 The baseline tests are part of `ml_engine/tests`. No pyright or mypy
 verification, Docker image build, or shared CI integration has been performed
 for this phase.
+
+
+## Final review
+
+Proposed v0.3.0 is blocked. See ../docs/agent_handoffs/PHASE_3_COMPLETION_REPORT.md.

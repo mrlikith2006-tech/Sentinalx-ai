@@ -1,0 +1,2731 @@
+{
+  "comparisons": [
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_rule_keyword:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs ablation:without_rule_keyword (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_statistical_anomaly:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs ablation:without_statistical_anomaly (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_traditional_ml:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs ablation:without_traditional_ml (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_transformer:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs ablation:without_transformer (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_verified_context:validation:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_verified_context (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2515310210622708,
+      "ci_low": -0.1282051282051282,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:rule_keyword:validation:f1_macro",
+      "difference": 0.05192307692307693,
+      "label": "hybrid:full vs individual:rule_keyword (validation, f1_macro)",
+      "level": "record",
+      "losses": 3,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 3,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.83,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "individual:rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 7,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.3,
+      "ci_low": -0.08653846153846154,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:statistical_anomaly:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs individual:statistical_anomaly (validation, f1_macro)",
+      "level": "record",
+      "losses": 2,
+      "mcnemar_a_only": 3,
+      "mcnemar_b_only": 2,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.509,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "individual:statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 7,
+      "wins": 3
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.012500000000000067,
+      "ci_low": -0.45594362745098044,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:traditional_ml:validation:f1_macro",
+      "difference": -0.3263236763236763,
+      "label": "hybrid:full vs individual:traditional_ml (validation, f1_macro)",
+      "level": "record",
+      "losses": 6,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 6,
+      "mcnemar_p": 0.2890625,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.027,
+      "significance": "significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "individual:traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 4,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.18452380952380948,
+      "ci_low": -0.75,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:transformer:validation:f1_macro",
+      "difference": -0.523076923076923,
+      "label": "hybrid:full vs individual:transformer (validation, f1_macro)",
+      "level": "record",
+      "losses": 9,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 9,
+      "mcnemar_p": 0.0654296875,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.001,
+      "significance": "significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "individual:transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:verified_context:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs individual:verified_context (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "individual:verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:rule_keyword:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs single:rule_keyword (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "single:rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.3,
+      "ci_low": -0.08653846153846154,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:statistical_anomaly:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs single:statistical_anomaly (validation, f1_macro)",
+      "level": "record",
+      "losses": 2,
+      "mcnemar_a_only": 3,
+      "mcnemar_b_only": 2,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.509,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "single:statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 7,
+      "wins": 3
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.2936979166666669,
+      "ci_low": -0.6773051948051948,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:traditional_ml:validation:f1_macro",
+      "difference": -0.6048951048951049,
+      "label": "hybrid:full vs single:traditional_ml (validation, f1_macro)",
+      "level": "record",
+      "losses": 6,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 6,
+      "mcnemar_p": 0.03125,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.0,
+      "significance": "significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "single:traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 6,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.39583175505050605,
+      "ci_low": -0.9285714285714286,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:transformer:validation:f1_macro",
+      "difference": -0.7373626373626374,
+      "label": "hybrid:full vs single:transformer (validation, f1_macro)",
+      "level": "record",
+      "losses": 8,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 8,
+      "mcnemar_p": 0.0078125,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.0,
+      "significance": "significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "single:transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 4,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.2508539377289374,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:verified_context:validation:f1_macro",
+      "difference": 0.10549450549450551,
+      "label": "hybrid:full vs single:verified_context (validation, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.724,
+      "significance": "not_significant",
+      "split": "validation",
+      "system_a": "hybrid:full",
+      "system_b": "single:verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 11,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_rule_keyword:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_rule_keyword (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_statistical_anomaly:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_statistical_anomaly (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_traditional_ml:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_traditional_ml (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_transformer:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_transformer (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_ablation:without_verified_context:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs ablation:without_verified_context (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "ablation:without_verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.07563025210084034,
+      "ci_low": -0.16666666666666666,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:rule_keyword:test:f1_macro",
+      "difference": -0.053571428571428575,
+      "label": "hybrid:full vs individual:rule_keyword (test, f1_macro)",
+      "level": "record",
+      "losses": 4,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 4,
+      "mcnemar_p": 0.6875,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.528,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "individual:rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 6,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.1085972850678733,
+      "ci_low": -0.21666666666666667,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:statistical_anomaly:test:f1_macro",
+      "difference": -0.053571428571428575,
+      "label": "hybrid:full vs individual:statistical_anomaly (test, f1_macro)",
+      "level": "record",
+      "losses": 2,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 2,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.731,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "individual:statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 8,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.0037427849927852354,
+      "ci_low": -0.5087706043956045,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:traditional_ml:test:f1_macro",
+      "difference": -0.2785714285714286,
+      "label": "hybrid:full vs individual:traditional_ml (test, f1_macro)",
+      "level": "record",
+      "losses": 5,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 5,
+      "mcnemar_p": 0.453125,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.046,
+      "significance": "significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "individual:traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 5,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.004270249766572935,
+      "ci_low": -0.48238095238095235,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:transformer:test:f1_macro",
+      "difference": -0.24826839826839828,
+      "label": "hybrid:full vs individual:transformer (test, f1_macro)",
+      "level": "record",
+      "losses": 5,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 5,
+      "mcnemar_p": 0.453125,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.06,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "individual:transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 5,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_individual:verified_context:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs individual:verified_context (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "individual:verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:rule_keyword:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs single:rule_keyword (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "single:rule_keyword",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.1085972850678733,
+      "ci_low": -0.21666666666666667,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:statistical_anomaly:test:f1_macro",
+      "difference": -0.053571428571428575,
+      "label": "hybrid:full vs single:statistical_anomaly (test, f1_macro)",
+      "level": "record",
+      "losses": 2,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 2,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.731,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "single:statistical_anomaly",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 8,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": -0.09523809523809523,
+      "ci_low": -0.7257051282051281,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:traditional_ml:test:f1_macro",
+      "difference": -0.4563492063492064,
+      "label": "hybrid:full vs single:traditional_ml (test, f1_macro)",
+      "level": "record",
+      "losses": 5,
+      "mcnemar_a_only": 1,
+      "mcnemar_b_only": 5,
+      "mcnemar_p": 0.21875,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.005,
+      "significance": "significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "single:traditional_ml",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 6,
+      "wins": 1
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.04785264078027233,
+      "ci_low": -0.40384615384615385,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:transformer:test:f1_macro",
+      "difference": -0.18993506493506493,
+      "label": "hybrid:full vs single:transformer (test, f1_macro)",
+      "level": "record",
+      "losses": 4,
+      "mcnemar_a_only": 2,
+      "mcnemar_b_only": 4,
+      "mcnemar_p": 0.6875,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 0.156,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "single:transformer",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 6,
+      "wins": 2
+    },
+    {
+      "caveat": "Record-level resampling treats records as exchangeable; it is descriptive and not a substitute for independent seeds.",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "comparison_id": "exp03-individual-vs-hybrid:hybrid:full_vs_single:verified_context:test:f1_macro",
+      "difference": 0.0,
+      "label": "hybrid:full vs single:verified_context (test, f1_macro)",
+      "level": "record",
+      "losses": 0,
+      "mcnemar_a_only": 0,
+      "mcnemar_b_only": 0,
+      "mcnemar_p": 1.0,
+      "metric": "f1_macro",
+      "n_samples": 12,
+      "p_value": 1.0,
+      "significance": "not_significant",
+      "split": "test",
+      "system_a": "hybrid:full",
+      "system_b": "single:verified_context",
+      "test": "paired record bootstrap (descriptive), exact McNemar",
+      "ties": 12,
+      "wins": 0
+    }
+  ],
+  "duration_seconds": 30.25140629999987,
+  "error": null,
+  "experiment_id": "exp03-individual-vs-hybrid",
+  "meta": {
+    "advisory_only": true,
+    "authorization_effect": "none",
+    "fresh_measurement": false,
+    "frozen_artifacts": {
+      "hybrid_run": "ml_engine\\experiments\\hybrid-v1-20261201T154500Z-measured",
+      "hybrid_seed": null,
+      "prediction_rows": 384
+    },
+    "hybrid_full": {
+      "test": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0,
+        "high_risk_recall": 0.0,
+        "unknown_rate": 1.0
+      },
+      "validation": {
+        "accuracy": 0.25,
+        "f1_macro": 0.17692307692307693,
+        "false_benign_on_high_risk": 0,
+        "high_risk_recall": 0.0,
+        "unknown_rate": 0.9166666666666666
+      }
+    },
+    "selection": {
+      "criterion": "Highest validation macro-F1; tie-break lowest UNKNOWN rate, then highest accuracy, then lexicographic candidate_id. Test metrics are excluded.",
+      "locked_at": "2026-12-01T15:25:28.794811+00:00",
+      "selected_candidate": "single:transformer",
+      "selection_uses_test_metrics": false,
+      "validation_ranking": [
+        {
+          "accuracy": 0.9166666666666666,
+          "candidate_id": "single:transformer",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 4,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 3,
+              "UNKNOWN": 1
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 1.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.9142857142857144,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.6274354984748868,
+          "mean_evidence_coverage": 0.7088874719219443,
+          "mean_risk": 0.568947140325918,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 3,
+            "UNKNOWN": 3
+          },
+          "prediction_coverage": 0.75,
+          "rank": 1,
+          "selective_accuracy": 1.0,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.25
+        },
+        {
+          "accuracy": 0.75,
+          "candidate_id": "single:traditional_ml",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 4,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 3,
+              "SUSPICIOUS": 1,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 1.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.7818181818181817,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.41513849556349897,
+          "mean_evidence_coverage": 0.6179487564397577,
+          "mean_risk": 0.611593498406373,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.7272727272727273,
+              "precision": 0.5714285714285714,
+              "recall": 1.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 7,
+            "SUSPICIOUS": 1,
+            "UNKNOWN": 2
+          },
+          "prediction_coverage": 0.8333333333333334,
+          "rank": 2,
+          "selective_accuracy": 0.7,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.16666666666666666
+        },
+        {
+          "accuracy": 0.8333333333333334,
+          "candidate_id": "individual:transformer",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 4,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 4,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 2,
+              "UNKNOWN": 0
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 1.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.7,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.7088874719219441,
+          "mean_evidence_coverage": null,
+          "mean_risk": 0.5632015452987581,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 6
+          },
+          "prediction_coverage": 1.0,
+          "rank": 3,
+          "selective_accuracy": 0.8333333333333334,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.0
+        },
+        {
+          "accuracy": 0.5833333333333334,
+          "candidate_id": "individual:traditional_ml",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 4,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 3,
+              "SUSPICIOUS": 1,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 2,
+              "UNKNOWN": 0
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 1.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.5032467532467533,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.6179487564397577,
+          "mean_evidence_coverage": null,
+          "mean_risk": 0.611593498406373,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.7272727272727273,
+              "precision": 0.5714285714285714,
+              "recall": 1.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.28571428571428575,
+              "precision": 0.3333333333333333,
+              "recall": 0.25,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 7,
+            "SUSPICIOUS": 3
+          },
+          "prediction_coverage": 1.0,
+          "rank": 4,
+          "selective_accuracy": 0.5833333333333334,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.0
+        },
+        {
+          "accuracy": 0.25,
+          "candidate_id": "ablation:without_verified_context",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 1,
+              "UNKNOWN": 3
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.17692307692307693,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.1835005656236688,
+          "mean_evidence_coverage": 0.5357789544235959,
+          "mean_risk": 0.47024023149281474,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.3076923076923077,
+              "precision": 0.18181818181818182,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "SUSPICIOUS": 1,
+            "UNKNOWN": 11
+          },
+          "prediction_coverage": 0.08333333333333333,
+          "rank": 5,
+          "selective_accuracy": 1.0,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.9166666666666666
+        },
+        {
+          "accuracy": 0.25,
+          "candidate_id": "hybrid:full",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 1,
+              "UNKNOWN": 3
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.17692307692307693,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.1835005656236688,
+          "mean_evidence_coverage": 0.5357789544235959,
+          "mean_risk": 0.47024023149281474,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.3076923076923077,
+              "precision": 0.18181818181818182,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "SUSPICIOUS": 1,
+            "UNKNOWN": 11
+          },
+          "prediction_coverage": 0.08333333333333333,
+          "rank": 6,
+          "selective_accuracy": 1.0,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.9166666666666666
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "candidate_id": "individual:rule_keyword",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 2,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 4,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 4,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 2,
+              "UNKNOWN": 0
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.125,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.2378743342731731,
+          "mean_evidence_coverage": null,
+          "mean_risk": 0.5389675188090675,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.5,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "SUSPICIOUS": 12
+          },
+          "prediction_coverage": 1.0,
+          "rank": 7,
+          "selective_accuracy": 0.3333333333333333,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "individual:statistical_anomaly",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 4,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 4,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "false_benign_on_high_risk": 4,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.6500000000000001,
+          "mean_evidence_coverage": null,
+          "mean_risk": 0.06025726745266787,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 12
+          },
+          "prediction_coverage": 1.0,
+          "rank": 8,
+          "selective_accuracy": 0.16666666666666666,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "single:statistical_anomaly",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "HIGH_RISK": {
+              "BENIGN": 4,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 4,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "BENIGN": 2,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "false_benign_on_high_risk": 4,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.4225000000000001,
+          "mean_evidence_coverage": 0.6500000000000001,
+          "mean_risk": 0.06025726745266787,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "BENIGN": 12
+          },
+          "prediction_coverage": 1.0,
+          "rank": 9,
+          "selective_accuracy": 0.16666666666666666,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 0.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "ablation:without_rule_keyword",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.21042294720334706,
+          "mean_evidence_coverage": 0.50009780428262,
+          "mean_risk": 0.4593819983606913,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 10,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "ablation:without_statistical_anomaly",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.21959581417901095,
+          "mean_evidence_coverage": 0.4382789544235959,
+          "mean_risk": 0.5797332673956691,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 11,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "ablation:without_traditional_ml",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.1342314228783406,
+          "mean_evidence_coverage": 0.3812917653136565,
+          "mean_risk": 0.40987092600301867,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 12,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "ablation:without_transformer",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.08181735392524307,
+          "mean_evidence_coverage": 0.2876683392509154,
+          "mean_risk": 0.4175857020941227,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 13,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "individual:verified_context",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": null,
+          "mean_evidence_coverage": null,
+          "mean_risk": null,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 14,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "single:rule_keyword",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.061948257626945,
+          "mean_evidence_coverage": 0.2378743342731731,
+          "mean_risk": 0.5389675188090675,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 15,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        },
+        {
+          "accuracy": 0.16666666666666666,
+          "candidate_id": "single:verified_context",
+          "confusion": {
+            "BENIGN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            },
+            "HIGH_RISK": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "SUSPICIOUS": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 4
+            },
+            "UNKNOWN": {
+              "BENIGN": 0,
+              "HIGH_RISK": 0,
+              "SUSPICIOUS": 0,
+              "UNKNOWN": 2
+            }
+          },
+          "false_benign_on_high_risk": 0,
+          "high_risk_recall": 0.0,
+          "high_risk_support": 4,
+          "macro_f1": 0.07142857142857142,
+          "majority_class_accuracy": 0.3333333333333333,
+          "mean_confidence": 0.0,
+          "mean_evidence_coverage": 0.0,
+          "mean_risk": null,
+          "n": 12,
+          "per_label": {
+            "BENIGN": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "HIGH_RISK": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "SUSPICIOUS": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "UNKNOWN": {
+              "f1": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "predicted_distribution": {
+            "UNKNOWN": 12
+          },
+          "prediction_coverage": 0.0,
+          "rank": 16,
+          "selective_accuracy": null,
+          "true_distribution": {
+            "BENIGN": 2,
+            "HIGH_RISK": 4,
+            "SUSPICIOUS": 4,
+            "UNKNOWN": 2
+          },
+          "unknown_rate": 1.0
+        }
+      ]
+    }
+  },
+  "seed": 42,
+  "status": "completed_frozen",
+  "systems": {
+    "ablation:without_rule_keyword@test": {
+      "meta": {
+        "candidate_id": "ablation:without_rule_keyword",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": "rule_keyword"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.23800773578289172,
+        "mean_evidence_coverage": 0.5427617321912633,
+        "mean_risk": 0.536721321042991,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_rule_keyword@test"
+    },
+    "ablation:without_rule_keyword@validation": {
+      "meta": {
+        "candidate_id": "ablation:without_rule_keyword",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": "rule_keyword"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.21042294720334706,
+        "mean_evidence_coverage": 0.50009780428262,
+        "mean_risk": 0.4593819983606913,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_rule_keyword@validation"
+    },
+    "ablation:without_statistical_anomaly@test": {
+      "meta": {
+        "candidate_id": "ablation:without_statistical_anomaly",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": "statistical_anomaly"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.22036350653483572,
+        "mean_evidence_coverage": 0.4786042738558229,
+        "mean_risk": 0.6246959748263593,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_statistical_anomaly@test"
+    },
+    "ablation:without_statistical_anomaly@validation": {
+      "meta": {
+        "candidate_id": "ablation:without_statistical_anomaly",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": "statistical_anomaly"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.21959581417901095,
+        "mean_evidence_coverage": 0.4382789544235959,
+        "mean_risk": 0.5797332673956691,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_statistical_anomaly@validation"
+    },
+    "ablation:without_traditional_ml@test": {
+      "meta": {
+        "candidate_id": "ablation:without_traditional_ml",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": "traditional_ml"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.14552843806795385,
+        "mean_evidence_coverage": 0.4045598418003306,
+        "mean_risk": 0.4834889903042723,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_traditional_ml@test"
+    },
+    "ablation:without_traditional_ml@validation": {
+      "meta": {
+        "candidate_id": "ablation:without_traditional_ml",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": "traditional_ml"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.1342314228783406,
+        "mean_evidence_coverage": 0.3812917653136565,
+        "mean_risk": 0.40987092600301867,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_traditional_ml@validation"
+    },
+    "ablation:without_transformer@test": {
+      "meta": {
+        "candidate_id": "ablation:without_transformer",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": "transformer"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.09593378285433042,
+        "mean_evidence_coverage": 0.30238697372005174,
+        "mean_risk": 0.47334189622899414,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_transformer@test"
+    },
+    "ablation:without_transformer@validation": {
+      "meta": {
+        "candidate_id": "ablation:without_transformer",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": "transformer"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.08181735392524307,
+        "mean_evidence_coverage": 0.2876683392509154,
+        "mean_risk": 0.4175857020941227,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_transformer@validation"
+    },
+    "ablation:without_verified_context@test": {
+      "meta": {
+        "candidate_id": "ablation:without_verified_context",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": "verified_context"
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.2063075183227756,
+        "mean_evidence_coverage": 0.5761042738558229,
+        "mean_risk": 0.5396164969863947,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "ablation:without_verified_context@test"
+    },
+    "ablation:without_verified_context@validation": {
+      "meta": {
+        "candidate_id": "ablation:without_verified_context",
+        "candidate_type": "leave_one_out_ablation",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": "verified_context"
+      },
+      "metrics": {
+        "accuracy": 0.25,
+        "f1_macro": 0.17692307692307693,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.1835005656236688,
+        "mean_evidence_coverage": 0.5357789544235959,
+        "mean_risk": 0.47024023149281474,
+        "prediction_coverage": 0.08333333333333333,
+        "selective_accuracy": 1.0,
+        "unknown_rate": 0.9166666666666666
+      },
+      "system_id": "ablation:without_verified_context@validation"
+    },
+    "hybrid:full@test": {
+      "meta": {
+        "candidate_id": "hybrid:full",
+        "candidate_type": "hybrid",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.2063075183227756,
+        "mean_evidence_coverage": 0.5761042738558229,
+        "mean_risk": 0.5396164969863947,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "hybrid:full@test"
+    },
+    "hybrid:full@validation": {
+      "meta": {
+        "candidate_id": "hybrid:full",
+        "candidate_type": "hybrid",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.25,
+        "f1_macro": 0.17692307692307693,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.1835005656236688,
+        "mean_evidence_coverage": 0.5357789544235959,
+        "mean_risk": 0.47024023149281474,
+        "prediction_coverage": 0.08333333333333333,
+        "selective_accuracy": 1.0,
+        "unknown_rate": 0.9166666666666666
+      },
+      "system_id": "hybrid:full@validation"
+    },
+    "individual:rule_keyword@test": {
+      "meta": {
+        "candidate_id": "individual:rule_keyword",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "f1_macro": 0.125,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.2222836110970635,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.5582604960531484,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.3333333333333333,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:rule_keyword@test"
+    },
+    "individual:rule_keyword@validation": {
+      "meta": {
+        "candidate_id": "individual:rule_keyword",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "f1_macro": 0.125,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.2378743342731731,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.5389675188090675,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.3333333333333333,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:rule_keyword@validation"
+    },
+    "individual:statistical_anomaly@test": {
+      "meta": {
+        "candidate_id": "individual:statistical_anomaly",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.125,
+        "false_benign_on_high_risk": 4.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6500000000000001,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.1361315448529681,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.16666666666666666,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:statistical_anomaly@test"
+    },
+    "individual:statistical_anomaly@validation": {
+      "meta": {
+        "candidate_id": "individual:statistical_anomaly",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 4.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6500000000000001,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.06025726745266787,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.16666666666666666,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:statistical_anomaly@validation"
+    },
+    "individual:traditional_ml@test": {
+      "meta": {
+        "candidate_id": "individual:traditional_ml",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.4166666666666667,
+        "f1_macro": 0.35,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.5,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6861777282219688,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.6475782565698712,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.4166666666666667,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:traditional_ml@test"
+    },
+    "individual:traditional_ml@validation": {
+      "meta": {
+        "candidate_id": "individual:traditional_ml",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.5833333333333334,
+        "f1_macro": 0.5032467532467533,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 1.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6179487564397577,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.611593498406373,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.5833333333333334,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:traditional_ml@validation"
+    },
+    "individual:transformer@test": {
+      "meta": {
+        "candidate_id": "individual:transformer",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.4166666666666667,
+        "f1_macro": 0.3196969696969697,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.75,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.782049428959346,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.6067849195012395,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.4166666666666667,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:transformer@test"
+    },
+    "individual:transformer@validation": {
+      "meta": {
+        "candidate_id": "individual:transformer",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.8333333333333334,
+        "f1_macro": 0.7,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 1.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.7088874719219441,
+        "mean_evidence_coverage": null,
+        "mean_risk": 0.5632015452987581,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.8333333333333334,
+        "unknown_rate": 0.0
+      },
+      "system_id": "individual:transformer@validation"
+    },
+    "individual:verified_context@test": {
+      "meta": {
+        "candidate_id": "individual:verified_context",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": null,
+        "mean_evidence_coverage": null,
+        "mean_risk": null,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "individual:verified_context@test"
+    },
+    "individual:verified_context@validation": {
+      "meta": {
+        "candidate_id": "individual:verified_context",
+        "candidate_type": "individual_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": null,
+        "mean_evidence_coverage": null,
+        "mean_risk": null,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "individual:verified_context@validation"
+    },
+    "single:rule_keyword@test": {
+      "meta": {
+        "candidate_id": "single:rule_keyword",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.051660711313429884,
+        "mean_evidence_coverage": 0.2222836110970635,
+        "mean_risk": 0.5582604960531484,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "single:rule_keyword@test"
+    },
+    "single:rule_keyword@validation": {
+      "meta": {
+        "candidate_id": "single:rule_keyword",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.061948257626945,
+        "mean_evidence_coverage": 0.2378743342731731,
+        "mean_risk": 0.5389675188090675,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "single:rule_keyword@validation"
+    },
+    "single:statistical_anomaly@test": {
+      "meta": {
+        "candidate_id": "single:statistical_anomaly",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.125,
+        "false_benign_on_high_risk": 4.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.4225000000000001,
+        "mean_evidence_coverage": 0.6500000000000001,
+        "mean_risk": 0.1361315448529681,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.16666666666666666,
+        "unknown_rate": 0.0
+      },
+      "system_id": "single:statistical_anomaly@test"
+    },
+    "single:statistical_anomaly@validation": {
+      "meta": {
+        "candidate_id": "single:statistical_anomaly",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 4.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.4225000000000001,
+        "mean_evidence_coverage": 0.6500000000000001,
+        "mean_risk": 0.06025726745266787,
+        "prediction_coverage": 1.0,
+        "selective_accuracy": 0.16666666666666666,
+        "unknown_rate": 0.0
+      },
+      "system_id": "single:statistical_anomaly@validation"
+    },
+    "single:traditional_ml@test": {
+      "meta": {
+        "candidate_id": "single:traditional_ml",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "f1_macro": 0.5277777777777778,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.5,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.4724637783497445,
+        "mean_evidence_coverage": 0.6861777282219688,
+        "mean_risk": 0.6475782565698712,
+        "prediction_coverage": 0.9166666666666666,
+        "selective_accuracy": 0.45454545454545453,
+        "unknown_rate": 0.08333333333333333
+      },
+      "system_id": "single:traditional_ml@test"
+    },
+    "single:traditional_ml@validation": {
+      "meta": {
+        "candidate_id": "single:traditional_ml",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.75,
+        "f1_macro": 0.7818181818181817,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 1.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.41513849556349897,
+        "mean_evidence_coverage": 0.6179487564397577,
+        "mean_risk": 0.611593498406373,
+        "prediction_coverage": 0.8333333333333334,
+        "selective_accuracy": 0.7,
+        "unknown_rate": 0.16666666666666666
+      },
+      "system_id": "single:traditional_ml@validation"
+    },
+    "single:transformer@test": {
+      "meta": {
+        "candidate_id": "single:transformer",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "f1_macro": 0.26136363636363635,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.75,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6746906262226434,
+        "mean_evidence_coverage": 0.782049428959346,
+        "mean_risk": 0.6067849195012395,
+        "prediction_coverage": 0.75,
+        "selective_accuracy": 0.4444444444444444,
+        "unknown_rate": 0.25
+      },
+      "system_id": "single:transformer@test"
+    },
+    "single:transformer@validation": {
+      "meta": {
+        "candidate_id": "single:transformer",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.9166666666666666,
+        "f1_macro": 0.9142857142857144,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 1.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.6274354984748868,
+        "mean_evidence_coverage": 0.7088874719219443,
+        "mean_risk": 0.568947140325918,
+        "prediction_coverage": 0.75,
+        "selective_accuracy": 1.0,
+        "unknown_rate": 0.25
+      },
+      "system_id": "single:transformer@validation"
+    },
+    "single:verified_context@test": {
+      "meta": {
+        "candidate_id": "single:verified_context",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "test",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.0,
+        "mean_evidence_coverage": 0.0,
+        "mean_risk": null,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "single:verified_context@test"
+    },
+    "single:verified_context@validation": {
+      "meta": {
+        "candidate_id": "single:verified_context",
+        "candidate_type": "single_detector",
+        "frozen": true,
+        "split": "validation",
+        "withheld_detector": null
+      },
+      "metrics": {
+        "accuracy": 0.16666666666666666,
+        "f1_macro": 0.07142857142857142,
+        "false_benign_on_high_risk": 0.0,
+        "high_risk_recall": 0.0,
+        "majority_class_accuracy": 0.3333333333333333,
+        "mean_confidence": 0.0,
+        "mean_evidence_coverage": 0.0,
+        "mean_risk": null,
+        "prediction_coverage": 0.0,
+        "selective_accuracy": null,
+        "unknown_rate": 1.0
+      },
+      "system_id": "single:verified_context@validation"
+    }
+  }
+}

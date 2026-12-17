@@ -1,0 +1,4944 @@
+[
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 47,
+      "row": 48
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\agent_base.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AgentRuntimeConfig",
+          "end_location": {
+            "column": 47,
+            "row": 48
+          },
+          "location": {
+            "column": 27,
+            "row": 48
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 27,
+      "row": 48
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 48,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 89,
+      "row": 97
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "RiskLabel",
+          "end_location": {
+            "column": 89,
+            "row": 97
+          },
+          "location": {
+            "column": 78,
+            "row": 97
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 78,
+      "row": 97
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 97,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 47,
+      "row": 247
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AgentAssessment",
+          "end_location": {
+            "column": 47,
+            "row": 247
+          },
+          "location": {
+            "column": 30,
+            "row": 247
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 247
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 247,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 44,
+      "row": 320
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AgentMessage",
+          "end_location": {
+            "column": 44,
+            "row": 320
+          },
+          "location": {
+            "column": 30,
+            "row": 320
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 320
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 320,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 58,
+      "row": 496
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "GraphRiskInput",
+          "end_location": {
+            "column": 58,
+            "row": 496
+          },
+          "location": {
+            "column": 42,
+            "row": 496
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 42,
+      "row": 496
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 496,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 48,
+      "row": 627
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AssessmentCase",
+          "end_location": {
+            "column": 48,
+            "row": 627
+          },
+          "location": {
+            "column": 32,
+            "row": 627
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 32,
+      "row": 627
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 627,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 50,
+      "row": 678
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "DisagreementReport",
+          "end_location": {
+            "column": 50,
+            "row": 678
+          },
+          "location": {
+            "column": 30,
+            "row": 678
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 678
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 678,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 52,
+      "row": 702
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "ReviewRecommendation",
+          "end_location": {
+            "column": 52,
+            "row": 702
+          },
+          "location": {
+            "column": 30,
+            "row": 702
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 702
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 702,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 51,
+      "row": 763
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AssessmentExplanation",
+          "end_location": {
+            "column": 51,
+            "row": 763
+          },
+          "location": {
+            "column": 28,
+            "row": 763
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 28,
+      "row": 763
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 763,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 51,
+      "row": 878
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AggregateAssessment",
+          "end_location": {
+            "column": 51,
+            "row": 878
+          },
+          "location": {
+            "column": 30,
+            "row": 878
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 878
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 878,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 49,
+      "row": 973
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\contracts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AggregateAssessment",
+          "end_location": {
+            "column": 49,
+            "row": 973
+          },
+          "location": {
+            "column": 28,
+            "row": 973
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 28,
+      "row": 973
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 973,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 49,
+      "row": 100
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\decision_aggregator.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "AggregationConfig",
+          "end_location": {
+            "column": 49,
+            "row": 100
+          },
+          "location": {
+            "column": 30,
+            "row": 100
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 30,
+      "row": 100
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 100,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "UP035",
+    "end_location": {
+      "column": 33,
+      "row": 22
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import Any\nfrom collections.abc import Sequence",
+          "end_location": {
+            "column": 33,
+            "row": 22
+          },
+          "location": {
+            "column": 1,
+            "row": 22
+          }
+        }
+      ],
+      "message": "Import from `collections.abc`"
+    },
+    "location": {
+      "column": 1,
+      "row": 22
+    },
+    "message": "Import from `collections.abc` instead: `Sequence`",
+    "name": "deprecated-import",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+  },
+  {
+    "cell": null,
+    "code": "UP037",
+    "end_location": {
+      "column": 63,
+      "row": 88
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "ExperimentConfig",
+          "end_location": {
+            "column": 63,
+            "row": 88
+          },
+          "location": {
+            "column": 45,
+            "row": 88
+          }
+        }
+      ],
+      "message": "Remove quotes"
+    },
+    "location": {
+      "column": 45,
+      "row": 88
+    },
+    "message": "Remove quotes from type annotation",
+    "name": "quoted-annotation",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/quoted-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 23,
+      "row": 213
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 26,
+            "row": 213
+          },
+          "location": {
+            "column": 13,
+            "row": 213
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `graph_mean`"
+    },
+    "location": {
+      "column": 13,
+      "row": 213
+    },
+    "message": "Local variable `graph_mean` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 213,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 66,
+      "row": 756
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 755
+          },
+          "location": {
+            "column": 9,
+            "row": 755
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 66,
+            "row": 756
+          },
+          "location": {
+            "column": 66,
+            "row": 756
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 755
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 755,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 67,
+      "row": 758
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 757
+          },
+          "location": {
+            "column": 9,
+            "row": 757
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 67,
+            "row": 758
+          },
+          "location": {
+            "column": 67,
+            "row": 758
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 757
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 757,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 65,
+      "row": 828
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 827
+          },
+          "location": {
+            "column": 17,
+            "row": 827
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 65,
+            "row": 828
+          },
+          "location": {
+            "column": 65,
+            "row": 828
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 827
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 827,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 38,
+      "row": 830
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 829
+          },
+          "location": {
+            "column": 17,
+            "row": 829
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 38,
+            "row": 830
+          },
+          "location": {
+            "column": 38,
+            "row": 830
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 829
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 829,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 54,
+      "row": 832
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 831
+          },
+          "location": {
+            "column": 17,
+            "row": 831
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 54,
+            "row": 832
+          },
+          "location": {
+            "column": 54,
+            "row": 832
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 831
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 831,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 67,
+      "row": 835
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 833
+          },
+          "location": {
+            "column": 17,
+            "row": 833
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 67,
+            "row": 835
+          },
+          "location": {
+            "column": 67,
+            "row": 835
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 833
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 833,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 47,
+      "row": 837
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 836
+          },
+          "location": {
+            "column": 17,
+            "row": 836
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 47,
+            "row": 837
+          },
+          "location": {
+            "column": 47,
+            "row": 837
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 836
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 836,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 77,
+      "row": 840
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 838
+          },
+          "location": {
+            "column": 17,
+            "row": 838
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 77,
+            "row": 840
+          },
+          "location": {
+            "column": 77,
+            "row": 840
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 838
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 838,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 38,
+      "row": 868
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 867
+          },
+          "location": {
+            "column": 9,
+            "row": 867
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 38,
+            "row": 868
+          },
+          "location": {
+            "column": 38,
+            "row": 868
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 867
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 867,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 81,
+      "row": 870
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 869
+          },
+          "location": {
+            "column": 9,
+            "row": 869
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 81,
+            "row": 870
+          },
+          "location": {
+            "column": 81,
+            "row": 870
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 869
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 869,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 57,
+      "row": 875
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 874
+          },
+          "location": {
+            "column": 9,
+            "row": 874
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 57,
+            "row": 875
+          },
+          "location": {
+            "column": 57,
+            "row": 875
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 874
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 874,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 20,
+      "row": 877
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 876
+          },
+          "location": {
+            "column": 9,
+            "row": 876
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 20,
+            "row": 877
+          },
+          "location": {
+            "column": 20,
+            "row": 877
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 876
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 876,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 52,
+      "row": 889
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 887
+          },
+          "location": {
+            "column": 17,
+            "row": 887
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 52,
+            "row": 889
+          },
+          "location": {
+            "column": 52,
+            "row": 889
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 887
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 887,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 51,
+      "row": 892
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 890
+          },
+          "location": {
+            "column": 17,
+            "row": 890
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 51,
+            "row": 892
+          },
+          "location": {
+            "column": 51,
+            "row": 892
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 890
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 890,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 65,
+      "row": 894
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\multi_agent\\experiment.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 893
+          },
+          "location": {
+            "column": 17,
+            "row": 893
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 65,
+            "row": 894
+          },
+          "location": {
+            "column": 65,
+            "row": 894
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 893
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 893,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 78
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\__main__.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 78
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "blind-except",
+    "noqa_row": 78,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 18
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\agent_adapter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport time\nfrom typing import Any\n\nfrom ml_engine.multi_agent.experiment import (\n    ExperimentConfig as MultiAgentConfig,\n)\nfrom ml_engine.multi_agent.experiment import (\n    run_experiment as run_multi_agent,\n)\nfrom ml_engine.research_evaluation.adapters.shared import multi_agent_metrics\nfrom ml_engine.research_evaluation.common import (\n    ExperimentSkipped,\n    ExperimentSpec,\n    system_record,\n    trial_record,\n)\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 20
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 49,
+      "row": 171
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\agent_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 170
+          },
+          "location": {
+            "column": 9,
+            "row": 170
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 49,
+            "row": 171
+          },
+          "location": {
+            "column": 49,
+            "row": 171
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 170
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 170,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 23,
+      "row": 173
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\agent_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 172
+          },
+          "location": {
+            "column": 9,
+            "row": 172
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 23,
+            "row": 173
+          },
+          "location": {
+            "column": 23,
+            "row": 173
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 172
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 172,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 40,
+      "row": 222
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\agent_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 221
+          },
+          "location": {
+            "column": 9,
+            "row": 221
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 40,
+            "row": 222
+          },
+          "location": {
+            "column": 40,
+            "row": 222
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 221
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 221,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 80,
+      "row": 224
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\agent_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 223
+          },
+          "location": {
+            "column": 9,
+            "row": 223
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 80,
+            "row": 224
+          },
+          "location": {
+            "column": 80,
+            "row": 224
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 223
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 58,
+      "row": 30
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\classifier_adapter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport time\nfrom datetime import UTC, datetime\nfrom pathlib import Path\nfrom typing import Any\nfrom uuid import uuid4\n\nfrom ml_engine.models.baseline.config import (\n    ExperimentConfig as BaselineExperimentConfig,\n)\nfrom ml_engine.models.baseline.config import (\n    default_model_specs,\n)\nfrom ml_engine.models.baseline.experiment import run_baseline_experiment\nfrom ml_engine.models.baseline.metrics import (\n    measure_callable_memory,\n    measure_inference_latency,\n)\nfrom ml_engine.research_evaluation.adapters.shared import (\n    baseline_metrics,\n    tree_bytes,\n)\nfrom ml_engine.research_evaluation.common import (\n    ExperimentSkipped,\n    ExperimentSpec,\n    system_record,\n    trial_record,\n)\nfrom ml_engine.training.schema import PreprocessingConfig\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 32
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 18
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\federated_adapter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport time\nfrom typing import Any\n\nfrom ml_engine.federated_learning.server import (\n    FederatedConfig,\n)\nfrom ml_engine.federated_learning.server import (\n    run_experiment as run_federated,\n)\nfrom ml_engine.research_evaluation.adapters.shared import federated_metrics\nfrom ml_engine.research_evaluation.common import (\n    ExperimentSkipped,\n    ExperimentSpec,\n    system_record,\n    trial_record,\n)\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 21
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 70,
+      "row": 148
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\federated_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 147
+          },
+          "location": {
+            "column": 9,
+            "row": 147
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 70,
+            "row": 148
+          },
+          "location": {
+            "column": 70,
+            "row": 148
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 147
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 147,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 44,
+      "row": 151
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\federated_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 150
+          },
+          "location": {
+            "column": 9,
+            "row": 150
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 44,
+            "row": 151
+          },
+          "location": {
+            "column": 44,
+            "row": 151
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 150
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 150,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "RUF059",
+    "end_location": {
+      "column": 42,
+      "row": 203
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "_n_records",
+          "end_location": {
+            "column": 42,
+            "row": 203
+          },
+          "location": {
+            "column": 33,
+            "row": 203
+          }
+        }
+      ],
+      "message": "Prefix it with an underscore or any other dummy variable pattern"
+    },
+    "location": {
+      "column": 33,
+      "row": 203
+    },
+    "message": "Unpacked variable `n_records` is never used",
+    "name": "unused-unpacked-variable",
+    "noqa_row": 203,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-unpacked-variable"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 75,
+      "row": 407
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 406
+          },
+          "location": {
+            "column": 9,
+            "row": 406
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 75,
+            "row": 407
+          },
+          "location": {
+            "column": 75,
+            "row": 407
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 406
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 406,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 35,
+      "row": 409
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 408
+          },
+          "location": {
+            "column": 9,
+            "row": 408
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 35,
+            "row": 409
+          },
+          "location": {
+            "column": 35,
+            "row": 409
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 408
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 408,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 63,
+      "row": 411
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 410
+          },
+          "location": {
+            "column": 9,
+            "row": 410
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 63,
+            "row": 411
+          },
+          "location": {
+            "column": 63,
+            "row": 411
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 410
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 410,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 51,
+      "row": 447
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 446
+          },
+          "location": {
+            "column": 9,
+            "row": 446
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 51,
+            "row": 447
+          },
+          "location": {
+            "column": 51,
+            "row": 447
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 446
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 446,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 56,
+      "row": 450
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\frozen_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 449
+          },
+          "location": {
+            "column": 9,
+            "row": 449
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 56,
+            "row": 450
+          },
+          "location": {
+            "column": 56,
+            "row": 450
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 449
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 449,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 33
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\structural_adapter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport time\nfrom datetime import UTC, datetime\nfrom typing import Any\nfrom uuid import uuid4\n\nfrom ml_engine.adaptive_learning.experiment import (\n    ExperimentConfig as AdaptiveConfig,\n)\nfrom ml_engine.adaptive_learning.experiment import (\n    Scenario,\n)\nfrom ml_engine.adaptive_learning.experiment import (\n    run_experiment as run_adaptive,\n)\nfrom ml_engine.graph_intelligence.gnn_model import (\n    FeatureOnlyMlpConfig,\n    GraphModelConfig,\n)\nfrom ml_engine.graph_intelligence.graph_builder import SyntheticDatasetConfig\nfrom ml_engine.graph_intelligence.graph_risk_analyzer import (\n    GraphExperimentConfig,\n    run_graph_experiment,\n)\nfrom ml_engine.research_evaluation.adapters.shared import (\n    adaptive_policy_metrics,\n    graph_metrics,\n)\nfrom ml_engine.research_evaluation.common import (\n    ExperimentSkipped,\n    ExperimentSpec,\n    system_record,\n    trial_record,\n)\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 35
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 56,
+      "row": 89
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\structural_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 88
+          },
+          "location": {
+            "column": 13,
+            "row": 88
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 56,
+            "row": 89
+          },
+          "location": {
+            "column": 56,
+            "row": 89
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 88
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 44,
+      "row": 303
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\structural_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 302
+          },
+          "location": {
+            "column": 9,
+            "row": 302
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 44,
+            "row": 303
+          },
+          "location": {
+            "column": 44,
+            "row": 303
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 302
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 302,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 38,
+      "row": 368
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\structural_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 367
+          },
+          "location": {
+            "column": 9,
+            "row": 367
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 38,
+            "row": 368
+          },
+          "location": {
+            "column": 38,
+            "row": 368
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 367
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 367,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 71,
+      "row": 370
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\structural_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 369
+          },
+          "location": {
+            "column": 9,
+            "row": 369
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 71,
+            "row": 370
+          },
+          "location": {
+            "column": 71,
+            "row": 370
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 369
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 369,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 21
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\xai_adapter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport time\nfrom typing import Any\n\nfrom ml_engine.explainable_ai.experiment import (\n    ExperimentConfig as XaiConfig,\n)\nfrom ml_engine.explainable_ai.experiment import (\n    run_experiment as run_xai,\n)\nfrom ml_engine.research_evaluation.adapters.shared import (\n    aggregate_global_xai,\n    aggregate_local_xai,\n)\nfrom ml_engine.research_evaluation.common import (\n    ExperimentSkipped,\n    ExperimentSpec,\n    system_record,\n    trial_record,\n)\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 24
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 75,
+      "row": 160
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\xai_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 159
+          },
+          "location": {
+            "column": 9,
+            "row": 159
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 75,
+            "row": 160
+          },
+          "location": {
+            "column": 75,
+            "row": 160
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 159
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 159,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 35,
+      "row": 162
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\xai_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 161
+          },
+          "location": {
+            "column": 9,
+            "row": 161
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 35,
+            "row": 162
+          },
+          "location": {
+            "column": 35,
+            "row": 162
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 161
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 161,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 72,
+      "row": 164
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\adapters\\xai_adapter.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 163
+          },
+          "location": {
+            "column": 9,
+            "row": 163
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 72,
+            "row": 164
+          },
+          "location": {
+            "column": 72,
+            "row": 164
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 163
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 163,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 84,
+      "row": 110
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\charts.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 109
+          },
+          "location": {
+            "column": 9,
+            "row": 109
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 84,
+            "row": 110
+          },
+          "location": {
+            "column": 84,
+            "row": 110
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 109
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 34,
+      "row": 115
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\charts.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 114
+          },
+          "location": {
+            "column": 9,
+            "row": 114
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 34,
+            "row": 115
+          },
+          "location": {
+            "column": 34,
+            "row": 115
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 114
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 114,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "UP035",
+    "end_location": {
+      "column": 33,
+      "row": 12
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\metrics.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import Any\nfrom collections.abc import Callable",
+          "end_location": {
+            "column": 33,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 12
+          }
+        }
+      ],
+      "message": "Import from `collections.abc`"
+    },
+    "location": {
+      "column": 1,
+      "row": 12
+    },
+    "message": "Import from `collections.abc` instead: `Callable`",
+    "name": "deprecated-import",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/deprecated-import"
+  },
+  {
+    "cell": null,
+    "code": "PIE810",
+    "end_location": {
+      "column": 53,
+      "row": 496
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "item.startswith((\"hybrid:\", \"individual:\")) or item == \"single:transformer@test\"",
+          "end_location": {
+            "column": 53,
+            "row": 496
+          },
+          "location": {
+            "column": 17,
+            "row": 494
+          }
+        }
+      ],
+      "message": "Merge into a single `startswith` call"
+    },
+    "location": {
+      "column": 17,
+      "row": 494
+    },
+    "message": "Call `startswith` once with a `tuple`",
+    "name": "multiple-starts-ends-with",
+    "noqa_row": 494,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-starts-ends-with"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 64,
+      "row": 767
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 765
+          },
+          "location": {
+            "column": 9,
+            "row": 765
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 64,
+            "row": 767
+          },
+          "location": {
+            "column": 64,
+            "row": 767
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 765
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 765,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 17,
+      "row": 780
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 20,
+            "row": 780
+          },
+          "location": {
+            "column": 9,
+            "row": 780
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `interval`"
+    },
+    "location": {
+      "column": 9,
+      "row": 780
+    },
+    "message": "Local variable `interval` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 780,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 69,
+      "row": 801
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 800
+          },
+          "location": {
+            "column": 13,
+            "row": 800
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 69,
+            "row": 801
+          },
+          "location": {
+            "column": 69,
+            "row": 801
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 800
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 800,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 85,
+      "row": 803
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 802
+          },
+          "location": {
+            "column": 13,
+            "row": 802
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 85,
+            "row": 803
+          },
+          "location": {
+            "column": 85,
+            "row": 803
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 802
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 802,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 81,
+      "row": 805
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 804
+          },
+          "location": {
+            "column": 13,
+            "row": 804
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 81,
+            "row": 805
+          },
+          "location": {
+            "column": 81,
+            "row": 805
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 804
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 804,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 83,
+      "row": 807
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 806
+          },
+          "location": {
+            "column": 13,
+            "row": 806
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 83,
+            "row": 807
+          },
+          "location": {
+            "column": 83,
+            "row": 807
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 806
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 806,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 35,
+      "row": 821
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 818
+          },
+          "location": {
+            "column": 9,
+            "row": 818
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 35,
+            "row": 821
+          },
+          "location": {
+            "column": 35,
+            "row": 821
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 818
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 818,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 50,
+      "row": 826
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 825
+          },
+          "location": {
+            "column": 9,
+            "row": 825
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 50,
+            "row": 826
+          },
+          "location": {
+            "column": 50,
+            "row": 826
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 825
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 825,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 73,
+      "row": 829
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 827
+          },
+          "location": {
+            "column": 9,
+            "row": 827
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 73,
+            "row": 829
+          },
+          "location": {
+            "column": 73,
+            "row": 829
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 827
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 827,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 64,
+      "row": 832
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 830
+          },
+          "location": {
+            "column": 9,
+            "row": 830
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 64,
+            "row": 832
+          },
+          "location": {
+            "column": 64,
+            "row": 832
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 830
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 830,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 47,
+      "row": 835
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 833
+          },
+          "location": {
+            "column": 9,
+            "row": 833
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 47,
+            "row": 835
+          },
+          "location": {
+            "column": 47,
+            "row": 835
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 833
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 833,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 51,
+      "row": 855
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 851
+          },
+          "location": {
+            "column": 13,
+            "row": 851
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 51,
+            "row": 855
+          },
+          "location": {
+            "column": 51,
+            "row": 855
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 851
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 851,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 65,
+      "row": 861
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 859
+          },
+          "location": {
+            "column": 13,
+            "row": 859
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 65,
+            "row": 861
+          },
+          "location": {
+            "column": 65,
+            "row": 861
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 859
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 859,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 78,
+      "row": 863
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 862
+          },
+          "location": {
+            "column": 13,
+            "row": 862
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 78,
+            "row": 863
+          },
+          "location": {
+            "column": 78,
+            "row": 863
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 862
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 862,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 83,
+      "row": 865
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 864
+          },
+          "location": {
+            "column": 13,
+            "row": 864
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 83,
+            "row": 865
+          },
+          "location": {
+            "column": 83,
+            "row": 865
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 864
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 864,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 49,
+      "row": 868
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 866
+          },
+          "location": {
+            "column": 13,
+            "row": 866
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 49,
+            "row": 868
+          },
+          "location": {
+            "column": 49,
+            "row": 868
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 866
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 866,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 37,
+      "row": 871
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 869
+          },
+          "location": {
+            "column": 13,
+            "row": 869
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 37,
+            "row": 871
+          },
+          "location": {
+            "column": 37,
+            "row": 871
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 869
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 869,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 44,
+      "row": 877
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 875
+          },
+          "location": {
+            "column": 13,
+            "row": 875
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 44,
+            "row": 877
+          },
+          "location": {
+            "column": 44,
+            "row": 877
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 875
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 875,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 71,
+      "row": 880
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 878
+          },
+          "location": {
+            "column": 13,
+            "row": 878
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 71,
+            "row": 880
+          },
+          "location": {
+            "column": 71,
+            "row": 880
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 878
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 878,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 45,
+      "row": 884
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 881
+          },
+          "location": {
+            "column": 9,
+            "row": 881
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 45,
+            "row": 884
+          },
+          "location": {
+            "column": 45,
+            "row": 884
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 881
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 881,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 46,
+      "row": 886
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 885
+          },
+          "location": {
+            "column": 13,
+            "row": 885
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 46,
+            "row": 886
+          },
+          "location": {
+            "column": 46,
+            "row": 886
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 885
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 885,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 73,
+      "row": 894
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 892
+          },
+          "location": {
+            "column": 13,
+            "row": 892
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 73,
+            "row": 894
+          },
+          "location": {
+            "column": 73,
+            "row": 894
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 892
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 892,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 70,
+      "row": 897
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 895
+          },
+          "location": {
+            "column": 13,
+            "row": 895
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 70,
+            "row": 897
+          },
+          "location": {
+            "column": 70,
+            "row": 897
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 895
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 895,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 38,
+      "row": 900
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 898
+          },
+          "location": {
+            "column": 13,
+            "row": 898
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 38,
+            "row": 900
+          },
+          "location": {
+            "column": 38,
+            "row": 900
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 898
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 898,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 43,
+      "row": 903
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 901
+          },
+          "location": {
+            "column": 13,
+            "row": 901
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 43,
+            "row": 903
+          },
+          "location": {
+            "column": 43,
+            "row": 903
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 901
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 901,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 73,
+      "row": 905
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 904
+          },
+          "location": {
+            "column": 13,
+            "row": 904
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 73,
+            "row": 905
+          },
+          "location": {
+            "column": 73,
+            "row": 905
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 904
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 904,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 42,
+      "row": 913
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 911
+          },
+          "location": {
+            "column": 13,
+            "row": 911
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 42,
+            "row": 913
+          },
+          "location": {
+            "column": 42,
+            "row": 913
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 911
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 911,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 73,
+      "row": 916
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 914
+          },
+          "location": {
+            "column": 13,
+            "row": 914
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 73,
+            "row": 916
+          },
+          "location": {
+            "column": 73,
+            "row": 916
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 914
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 914,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 27,
+      "row": 919
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 917
+          },
+          "location": {
+            "column": 13,
+            "row": 917
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 27,
+            "row": 919
+          },
+          "location": {
+            "column": 27,
+            "row": 919
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 917
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 917,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 77,
+      "row": 924
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 923
+          },
+          "location": {
+            "column": 13,
+            "row": 923
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 77,
+            "row": 924
+          },
+          "location": {
+            "column": 77,
+            "row": 924
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 923
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 923,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 78,
+      "row": 926
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 925
+          },
+          "location": {
+            "column": 13,
+            "row": 925
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 78,
+            "row": 926
+          },
+          "location": {
+            "column": 78,
+            "row": 926
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 925
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 925,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 62,
+      "row": 928
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 927
+          },
+          "location": {
+            "column": 13,
+            "row": 927
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 62,
+            "row": 928
+          },
+          "location": {
+            "column": 62,
+            "row": 928
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 927
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 927,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 65,
+      "row": 930
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 929
+          },
+          "location": {
+            "column": 13,
+            "row": 929
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 65,
+            "row": 930
+          },
+          "location": {
+            "column": 65,
+            "row": 930
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 929
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 929,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 31,
+      "row": 954
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 952
+          },
+          "location": {
+            "column": 9,
+            "row": 952
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 31,
+            "row": 954
+          },
+          "location": {
+            "column": 31,
+            "row": 954
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 952
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 952,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 48,
+      "row": 974
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 17,
+            "row": 972
+          },
+          "location": {
+            "column": 17,
+            "row": 972
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 48,
+            "row": 974
+          },
+          "location": {
+            "column": 48,
+            "row": 974
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 17,
+      "row": 972
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 972,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 60,
+      "row": 992
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 991
+          },
+          "location": {
+            "column": 13,
+            "row": 991
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 60,
+            "row": 992
+          },
+          "location": {
+            "column": 60,
+            "row": 992
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 991
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 991,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 28,
+      "row": 995
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 993
+          },
+          "location": {
+            "column": 13,
+            "row": 993
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 28,
+            "row": 995
+          },
+          "location": {
+            "column": 28,
+            "row": 995
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 993
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 993,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 38,
+      "row": 998
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 996
+          },
+          "location": {
+            "column": 13,
+            "row": 996
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 38,
+            "row": 998
+          },
+          "location": {
+            "column": 38,
+            "row": 998
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 996
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 996,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 55,
+      "row": 1000
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 999
+          },
+          "location": {
+            "column": 13,
+            "row": 999
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 55,
+            "row": 1000
+          },
+          "location": {
+            "column": 55,
+            "row": 1000
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 999
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 999,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 32,
+      "row": 1002
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1001
+          },
+          "location": {
+            "column": 13,
+            "row": 1001
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 32,
+            "row": 1002
+          },
+          "location": {
+            "column": 32,
+            "row": 1002
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1001
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1001,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 46,
+      "row": 1016
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1015
+          },
+          "location": {
+            "column": 9,
+            "row": 1015
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 46,
+            "row": 1016
+          },
+          "location": {
+            "column": 46,
+            "row": 1016
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1015
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1015,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 64,
+      "row": 1018
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1017
+          },
+          "location": {
+            "column": 9,
+            "row": 1017
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 64,
+            "row": 1018
+          },
+          "location": {
+            "column": 64,
+            "row": 1018
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1017
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1017,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 77,
+      "row": 1020
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1019
+          },
+          "location": {
+            "column": 9,
+            "row": 1019
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 77,
+            "row": 1020
+          },
+          "location": {
+            "column": 77,
+            "row": 1020
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1019
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1019,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 81,
+      "row": 1022
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1021
+          },
+          "location": {
+            "column": 9,
+            "row": 1021
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 81,
+            "row": 1022
+          },
+          "location": {
+            "column": 81,
+            "row": 1022
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1021
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1021,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 80,
+      "row": 1024
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1023
+          },
+          "location": {
+            "column": 9,
+            "row": 1023
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 80,
+            "row": 1024
+          },
+          "location": {
+            "column": 80,
+            "row": 1024
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1023
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1023,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 74,
+      "row": 1026
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1025
+          },
+          "location": {
+            "column": 9,
+            "row": 1025
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 74,
+            "row": 1026
+          },
+          "location": {
+            "column": 74,
+            "row": 1026
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1025
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1025,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 40,
+      "row": 1042
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1041
+          },
+          "location": {
+            "column": 13,
+            "row": 1041
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 40,
+            "row": 1042
+          },
+          "location": {
+            "column": 40,
+            "row": 1042
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1041
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1041,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 78,
+      "row": 1044
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1043
+          },
+          "location": {
+            "column": 13,
+            "row": 1043
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 78,
+            "row": 1044
+          },
+          "location": {
+            "column": 78,
+            "row": 1044
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1043
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1043,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 58,
+      "row": 1047
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1045
+          },
+          "location": {
+            "column": 13,
+            "row": 1045
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 58,
+            "row": 1047
+          },
+          "location": {
+            "column": 58,
+            "row": 1047
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1045
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1045,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 78,
+      "row": 1067
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1065
+          },
+          "location": {
+            "column": 9,
+            "row": 1065
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 78,
+            "row": 1067
+          },
+          "location": {
+            "column": 78,
+            "row": 1067
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1065
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1065,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 41,
+      "row": 1076
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 9,
+            "row": 1075
+          },
+          "location": {
+            "column": 9,
+            "row": 1075
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 41,
+            "row": 1076
+          },
+          "location": {
+            "column": 41,
+            "row": 1076
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 9,
+      "row": 1075
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1075,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 75,
+      "row": 1110
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1109
+          },
+          "location": {
+            "column": 13,
+            "row": 1109
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 75,
+            "row": 1110
+          },
+          "location": {
+            "column": 75,
+            "row": 1110
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1109
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 76,
+      "row": 1115
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1114
+          },
+          "location": {
+            "column": 13,
+            "row": 1114
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 76,
+            "row": 1115
+          },
+          "location": {
+            "column": 76,
+            "row": 1115
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1114
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1114,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "ISC004",
+    "end_location": {
+      "column": 49,
+      "row": 1245
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\research_evaluation\\reporting.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "(",
+          "end_location": {
+            "column": 13,
+            "row": 1244
+          },
+          "location": {
+            "column": 13,
+            "row": 1244
+          }
+        },
+        {
+          "content": ")",
+          "end_location": {
+            "column": 49,
+            "row": 1245
+          },
+          "location": {
+            "column": 49,
+            "row": 1245
+          }
+        }
+      ],
+      "message": "Did you forget a comma?"
+    },
+    "location": {
+      "column": 13,
+      "row": 1244
+    },
+    "message": "Unparenthesized implicit string concatenation in collection",
+    "name": "implicit-string-concatenation-in-collection-literal",
+    "noqa_row": 1244,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 78,
+      "row": 92
+    },
+    "filename": "D:\\SentinelAI-X\\ml_engine\\tests\\test_multi_agent.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport asyncio\nimport json\nimport time\nfrom datetime import UTC, datetime, timedelta\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom uuid import UUID, uuid4\n\nimport pytest\nfrom pydantic import BaseModel, ValidationError\n\nfrom backend.contracts.runtime_agents import (\n    Finding,\n    Role,\n    Signal,\n    Task,\n    WorkflowContext,\n)\nfrom backend.contracts.runtime_agents import (\n    Message as CodexMessage,\n)\nfrom backend.contracts.security_events import Event as BackendEvent\nfrom ml_engine.multi_agent.agent_base import (\n    AgentRuntimeConfig,\n    AssessmentAgent,\n    BaseAssessmentAgent,\n)\nfrom ml_engine.multi_agent.behavior_analysis_agent import BehaviorAnalysisAgent\nfrom ml_engine.multi_agent.contracts import (\n    ADVISORY_EFFECT,\n    ADVISORY_LIMITATIONS,\n    AgentAssessment,\n    AgentContext,\n    AgentMessage,\n    AgentRole,\n    AgentStatus,\n    AggregateAssessment,\n    AssessmentCase,\n    BehaviorInput,\n    BehaviorSignal,\n    EventKind,\n    EventPublication,\n    EvidenceDirection,\n    Freshness,\n    GraphNodeRisk,\n    GraphRelationshipRisk,\n    GraphRiskInput,\n    InMemorySecurityEventPublisher,\n    ResourceLimitError,\n    ReviewPriority,\n    RiskLabel,\n    SecurityEvent,\n    ThreatInput,\n    ThreatSignal,\n    content_hash,\n    risk_label_for,\n    sanitize_code,\n    sanitize_text,\n    validate_case_limits,\n)\nfrom ml_engine.multi_agent.decision_aggregator import (\n    AggregationConfig,\n    AggregationError,\n    CodexAstraAgentAdapter,\n    CodexAstraSignalAggregator,\n    DecisionAggregator,\n    DevinSecurityContract,\n    InMemoryCaseStore,\n    aggregate_messages,\n)\nfrom ml_engine.multi_agent.experiment import (\n    ExperimentConfig,\n    binary_metrics,\n    generate_cases,\n    render_readme,\n    render_report,\n    run_experiment,\n)\nfrom ml_engine.multi_agent.risk_analysis_agent import GraphRiskAnalysisAgent\nfrom ml_engine.multi_agent.threat_detection_agent import ThreatDetectionAgent\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 94
+          },
+          "location": {
+            "column": 1,
+            "row": 13
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 13
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  }
+]

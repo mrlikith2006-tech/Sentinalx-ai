@@ -8,6 +8,14 @@ permissions or replace gateway enforcement.
 
 ## Scope and data boundary
 
+The corrected, fold-local preprocessing benchmark is recorded in
+[`reports/baseline_cvfold_v2/`](reports/baseline_cvfold_v2/README.md). The
+historic baseline-v1 results below are retained as originally recorded; their
+cross-validation scores used preprocessing fitted once on the full training
+split and must not be treated as leakage-free CV estimates. The corrected run
+fits TF-IDF and numeric preprocessing within each CV training fold and records
+the fit fingerprints in its evidence bundle.
+
 - Dataset: the project-authored `synthetic-security-events` dataset, version
   `1.0.0`, 72 abstract defensive-event records and six labels.
 - Dataset content hash:
@@ -25,7 +33,8 @@ describes this approved synthetic corpus only.
 
 ## Experiment protocol
 
-1. Fit TF-IDF vocabularies and numeric scalers on the training split only.
+1. Fit TF-IDF vocabularies and numeric scalers within each CV training fold,
+   then refit them on the complete training split after model selection.
 2. Select hyperparameters with four group-disjoint, class-aware cross-validation
    folds on the training split only.
 3. Fit temperature scaling on the validation split.

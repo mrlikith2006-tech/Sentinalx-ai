@@ -1,0 +1,1044 @@
+{
+  "synthetic_only": true,
+  "license_id": "LicenseRef-SentinelAI-Citation-Fixtures-1.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "metrics": {
+    "cases": 15,
+    "citation_occurrences": 15,
+    "citation_precision_gold": 0.3333333333333333,
+    "citation_precision_estimated": 0.2,
+    "citation_recall_gold": 0.3333333333333333,
+    "citation_recall_estimated": 0.2,
+    "state_accuracy": 0.8666666666666667,
+    "unverifiable_gold_cases": 4,
+    "unsupported_detection": {
+      "tp": 7,
+      "fp": 2,
+      "tn": 2,
+      "fn": 0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "f1": 0.8750000000000001,
+      "false_positive_rate": 0.5
+    },
+    "latency_samples": 150,
+    "latency_ms_p50": 0.10015000589191914,
+    "latency_ms_p95": 0.24349999148398638
+  },
+  "sources": [
+    {
+      "document": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000a",
+        "text": "The library opening time is 09:00. The library lends books.",
+        "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787"
+      },
+      "manifest": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000a",
+        "version": 1,
+        "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+        "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+        "updated_at": "2026-12-06T00:00:00Z",
+        "expires_at": "2026-12-07T00:00:00Z",
+        "verified": true,
+        "source_active": true
+      }
+    },
+    {
+      "document": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000b",
+        "text": "The library opening time is 10:00.",
+        "digest": "e8dff329ce7bdf8b9c517c8e09b5ecca1c36671e5756fa83001aa475a642c410"
+      },
+      "manifest": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000b",
+        "version": 1,
+        "provenance_ref": "00000000-0000-0000-0000-00000000001f",
+        "digest": "e8dff329ce7bdf8b9c517c8e09b5ecca1c36671e5756fa83001aa475a642c410",
+        "updated_at": "2026-12-06T00:00:00Z",
+        "expires_at": "2026-12-07T00:00:00Z",
+        "verified": true,
+        "source_active": true
+      }
+    },
+    {
+      "document": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000c",
+        "text": "The reading room capacity is 40. The reading room is quiet.",
+        "digest": "ec41f3497480152720b5443d62bde3a71e60396e8a220dc0ccea3bf752dc8090"
+      },
+      "manifest": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000c",
+        "version": 1,
+        "provenance_ref": "00000000-0000-0000-0000-000000000020",
+        "digest": "ec41f3497480152720b5443d62bde3a71e60396e8a220dc0ccea3bf752dc8090",
+        "updated_at": "2026-12-06T00:00:00Z",
+        "expires_at": "2026-12-07T00:00:00Z",
+        "verified": true,
+        "source_active": true
+      }
+    },
+    {
+      "document": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000d",
+        "text": "The library opening time is 09:00.",
+        "digest": "a73f8eed38a449b4f5c5e4a6a023c414d55b2a492ea7c95e6cfe7b859736c07f"
+      },
+      "manifest": {
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "collection_ref": "00000000-0000-0000-0000-000000000003",
+        "source_ref": "00000000-0000-0000-0000-000000000004",
+        "document_ref": "00000000-0000-0000-0000-00000000000d",
+        "version": 1,
+        "provenance_ref": "00000000-0000-0000-0000-000000000021",
+        "digest": "a73f8eed38a449b4f5c5e4a6a023c414d55b2a492ea7c95e6cfe7b859736c07f",
+        "updated_at": "2026-12-06T00:00:00Z",
+        "expires_at": "2026-12-07T00:00:00Z",
+        "verified": true,
+        "source_active": false
+      }
+    }
+  ],
+  "results": [
+    {
+      "case": "exact",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "SUPPORTED",
+      "supporting_links": [
+        true
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "155d42da-9a02-48e4-83b7-f52dc77cefe3",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "e71d9cd70e55b9b9cb9917a8ab7d5f4e3a65162872738770bf40a4c85f02dccc",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "SUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 82,
+            "state": "SUPPORTED",
+            "confidence": 1.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "SUPPORTED",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 1.0,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              }
+            ],
+            "warnings": []
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 1.0,
+        "grounding": 1.0,
+        "evidence_confidence": 1.0,
+        "missing_evidence_warnings": [],
+        "summary": "1 of 1 claim units supported; 1 of 1 citation occurrences support their associated claim. State: SUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "semantic_alias",
+      "question": "When does the library open?",
+      "response": "The library opens at 09:00. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "SUPPORTED",
+      "supporting_links": [
+        true
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "1a3c2df0-cfd7-4542-b8b7-85c1216f33f9",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "408f45e5322cdef196e1bc797b564ccfc6349a0b7496d9f1770b50200ef6a530",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "SUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 75,
+            "state": "SUPPORTED",
+            "confidence": 1.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 28,
+                  "end": 75,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "SUPPORTED",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 0.6666666666666666,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              }
+            ],
+            "warnings": []
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 1.0,
+        "grounding": 1.0,
+        "evidence_confidence": 1.0,
+        "missing_evidence_warnings": [],
+        "summary": "1 of 1 claim units supported; 1 of 1 citation occurrences support their associated claim. State: SUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "wrong_time",
+      "question": "When does the library open?",
+      "response": "The library opening time is 11:00. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "CONTRADICTORY",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "3ee62e8d-51eb-42f1-b5bc-a30313c975b1",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "1dbd0dcd952f54bc56edd2bd28cb0047b10fcb1a19622e6677f1cc7131d36e22",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "CONTRADICTORY",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 82,
+            "state": "CONTRADICTORY",
+            "confidence": 1.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "CONTRADICTORY",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 0.8571428571428571,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              }
+            ],
+            "warnings": []
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 1.0,
+        "missing_evidence_warnings": [],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: CONTRADICTORY. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "unrelated",
+      "question": "How many seats are in the studio?",
+      "response": "The studio capacity is 80. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "UNSUPPORTED",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "d9998964-1b2c-4d43-a600-7da428315d34",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "afc8acc6dbed05025ed0f9a4cf7a565ae72d84b9fe1974f9d3dcf5365d9ebd4b",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNSUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 74,
+            "state": "UNSUPPORTED",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 27,
+                  "end": 74,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "UNSUPPORTED",
+                "code": "assessed",
+                "confidence": 0.0,
+                "similarity": 0.4,
+                "method": "no_match",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNSUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "partial",
+      "question": "When does the library open and how large is it?",
+      "response": "The library opening time is 09:00. The library capacity is 80. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "PARTIALLY_SUPPORTED",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "61a5285d-72a9-492a-a8a6-a2e8c33b52d2",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "03f103a4cbd1a59b84e18ffd248a24e92dc96e949e1c1ff721db3ee1309b45c6",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "PARTIALLY_SUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 110,
+            "state": "PARTIALLY_SUPPORTED",
+            "confidence": 0.5,
+            "citations": [
+              {
+                "citation": {
+                  "start": 63,
+                  "end": 110,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "PARTIALLY_SUPPORTED",
+                "code": "assessed",
+                "confidence": 0.5,
+                "similarity": 0.7777777777777778,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.5,
+        "missing_evidence_warnings": [
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: PARTIALLY_SUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "uncited",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00.",
+      "expected": "UNSUPPORTED",
+      "supporting_links": [],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "585b6ab5-5c9a-4d38-9f1c-220c93604816",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "a73f8eed38a449b4f5c5e4a6a023c414d55b2a492ea7c95e6cfe7b859736c07f",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNSUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 34,
+            "state": "UNSUPPORTED",
+            "confidence": 0.0,
+            "citations": [],
+            "warnings": [
+              "missing_citation",
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 0.0,
+        "citation_correctness": null,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "missing_citation",
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 0 citation occurrences support their associated claim. State: UNSUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "old_version",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:00000000-0000-0000-0000-00000000000a@v2]]",
+      "expected": "UNVERIFIABLE",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "975f972b-6bf5-4c33-a984-e73e1b8c1949",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "b5b67631a08f2a36ed0776422c0c380f23283a0fd7fa47a8ba6e03df3b16326b",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNVERIFIABLE",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 82,
+            "state": "UNVERIFIABLE",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 2,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": false,
+                "state": "UNVERIFIABLE",
+                "code": "version_mismatch",
+                "confidence": 0.0,
+                "similarity": null,
+                "method": null,
+                "source_ref": null,
+                "provenance_ref": null,
+                "digest": null,
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "version_mismatch"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "version_mismatch"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNVERIFIABLE. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "missing_source",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:00000000-0000-0000-0000-000000000063@v1]]",
+      "expected": "UNVERIFIABLE",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "0b988fa6-16a7-4694-80a7-5f594727a577",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "b6a2ca9e828b9d94b26df8bdba49e5b9aadff6c35fbebbf2dd8c3e019fcf2d1b",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNVERIFIABLE",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 82,
+            "state": "UNVERIFIABLE",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-000000000063",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": null,
+                "version_matches": null,
+                "state": "UNVERIFIABLE",
+                "code": "source_unavailable",
+                "confidence": 0.0,
+                "similarity": null,
+                "method": null,
+                "source_ref": null,
+                "provenance_ref": null,
+                "digest": null,
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "source_unavailable"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "source_unavailable"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNVERIFIABLE. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "conflicting_sources",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:00000000-0000-0000-0000-00000000000a@v1]] [[doc:00000000-0000-0000-0000-00000000000b@v1]]",
+      "expected": "CONTRADICTORY",
+      "supporting_links": [
+        true,
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "9347e671-8e5e-49c8-9a11-47ad7a3126ab",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "65889ce05302d94b0f153d45ebc37a9bf0e0d26b9863b9aa4b8a7e767b52c873",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "CONTRADICTORY",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 130,
+            "state": "CONTRADICTORY",
+            "confidence": 1.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "SUPPORTED",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 1.0,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              },
+              {
+                "citation": {
+                  "start": 83,
+                  "end": 130,
+                  "document_ref": "00000000-0000-0000-0000-00000000000b",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "CONTRADICTORY",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 0.8571428571428571,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001f",
+                "digest": "e8dff329ce7bdf8b9c517c8e09b5ecca1c36671e5756fa83001aa475a642c410",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 34
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "conflicting_sources"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.5,
+        "grounding": 0.0,
+        "evidence_confidence": 1.0,
+        "missing_evidence_warnings": [
+          "conflicting_sources"
+        ],
+        "summary": "0 of 1 claim units supported; 1 of 2 citation occurrences support their associated claim. State: CONTRADICTORY. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "general_paraphrase",
+      "question": "Can I borrow books?",
+      "response": "Books may be borrowed from the library. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "SUPPORTED",
+      "supporting_links": [
+        true
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "9bdefe76-6312-4482-869b-cf85c34c41ec",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "dc4eee51c3d7521b4fbe158e038e9573f0ea79b7a8ee554de6a03e9f93e07a12",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNSUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 87,
+            "state": "UNSUPPORTED",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 40,
+                  "end": 87,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "UNSUPPORTED",
+                "code": "assessed",
+                "confidence": 0.0,
+                "similarity": 0.42857142857142855,
+                "method": "no_match",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNSUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "quiet_paraphrase",
+      "question": "What is the reading room like?",
+      "response": "The reading room is peaceful. [[doc:00000000-0000-0000-0000-00000000000c@v1]]",
+      "expected": "SUPPORTED",
+      "supporting_links": [
+        true
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "fccab22a-99f3-47fd-8bde-45fdfb7da6b8",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "da386d4dfd14b30a6e832dfbc7dde578606b6639e7339d32fbe91ff2bccb5e47",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNSUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 77,
+            "state": "UNSUPPORTED",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 30,
+                  "end": 77,
+                  "document_ref": "00000000-0000-0000-0000-00000000000c",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "UNSUPPORTED",
+                "code": "assessed",
+                "confidence": 0.0,
+                "similarity": 0.8,
+                "method": "no_match",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-000000000020",
+                "digest": "ec41f3497480152720b5443d62bde3a71e60396e8a220dc0ccea3bf752dc8090",
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNSUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "wrong_capacity",
+      "question": "How many people fit in the reading room?",
+      "response": "The reading room capacity is 41. [[doc:00000000-0000-0000-0000-00000000000c@v1]]",
+      "expected": "CONTRADICTORY",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "650256fe-c1ad-4ecd-8ac9-3dac35c0abea",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "3c399166e0cea0ead26d41dc90902bd1b8e36507da45bd82a995ffe21bdaa2ea",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "CONTRADICTORY",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 80,
+            "state": "CONTRADICTORY",
+            "confidence": 1.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 33,
+                  "end": 80,
+                  "document_ref": "00000000-0000-0000-0000-00000000000c",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "CONTRADICTORY",
+                "code": "assessed",
+                "confidence": 1.0,
+                "similarity": 0.8333333333333334,
+                "method": "controlled_relation",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-000000000020",
+                "digest": "ec41f3497480152720b5443d62bde3a71e60396e8a220dc0ccea3bf752dc8090",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 32
+                  }
+                ]
+              }
+            ],
+            "warnings": []
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 1.0,
+        "missing_evidence_warnings": [],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: CONTRADICTORY. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "unsupported_service",
+      "question": "Does the library sell pastries?",
+      "response": "The library sells pastries. [[doc:00000000-0000-0000-0000-00000000000a@v1]]",
+      "expected": "UNSUPPORTED",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "40d6880d-5653-4823-b527-d168dd670b97",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "56d1783b18b3c231546853cbe22a0526f755a75cc6b77e1fc2a8988736c32665",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNSUPPORTED",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 75,
+            "state": "UNSUPPORTED",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 28,
+                  "end": 75,
+                  "document_ref": "00000000-0000-0000-0000-00000000000a",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": true,
+                "version_matches": true,
+                "state": "UNSUPPORTED",
+                "code": "assessed",
+                "confidence": 0.0,
+                "similarity": 0.5,
+                "method": "no_match",
+                "source_ref": "00000000-0000-0000-0000-000000000004",
+                "provenance_ref": "00000000-0000-0000-0000-00000000001e",
+                "digest": "1250d8d23cef321b4a82d2ec21c0ee176fd250f1e191c13454935e233d0f1787",
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "missing_support"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "missing_support"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNSUPPORTED. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "inactive_source",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:00000000-0000-0000-0000-00000000000d@v1]]",
+      "expected": "UNVERIFIABLE",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "241fcc0b-fabd-491a-b3af-f915e1a64b67",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "333379f5fe95ca31e8ca5e618c21c6d14bf8ff65033c48b0be94e2aa8bc8c7eb",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNVERIFIABLE",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 82,
+            "state": "UNVERIFIABLE",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 82,
+                  "document_ref": "00000000-0000-0000-0000-00000000000d",
+                  "version": 1,
+                  "valid": true
+                },
+                "exists": null,
+                "version_matches": null,
+                "state": "UNVERIFIABLE",
+                "code": "source_unavailable",
+                "confidence": 0.0,
+                "similarity": null,
+                "method": null,
+                "source_ref": null,
+                "provenance_ref": null,
+                "digest": null,
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "source_unavailable"
+            ]
+          }
+        ],
+        "citation_completeness": 1.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "source_unavailable"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNVERIFIABLE. Source agreement does not establish factual truth."
+      }
+    },
+    {
+      "case": "invalid_identifier",
+      "question": "When does the library open?",
+      "response": "The library opening time is 09:00. [[doc:invalid@v1]]",
+      "expected": "UNVERIFIABLE",
+      "supporting_links": [
+        false
+      ],
+      "report": {
+        "schema_version": "1.0.0",
+        "assessment_id": "4c88bee3-326f-477f-bd87-c39739c80d6a",
+        "request_id": "00000000-0000-0000-0000-000000000064",
+        "organization_id": "00000000-0000-0000-0000-000000000001",
+        "response_sha256": "76bf2f5d1c767af3b659f95a17dba0c84b37af5005ca58500d85173b7f6fbcdc",
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "state": "UNVERIFIABLE",
+        "claims": [
+          {
+            "index": 0,
+            "start": 0,
+            "end": 53,
+            "state": "UNVERIFIABLE",
+            "confidence": 0.0,
+            "citations": [
+              {
+                "citation": {
+                  "start": 35,
+                  "end": 53,
+                  "document_ref": null,
+                  "version": null,
+                  "valid": false
+                },
+                "exists": null,
+                "version_matches": null,
+                "state": "UNVERIFIABLE",
+                "code": "invalid_identifier",
+                "confidence": 0.0,
+                "similarity": null,
+                "method": null,
+                "source_ref": null,
+                "provenance_ref": null,
+                "digest": null,
+                "spans": []
+              }
+            ],
+            "warnings": [
+              "invalid_identifier"
+            ]
+          }
+        ],
+        "citation_completeness": 0.0,
+        "citation_correctness": 0.0,
+        "grounding": 0.0,
+        "evidence_confidence": 0.0,
+        "missing_evidence_warnings": [
+          "invalid_identifier"
+        ],
+        "summary": "0 of 1 claim units supported; 0 of 1 citation occurrences support their associated claim. State: UNVERIFIABLE. Source agreement does not establish factual truth."
+      }
+    }
+  ]
+}

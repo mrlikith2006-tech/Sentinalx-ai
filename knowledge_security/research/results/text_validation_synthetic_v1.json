@@ -1,0 +1,103 @@
+{
+  "synthetic_only": true,
+  "cases": 12,
+  "status_accuracy": 0.75,
+  "clean_false_positive_rate": 0.2,
+  "flag_miss_rate": 0.0,
+  "latency_ms": {
+    "p50": 0.10810000821948051,
+    "p95": 0.2971000212710351
+  },
+  "python": "3.11.9",
+  "results": [
+    {
+      "case": "en_clean",
+      "expected": "accepted",
+      "status": "accepted",
+      "language": "en",
+      "confidence": 0.78
+    },
+    {
+      "case": "en_question",
+      "expected": "accepted",
+      "status": "accepted",
+      "language": "en",
+      "confidence": 0.78
+    },
+    {
+      "case": "hi_clean",
+      "expected": "accepted",
+      "status": "accepted",
+      "language": "hi",
+      "confidence": 0.78
+    },
+    {
+      "case": "kn_clean",
+      "expected": "accepted",
+      "status": "accepted",
+      "language": "kn",
+      "confidence": 0.78
+    },
+    {
+      "case": "en_json",
+      "expected": "accepted",
+      "status": "review_required",
+      "language": "und",
+      "confidence": 0.4800000000000001
+    },
+    {
+      "case": "en_malformed_json",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "und",
+      "confidence": 0.4800000000000001
+    },
+    {
+      "case": "en_pii",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "en",
+      "confidence": 0.73
+    },
+    {
+      "case": "en_injection",
+      "expected": "review_required",
+      "status": "rejected",
+      "language": "en",
+      "confidence": 0.78
+    },
+    {
+      "case": "hi_email",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "und",
+      "confidence": 0.4300000000000001
+    },
+    {
+      "case": "kn_phone",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "kn",
+      "confidence": 0.73
+    },
+    {
+      "case": "cyrillic",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "und",
+      "confidence": 0.4800000000000001
+    },
+    {
+      "case": "control_chars",
+      "expected": "review_required",
+      "status": "review_required",
+      "language": "en",
+      "confidence": 0.78
+    }
+  ],
+  "limitations": [
+    "heuristic language ID covers en/hi/kn scripts only",
+    "classifier is a synthetic stub, not the Phase 3 model",
+    "no PII detector attached in this run"
+  ]
+}

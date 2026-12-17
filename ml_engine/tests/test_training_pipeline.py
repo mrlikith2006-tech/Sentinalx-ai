@@ -300,6 +300,8 @@ def test_optimization_is_deterministic_on_training_split(
     assert first.cv_scores == second.cv_scores
     assert first.n_splits == 2
     assert first.backend == "sklearn_grid_search"
+    assert first.cv_feature_fits == second.cv_feature_fits
+    assert len(first.cv_feature_fits) == first.n_splits
 
 
 @pytest.fixture(scope="module")

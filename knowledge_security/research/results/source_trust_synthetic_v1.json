@@ -1,0 +1,954 @@
+{
+  "protocol": "eight deterministic synthetic fixtures; no statistical inference",
+  "config": {
+    "version": 1,
+    "weights": {
+      "provenance": 20,
+      "verification": 20,
+      "integrity": 25,
+      "freshness": 10,
+      "reliability": 15,
+      "consistency": 10
+    },
+    "minimum_coverage": 0.6,
+    "limited": 0.5,
+    "trusted": 0.75,
+    "verified": 0.9,
+    "evidence_ttl_seconds": 300,
+    "freshness_seconds": 2592000
+  },
+  "results": [
+    {
+      "scenario": "complete_reviewed",
+      "assessment": {
+        "assessment_id": "4204883e-88b7-4248-b610-5c09e504df35",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "active",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 1.0,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "VERIFIED",
+        "score": 1.0,
+        "confidence": 1.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.2
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.2
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 25.0,
+            "contribution": 0.25
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.1
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 15.0,
+            "contribution": 0.15
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.1
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "high_unreviewed",
+      "assessment": {
+        "assessment_id": "9b929eba-aceb-4790-a38d-ebdf1d76c547",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "active",
+          "adjustment": null
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "TRUSTED",
+        "score": 1.0,
+        "confidence": 0.85,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.23529411764705882
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.23529411764705882
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 25.0,
+            "contribution": 0.29411764705882354
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.11764705882352941
+          },
+          {
+            "name": "reliability",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": 0.0
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.11764705882352941
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "limited_evidence_quality",
+      "assessment": {
+        "assessment_id": "e4b77203-1fd5-4d4b-957e-a423342dc832",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.4,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.4,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.4,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "active",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 0.4,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "LIMITED",
+        "score": 0.58,
+        "confidence": 1.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 0.4,
+            "effective_weight": 20.0,
+            "contribution": 0.08
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.2
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 0.4,
+            "effective_weight": 25.0,
+            "contribution": 0.1
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.1
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 0.4,
+            "effective_weight": 15.0,
+            "contribution": 0.06
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 0.4,
+            "effective_weight": 10.0,
+            "contribution": 0.04
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "low_evidence_quality",
+      "assessment": {
+        "assessment_id": "75d0ee50-d3ac-4a9a-937f-7d197de47089",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.1,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.1,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.1,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "active",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 0.1,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "UNVERIFIED",
+        "score": 0.37,
+        "confidence": 1.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 0.1,
+            "effective_weight": 20.0,
+            "contribution": 0.02
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": 0.2
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 0.1,
+            "effective_weight": 25.0,
+            "contribution": 0.025
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": 0.1
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 0.1,
+            "effective_weight": 15.0,
+            "contribution": 0.015
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 0.1,
+            "effective_weight": 10.0,
+            "contribution": 0.01
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "authoritative_name_only",
+      "assessment": {
+        "assessment_id": "af41e6e9-5ebf-44c8-acf5-cfa042e10988",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Official authoritative synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": null,
+            "verification_status": "unverified",
+            "verification": null,
+            "provenance": null,
+            "integrity": null,
+            "consistency": null
+          },
+          "state": "active",
+          "adjustment": null
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "UNKNOWN",
+        "score": null,
+        "confidence": 0.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "verification",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "integrity",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "freshness",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "reliability",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "consistency",
+            "status": "missing",
+            "value": null,
+            "effective_weight": 0.0,
+            "contribution": null
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "integrity_failure",
+      "assessment": {
+        "assessment_id": "fc690f80-07b2-40e0-9545-3797d481d7be",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 0.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "active",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 1.0,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "RESTRICTED",
+        "score": null,
+        "confidence": 1.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": null
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": null
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 0.0,
+            "effective_weight": 25.0,
+            "contribution": null
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": null
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 15.0,
+            "contribution": null
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": null
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "revoked",
+      "assessment": {
+        "assessment_id": "a0ad9fec-7fa3-4b24-8d78-0c80553ec362",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-06T00:00:00Z"
+            }
+          },
+          "state": "revoked",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 1.0,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "RESTRICTED",
+        "score": null,
+        "confidence": 1.0,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": null
+          },
+          {
+            "name": "verification",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 20.0,
+            "contribution": null
+          },
+          {
+            "name": "integrity",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 25.0,
+            "contribution": null
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": null
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 15.0,
+            "contribution": null
+          },
+          {
+            "name": "consistency",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": null
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    },
+    {
+      "scenario": "stale_evidence",
+      "assessment": {
+        "assessment_id": "f21c9845-315d-4745-a139-7440a8259229",
+        "source": {
+          "organization_id": "00000000-0000-0000-0000-000000000007",
+          "version": 1,
+          "registered_by": "00000000-0000-0000-0000-000000000008",
+          "registered_at": "2026-12-06T00:00:00Z",
+          "metadata": {
+            "source_ref": "00000000-0000-0000-0000-000000000001",
+            "publisher_ref": "00000000-0000-0000-0000-000000000002",
+            "provenance_ref": "00000000-0000-0000-0000-000000000003",
+            "display_name": "Synthetic source",
+            "revision_ref": "00000000-0000-0000-0000-000000000004",
+            "content_updated_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verification": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-05T23:54:59Z"
+            },
+            "provenance": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-05T23:54:59Z"
+            },
+            "integrity": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-05T23:54:59Z"
+            },
+            "consistency": {
+              "evidence_ref": "00000000-0000-0000-0000-00000000000a",
+              "value": 1.0,
+              "confidence": 1.0,
+              "observed_at": "2026-12-05T23:54:59Z"
+            }
+          },
+          "state": "active",
+          "adjustment": {
+            "reviewer_ref": "00000000-0000-0000-0000-000000000005",
+            "review_ref": "00000000-0000-0000-0000-000000000006",
+            "reviewed_at": "2026-12-06T00:00:00Z",
+            "expires_at": "2026-12-07T00:00:00Z",
+            "reliability": 1.0,
+            "delta": 0.0,
+            "source_version": 1
+          }
+        },
+        "assessed_at": "2026-12-06T00:00:00Z",
+        "config": {
+          "version": 1,
+          "weights": {
+            "provenance": 20,
+            "verification": 20,
+            "integrity": 25,
+            "freshness": 10,
+            "reliability": 15,
+            "consistency": 10
+          },
+          "minimum_coverage": 0.6,
+          "limited": 0.5,
+          "trusted": 0.75,
+          "verified": 0.9,
+          "evidence_ttl_seconds": 300,
+          "freshness_seconds": 2592000
+        },
+        "classification": "UNKNOWN",
+        "score": null,
+        "confidence": 0.25,
+        "factors": [
+          {
+            "name": "provenance",
+            "status": "stale",
+            "value": 1.0,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "verification",
+            "status": "stale",
+            "value": 1.0,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "integrity",
+            "status": "stale",
+            "value": 1.0,
+            "effective_weight": 0.0,
+            "contribution": null
+          },
+          {
+            "name": "freshness",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 10.0,
+            "contribution": null
+          },
+          {
+            "name": "reliability",
+            "status": "used",
+            "value": 1.0,
+            "effective_weight": 15.0,
+            "contribution": null
+          },
+          {
+            "name": "consistency",
+            "status": "stale",
+            "value": 1.0,
+            "effective_weight": 0.0,
+            "contribution": null
+          }
+        ],
+        "adjustment_applied": 0.0
+      }
+    }
+  ]
+}

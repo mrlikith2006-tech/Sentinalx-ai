@@ -1,0 +1,18 @@
+LicenseRef-SentinelAI-PII-Fixtures-1.0
+
+Scope: the original synthetic detection cases, fictional entity values and labels
+defined in knowledge_security/research/pii_evaluation.py and reproduced in
+knowledge_security/research/results/pii_synthetic_v1.json. All personal names,
+email addresses, phone numbers, addresses, government identifiers, financial
+references, credentials and document identifiers in this collection are
+fictional, placeholders or reserved-format test values (example.* domains,
+555-01xx numbers, Stripe-style test card numbers, the canonical fake IBAN,
+AWS/Stripe documentation example keys, the 123-45-6789 SSN placeholder).
+This license does not cover third-party libraries, corpora or pretrained models.
+
+Permission is granted to use, copy, modify and distribute these synthetic fixtures
+for research, evaluation, training and commercial purposes, provided this permission
+notice and the attribution "SentinelAI X synthetic PII fixtures" are preserved.
+
+THE FIXTURES ARE PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND. THEY CONTAIN NO
+REAL PERSONAL IDENTIFIERS, CONFIDENTIAL RECORDS OR CREDENTIALS.

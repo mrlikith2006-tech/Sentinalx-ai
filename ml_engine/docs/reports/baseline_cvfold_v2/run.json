@@ -1,0 +1,2088 @@
+{
+  "completed_at": "2026-12-06T16:12:10.091880+00:00",
+  "config": {
+    "calibration_bins": 10,
+    "cv_folds": 4,
+    "experiment_id": "baseline-v1",
+    "features": {
+      "numeric": {
+        "allow_metadata_keys": [],
+        "character_count": true,
+        "digit_ratio": true,
+        "max_word_length": true,
+        "mean_word_length": true,
+        "metadata_count": true,
+        "punctuation_ratio": true,
+        "redactions": true,
+        "token_count": true,
+        "truncated": true,
+        "unique_word_ratio": true,
+        "uppercase_ratio": true,
+        "word_count": true
+      },
+      "scale_numeric": true,
+      "tfidf": {
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": 2000,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "strip_accents": "unicode",
+        "sublinear_tf": true,
+        "token_pattern": "(?u)\\b\\w\\w+\\b"
+      }
+    },
+    "latency_repeats": 20,
+    "limitations": [
+      "The approved dataset is 72 synthetic template records; results do not establish real-world detection performance.",
+      "Template overlap can make text classifiers look stronger than they will be on independently authored traffic.",
+      "The bundled metadata contains label-derived event_family and severity fields; those fields are excluded from numeric features.",
+      "Event timestamps are synthetic and category-correlated; they are excluded from features rather than treated as real temporal signal.",
+      "The test split is evaluated only after validation-based selection and calibration are frozen.",
+      "Calibration is fit on 12 validation records; temperature estimates are correspondingly uncertain.",
+      "Inference latency and memory are measured in-process on this host with tracemalloc; they are not production service benchmarks.",
+      "Models are experimental baselines, not approved production detectors, and must not grant permissions or replace gateway authorization."
+    ],
+    "models": [
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Transparent keyword/regex rules over normalized event text.",
+        "enabled": true,
+        "family": "rule_based",
+        "feature_set": "tfidf",
+        "model_id": "rule-keyword-tfidf",
+        "param_grid": {},
+        "random_state": 42,
+        "rationale": "Interpretable non-learned reference point; no test tuning.",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Multinomial logistic regression over TF-IDF text features.",
+        "enabled": true,
+        "family": "logistic_regression",
+        "feature_set": "tfidf",
+        "model_id": "logreg-tfidf",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Logistic regression over non-label-derived numeric event features.",
+        "enabled": true,
+        "family": "logistic_regression",
+        "feature_set": "metadata",
+        "model_id": "logreg-metadata",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Logistic regression over TF-IDF plus numeric event features.",
+        "enabled": true,
+        "family": "logistic_regression",
+        "feature_set": "combined",
+        "model_id": "logreg-combined",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Multinomial Naive Bayes over TF-IDF text features.",
+        "enabled": true,
+        "family": "naive_bayes",
+        "feature_set": "tfidf",
+        "model_id": "nb-tfidf",
+        "param_grid": {
+          "alpha": [
+            0.1,
+            0.5,
+            1.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Multinomial Naive Bayes over non-negative numeric event features.",
+        "enabled": true,
+        "family": "naive_bayes",
+        "feature_set": "metadata",
+        "model_id": "nb-metadata",
+        "param_grid": {
+          "alpha": [
+            0.1,
+            0.5,
+            1.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": false,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Multinomial Naive Bayes over TF-IDF plus non-negative numeric features.",
+        "enabled": true,
+        "family": "naive_bayes",
+        "feature_set": "combined",
+        "model_id": "nb-combined",
+        "param_grid": {
+          "alpha": [
+            0.1,
+            0.5,
+            1.0
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": false,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Random forest over TF-IDF text features.",
+        "enabled": true,
+        "family": "random_forest",
+        "feature_set": "tfidf",
+        "model_id": "rf-tfidf",
+        "param_grid": {
+          "max_depth": [
+            null,
+            10
+          ],
+          "min_samples_leaf": [
+            1,
+            2
+          ],
+          "n_estimators": [
+            100,
+            200
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Random forest over numeric event features.",
+        "enabled": true,
+        "family": "random_forest",
+        "feature_set": "metadata",
+        "model_id": "rf-metadata",
+        "param_grid": {
+          "max_depth": [
+            null,
+            10
+          ],
+          "min_samples_leaf": [
+            1,
+            2
+          ],
+          "n_estimators": [
+            100,
+            200
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Random forest over TF-IDF plus numeric event features.",
+        "enabled": true,
+        "family": "random_forest",
+        "feature_set": "combined",
+        "model_id": "rf-combined",
+        "param_grid": {
+          "max_depth": [
+            null,
+            10
+          ],
+          "min_samples_leaf": [
+            1,
+            2
+          ],
+          "n_estimators": [
+            100,
+            200
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Linear support vector machine over TF-IDF text features.",
+        "enabled": true,
+        "family": "svm",
+        "feature_set": "tfidf",
+        "model_id": "svm-tfidf",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "kernel": [
+            "linear"
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Support vector machine over numeric event features.",
+        "enabled": true,
+        "family": "svm",
+        "feature_set": "metadata",
+        "model_id": "svm-metadata",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "gamma": [
+            "scale"
+          ],
+          "kernel": [
+            "linear",
+            "rbf"
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Support vector machine over TF-IDF plus numeric features.",
+        "enabled": true,
+        "family": "svm",
+        "feature_set": "combined",
+        "model_id": "svm-combined",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "gamma": [
+            "scale"
+          ],
+          "kernel": [
+            "linear",
+            "rbf"
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Gradient-boosted trees over numeric event features.",
+        "enabled": true,
+        "family": "gradient_boosting",
+        "feature_set": "metadata",
+        "model_id": "gb-metadata",
+        "param_grid": {
+          "learning_rate": [
+            0.1
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "n_estimators": [
+            30,
+            60
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      },
+      {
+        "base_version": "0.1.0",
+        "calibration": "temperature",
+        "description": "Gradient-boosted trees over TF-IDF plus numeric features.",
+        "enabled": true,
+        "family": "gradient_boosting",
+        "feature_set": "combined",
+        "model_id": "gb-combined",
+        "param_grid": {
+          "learning_rate": [
+            0.1
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "n_estimators": [
+            30,
+            60
+          ]
+        },
+        "random_state": 42,
+        "rationale": "",
+        "scale_numeric_override": null,
+        "weighting": "balanced"
+      }
+    ],
+    "preprocessing": {
+      "allow_group_overlap": false,
+      "allow_temporal_overlap": false,
+      "dataset_id": "synthetic-security-events",
+      "dataset_version": "1.0.0",
+      "deduplicate": true,
+      "default_group": "ungrouped",
+      "enforce_leakage_free": true,
+      "hash_dimensions": 256,
+      "invalid_label": "error",
+      "limitations": [],
+      "long_text": "truncate",
+      "max_text_chars": 8000,
+      "min_records": 6,
+      "missing_group": "default",
+      "missing_label": "unknown",
+      "missing_record_id": "generate",
+      "missing_text": "drop",
+      "missing_time": "null",
+      "name": "Synthetic security event dataset",
+      "purpose": "training",
+      "redact_sensitive": true,
+      "redistribute": false,
+      "seed": 42,
+      "split_strategy": "group_stratified",
+      "test_ratio": 0.15,
+      "token_limit": 256,
+      "train_ratio": 0.7,
+      "unknown_fields": "ignore",
+      "validation_ratio": 0.15
+    },
+    "primary_metric": "macro_f1",
+    "seed": 42
+  },
+  "config_hash": "sha256:27ad12936a5275bc891872e651efdade29cc70cc3651ed4a0b170a8d78468e97",
+  "dataset": {
+    "config_hash": "sha256:c0b94bf9ebe99f302c55db70dd0ec0047aa15a01bb42df9a420519bb4a8bb7b0",
+    "content_hash": "sha256:bae5032babdeb637a54444323176ead497208b9de84b2e888da53ef0702ef09f",
+    "dataset_id": "synthetic-security-events",
+    "dataset_version": "1.0.0",
+    "seed": 42,
+    "split_strategy": "group_stratified",
+    "splits": {
+      "test": {
+        "groups": 6,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 2,
+          "BENIGN": 2,
+          "POLICY_VIOLATION": 2,
+          "PRIVACY_RISK": 2,
+          "SUSPICIOUS_INPUT": 2,
+          "UNKNOWN": 2
+        },
+        "records": 12
+      },
+      "train": {
+        "groups": 24,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 8,
+          "BENIGN": 8,
+          "POLICY_VIOLATION": 8,
+          "PRIVACY_RISK": 8,
+          "SUSPICIOUS_INPUT": 8,
+          "UNKNOWN": 8
+        },
+        "records": 48
+      },
+      "validation": {
+        "groups": 6,
+        "labels": {
+          "BEHAVIORAL_ANOMALY": 2,
+          "BENIGN": 2,
+          "POLICY_VIOLATION": 2,
+          "PRIVACY_RISK": 2,
+          "SUSPICIOUS_INPUT": 2,
+          "UNKNOWN": 2
+        },
+        "records": 12
+      }
+    }
+  },
+  "dataset_reference": {
+    "content_hash": "sha256:bae5032babdeb637a54444323176ead497208b9de84b2e888da53ef0702ef09f",
+    "dataset_id": "synthetic-security-events",
+    "generated_at": "2026-12-06T16:08:12.450531Z",
+    "label_taxonomy": "security-category-v1",
+    "license_id": "LicenseRef-SentinelAI-Synthetic-1.0",
+    "record_count": 72,
+    "version": "1.0.0"
+  },
+  "environment": {
+    "git_commit": "2da1fcfe7558cbdbc57d318012724e70bd17a775",
+    "git_dirty": "true",
+    "numpy": "1.26.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pydantic": "2.12.5",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.15.3",
+    "skops": "0.12.0"
+  },
+  "experiment_schema_version": "1.0.0",
+  "failures": [],
+  "models": [
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\rule-keyword-tfidf",
+      "artifact_hash": "sha256:62e4468005fde3e6dc7d2de6727b64e21697a06c29af33a902f05ed6918b4b7f",
+      "best_params": {},
+      "cv_mean_macro_f1": null,
+      "cv_std_macro_f1": null,
+      "family": "rule_based",
+      "feature_set": "tfidf",
+      "model_id": "rule-keyword-tfidf",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 1.99269998120144,
+          "mean": 1.374609986669384,
+          "median": 1.3369499938562512,
+          "min": 1.3239000109024346,
+          "p95": 1.4882500108797108
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 2.028500020969659,
+          "mean": 0.18655500025488436,
+          "median": 0.17224997282028198,
+          "min": 0.1487999688833952,
+          "p95": 0.25148499116767176
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 5348.833051390571
+      },
+      "test_memory": {
+        "peak_bytes": 7448
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.7771926760412121,
+        "calibration_ece_classwise_macro": 0.14653059943216387,
+        "calibration_ece_top_label": 0.24855279025247495,
+        "f1_macro": 0.4444444444444444,
+        "f1_weighted": 0.4444444444444444,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.10000000000000002,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.6483809089519117,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5536435786435786,
+        "precision_macro": 0.4166666666666667,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.7541666666666668
+      },
+      "validation_metrics": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.8240559384096015,
+        "calibration_ece_classwise_macro": 0.1484404741501819,
+        "calibration_ece_top_label": 0.28220453401401274,
+        "f1_macro": 0.41111111111111115,
+        "f1_weighted": 0.41111111111111115,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666665,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.7516258700781104,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4754359066859067,
+        "precision_macro": 0.4444444444444444,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.6
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.8269153684328634,
+        "calibration_ece_classwise_macro": 0.14953986937644947,
+        "calibration_ece_top_label": 0.2779390077945708,
+        "f1_macro": 0.41111111111111115,
+        "f1_weighted": 0.41111111111111115,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666665,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.7528208876710656,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4754359066859067,
+        "precision_macro": 0.4444444444444444,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.6
+      },
+      "warnings": [],
+      "weighting_applied": false
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\logreg-tfidf",
+      "artifact_hash": "sha256:b6a66ec14bc09311929fb4e54a7fa1cf5e252c0c733ced3e14d96fa089d6b3df",
+      "best_params": {
+        "C": 0.1
+      },
+      "cv_mean_macro_f1": 0.34649470899470897,
+      "cv_std_macro_f1": 0.08508373609260629,
+      "family": "logistic_regression",
+      "feature_set": "tfidf",
+      "model_id": "logreg-tfidf",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 2.277499996125698,
+          "mean": 1.1923200014280155,
+          "median": 1.1781500361394137,
+          "min": 0.8885000133886933,
+          "p95": 1.6459399979794402
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 1.5736999921500683,
+          "mean": 0.9184966695708378,
+          "median": 0.9969000238925219,
+          "min": 0.6958000012673438,
+          "p95": 1.1515850346768275
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 1087.9118925491448
+      },
+      "test_memory": {
+        "peak_bytes": 14185
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.7842793528559655,
+        "calibration_ece_classwise_macro": 0.14300625465432415,
+        "calibration_ece_top_label": 0.4030137245311724,
+        "f1_macro": 0.4444444444444444,
+        "f1_weighted": 0.4444444444444444,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.6352439624212718,
+        "n_samples": 12,
+        "pr_auc_macro": 0.584920634920635,
+        "precision_macro": 0.4166666666666667,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.8166666666666668
+      },
+      "validation_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.713952150220995,
+        "calibration_ece_classwise_macro": 0.16019025322378794,
+        "calibration_ece_top_label": 0.3212606220674089,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.4667850742886814,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7611111111111111,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9083333333333332
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.8270381212516829,
+        "calibration_ece_classwise_macro": 0.000535089115489403,
+        "calibration_ece_top_label": 0.41228391282758725,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.7729983122606707,
+        "n_samples": 12,
+        "pr_auc_macro": 0.775,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9166666666666666
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\logreg-metadata",
+      "artifact_hash": "sha256:95424fda6ce3c6eb7bb85925f52028d4cf29d348f85ac0a936384328649f882e",
+      "best_params": {
+        "C": 10.0
+      },
+      "cv_mean_macro_f1": 0.23630952380952383,
+      "cv_std_macro_f1": 0.05821139127849444,
+      "family": "logistic_regression",
+      "feature_set": "metadata",
+      "model_id": "logreg-metadata",
+      "model_version": "0.1.0",
+      "oov_rate_test": null,
+      "oov_rate_validation": null,
+      "test_latency": {
+        "batch_ms": {
+          "max": 1.3612000038847327,
+          "mean": 1.0003450006479397,
+          "median": 1.0052500001620501,
+          "min": 0.6966000073589385,
+          "p95": 1.0894999810261654
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 1.3007000088691711,
+          "mean": 0.6052783329020409,
+          "median": 0.6153499707579613,
+          "min": 0.4212000058032572,
+          "p95": 0.7175800477853044
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 1650.2455818262424
+      },
+      "test_memory": {
+        "peak_bytes": 10766
+      },
+      "test_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.8469943578458343,
+        "calibration_ece_classwise_macro": 0.2043353975684554,
+        "calibration_ece_top_label": 0.2513858626325595,
+        "f1_macro": 0.3,
+        "f1_weighted": 0.3,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.9051397062877415,
+        "n_samples": 12,
+        "pr_auc_macro": 0.41756553631553633,
+        "precision_macro": 0.3194444444444444,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.5499999999999999
+      },
+      "validation_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.7868858585073849,
+        "calibration_ece_classwise_macro": 0.13974896701134162,
+        "calibration_ece_top_label": 0.2198491718828079,
+        "f1_macro": 0.2888888888888889,
+        "f1_weighted": 0.2888888888888889,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.609530080738427,
+        "n_samples": 12,
+        "pr_auc_macro": 0.49107142857142855,
+        "precision_macro": 0.38888888888888884,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6833333333333332
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8262356564044172,
+        "calibration_ece_classwise_macro": 0.19576778932887887,
+        "calibration_ece_top_label": 0.2403522158307643,
+        "f1_macro": 0.2888888888888889,
+        "f1_weighted": 0.2888888888888889,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.6897111799766484,
+        "n_samples": 12,
+        "pr_auc_macro": 0.48015873015873006,
+        "precision_macro": 0.38888888888888884,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6666666666666666
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\logreg-combined",
+      "artifact_hash": "sha256:e77c6507219b4ae640dfb960772af622cc4b4c84d4c6dba9df49216574a7b448",
+      "best_params": {
+        "C": 10.0
+      },
+      "cv_mean_macro_f1": 0.26130952380952377,
+      "cv_std_macro_f1": 0.07058669434456695,
+      "family": "logistic_regression",
+      "feature_set": "combined",
+      "model_id": "logreg-combined",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 2.9698999715037644,
+          "mean": 2.353185004903935,
+          "median": 2.364050014875829,
+          "min": 1.6373000107705593,
+          "p95": 2.8088750172173604
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 3.3390999888069928,
+          "mean": 1.6859316659974866,
+          "median": 1.6974500031210482,
+          "min": 1.1753999860957265,
+          "p95": 1.9987300096545362
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 592.8579887348277
+      },
+      "test_memory": {
+        "peak_bytes": 21397
+      },
+      "test_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.8299416960532965,
+        "calibration_ece_classwise_macro": 0.16866492957624232,
+        "calibration_ece_top_label": 0.33704862393459295,
+        "f1_macro": 0.3,
+        "f1_weighted": 0.3,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.9825562369070209,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4599266474266474,
+        "precision_macro": 0.3194444444444444,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.6166666666666666
+      },
+      "validation_metrics": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.6949389581421613,
+        "calibration_ece_classwise_macro": 0.1342990848033173,
+        "calibration_ece_top_label": 0.1638740296651444,
+        "f1_macro": 0.39999999999999997,
+        "f1_weighted": 0.39999999999999997,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666665,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.3756866697095103,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5599206349206348,
+        "precision_macro": 0.3888888888888889,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.7833333333333333
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.698162623337311,
+        "calibration_ece_classwise_macro": 0.13171433225228446,
+        "calibration_ece_top_label": 0.23291665851913032,
+        "f1_macro": 0.39999999999999997,
+        "f1_weighted": 0.39999999999999997,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666665,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.380335182793693,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5599206349206348,
+        "precision_macro": 0.3888888888888889,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.7833333333333333
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\nb-tfidf",
+      "artifact_hash": "sha256:57fd48309af4aa4c4acf3808cd0b341c7edaf90fa841c1eec2ccbabe99f00d81",
+      "best_params": {
+        "alpha": 1.0
+      },
+      "cv_mean_macro_f1": 0.3009920634920635,
+      "cv_std_macro_f1": 0.08933133755004859,
+      "family": "naive_bayes",
+      "feature_set": "tfidf",
+      "model_id": "nb-tfidf",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 1.4502000412903726,
+          "mean": 1.1848450056277215,
+          "median": 1.2498500291258097,
+          "min": 0.9358999668620527,
+          "p95": 1.4190400252118707
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 1.5014000236988068,
+          "mean": 0.9930899973066213,
+          "median": 1.0880499903578311,
+          "min": 0.7516000187024474,
+          "p95": 1.2396800069836897
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 1006.2585097370928
+      },
+      "test_memory": {
+        "peak_bytes": 45971
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.860508823732235,
+        "calibration_ece_classwise_macro": 0.1877689762873632,
+        "calibration_ece_top_label": 0.5567674809820075,
+        "f1_macro": 0.4444444444444444,
+        "f1_weighted": 0.4444444444444444,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.6819684452235226,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5506613756613757,
+        "precision_macro": 0.4166666666666667,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.7583333333333333
+      },
+      "validation_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.5896569288629826,
+        "calibration_ece_classwise_macro": 0.1699071920103196,
+        "calibration_ece_top_label": 0.2891662315496104,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.114917460169991,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7546296296296297,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.875
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.778049608159546,
+        "calibration_ece_classwise_macro": 0.06889494828462872,
+        "calibration_ece_top_label": 0.37422582376928104,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.6338793129885982,
+        "n_samples": 12,
+        "pr_auc_macro": 0.775,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9166666666666666
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\nb-metadata",
+      "artifact_hash": "sha256:9a685e8f2e01b4468f5ae4216d63140c7817ff483a80b997a476eae9ad3ec3e4",
+      "best_params": {
+        "alpha": 0.1
+      },
+      "cv_mean_macro_f1": 0.17509920634920637,
+      "cv_std_macro_f1": 0.08187565572333438,
+      "family": "naive_bayes",
+      "feature_set": "metadata",
+      "model_id": "nb-metadata",
+      "model_version": "0.1.0",
+      "oov_rate_test": null,
+      "oov_rate_validation": null,
+      "test_latency": {
+        "batch_ms": {
+          "max": 1.2192000285722315,
+          "mean": 0.813195004593581,
+          "median": 0.8447000000160187,
+          "min": 0.5781999789178371,
+          "p95": 0.9450300422031435
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 0.7181000546552241,
+          "mean": 0.4352874995674938,
+          "median": 0.4526999837253243,
+          "min": 0.30890002381056547,
+          "p95": 0.5095649801660329
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 2293.8892743166275
+      },
+      "test_memory": {
+        "peak_bytes": 10760
+      },
+      "test_metrics": {
+        "accuracy": 0.16666666666666666,
+        "brier_score_multiclass": 0.8186678564629845,
+        "calibration_ece_classwise_macro": 0.04405481171778077,
+        "calibration_ece_top_label": 0.08053994724034705,
+        "f1_macro": 0.13888888888888887,
+        "f1_weighted": 0.13888888888888887,
+        "false_negative_rate_macro": 0.8333333333333334,
+        "false_negative_rate_micro": 0.8333333333333334,
+        "false_positive_rate_macro": 0.16666666666666666,
+        "false_positive_rate_micro": 0.16666666666666666,
+        "labels_missing": [],
+        "log_loss": 1.7484991253465596,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4440536315536316,
+        "precision_macro": 0.125,
+        "recall_macro": 0.16666666666666666,
+        "roc_auc_macro": 0.5499999999999999
+      },
+      "validation_metrics": {
+        "accuracy": 0.16666666666666666,
+        "brier_score_multiclass": 0.8202864062702444,
+        "calibration_ece_classwise_macro": 0.018986422331722912,
+        "calibration_ece_top_label": 0.11653013124219401,
+        "f1_macro": 0.11428571428571428,
+        "f1_weighted": 0.11428571428571428,
+        "false_negative_rate_macro": 0.8333333333333334,
+        "false_negative_rate_micro": 0.8333333333333334,
+        "false_positive_rate_macro": 0.16666666666666666,
+        "false_positive_rate_micro": 0.16666666666666666,
+        "labels_missing": [],
+        "log_loss": 1.7518360898474012,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4539351851851852,
+        "precision_macro": 0.08888888888888889,
+        "recall_macro": 0.16666666666666666,
+        "roc_auc_macro": 0.6250000000000001
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.16666666666666666,
+        "brier_score_multiclass": 0.8325649324236214,
+        "calibration_ece_classwise_macro": 0.00031222995356204597,
+        "calibration_ece_top_label": 0.0010894042918410118,
+        "f1_macro": 0.11428571428571428,
+        "f1_weighted": 0.11428571428571428,
+        "false_negative_rate_macro": 0.8333333333333334,
+        "false_negative_rate_micro": 0.8333333333333334,
+        "false_positive_rate_macro": 0.16666666666666666,
+        "false_positive_rate_micro": 0.16666666666666666,
+        "labels_missing": [],
+        "log_loss": 1.7894514463667528,
+        "n_samples": 12,
+        "pr_auc_macro": 0.45902777777777776,
+        "precision_macro": 0.08888888888888889,
+        "recall_macro": 0.16666666666666666,
+        "roc_auc_macro": 0.65
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\nb-combined",
+      "artifact_hash": "sha256:c3a813d4f56fd15213d81fd50da2c3ae6ac43447281fd54b5cdc1ed34ebe8c58",
+      "best_params": {
+        "alpha": 0.5
+      },
+      "cv_mean_macro_f1": 0.33373015873015877,
+      "cv_std_macro_f1": 0.1405753618196235,
+      "family": "naive_bayes",
+      "feature_set": "combined",
+      "model_id": "nb-combined",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 3.774199984036386,
+          "mean": 1.287605002289638,
+          "median": 0.7941999938338995,
+          "min": 0.7374000269919634,
+          "p95": 2.2686400217935456
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 4.991699999663979,
+          "mean": 1.0017949990772952,
+          "median": 0.5760000203736126,
+          "min": 0.5016999784857035,
+          "p95": 2.3789899860275896
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 997.7164772119794
+      },
+      "test_memory": {
+        "peak_bytes": 49237
+      },
+      "test_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.8486687317433333,
+        "calibration_ece_classwise_macro": 0.18522206703471292,
+        "calibration_ece_top_label": 0.45109514127907413,
+        "f1_macro": 0.4444444444444444,
+        "f1_weighted": 0.4444444444444444,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.670707854940847,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5491462241462242,
+        "precision_macro": 0.4166666666666667,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.75
+      },
+      "validation_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.5704628437349186,
+        "calibration_ece_classwise_macro": 0.165902001067979,
+        "calibration_ece_top_label": 0.3657736939725648,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.0851939871327496,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7546296296296297,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.875
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.7353707293896906,
+        "calibration_ece_classwise_macro": 0.1647770351192673,
+        "calibration_ece_top_label": 0.33766387397654174,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.5211813645603882,
+        "n_samples": 12,
+        "pr_auc_macro": 0.775,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9166666666666666
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\rf-tfidf",
+      "artifact_hash": "sha256:0e05a891a8ec12210e6f1ae1576bd9502a6bae454a57db6f82b464fb5a4ce590",
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 100
+      },
+      "cv_mean_macro_f1": 0.35416666666666663,
+      "cv_std_macro_f1": 0.05082270684314439,
+      "family": "random_forest",
+      "feature_set": "tfidf",
+      "model_id": "rf-tfidf",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 15.652500034775585,
+          "mean": 9.390125001664273,
+          "median": 9.126649994868785,
+          "min": 7.56800000090152,
+          "p95": 11.779920020489957
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 20.37769998423755,
+          "mean": 9.202867915155366,
+          "median": 8.471649984130636,
+          "min": 7.299699995201081,
+          "p95": 12.33894000761211
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 108.65239790278163
+      },
+      "test_memory": {
+        "peak_bytes": 32493
+      },
+      "test_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.8425686006410519,
+        "calibration_ece_classwise_macro": 0.1684621318307893,
+        "calibration_ece_top_label": 0.29677502674473893,
+        "f1_macro": 0.2976190476190476,
+        "f1_weighted": 0.2976190476190476,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.7446675571620311,
+        "n_samples": 12,
+        "pr_auc_macro": 0.45714285714285713,
+        "precision_macro": 0.2833333333333333,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.7166666666666667
+      },
+      "validation_metrics": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.7077576923979717,
+        "calibration_ece_classwise_macro": 0.14265830215173073,
+        "calibration_ece_top_label": 0.239417195906054,
+        "f1_macro": 0.2240740740740741,
+        "f1_weighted": 0.2240740740740741,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.3949646077675943,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7138888888888889,
+        "precision_macro": 0.1865079365079365,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8833333333333333
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.3333333333333333,
+        "brier_score_multiclass": 0.7707175776544605,
+        "calibration_ece_classwise_macro": 0.05761787172530686,
+        "calibration_ece_top_label": 0.10605351071971594,
+        "f1_macro": 0.2240740740740741,
+        "f1_weighted": 0.2240740740740741,
+        "false_negative_rate_macro": 0.6666666666666666,
+        "false_negative_rate_micro": 0.6666666666666666,
+        "false_positive_rate_macro": 0.13333333333333333,
+        "false_positive_rate_micro": 0.13333333333333333,
+        "labels_missing": [],
+        "log_loss": 1.6146394249683966,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7013888888888888,
+        "precision_macro": 0.1865079365079365,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.875
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\rf-metadata",
+      "artifact_hash": "sha256:ac62b391e028863a0da6f1c64a5c7bc086f5f008ece196c56ba3e74134f0b906",
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 200
+      },
+      "cv_mean_macro_f1": 0.3043650793650794,
+      "cv_std_macro_f1": 0.11109055932379797,
+      "family": "random_forest",
+      "feature_set": "metadata",
+      "model_id": "rf-metadata",
+      "model_version": "0.1.0",
+      "oov_rate_test": null,
+      "oov_rate_validation": null,
+      "test_latency": {
+        "batch_ms": {
+          "max": 20.882599987089634,
+          "mean": 16.321664990391582,
+          "median": 15.481099981116131,
+          "min": 13.411199965048581,
+          "p95": 20.54031497973483
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 26.552899973466992,
+          "mean": 16.213603334957345,
+          "median": 15.555599995423108,
+          "min": 13.024500047322363,
+          "p95": 20.522670037462376
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 61.673808667081545
+      },
+      "test_memory": {
+        "peak_bytes": 31938
+      },
+      "test_metrics": {
+        "accuracy": 0.08333333333333333,
+        "brier_score_multiclass": 0.8444115071143731,
+        "calibration_ece_classwise_macro": 0.15228218056956447,
+        "calibration_ece_top_label": 0.18890275461726155,
+        "f1_macro": 0.1111111111111111,
+        "f1_weighted": 0.1111111111111111,
+        "false_negative_rate_macro": 0.9166666666666666,
+        "false_negative_rate_micro": 0.9166666666666666,
+        "false_positive_rate_macro": 0.18333333333333335,
+        "false_positive_rate_micro": 0.18333333333333332,
+        "labels_missing": [],
+        "log_loss": 1.802489160171448,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3196759259259259,
+        "precision_macro": 0.16666666666666666,
+        "recall_macro": 0.08333333333333333,
+        "roc_auc_macro": 0.5583333333333333
+      },
+      "validation_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8118454064216508,
+        "calibration_ece_classwise_macro": 0.11634332553610909,
+        "calibration_ece_top_label": 0.08839731679303656,
+        "f1_macro": 0.2611111111111111,
+        "f1_weighted": 0.2611111111111111,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7207540642633952,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4517857142857143,
+        "precision_macro": 0.3055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6999999999999998
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8557819225979418,
+        "calibration_ece_classwise_macro": 0.14498165897577878,
+        "calibration_ece_top_label": 0.18543672862058436,
+        "f1_macro": 0.2611111111111111,
+        "f1_weighted": 0.2611111111111111,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7979306775120742,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4075396825396825,
+        "precision_macro": 0.3055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6833333333333332
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\rf-combined",
+      "artifact_hash": "sha256:8fb3405e6d5e7e35cfe73b821336db5704ac64c9717dc4bd7a643484724fa82a",
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      },
+      "cv_mean_macro_f1": 0.42678571428571427,
+      "cv_std_macro_f1": 0.07828908505661734,
+      "family": "random_forest",
+      "feature_set": "combined",
+      "model_id": "rf-combined",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 15.712700027506799,
+          "mean": 10.418709996156394,
+          "median": 8.917500003008172,
+          "min": 8.463500009384006,
+          "p95": 13.454644975718113
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 17.917999997735023,
+          "mean": 9.269770834119603,
+          "median": 8.290200028568506,
+          "min": 7.806500012520701,
+          "p95": 11.964125029044222
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 107.86939604667218
+      },
+      "test_memory": {
+        "peak_bytes": 35667
+      },
+      "test_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8085898706481677,
+        "calibration_ece_classwise_macro": 0.1505768659039354,
+        "calibration_ece_top_label": 0.19217181673193234,
+        "f1_macro": 0.1851851851851852,
+        "f1_weighted": 0.1851851851851852,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7155890613106262,
+        "n_samples": 12,
+        "pr_auc_macro": 0.39630230880230877,
+        "precision_macro": 0.21428571428571427,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6166666666666667
+      },
+      "validation_metrics": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.748587747741441,
+        "calibration_ece_classwise_macro": 0.15921095295925616,
+        "calibration_ece_top_label": 0.22933266513139494,
+        "f1_macro": 0.48650793650793656,
+        "f1_weighted": 0.48650793650793656,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.5402759786248172,
+        "n_samples": 12,
+        "pr_auc_macro": 0.549074074074074,
+        "precision_macro": 0.5611111111111111,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.7416666666666667
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.5,
+        "brier_score_multiclass": 0.7520833333333332,
+        "calibration_ece_classwise_macro": 0.11805555555555554,
+        "calibration_ece_top_label": 0.2341666666666667,
+        "f1_macro": 0.48650793650793656,
+        "f1_weighted": 0.48650793650793656,
+        "false_negative_rate_macro": 0.5,
+        "false_negative_rate_micro": 0.5,
+        "false_positive_rate_macro": 0.09999999999999999,
+        "false_positive_rate_micro": 0.1,
+        "labels_missing": [],
+        "log_loss": 1.5602826530680913,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5074074074074074,
+        "precision_macro": 0.5611111111111111,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.7458333333333335
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\svm-tfidf",
+      "artifact_hash": "sha256:1ce91e16105e99f586de0e10d1503d678935acf8ae3dba91959403d893704bad",
+      "best_params": {
+        "C": 0.1,
+        "kernel": "linear"
+      },
+      "cv_mean_macro_f1": 0.3454365079365079,
+      "cv_std_macro_f1": 0.0633738358575729,
+      "family": "svm",
+      "feature_set": "tfidf",
+      "model_id": "svm-tfidf",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 1.9900999614037573,
+          "mean": 1.4028999983565882,
+          "median": 1.285300008021295,
+          "min": 1.240900019183755,
+          "p95": 1.816820024396293
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 2.292899996973574,
+          "mean": 1.2136516668154702,
+          "median": 1.0781499731820077,
+          "min": 1.040700008161366,
+          "p95": 1.6016200213925909
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 823.5420473295663
+      },
+      "test_memory": {
+        "peak_bytes": 17253
+      },
+      "test_metrics": {
+        "accuracy": 0.4166666666666667,
+        "brier_score_multiclass": 0.7724790737202155,
+        "calibration_ece_classwise_macro": 0.1585053018797111,
+        "calibration_ece_top_label": 0.3206392923123535,
+        "f1_macro": 0.373015873015873,
+        "f1_weighted": 0.373015873015873,
+        "false_negative_rate_macro": 0.5833333333333334,
+        "false_negative_rate_micro": 0.5833333333333334,
+        "false_positive_rate_macro": 0.11666666666666668,
+        "false_positive_rate_micro": 0.11666666666666667,
+        "labels_missing": [],
+        "log_loss": 1.5628470027472343,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5583333333333333,
+        "precision_macro": 0.39999999999999997,
+        "recall_macro": 0.4166666666666667,
+        "roc_auc_macro": 0.7916666666666666
+      },
+      "validation_metrics": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.5487203953525429,
+        "calibration_ece_classwise_macro": 0.122277070629214,
+        "calibration_ece_top_label": 0.11837287817150825,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 0.8605123252873769,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7694444444444444,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9249999999999999
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.5833333333333334,
+        "brier_score_multiclass": 0.5333810169000733,
+        "calibration_ece_classwise_macro": 0.12477894196946375,
+        "calibration_ece_top_label": 0.058533918714507305,
+        "f1_macro": 0.5666666666666667,
+        "f1_weighted": 0.5666666666666667,
+        "false_negative_rate_macro": 0.4166666666666667,
+        "false_negative_rate_micro": 0.4166666666666667,
+        "false_positive_rate_macro": 0.08333333333333333,
+        "false_positive_rate_micro": 0.08333333333333333,
+        "labels_missing": [],
+        "log_loss": 0.8723886146736309,
+        "n_samples": 12,
+        "pr_auc_macro": 0.7555555555555555,
+        "precision_macro": 0.5972222222222222,
+        "recall_macro": 0.5833333333333334,
+        "roc_auc_macro": 0.9166666666666666
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\svm-metadata",
+      "artifact_hash": "sha256:991c1efbe3dcafc2ba41197192b8b02a6784a544846743a929d86b848aa455dd",
+      "best_params": {
+        "C": 0.1,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "cv_mean_macro_f1": 0.2798280423280423,
+      "cv_std_macro_f1": 0.1392196081388445,
+      "family": "svm",
+      "feature_set": "metadata",
+      "model_id": "svm-metadata",
+      "model_version": "0.1.0",
+      "oov_rate_test": null,
+      "oov_rate_validation": null,
+      "test_latency": {
+        "batch_ms": {
+          "max": 2.0682999747805297,
+          "mean": 1.3664200028870255,
+          "median": 1.2256499903742224,
+          "min": 1.1559000122360885,
+          "p95": 1.817595001193695
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 2.2822999744676054,
+          "mean": 1.0435858326673042,
+          "median": 0.9388499893248081,
+          "min": 0.8676000288687646,
+          "p95": 1.355785017949529
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 957.6812620874457
+      },
+      "test_memory": {
+        "peak_bytes": 13602
+      },
+      "test_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8284908906561016,
+        "calibration_ece_classwise_macro": 0.0032554583774600057,
+        "calibration_ece_top_label": 0.05606457821383526,
+        "f1_macro": 0.2611111111111111,
+        "f1_weighted": 0.2611111111111111,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7765621991405647,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3651184463684463,
+        "precision_macro": 0.3055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.5666666666666667
+      },
+      "validation_metrics": {
+        "accuracy": 0.08333333333333333,
+        "brier_score_multiclass": 0.8318967256163322,
+        "calibration_ece_classwise_macro": 0.00435769466824341,
+        "calibration_ece_top_label": 0.1087059013892208,
+        "f1_macro": 0.047619047619047616,
+        "f1_weighted": 0.047619047619047616,
+        "false_negative_rate_macro": 0.9166666666666666,
+        "false_negative_rate_micro": 0.9166666666666666,
+        "false_positive_rate_macro": 0.18333333333333335,
+        "false_positive_rate_micro": 0.18333333333333332,
+        "labels_missing": [],
+        "log_loss": 1.7863288514623583,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3433922558922559,
+        "precision_macro": 0.03333333333333333,
+        "recall_macro": 0.08333333333333333,
+        "roc_auc_macro": 0.575
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.08333333333333333,
+        "brier_score_multiclass": 1.1599440545958293,
+        "calibration_ece_classwise_macro": 0.21519778930292413,
+        "calibration_ece_top_label": 0.5193300608793865,
+        "f1_macro": 0.047619047619047616,
+        "f1_weighted": 0.047619047619047616,
+        "false_negative_rate_macro": 0.9166666666666666,
+        "false_negative_rate_micro": 0.9166666666666666,
+        "false_positive_rate_macro": 0.18333333333333335,
+        "false_positive_rate_micro": 0.18333333333333332,
+        "labels_missing": [],
+        "log_loss": 2.8090111270200677,
+        "n_samples": 12,
+        "pr_auc_macro": 0.34015151515151515,
+        "precision_macro": 0.03333333333333333,
+        "recall_macro": 0.08333333333333333,
+        "roc_auc_macro": 0.5666666666666667
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\svm-combined",
+      "artifact_hash": "sha256:530c0692127aef721b8e99721768e590a256f74c00363bcf068073d74508efe5",
+      "best_params": {
+        "C": 10.0,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "cv_mean_macro_f1": 0.2845238095238095,
+      "cv_std_macro_f1": 0.04243063789883308,
+      "family": "svm",
+      "feature_set": "combined",
+      "model_id": "svm-combined",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 4.986400017514825,
+          "mean": 2.7606999967247248,
+          "median": 2.883149980334565,
+          "min": 2.0055000204592943,
+          "p95": 3.4779899782734005
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 3.49649996496737,
+          "mean": 2.0201841660309583,
+          "median": 2.195950015448034,
+          "min": 1.519199984613806,
+          "p95": 2.5265849661082025
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 494.8192422867054
+      },
+      "test_memory": {
+        "peak_bytes": 21397
+      },
+      "test_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8167416141630889,
+        "calibration_ece_classwise_macro": 0.10682827739488188,
+        "calibration_ece_top_label": 0.04415464365948177,
+        "f1_macro": 0.24444444444444446,
+        "f1_weighted": 0.24444444444444446,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7425987710485107,
+        "n_samples": 12,
+        "pr_auc_macro": 0.4594576719576719,
+        "precision_macro": 0.27777777777777773,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6833333333333332
+      },
+      "validation_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8295687247786301,
+        "calibration_ece_classwise_macro": 0.05347007890174325,
+        "calibration_ece_top_label": 0.04405142247224311,
+        "f1_macro": 0.20555555555555557,
+        "f1_weighted": 0.20555555555555557,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7805826390401116,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3798400673400673,
+        "precision_macro": 0.18055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.5333333333333333
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 1.108693751822857,
+        "calibration_ece_classwise_macro": 0.210621311276974,
+        "calibration_ece_top_label": 0.421094928999985,
+        "f1_macro": 0.20555555555555557,
+        "f1_weighted": 0.20555555555555557,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 2.8764728776307855,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3494107744107744,
+        "precision_macro": 0.18055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.5583333333333332
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\gb-metadata",
+      "artifact_hash": "sha256:35028d1c92b7e3c70d54b78e7b9ad83dde553b3c8dd3dd8fbd97767e1782d5e7",
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 30
+      },
+      "cv_mean_macro_f1": 0.19384920634920638,
+      "cv_std_macro_f1": 0.06642618901115531,
+      "family": "gradient_boosting",
+      "feature_set": "metadata",
+      "model_id": "gb-metadata",
+      "model_version": "0.1.0",
+      "oov_rate_test": null,
+      "oov_rate_validation": null,
+      "test_latency": {
+        "batch_ms": {
+          "max": 2.146099985111505,
+          "mean": 1.4240049960790202,
+          "median": 1.3045000087004155,
+          "min": 1.269899948965758,
+          "p95": 1.9550550234271216
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 1.6207000007852912,
+          "mean": 1.0683654169649042,
+          "median": 0.994999980321154,
+          "min": 0.9683999815024436,
+          "p95": 1.4362000423716377
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 935.4766651575699
+      },
+      "test_memory": {
+        "peak_bytes": 13829
+      },
+      "test_metrics": {
+        "accuracy": 0.16666666666666666,
+        "brier_score_multiclass": 0.8541334165592906,
+        "calibration_ece_classwise_macro": 0.09835931373396468,
+        "calibration_ece_top_label": 0.11936853380883976,
+        "f1_macro": 0.15,
+        "f1_weighted": 0.15,
+        "false_negative_rate_macro": 0.8333333333333334,
+        "false_negative_rate_micro": 0.8333333333333334,
+        "false_positive_rate_macro": 0.16666666666666666,
+        "false_positive_rate_micro": 0.16666666666666666,
+        "labels_missing": [],
+        "log_loss": 1.8484761306841786,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3592051467051467,
+        "precision_macro": 0.13888888888888887,
+        "recall_macro": 0.16666666666666666,
+        "roc_auc_macro": 0.5083333333333334
+      },
+      "validation_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.8081045260543673,
+        "calibration_ece_classwise_macro": 0.12952148938618632,
+        "calibration_ece_top_label": 0.07290584172779668,
+        "f1_macro": 0.26111111111111107,
+        "f1_weighted": 0.26111111111111107,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7205430786760099,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3974206349206349,
+        "precision_macro": 0.3055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6333333333333333
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 1.1359626393587259,
+        "calibration_ece_classwise_macro": 0.2287160787400427,
+        "calibration_ece_top_label": 0.5704254552676824,
+        "f1_macro": 0.26111111111111107,
+        "f1_weighted": 0.26111111111111107,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 2.6976049500585986,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3957070707070707,
+        "precision_macro": 0.3055555555555555,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6333333333333333
+      },
+      "warnings": [],
+      "weighting_applied": true
+    },
+    {
+      "artifact_dir": "ml_engine\\experiments\\baseline-cvfold-v2b-20261206\\models\\gb-combined",
+      "artifact_hash": "sha256:5074209d9356e8abd20be12348778efbbec1a676bac7b346fa9c2bd37f32a684",
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 30
+      },
+      "cv_mean_macro_f1": 0.33769841269841266,
+      "cv_std_macro_f1": 0.09086261810618602,
+      "family": "gradient_boosting",
+      "feature_set": "combined",
+      "model_id": "gb-combined",
+      "model_version": "0.1.0",
+      "oov_rate_test": 0.655388663474543,
+      "oov_rate_validation": 0.5900887341969586,
+      "test_latency": {
+        "batch_ms": {
+          "max": 4.012599994894117,
+          "mean": 2.7603100024862215,
+          "median": 2.6294499984942377,
+          "min": 2.2305999882519245,
+          "p95": 3.6953000118955974
+        },
+        "n_records": 12,
+        "per_record_ms": {
+          "max": 12.296299973968416,
+          "mean": 2.216031664283946,
+          "median": 2.0262499747332186,
+          "min": 1.7399000353179872,
+          "p95": 3.043690003687516
+        },
+        "repeats": 20,
+        "throughput_records_per_second": 451.1006010668508
+      },
+      "test_memory": {
+        "peak_bytes": 21792
+      },
+      "test_metrics": {
+        "accuracy": 0.08333333333333333,
+        "brier_score_multiclass": 0.852672216581828,
+        "calibration_ece_classwise_macro": 0.0581572717472306,
+        "calibration_ece_top_label": 0.18968120701638594,
+        "f1_macro": 0.03333333333333333,
+        "f1_weighted": 0.03333333333333333,
+        "false_negative_rate_macro": 0.9166666666666666,
+        "false_negative_rate_micro": 0.9166666666666666,
+        "false_positive_rate_macro": 0.18333333333333335,
+        "false_positive_rate_micro": 0.18333333333333332,
+        "labels_missing": [],
+        "log_loss": 1.8307367273414374,
+        "n_samples": 12,
+        "pr_auc_macro": 0.3409391534391535,
+        "precision_macro": 0.020833333333333332,
+        "recall_macro": 0.08333333333333333,
+        "roc_auc_macro": 0.5833333333333334
+      },
+      "validation_metrics": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 0.814159024373434,
+        "calibration_ece_classwise_macro": 0.06961121494559447,
+        "calibration_ece_top_label": 0.03314877913927422,
+        "f1_macro": 0.16666666666666666,
+        "f1_weighted": 0.16666666666666666,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 1.7431710789805266,
+        "n_samples": 12,
+        "pr_auc_macro": 0.49583333333333335,
+        "precision_macro": 0.19999999999999998,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.6083333333333333
+      },
+      "validation_metrics_before_calibration": {
+        "accuracy": 0.25,
+        "brier_score_multiclass": 1.070152328046442,
+        "calibration_ece_classwise_macro": 0.19791309169865476,
+        "calibration_ece_top_label": 0.46593174772153023,
+        "f1_macro": 0.16666666666666666,
+        "f1_weighted": 0.16666666666666666,
+        "false_negative_rate_macro": 0.75,
+        "false_negative_rate_micro": 0.75,
+        "false_positive_rate_macro": 0.15,
+        "false_positive_rate_micro": 0.15,
+        "labels_missing": [],
+        "log_loss": 2.488982818521169,
+        "n_samples": 12,
+        "pr_auc_macro": 0.5030483405483406,
+        "precision_macro": 0.19999999999999998,
+        "recall_macro": 0.25,
+        "roc_auc_macro": 0.625
+      },
+      "warnings": [],
+      "weighting_applied": true
+    }
+  ],
+  "registry_errors": [],
+  "resumed_model_ids": [],
+  "run_id": "baseline-cvfold-v2b-20261206",
+  "selection": {
+    "criterion": "Highest validation macro-F1; tie-break lowest validation log loss; then lexicographic model_id. Test metrics are excluded.",
+    "locked_at": "2026-12-06T16:11:54.578380+00:00",
+    "selected_model_id": "svm-tfidf",
+    "selection_uses_test_metrics": false,
+    "validation_ranking": [
+      {
+        "accuracy": 0.5833333333333334,
+        "calibration_ece": 0.11837287817150825,
+        "f1_macro": 0.5666666666666667,
+        "log_loss": 0.8605123252873769,
+        "model_id": "svm-tfidf",
+        "rank": 1
+      },
+      {
+        "accuracy": 0.5833333333333334,
+        "calibration_ece": 0.3657736939725648,
+        "f1_macro": 0.5666666666666667,
+        "log_loss": 1.0851939871327496,
+        "model_id": "nb-combined",
+        "rank": 2
+      },
+      {
+        "accuracy": 0.5833333333333334,
+        "calibration_ece": 0.2891662315496104,
+        "f1_macro": 0.5666666666666667,
+        "log_loss": 1.114917460169991,
+        "model_id": "nb-tfidf",
+        "rank": 3
+      },
+      {
+        "accuracy": 0.5833333333333334,
+        "calibration_ece": 0.3212606220674089,
+        "f1_macro": 0.5666666666666667,
+        "log_loss": 1.4667850742886814,
+        "model_id": "logreg-tfidf",
+        "rank": 4
+      },
+      {
+        "accuracy": 0.5,
+        "calibration_ece": 0.22933266513139494,
+        "f1_macro": 0.48650793650793656,
+        "log_loss": 1.5402759786248172,
+        "model_id": "rf-combined",
+        "rank": 5
+      },
+      {
+        "accuracy": 0.4166666666666667,
+        "calibration_ece": 0.28220453401401274,
+        "f1_macro": 0.41111111111111115,
+        "log_loss": 1.7516258700781104,
+        "model_id": "rule-keyword-tfidf",
+        "rank": 6
+      },
+      {
+        "accuracy": 0.4166666666666667,
+        "calibration_ece": 0.1638740296651444,
+        "f1_macro": 0.39999999999999997,
+        "log_loss": 1.3756866697095103,
+        "model_id": "logreg-combined",
+        "rank": 7
+      },
+      {
+        "accuracy": 0.25,
+        "calibration_ece": 0.2198491718828079,
+        "f1_macro": 0.2888888888888889,
+        "log_loss": 1.609530080738427,
+        "model_id": "logreg-metadata",
+        "rank": 8
+      },
+      {
+        "accuracy": 0.25,
+        "calibration_ece": 0.08839731679303656,
+        "f1_macro": 0.2611111111111111,
+        "log_loss": 1.7207540642633952,
+        "model_id": "rf-metadata",
+        "rank": 9
+      },
+      {
+        "accuracy": 0.25,
+        "calibration_ece": 0.07290584172779668,
+        "f1_macro": 0.26111111111111107,
+        "log_loss": 1.7205430786760099,
+        "model_id": "gb-metadata",
+        "rank": 10
+      },
+      {
+        "accuracy": 0.3333333333333333,
+        "calibration_ece": 0.239417195906054,
+        "f1_macro": 0.2240740740740741,
+        "log_loss": 1.3949646077675943,
+        "model_id": "rf-tfidf",
+        "rank": 11
+      },
+      {
+        "accuracy": 0.25,
+        "calibration_ece": 0.04405142247224311,
+        "f1_macro": 0.20555555555555557,
+        "log_loss": 1.7805826390401116,
+        "model_id": "svm-combined",
+        "rank": 12
+      },
+      {
+        "accuracy": 0.25,
+        "calibration_ece": 0.03314877913927422,
+        "f1_macro": 0.16666666666666666,
+        "log_loss": 1.7431710789805266,
+        "model_id": "gb-combined",
+        "rank": 13
+      },
+      {
+        "accuracy": 0.16666666666666666,
+        "calibration_ece": 0.11653013124219401,
+        "f1_macro": 0.11428571428571428,
+        "log_loss": 1.7518360898474012,
+        "model_id": "nb-metadata",
+        "rank": 14
+      },
+      {
+        "accuracy": 0.08333333333333333,
+        "calibration_ece": 0.1087059013892208,
+        "f1_macro": 0.047619047619047616,
+        "log_loss": 1.7863288514623583,
+        "model_id": "svm-metadata",
+        "rank": 15
+      }
+    ]
+  },
+  "stop_reason": null,
+  "stopped_early": false,
+  "test_evaluation_policy": "Selection and calibration are frozen before test evaluation; test metrics are descriptive only."
+}

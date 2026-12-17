@@ -1,0 +1,13 @@
+LicenseRef-SentinelAI-Citation-Fixtures-1.0
+
+Scope: the original synthetic question-answer pairs, fictional evidence texts,
+labels and references defined in knowledge_security/research/citation_evaluation.py
+and reproduced in knowledge_security/research/results/citation_synthetic_v1.json.
+This license does not cover third-party libraries or any external evidence collection.
+
+Permission is granted to use, copy, modify and distribute these synthetic fixtures
+for research, evaluation, training and commercial purposes, provided this permission
+notice and the attribution "SentinelAI X synthetic citation fixtures" are preserved.
+
+THE FIXTURES ARE PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND. THEY DESCRIBE
+FICTIONAL ENTITIES AND DO NOT ASSERT FACTS ABOUT ANY REAL LIBRARY, PERSON OR PLACE.

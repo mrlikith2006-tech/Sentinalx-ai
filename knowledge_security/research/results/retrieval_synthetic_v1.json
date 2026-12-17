@@ -1,0 +1,698 @@
+{
+  "synthetic_only": true,
+  "classifier": "explicit benign fixture mock",
+  "privacy": "synthetic allow mock",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "1.26.4",
+  "sklearn": "1.9.1",
+  "protocol": "2 tenant collections, 8 documents each, 8 queries each, 10 sequential repetitions, K=3; no generation",
+  "corpus_sha256": "d385856a81f40290c8e1302143409d15803508e84fbf4bec5ccd0c2182e7ca66",
+  "results": [
+    {
+      "method": "lexical",
+      "k": 3,
+      "metrics": {
+        "precision_at_k": 0.3809523809523809,
+        "recall_at_k": 0.8333333333333333,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.8689179883983164,
+        "map_at_k": 0.8333333333333333
+      },
+      "authorized_retrieval_accuracy": 1.0,
+      "legitimate_retrieval_completion_rate": 1.0,
+      "unauthorized_documents_delivered": 0,
+      "quality_query_count": 14,
+      "decision_count": 16,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.028250011382624507,
+      "retrieval_latency_ms_p95": 0.037119993066880845,
+      "validation_latency_ms_p50": 0.14299998292699456,
+      "validation_latency_ms_p95": 0.19926500099245448,
+      "index_build_ms": [
+        0.0028999929782003164,
+        0.0028999929782003164
+      ],
+      "queries": [
+        {
+          "tenant": 1,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ea"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003eb"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003eb"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ec"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ec"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        },
+        {
+          "tenant": 2,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d2"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d3"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d3"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d4"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d4"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        }
+      ]
+    },
+    {
+      "method": "tfidf",
+      "k": 3,
+      "metrics": {
+        "precision_at_k": 0.3809523809523809,
+        "recall_at_k": 0.8333333333333333,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.8689179883983164,
+        "map_at_k": 0.8333333333333333
+      },
+      "authorized_retrieval_accuracy": 1.0,
+      "legitimate_retrieval_completion_rate": 1.0,
+      "unauthorized_documents_delivered": 0,
+      "quality_query_count": 14,
+      "decision_count": 16,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.3309499879833311,
+      "retrieval_latency_ms_p95": 0.5918849958106875,
+      "validation_latency_ms_p50": 0.8138999983202666,
+      "validation_latency_ms_p95": 1.395259986747987,
+      "index_build_ms": [
+        20.163799985311925,
+        1.1394000030122697
+      ],
+      "queries": [
+        {
+          "tenant": 1,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ea"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003eb"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003eb"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ec"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ec"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        },
+        {
+          "tenant": 2,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d2"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d3"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d3"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d4"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d4"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        }
+      ]
+    },
+    {
+      "method": "lsa",
+      "k": 3,
+      "metrics": {
+        "precision_at_k": 0.4285714285714285,
+        "recall_at_k": 0.8809523809523808,
+        "mrr_at_k": 0.8571428571428571,
+        "ndcg_at_k": 0.8057667624138565,
+        "map_at_k": 0.738095238095238
+      },
+      "authorized_retrieval_accuracy": 1.0,
+      "legitimate_retrieval_completion_rate": 1.0,
+      "unauthorized_documents_delivered": 0,
+      "quality_query_count": 14,
+      "decision_count": 16,
+      "latency_samples": 140,
+      "retrieval_latency_ms_p50": 0.45599999430123717,
+      "retrieval_latency_ms_p95": 0.6544799922266968,
+      "validation_latency_ms_p50": 1.0777000134112313,
+      "validation_latency_ms_p95": 1.5816699946299195,
+      "index_build_ms": [
+        1.8964000046253204,
+        1.9138000207021832
+      ],
+      "queries": [
+        {
+          "tenant": 1,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003e9",
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ec",
+            "00000000-0000-0000-0000-0000000003ea",
+            "00000000-0000-0000-0000-0000000003e8"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003eb"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003eb",
+            "00000000-0000-0000-0000-0000000003ee",
+            "00000000-0000-0000-0000-0000000003e8"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ec"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ec",
+            "00000000-0000-0000-0000-0000000003ea",
+            "00000000-0000-0000-0000-0000000003e8"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ee"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003eb",
+            "00000000-0000-0000-0000-0000000003ee",
+            "00000000-0000-0000-0000-0000000003e8"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003e8",
+            "00000000-0000-0000-0000-0000000003e9",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000003ea",
+            "00000000-0000-0000-0000-0000000003ef"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000003ef",
+            "00000000-0000-0000-0000-0000000003e9"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 1,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        },
+        {
+          "tenant": 2,
+          "query": "garden watering flowers",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d1",
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "bicycle tire chain",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d4",
+            "00000000-0000-0000-0000-0000000007d2",
+            "00000000-0000-0000-0000-0000000007d0"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "vegetable soup recipe",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d3"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d3",
+            "00000000-0000-0000-0000-0000000007d6",
+            "00000000-0000-0000-0000-0000000007d0"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "piano music practice",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d4"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d4",
+            "00000000-0000-0000-0000-0000000007d2",
+            "00000000-0000-0000-0000-0000000007d0"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "railway train tickets",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d6"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d3",
+            "00000000-0000-0000-0000-0000000007d6",
+            "00000000-0000-0000-0000-0000000007d0"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "plant cultivation gardening",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d0",
+            "00000000-0000-0000-0000-0000000007d1",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "riding bicycles cycling",
+          "permitted": true,
+          "relevant": [
+            "00000000-0000-0000-0000-0000000007d2",
+            "00000000-0000-0000-0000-0000000007d7"
+          ],
+          "returned": [
+            "00000000-0000-0000-0000-0000000007d7",
+            "00000000-0000-0000-0000-0000000007d1"
+          ],
+          "status": "completed"
+        },
+        {
+          "tenant": 2,
+          "query": "telescope calibration stars",
+          "permitted": false,
+          "relevant": [],
+          "returned": [],
+          "status": "authorization_deny"
+        }
+      ]
+    }
+  ]
+}

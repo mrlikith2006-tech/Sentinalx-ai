@@ -1,0 +1,20 @@
+\section{Introduction}
+\label{sec:intro}
+LLM-integrated applications blur the boundary between data and instructions, enabling indirect prompt injection \cite{greshake2023indirect}, adversarial suffix attacks \cite{zou2023universal,zou2024agentpoison}, and knowledge-base poisoning \cite{zou2024poisonedrag}. Retrieval-augmented generation (RAG) systems additionally depend on the integrity and trustworthiness of retrieved sources \cite{lewis2020rag,barnett2024ragfailures}. Meanwhile, privacy regulations and the NIST AI Risk Management Framework \cite{nist2023airmf,nist2024genai} and Zero Trust Architecture guidance \cite{nist2020zerotrust} call for continuous verification, least privilege, and privacy-by-design.
+
+This paper describes the research design and pilot results of SentinelAI X Phase 4: an adaptive Zero Trust multi-agent security framework for LLM and agent ecosystems. The framework is organized as a pipeline of independently verifiable controls---detection, integrity, trust, citation, privacy, redaction, multimodal validation, and isolated retrieval---each producing typed, metadata-only evidence consumed by an independent authorization layer.
+
+\subsection{Motivation and problem statement}
+Deployed LLM agents can be induced to leak sensitive data, follow injected instructions, cite nonexistent sources, or act on poisoned knowledge. Point defenses are insufficient because threats span modalities, languages, and organizational boundaries.
+
+\subsection{Research objectives and questions}
+We ask whether an adaptive Zero Trust multi-agent framework improves defensive assessment and prevents unauthorized actions while preserving legitimate performance and acceptable overhead. Eleven sub-questions (RQ1--RQ11) cover static-vs-adaptive classification, single-vs-multi-agent assessment, assessment-only-vs-authorized decisions, detector families, behavioral signals, graph risk, RAG hardening, privacy processing, multimodality, and overhead. The full hypothesis register is in \texttt{research/hypotheses/HYPOTHESES.md}.
+
+\subsection{Contributions (claimed, pending confirmation)
+\begin{itemize}
+\item A composable control pipeline with typed contracts and metadata-only evidence.
+\item Independent post-retrieval authorization that does not rely on similarity scores or collection names.
+\item A pre-registered evaluation methodology with explicit confirmatory/exploratory separation.
+\item Pilot measurements on 12 controlled experiments (synthetic fixtures only).
+\end{itemize}
+We do not claim the framework is the first of its kind; the related-work section positions it against cited systems.

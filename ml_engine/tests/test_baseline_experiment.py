@@ -75,6 +75,30 @@ def test_experiment_protocol_is_locked_and_reproducible(
         )
         assert left.artifact_manifest.artifact_hash.startswith("sha256:")
         assert (first.run_dir / "metrics" / f"{left.spec.model_id}.test.json").is_file()
+        if left.spec.model_id == "logreg-tfidf":
+            cv_payload = json.loads(
+                (first.run_dir / "cv" / f"{left.spec.model_id}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            fold_payload = json.loads(
+                (first.run_dir / "cv" / f"{left.spec.model_id}.folds.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            assert len(cv_payload["cv_feature_fits"]) == len(fold_payload["folds"])
+            for feature_fit, fold in zip(
+                cv_payload["cv_feature_fits"], fold_payload["folds"], strict=True
+            ):
+                expected_ids = [
+                    baseline_dataset.train.records[index].record_id
+                    for index in fold["train_indices"]
+                ]
+                expected_hash = hashlib.sha256(
+                    "\n".join(expected_ids).encode("utf-8")
+                ).hexdigest()
+                assert feature_fit["fit_record_ids_sha256"] == expected_hash
+                assert feature_fit["training_records"] == len(expected_ids)
     selection_path = first.run_dir / "selection.json"
     lock_path = first.run_dir / "selection.lock"
     assert lock_path.read_text(encoding="utf-8").strip() == (

@@ -1,0 +1,147 @@
+{
+  "comparisons": [],
+  "duration_seconds": 5.200554200000624,
+  "error": null,
+  "experiment_id": "exp10-resource-constraints",
+  "meta": {
+    "failures": [],
+    "measurement_note": "Latency and tracemalloc peak memory were measured in-process on this host; no network stack or concurrent load is modeled.",
+    "run_dir": "ml_engine\\experiments\\research_eval_work\\exp10-resource-constraints\\seed-103\\exp10-resource-constraints-seed-103-20261203T160510Z-da4164"
+  },
+  "seed": 103,
+  "status": "completed",
+  "systems": {
+    "logreg-tfidf:default-threads": {
+      "meta": {
+        "artifact_bytes": 587585,
+        "condition": "default-threads",
+        "family": "logistic_regression",
+        "feature_set": "tfidf",
+        "model_id": "logreg-tfidf",
+        "test_records": 12,
+        "thread_limit": null
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "artifact_bytes": 587585.0,
+        "batch_latency_mean_ms": 1.111312500142958,
+        "brier_score": 0.7365416492983786,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.48333333333333334,
+        "f1_weighted": 0.48333333333333334,
+        "fnr_macro": 0.5,
+        "fpr_macro": 0.09999999999999999,
+        "latency_mean_ms": 0.868271874878701,
+        "latency_p95_ms": 1.5330999995057937,
+        "log_loss": 1.3817177683082325,
+        "peak_memory_bytes": 14125.0,
+        "pr_auc_macro": 0.6071428571428571,
+        "precision_macro": 0.5555555555555556,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.8250000000000002,
+        "throughput_rps": 1150.5838614581037
+      },
+      "system_id": "logreg-tfidf:default-threads"
+    },
+    "logreg-tfidf:one-thread": {
+      "meta": {
+        "artifact_bytes": 587585,
+        "condition": "one-thread",
+        "family": "logistic_regression",
+        "feature_set": "tfidf",
+        "model_id": "logreg-tfidf",
+        "test_records": 12,
+        "thread_limit": 1
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "artifact_bytes": 587585.0,
+        "batch_latency_mean_ms": 1.6915000001063163,
+        "brier_score": 0.7365416492983786,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.48333333333333334,
+        "f1_weighted": 0.48333333333333334,
+        "fnr_macro": 0.5,
+        "fpr_macro": 0.09999999999999999,
+        "latency_mean_ms": 1.1894197916528053,
+        "latency_p95_ms": 1.8905750002886634,
+        "log_loss": 1.3817177683082325,
+        "peak_memory_bytes": 14185.0,
+        "pr_auc_macro": 0.6071428571428571,
+        "precision_macro": 0.5555555555555556,
+        "recall_macro": 0.5,
+        "roc_auc_macro": 0.8250000000000002,
+        "throughput_rps": 840.0964010767033
+      },
+      "system_id": "logreg-tfidf:one-thread"
+    },
+    "svm-tfidf:default-threads": {
+      "meta": {
+        "artifact_bytes": 567483,
+        "condition": "default-threads",
+        "family": "svm",
+        "feature_set": "tfidf",
+        "model_id": "svm-tfidf",
+        "test_records": 12,
+        "thread_limit": null
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "artifact_bytes": 567483.0,
+        "batch_latency_mean_ms": 1.5829250000933826,
+        "brier_score": 0.7768021700154543,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.2619047619047619,
+        "f1_weighted": 0.2619047619047619,
+        "fnr_macro": 0.6666666666666666,
+        "fpr_macro": 0.13333333333333333,
+        "latency_mean_ms": 1.3854645833172679,
+        "latency_p95_ms": 2.332300000034593,
+        "log_loss": 1.4907915588319363,
+        "peak_memory_bytes": 17049.0,
+        "pr_auc_macro": 0.6361111111111111,
+        "precision_macro": 0.27499999999999997,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8583333333333333,
+        "throughput_rps": 721.419934799549
+      },
+      "system_id": "svm-tfidf:default-threads"
+    },
+    "svm-tfidf:one-thread": {
+      "meta": {
+        "artifact_bytes": 567483,
+        "condition": "one-thread",
+        "family": "svm",
+        "feature_set": "tfidf",
+        "model_id": "svm-tfidf",
+        "test_records": 12,
+        "thread_limit": 1
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "artifact_bytes": 567483.0,
+        "batch_latency_mean_ms": 1.7848499996944156,
+        "brier_score": 0.7768021700154543,
+        "ece_classwise_macro": null,
+        "ece_top_label": null,
+        "f1_macro": 0.2619047619047619,
+        "f1_weighted": 0.2619047619047619,
+        "fnr_macro": 0.6666666666666666,
+        "fpr_macro": 0.13333333333333333,
+        "latency_mean_ms": 1.6246968749934847,
+        "latency_p95_ms": 1.984374999665306,
+        "log_loss": 1.4907915588319363,
+        "peak_memory_bytes": 16995.0,
+        "pr_auc_macro": 0.6361111111111111,
+        "precision_macro": 0.27499999999999997,
+        "recall_macro": 0.3333333333333333,
+        "roc_auc_macro": 0.8583333333333333,
+        "throughput_rps": 615.1862572370867
+      },
+      "system_id": "svm-tfidf:one-thread"
+    }
+  }
+}

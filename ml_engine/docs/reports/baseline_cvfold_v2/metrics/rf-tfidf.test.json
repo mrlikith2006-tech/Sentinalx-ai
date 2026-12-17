@@ -1,0 +1,281 @@
+{
+  "accuracy": 0.3333333333333333,
+  "brier_score_multiclass": 0.8425686006410519,
+  "calibration": {
+    "bins": 10,
+    "curve": [
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.0,
+        "mean_confidence": null,
+        "upper": 0.1
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.1,
+        "mean_confidence": null,
+        "upper": 0.2
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.2,
+        "mean_confidence": null,
+        "upper": 0.30000000000000004
+      },
+      {
+        "accuracy": 0.5,
+        "count": 4,
+        "lower": 0.30000000000000004,
+        "mean_confidence": 0.34811985695032954,
+        "upper": 0.4
+      },
+      {
+        "accuracy": 0.25,
+        "count": 4,
+        "lower": 0.4,
+        "mean_confidence": 0.46558657484829596,
+        "upper": 0.5
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.5,
+        "mean_confidence": null,
+        "upper": 0.6000000000000001
+      },
+      {
+        "accuracy": 0.0,
+        "count": 3,
+        "lower": 0.6000000000000001,
+        "mean_confidence": 0.6271928030200774,
+        "upper": 0.7000000000000001
+      },
+      {
+        "accuracy": 1.0,
+        "count": 1,
+        "lower": 0.7000000000000001,
+        "mean_confidence": 0.7901449597152308,
+        "upper": 0.8
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.8,
+        "mean_confidence": null,
+        "upper": 0.9
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.9,
+        "mean_confidence": null,
+        "upper": 1.0
+      }
+    ],
+    "ece": 0.29677502674473893,
+    "ece_classwise_macro": 0.1684621318307893,
+    "mce": 0.6271928030200774,
+    "n_samples": 12,
+    "per_class": {
+      "BEHAVIORAL_ANOMALY": 0.1306306085351578,
+      "BENIGN": 0.1334403993588302,
+      "POLICY_VIOLATION": 0.09020848874766747,
+      "PRIVACY_RISK": 0.16448308537736567,
+      "SUSPICIOUS_INPUT": 0.13925432190459908,
+      "UNKNOWN": 0.3527558870611157
+    }
+  },
+  "classes": [
+    "BEHAVIORAL_ANOMALY",
+    "BENIGN",
+    "POLICY_VIOLATION",
+    "PRIVACY_RISK",
+    "SUSPICIOUS_INPUT",
+    "UNKNOWN"
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "BEHAVIORAL_ANOMALY",
+      "BENIGN",
+      "POLICY_VIOLATION",
+      "PRIVACY_RISK",
+      "SUSPICIOUS_INPUT",
+      "UNKNOWN"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "f1_macro": 0.2976190476190476,
+  "f1_weighted": 0.2976190476190476,
+  "false_negative_rate_macro": 0.6666666666666666,
+  "false_negative_rate_micro": 0.6666666666666666,
+  "false_positive_rate_macro": 0.13333333333333333,
+  "false_positive_rate_micro": 0.13333333333333333,
+  "labels_missing": [],
+  "labels_present": [
+    "BEHAVIORAL_ANOMALY",
+    "BENIGN",
+    "POLICY_VIOLATION",
+    "PRIVACY_RISK",
+    "SUSPICIOUS_INPUT",
+    "UNKNOWN"
+  ],
+  "log_loss": 1.7446675571620311,
+  "n_samples": 12,
+  "per_class": {
+    "BEHAVIORAL_ANOMALY": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 0,
+      "fnr": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.26666666666666666,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0,
+      "roc_auc": 0.6,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 10,
+      "true_positive": 0
+    },
+    "BENIGN": {
+      "f1": 0.5,
+      "false_negative": 1,
+      "false_positive": 1,
+      "fnr": 0.5,
+      "fpr": 0.1,
+      "pr_auc": 0.5833333333333333,
+      "precision": 0.5,
+      "predicted": 2,
+      "recall": 0.5,
+      "roc_auc": 0.9,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 1
+    },
+    "POLICY_VIOLATION": {
+      "f1": 0.5,
+      "false_negative": 1,
+      "false_positive": 1,
+      "fnr": 0.5,
+      "fpr": 0.1,
+      "pr_auc": 0.41666666666666663,
+      "precision": 0.5,
+      "predicted": 2,
+      "recall": 0.5,
+      "roc_auc": 0.75,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 1
+    },
+    "PRIVACY_RISK": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 1,
+      "fnr": 1.0,
+      "fpr": 0.1,
+      "pr_auc": 0.30952380952380953,
+      "precision": 0.0,
+      "predicted": 1,
+      "recall": 0.0,
+      "roc_auc": 0.65,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 0
+    },
+    "SUSPICIOUS_INPUT": {
+      "f1": 0.5,
+      "false_negative": 1,
+      "false_positive": 1,
+      "fnr": 0.5,
+      "fpr": 0.1,
+      "pr_auc": 0.5833333333333333,
+      "precision": 0.5,
+      "predicted": 2,
+      "recall": 0.5,
+      "roc_auc": 0.9,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 1
+    },
+    "UNKNOWN": {
+      "f1": 0.2857142857142857,
+      "false_negative": 1,
+      "false_positive": 4,
+      "fnr": 0.5,
+      "fpr": 0.4,
+      "pr_auc": 0.5833333333333334,
+      "precision": 0.2,
+      "predicted": 5,
+      "recall": 0.5,
+      "roc_auc": 0.5,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 6,
+      "true_positive": 1
+    }
+  },
+  "pr_auc_macro": 0.45714285714285713,
+  "precision_macro": 0.2833333333333333,
+  "precision_weighted": 0.2833333333333333,
+  "recall_macro": 0.3333333333333333,
+  "recall_weighted": 0.3333333333333333,
+  "roc_auc_macro": 0.7166666666666667,
+  "warnings": []
+}

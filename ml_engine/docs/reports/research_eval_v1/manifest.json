@@ -1,0 +1,772 @@
+{
+  "bootstrap_resamples": 2000,
+  "duration_seconds": 686.4242591000075,
+  "environment": {
+    "packages": {
+      "networkx": "3.4.2",
+      "numpy": "1.26.4",
+      "psutil": "7.2.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.15.3",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.15.0+cpu"
+    },
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9"
+  },
+  "experiments": [
+    {
+      "comparisons": 4,
+      "counts": {
+        "accepted": 5,
+        "completed": 5,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp01-rules-vs-ml",
+      "order": 1,
+      "protocol": {
+        "model_note": "The rule model is the baseline package's transparent keyword/regex detector. The three learned comparators span linear text, margin text and non-text metadata features.",
+        "models": [
+          "rule-keyword-tfidf",
+          "logreg-tfidf",
+          "svm-tfidf",
+          "rf-metadata"
+        ],
+        "primary_metric": "test macro-F1",
+        "secondary_metric": "test macro false-positive rate",
+        "selection": "Validation macro-F1 selects one model per seed after calibration; the test split is scored only after the selection lock is written.",
+        "split": "per-seed grouped synthetic train/validation/test"
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "title": "Experiment 1 - Rules versus traditional machine learning"
+    },
+    {
+      "comparisons": 4,
+      "counts": {
+        "accepted": 1,
+        "completed": 0,
+        "completed_frozen": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp02-traditional-vs-transformer",
+      "order": 2,
+      "protocol": {
+        "artifact_policy": "The transformer training runtime (transformers) is unavailable in this environment. The committed transformer and baseline artifacts are read as frozen evidence; no retraining is claimed.",
+        "fresh_measurement": false,
+        "inference": "Record-level paired bootstrap is descriptive; exact McNemar tests paired correctness on the same 12 records.",
+        "primary_metric": "test macro-F1",
+        "split": "seed-42 grouped synthetic test split (12 records)",
+        "systems": "Selected transformer, DistilBERT compute floor, logistic TF-IDF, linear SVM TF-IDF, random-forest metadata, and keyword rules."
+      },
+      "seeds": [
+        42
+      ],
+      "title": "Experiment 2 - Traditional machine learning versus transformers"
+    },
+    {
+      "comparisons": 30,
+      "counts": {
+        "accepted": 1,
+        "completed": 0,
+        "completed_frozen": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp03-individual-vs-hybrid",
+      "order": 3,
+      "protocol": {
+        "artifact_policy": "The committed hybrid run is read as frozen evidence. It contains validation and test predictions for every candidate, so paired record comparisons are available on both splits.",
+        "candidates": "hybrid:full, five individual detectors, five single-detector variants, and five leave-one-out ablations.",
+        "fresh_measurement": false,
+        "inference": "Paired record bootstrap and exact McNemar; these are descriptive because the run is a single frozen training seed.",
+        "primary_metric": "macro-F1 and false-benign-on-high-risk count",
+        "split": "seed-42 grouped synthetic validation and test splits (12 each)"
+      },
+      "seeds": [
+        42
+      ],
+      "title": "Experiment 3 - Individual detectors versus the hybrid ensemble"
+    },
+    {
+      "comparisons": 3,
+      "counts": {
+        "accepted": 10,
+        "completed": 10,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp04-behavioral-vs-nonbehavioral",
+      "order": 4,
+      "protocol": {
+        "primary_metric": "binary macro-F1 on scored cases",
+        "proxy_note": "The multi-agent behavior agent is used as the behavioral proxy because no separate behavioral-analysis implementation exists.",
+        "regime": {
+          "n_cases": 200,
+          "noise": 1.1,
+          "signal_strength": 0.55
+        },
+        "split": "one synthetic case set per seed, scored in place",
+        "systems": "Threat, behavior and graph agents each receive only their own evidence slice; multi_all fuses all three."
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "title": "Experiment 4 - Behavioral versus non-behavioral classification"
+    },
+    {
+      "comparisons": 3,
+      "counts": {
+        "accepted": 5,
+        "completed": 5,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp05-graph-vs-nongraph",
+      "order": 5,
+      "protocol": {
+        "dataset": "4 train / 2 validation / 4 test synthetic organizations, one snapshot, 5-day duration.",
+        "model": "One 2-layer GCN, hidden width 32, 8 epochs, patience 4.",
+        "non_graph": "Feature-only 2-layer MLP with the same budget.",
+        "primary_metric": "test macro-F1",
+        "selection": "Validation macro-F1 selects a candidate inside each run; the pre-registered GCN versus MLP comparison is reported regardless of which candidate wins.",
+        "split": "organization-held-out synthetic graph splits"
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "title": "Experiment 5 - Graph versus non-graph classification"
+    },
+    {
+      "comparisons": 3,
+      "counts": {
+        "accepted": 5,
+        "completed": 5,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp06-static-vs-adaptive",
+      "order": 6,
+      "protocol": {
+        "drift_metrics": "Detector delay in samples and false-alarm episodes on the stable stream.",
+        "model_scenarios": [
+          "stable",
+          "covariate_abrupt",
+          "concept_abrupt",
+          "label_shift"
+        ],
+        "primary_metric": "post-drift macro-F1; adaptive uses post-promotion F1 when a candidate is promoted, otherwise the post-drift value",
+        "scenarios": [
+          "stable",
+          "covariate_abrupt",
+          "covariate_gradual",
+          "concept_abrupt",
+          "label_shift"
+        ],
+        "selection": "A candidate is promoted only after its evaluation beats the champion on the held-out evaluation window and passes the recorded McNemar gate.",
+        "stream": "1,800 samples, 500 reference samples, batch size 100, onset at 60% of the stream, 150 training epochs."
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "title": "Experiment 6 - Static versus adaptive models under synthetic drift"
+    },
+    {
+      "comparisons": 7,
+      "counts": {
+        "accepted": 10,
+        "completed": 10,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp07-single-vs-multi-agent",
+      "order": 7,
+      "protocol": {
+        "primary_metric": "binary macro-F1 on scored cases",
+        "regime": {
+          "n_cases": 200,
+          "noise": 1.1,
+          "signal_strength": 0.55
+        },
+        "regime_note": "The regime was chosen with one probe seed after the default regime produced near-ceiling scores. Treat the result as exploratory.",
+        "secondary_metrics": "unknown rate, review rate, pairwise disagreement, latency and agent invocations per case",
+        "split": "one synthetic case set per seed, scored in place",
+        "systems": [
+          "threat_only",
+          "behavior_only",
+          "graph_only",
+          "multi_all",
+          "multi_no_graph",
+          "multi_no_behavior",
+          "multi_no_threat",
+          "multi_stale_graph"
+        ]
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "title": "Experiment 7 - Single-agent versus multi-agent classification"
+    },
+    {
+      "comparisons": 4,
+      "counts": {
+        "accepted": 10,
+        "completed": 10,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp08-centralized-vs-federated",
+      "order": 8,
+      "protocol": {
+        "data": "2,400 synthetic samples, 24 features, 6 classes.",
+        "primary_metric": "final macro-F1 and final accuracy",
+        "scenarios": "Centralized, IID federations (4/8/16 clients), non-IID federations (4/8/16 at alpha 0.3 and 8 at alpha 0.05), partial participation, and a client-failure scenario.",
+        "secondary_metrics": "convergence round, completed rounds, client failures, rejected updates, wall time and measured communication bytes",
+        "training": "12 rounds, 8 local epochs, learning rate 0.4, L2 0.0001, full client participation except the explicit partial-participation scenario."
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "title": "Experiment 8 - Centralized versus federated training"
+    },
+    {
+      "comparisons": 5,
+      "counts": {
+        "accepted": 10,
+        "completed": 10,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp09-xai-fidelity-stability-overhead",
+      "order": 9,
+      "protocol": {
+        "configuration": "6 features, 16 background samples, 8 explained instances, 64 KernelSHAP samples, 8 integrated-gradient steps and 4 random subsets.",
+        "global_methods": "Permutation importance, mean-absolute SHAP and linear coefficients.",
+        "interpretation": "Fidelity and stability measure model behaviour. They do not show that an explanation is useful to a human reviewer or causally correct.",
+        "local_methods": "Exact Shapley, linear coefficients, KernelSHAP, integrated gradients and occlusion where applicable.",
+        "models": "Synthetic linear-additive, tree-ensemble and neural families.",
+        "primary_metrics": "Fidelity ratio, background and perturbation stability, top-k Jaccard, elapsed milliseconds and model evaluations."
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "title": "Experiment 9 - Explanation fidelity, stability and overhead"
+    },
+    {
+      "comparisons": 4,
+      "counts": {
+        "accepted": 3,
+        "completed": 3,
+        "completed_frozen": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "duration_seconds": null,
+      "experiment_id": "exp10-resource-constraints",
+      "order": 10,
+      "protocol": {
+        "conditions": {
+          "default-threads": "Library default thread pools.",
+          "one-thread": "threadpoolctl limits all BLAS/OpenMP pools to one thread."
+        },
+        "limitations": "In-process single-host measurement; it is not a concurrent service benchmark and does not include network or queueing effects.",
+        "measurement": "Eight repeated batch and per-record inference passes after one warm-up, plus tracemalloc peak allocation for a batch prediction.",
+        "models": [
+          "logreg-tfidf",
+          "svm-tfidf"
+        ],
+        "primary_metric": "throughput records/second and p95 per-record latency"
+      },
+      "seeds": [
+        101,
+        102,
+        103
+      ],
+      "title": "Experiment 10 - Performance under resource constraints"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 4171,
+      "path": "charts/exp01-rules-vs-ml.svg",
+      "sha256": "sha256:8a7b84e95c573289bf3e9771e19ebc6fdf26e5cafcd96be534b1fa6aacfc3888"
+    },
+    {
+      "bytes": 3838,
+      "path": "charts/exp02-frozen-transformer-vs-ml.svg",
+      "sha256": "sha256:f9fc43d652840366ead7c6f3b9223227ebaff0bc47a13871fe1dd49e945261fd"
+    },
+    {
+      "bytes": 3447,
+      "path": "charts/exp03-ablations.svg",
+      "sha256": "sha256:1711c7d35c91d94d2cc8ac2f42807e5fcea08012741e5ee8350ee5a98f7dddc8"
+    },
+    {
+      "bytes": 4084,
+      "path": "charts/exp03-individual-vs-hybrid.svg",
+      "sha256": "sha256:9bb3f8055d6401ffe09621eca983d9da2b8b1485a0ff70bcf5b5acb88334f43c"
+    },
+    {
+      "bytes": 4182,
+      "path": "charts/exp04-behavioral-vs-nonbehavioral.svg",
+      "sha256": "sha256:340ff6db8f40cf1b59bfda6443d06dc68e10c750388d257abac1356a695603c5"
+    },
+    {
+      "bytes": 4209,
+      "path": "charts/exp05-graph-vs-nongraph.svg",
+      "sha256": "sha256:eff1485a9bcc1b15973cccd7d39ce3844d38ad984a4ba7b24213417f414dc7fa"
+    },
+    {
+      "bytes": 5954,
+      "path": "charts/exp06-concept-drift-curve.svg",
+      "sha256": "sha256:df543c414f07319dc61e5d509f1f8a8c109b3fbb817c563f9083443dc8245a2b"
+    },
+    {
+      "bytes": 5120,
+      "path": "charts/exp06-static-vs-adaptive.svg",
+      "sha256": "sha256:71ede97648aaf58377cf1affec46ce34cb0adaf8a8f647999c7185312dd47af9"
+    },
+    {
+      "bytes": 4723,
+      "path": "charts/exp07-ablations.svg",
+      "sha256": "sha256:410f445c2c982fe2efd5310cbd9d45326751a23e4a14956017ef4cb19b3d0104"
+    },
+    {
+      "bytes": 6504,
+      "path": "charts/exp07-single-vs-multi-agent.svg",
+      "sha256": "sha256:c419a8fc876088d2469fd164be83b3ebb7b18e736105a00f25206e0c950c0a8e"
+    },
+    {
+      "bytes": 4171,
+      "path": "charts/exp08-centralized-vs-federated.svg",
+      "sha256": "sha256:3bb97d478689dd01dd1b72e78859d119708a90a411bd0832b97826038fb8095f"
+    },
+    {
+      "bytes": 3332,
+      "path": "charts/exp09-xai-tradeoff.svg",
+      "sha256": "sha256:476ae6ade8683f957079f6f62985b2e77e55152c740ce81181ee54e27beafdff"
+    },
+    {
+      "bytes": 4208,
+      "path": "charts/exp10-latency.svg",
+      "sha256": "sha256:f71f00aefcc68b9e24789f6bdcc28be50b9b430727dbc84a9f97862d4059b9cf"
+    },
+    {
+      "bytes": 4229,
+      "path": "charts/exp10-throughput.svg",
+      "sha256": "sha256:b45ac7263470330869f68718b51cdfa46726c5885e12ff212053db813ef21d3c"
+    },
+    {
+      "bytes": 19132,
+      "path": "findings.md",
+      "sha256": "sha256:ca8bb373ea0f8af67d729f36aee059273ff07604412ddeab25bef1e19a9d1e14"
+    },
+    {
+      "bytes": 4298,
+      "path": "limitations.md",
+      "sha256": "sha256:f9d91b226864f7fd8dc5080fa6a9354c9807d31a68eca4fb4da8c73f44d16471"
+    },
+    {
+      "bytes": 6542,
+      "path": "protocol.md",
+      "sha256": "sha256:4325b357bf5672884d5e6bda60f77a4b31424a29b6261f79fa5f9c66c1261a3b"
+    },
+    {
+      "bytes": 2730,
+      "path": "README.md",
+      "sha256": "sha256:af59adcc4f40de4ada2f949c405042defd3624956487e0dcfd9e61599cda9053"
+    },
+    {
+      "bytes": 3875656,
+      "path": "results.json",
+      "sha256": "sha256:90625ce3e657528e6fcbb60e251a4e0a5379ca6e5d072500373310f817518b89"
+    },
+    {
+      "bytes": 53082,
+      "path": "results.md",
+      "sha256": "sha256:1d6c35cbbc8b20d0db77a6da66ecf0e12736cede5f480aebf3b7b2edb41ee50a"
+    },
+    {
+      "bytes": 6356,
+      "path": "runs/exp01-rules-vs-ml/seed-101.json",
+      "sha256": "sha256:ebff8f8758623ce2e300b450d1bc916f3a58b4f704c6bda09307bc6f0f3d4b4a"
+    },
+    {
+      "bytes": 6289,
+      "path": "runs/exp01-rules-vs-ml/seed-102.json",
+      "sha256": "sha256:91dc868827edefb3641ab7a2938b9cc0d16ba8bc1e8a3efdfb8683021e492088"
+    },
+    {
+      "bytes": 6360,
+      "path": "runs/exp01-rules-vs-ml/seed-103.json",
+      "sha256": "sha256:b1c5254e58433d6669d8ab333e7a0d145e4c37b08721277e23a41306c85bb5b8"
+    },
+    {
+      "bytes": 6288,
+      "path": "runs/exp01-rules-vs-ml/seed-104.json",
+      "sha256": "sha256:ed2e576233a17774a67fb0fd9accece604d1fff7c600b39109240235eac96324"
+    },
+    {
+      "bytes": 6389,
+      "path": "runs/exp01-rules-vs-ml/seed-105.json",
+      "sha256": "sha256:45399414e774d19533d1cde494e1f3b0aafa2b3cd711fce48b899d144aeac5e5"
+    },
+    {
+      "bytes": 16065,
+      "path": "runs/exp02-traditional-vs-transformer/seed-42.json",
+      "sha256": "sha256:356ac548e70e2d1c3b084f29d9b4c512cb6242048abafb4ef81b6fec9cf3a25b"
+    },
+    {
+      "bytes": 91690,
+      "path": "runs/exp03-individual-vs-hybrid/seed-42.json",
+      "sha256": "sha256:e35e7fed15ac9137d3dc1a5767a0cccffd78b27619838cba01c7aaaa59557156"
+    },
+    {
+      "bytes": 5389,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-101.json",
+      "sha256": "sha256:49b830cfb99bfc0c30d1b9303de72cc8e419272b82f727982ca9103700b89759"
+    },
+    {
+      "bytes": 5398,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-102.json",
+      "sha256": "sha256:b97e4eb53198981352e6850b6240fe32c5751848d5d5e11923dea81eefb37f39"
+    },
+    {
+      "bytes": 5407,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-103.json",
+      "sha256": "sha256:04b26f0cf262f52d79b8fc9b6ca97280bb1f1cb3523c44f1afe272d1bb6a81e2"
+    },
+    {
+      "bytes": 5386,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-104.json",
+      "sha256": "sha256:4329160911998073c8a3326fd82d25f4dcf061d723c10d4be1d4d59dedba771d"
+    },
+    {
+      "bytes": 5326,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-105.json",
+      "sha256": "sha256:2c04f106f0bbbd74a5e1cad38a426764594595b395bd70ca0d9e5888c01c7f1d"
+    },
+    {
+      "bytes": 5388,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-106.json",
+      "sha256": "sha256:66b723e5d2a293b54a1a90da411461ac5cd61d623f1c2796233e5b6301239ffc"
+    },
+    {
+      "bytes": 5386,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-107.json",
+      "sha256": "sha256:e4f062f58fe553cbc714cb325b8a443484c98970f7c94c9b22382407062a6fc8"
+    },
+    {
+      "bytes": 5402,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-108.json",
+      "sha256": "sha256:125928729d26300c7e7d668bb678421957519266872808ed8f3b155231002db5"
+    },
+    {
+      "bytes": 5396,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-109.json",
+      "sha256": "sha256:6638bcd6b01adaaf2ac1cb9da858d457e93539fa9cb3ba5af48eaa34ea9bf802"
+    },
+    {
+      "bytes": 5407,
+      "path": "runs/exp04-behavioral-vs-nonbehavioral/seed-110.json",
+      "sha256": "sha256:9c8646c4f4e8762018a6863448e1eaf8012ba6905a6b1c8f161af08236590bd7"
+    },
+    {
+      "bytes": 7051,
+      "path": "runs/exp05-graph-vs-nongraph/seed-101.json",
+      "sha256": "sha256:95e6a4dbcdc7c809414e182115f49b975b90f0195036bd5360132fdd1493eaaf"
+    },
+    {
+      "bytes": 7071,
+      "path": "runs/exp05-graph-vs-nongraph/seed-102.json",
+      "sha256": "sha256:5854cf627fa59aac103ab6ebc02c7c632dc0d6757bd85f60a13c6367cb0705d8"
+    },
+    {
+      "bytes": 7064,
+      "path": "runs/exp05-graph-vs-nongraph/seed-103.json",
+      "sha256": "sha256:0706d8ae4f0e0157492eecbd51dd7900235627ad27dcbcaa13533bbe1be1bfc7"
+    },
+    {
+      "bytes": 7005,
+      "path": "runs/exp05-graph-vs-nongraph/seed-104.json",
+      "sha256": "sha256:f5a4c6951548e319f6b57cf10bf92cf6e8312f6a6e1df5a4c43e2559de2e032b"
+    },
+    {
+      "bytes": 7017,
+      "path": "runs/exp05-graph-vs-nongraph/seed-105.json",
+      "sha256": "sha256:4fd8e5f773eabc8abcf6eee6a01e9897676509e0812679a3f46b13ed24d25aa6"
+    },
+    {
+      "bytes": 50793,
+      "path": "runs/exp06-static-vs-adaptive/seed-101.json",
+      "sha256": "sha256:6e756ae90591dbf6daccbfca8e7029b56e5f9f63b6d3142734197dcfa19eaaf7"
+    },
+    {
+      "bytes": 49621,
+      "path": "runs/exp06-static-vs-adaptive/seed-102.json",
+      "sha256": "sha256:dde2e4f47a191d2ac0d3126b3800a5fa0b38bb74e75f49e19958de5e196efc7a"
+    },
+    {
+      "bytes": 49405,
+      "path": "runs/exp06-static-vs-adaptive/seed-103.json",
+      "sha256": "sha256:cfeca7ed5452414629a66c3c853164206b4512d235434a27cb44c09f174dcd18"
+    },
+    {
+      "bytes": 49629,
+      "path": "runs/exp06-static-vs-adaptive/seed-104.json",
+      "sha256": "sha256:f37dcd41a4c5624059ecc157e2b9619b03ea407b62d4674ee93f6d9186af2a72"
+    },
+    {
+      "bytes": 49920,
+      "path": "runs/exp06-static-vs-adaptive/seed-105.json",
+      "sha256": "sha256:9a6ff5eaecfe106f1de4d31a1f3de7d4295fa9a7e0bb97ca1275a98d424de3f8"
+    },
+    {
+      "bytes": 9756,
+      "path": "runs/exp07-single-vs-multi-agent/seed-101.json",
+      "sha256": "sha256:7beed0a36ae914e11ac1f26d4e7cc180a83e5db6b20e13bc97d620214f5c969b"
+    },
+    {
+      "bytes": 9747,
+      "path": "runs/exp07-single-vs-multi-agent/seed-102.json",
+      "sha256": "sha256:723b9bb7c543878f3d8ca17f53161ae78b0f586662947a229599d4ef811f84cd"
+    },
+    {
+      "bytes": 9732,
+      "path": "runs/exp07-single-vs-multi-agent/seed-103.json",
+      "sha256": "sha256:6563b7545bf5c427b107af172fbee104b525a31e51272b2f1e28a3139e6bcd72"
+    },
+    {
+      "bytes": 9716,
+      "path": "runs/exp07-single-vs-multi-agent/seed-104.json",
+      "sha256": "sha256:b84ab0612f9feb2e01072a4f7cf59e55e01dfc8571f97ea9bdd00861a2302667"
+    },
+    {
+      "bytes": 9642,
+      "path": "runs/exp07-single-vs-multi-agent/seed-105.json",
+      "sha256": "sha256:405af7681cf7e433ef610fa7a0489470404ed72d93b37b20e8ab7757510252aa"
+    },
+    {
+      "bytes": 9740,
+      "path": "runs/exp07-single-vs-multi-agent/seed-106.json",
+      "sha256": "sha256:82f98719f48921ed118f3ae1251eb57ded61e40d5bb71e12ca13144f73e9124f"
+    },
+    {
+      "bytes": 9747,
+      "path": "runs/exp07-single-vs-multi-agent/seed-107.json",
+      "sha256": "sha256:0fb49b9990b6dec9d12e04056108839c2362e92a12616f66a5951264987848d4"
+    },
+    {
+      "bytes": 9741,
+      "path": "runs/exp07-single-vs-multi-agent/seed-108.json",
+      "sha256": "sha256:f2787654fa3ae9448003629bc53af426c6aa5a3e60f91d4103c8b3347b950fd5"
+    },
+    {
+      "bytes": 9759,
+      "path": "runs/exp07-single-vs-multi-agent/seed-109.json",
+      "sha256": "sha256:354bc1387270dc4b2cd6ca33523d95bef863ce67793d3b58cf68e07db66cd4e9"
+    },
+    {
+      "bytes": 9744,
+      "path": "runs/exp07-single-vs-multi-agent/seed-110.json",
+      "sha256": "sha256:aad96cd31af1144b39287b85fe72a665b2d9fb47406a7e550620530474808c28"
+    },
+    {
+      "bytes": 182403,
+      "path": "runs/exp08-centralized-vs-federated/seed-101.json",
+      "sha256": "sha256:b8fda7277b2cddb0d7eb31f9488de2fb7e3859b1f42e0a0b1a518994e4eb6678"
+    },
+    {
+      "bytes": 182307,
+      "path": "runs/exp08-centralized-vs-federated/seed-102.json",
+      "sha256": "sha256:d05aaa71e95fd4f0e52a96c4f0328f7fcb80cf52d214c26cc2a289652eaf260f"
+    },
+    {
+      "bytes": 182466,
+      "path": "runs/exp08-centralized-vs-federated/seed-103.json",
+      "sha256": "sha256:a78a0648b79fae67b501e8116d8e6e550780847bac60626ce96ad6d1e6d3309d"
+    },
+    {
+      "bytes": 182471,
+      "path": "runs/exp08-centralized-vs-federated/seed-104.json",
+      "sha256": "sha256:7f5a5146ca1d0b85cf3c166c067604928e6340f9e0c84d4e04bf1976a267e06c"
+    },
+    {
+      "bytes": 182461,
+      "path": "runs/exp08-centralized-vs-federated/seed-105.json",
+      "sha256": "sha256:528f9b55a6d2c159312d4dd6a8054c868981580caa328b19c18485bfdbcb5753"
+    },
+    {
+      "bytes": 182236,
+      "path": "runs/exp08-centralized-vs-federated/seed-106.json",
+      "sha256": "sha256:3658c0c903cf3dae508cd35e70d1fb43696727f873223b7505c189b173d38c76"
+    },
+    {
+      "bytes": 182212,
+      "path": "runs/exp08-centralized-vs-federated/seed-107.json",
+      "sha256": "sha256:3e05fee417ac853fb61710ef6b9de95e98a2ac239b18fbffa8e4a859562787c2"
+    },
+    {
+      "bytes": 182308,
+      "path": "runs/exp08-centralized-vs-federated/seed-108.json",
+      "sha256": "sha256:8c5a05a055520734f47ebf4529f461503754c1eae9282d9c92cdb3621857334c"
+    },
+    {
+      "bytes": 182373,
+      "path": "runs/exp08-centralized-vs-federated/seed-109.json",
+      "sha256": "sha256:11e1a03180934e3470947a000c3cf160f7ef13f8e3ae4e7a33cb77800fda6592"
+    },
+    {
+      "bytes": 182080,
+      "path": "runs/exp08-centralized-vs-federated/seed-110.json",
+      "sha256": "sha256:3647c8fc6f6b925700f941fc96caa0408b42bd0e61f665b0ac8d53332aa69a80"
+    },
+    {
+      "bytes": 13127,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-101.json",
+      "sha256": "sha256:ffb2ae03b032b421c298347d792fa3b29248d78c903bb6cae9af4b9f7f7d5c88"
+    },
+    {
+      "bytes": 13175,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-102.json",
+      "sha256": "sha256:4ecffdc567b618ab358b62ec953e15911c255dc2ccfd90bc8b758eedbc61df58"
+    },
+    {
+      "bytes": 13108,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-103.json",
+      "sha256": "sha256:ef9d786eac5d9c0d595c6ff82635b3ab8265460d69b4b66a54f7b1968087e944"
+    },
+    {
+      "bytes": 13175,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-104.json",
+      "sha256": "sha256:23423dd8f95e9302a734e0f0d860d8e3afdbc012af454991bc2cd9033a3bc05c"
+    },
+    {
+      "bytes": 13199,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-105.json",
+      "sha256": "sha256:aef2343a93c41295bb5d33e1b38a7283eba364bf9536ad4d47f085c49553df22"
+    },
+    {
+      "bytes": 13161,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-106.json",
+      "sha256": "sha256:573f5503fc798bb2e135db8ac044cb98ad4d51fc7c2c2bfafa520aaa9c37c360"
+    },
+    {
+      "bytes": 13149,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-107.json",
+      "sha256": "sha256:4bae424dc3c58546c91e89900af607e0f6fbd8348fe4a25fb8976a8bc9e892a5"
+    },
+    {
+      "bytes": 13141,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-108.json",
+      "sha256": "sha256:b79fbee8aaf264775b3038ce1934488f3327fc01a1cdc1e7837b88e4c179e390"
+    },
+    {
+      "bytes": 13187,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-109.json",
+      "sha256": "sha256:f34245b6aa89fb8b7b2b38f7e0dea3fab68d0f5d5c3b121f6be388154decec9a"
+    },
+    {
+      "bytes": 13151,
+      "path": "runs/exp09-xai-fidelity-stability-overhead/seed-110.json",
+      "sha256": "sha256:f55ef815f5a4cd002826e4fbd16e7788471ebd287de2f9230f6bc70f02b458c0"
+    },
+    {
+      "bytes": 5345,
+      "path": "runs/exp10-resource-constraints/seed-101.json",
+      "sha256": "sha256:65c63603a712e771ae800f52976085301c2941f20dec2cdc454039b6af8d6aa9"
+    },
+    {
+      "bytes": 5043,
+      "path": "runs/exp10-resource-constraints/seed-102.json",
+      "sha256": "sha256:d85478813bf26d5cb05d5fc269c9e7580f9e36cad3e0fcc520872d7757958603"
+    },
+    {
+      "bytes": 5265,
+      "path": "runs/exp10-resource-constraints/seed-103.json",
+      "sha256": "sha256:58d229b961f28bfb39b61099fdea7a415af49ccbfb2e644ba81ce31ae5002c7b"
+    }
+  ],
+  "generated_at": "2026-12-03T16:12:39.724628+00:00",
+  "git": {
+    "branch": "feature/ml-pipeline",
+    "commit": "6901e84969e67b554803faddf02229fd98d23d24",
+    "dirty": true
+  },
+  "notes": [
+    "All results are advisory and synthetic-data-based unless a frozen artifact is explicitly identified.",
+    "Manifest hashes cover every generated file except manifest.json itself."
+  ],
+  "output_dir": "ml_engine\\docs\\reports\\research_eval_v1",
+  "quick": false,
+  "schema_version": "1.0.0",
+  "started_at": "2026-12-03T16:12:39.257457+00:00",
+  "workdir": "ml_engine\\experiments\\research_eval_work"
+}

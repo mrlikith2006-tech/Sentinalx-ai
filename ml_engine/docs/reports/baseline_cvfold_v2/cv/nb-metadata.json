@@ -1,0 +1,164 @@
+{
+  "backend": "sklearn_grid_search",
+  "best_params": {
+    "alpha": 0.1
+  },
+  "cv_feature_fits": [
+    {
+      "feature_set": "metadata",
+      "fit_record_ids_sha256": "cc39331609cd99264b2069535f85cd709ff0e7f23db74a864625aa0ad10b7c8c",
+      "fold": 0,
+      "n_features": 12,
+      "tfidf_vocabulary_size": 0,
+      "training_groups": 18,
+      "training_records": 36,
+      "validation_groups": 6,
+      "validation_records": 12,
+      "vocabulary_hash": "sha256:39904c26713e0de63c32cc45e60a2ced45c983f59a7a84a098c227d1fb4336f0"
+    },
+    {
+      "feature_set": "metadata",
+      "fit_record_ids_sha256": "b98a060a5fb8c7a1f81598f4895d1d4693489532ff997035cd44e0fa044e8086",
+      "fold": 1,
+      "n_features": 12,
+      "tfidf_vocabulary_size": 0,
+      "training_groups": 18,
+      "training_records": 36,
+      "validation_groups": 6,
+      "validation_records": 12,
+      "vocabulary_hash": "sha256:39904c26713e0de63c32cc45e60a2ced45c983f59a7a84a098c227d1fb4336f0"
+    },
+    {
+      "feature_set": "metadata",
+      "fit_record_ids_sha256": "7614b50b55fd15d7f256cd7c169b30d3edc630a76caa37a2efe5eade71f095de",
+      "fold": 2,
+      "n_features": 12,
+      "tfidf_vocabulary_size": 0,
+      "training_groups": 18,
+      "training_records": 36,
+      "validation_groups": 6,
+      "validation_records": 12,
+      "vocabulary_hash": "sha256:39904c26713e0de63c32cc45e60a2ced45c983f59a7a84a098c227d1fb4336f0"
+    },
+    {
+      "feature_set": "metadata",
+      "fit_record_ids_sha256": "f2f95bba61a8f29b5f24f29c1830445a570c001b3596d4fbb8f1d3ecccd32ace",
+      "fold": 3,
+      "n_features": 12,
+      "tfidf_vocabulary_size": 0,
+      "training_groups": 18,
+      "training_records": 36,
+      "validation_groups": 6,
+      "validation_records": 12,
+      "vocabulary_hash": "sha256:39904c26713e0de63c32cc45e60a2ced45c983f59a7a84a098c227d1fb4336f0"
+    }
+  ],
+  "cv_mean_macro_f1": 0.17509920634920637,
+  "cv_results": [
+    {
+      "mean_test_score": 0.17509920634920637,
+      "params": {
+        "alpha": 0.1
+      },
+      "rank_test_score": 1,
+      "split_scores": [
+        0.17777777777777778,
+        0.2555555555555556,
+        0.041666666666666664,
+        0.2253968253968254
+      ],
+      "std_test_score": 0.08187565572333438
+    },
+    {
+      "mean_test_score": 0.11237373737373738,
+      "params": {
+        "alpha": 0.5
+      },
+      "rank_test_score": 2,
+      "split_scores": [
+        0.03333333333333333,
+        0.16666666666666666,
+        0.05555555555555555,
+        0.19393939393939394
+      ],
+      "std_test_score": 0.06905861596895049
+    },
+    {
+      "mean_test_score": 0.10392385392385392,
+      "params": {
+        "alpha": 1.0
+      },
+      "rank_test_score": 3,
+      "split_scores": [
+        0.030303030303030304,
+        0.1623931623931624,
+        0.06060606060606061,
+        0.1623931623931624
+      ],
+      "std_test_score": 0.05944278121498391
+    }
+  ],
+  "cv_scores": [
+    0.17777777777777778,
+    0.2555555555555556,
+    0.041666666666666664,
+    0.2253968253968254
+  ],
+  "cv_std_macro_f1": 0.08187565572333438,
+  "early_stopped": false,
+  "fallback_reason": null,
+  "fit_peak_bytes": 67953,
+  "n_candidates": 3,
+  "n_splits": 4,
+  "n_trials_requested": 3,
+  "optimization_schema_version": "1.0.0",
+  "search_seconds": 0.32099590002326295,
+  "strategy": "grid",
+  "timeout_seconds": null,
+  "trials": [
+    {
+      "mean_test_score": 0.17509920634920637,
+      "params": {
+        "alpha": 0.1
+      },
+      "rank_test_score": 1,
+      "split_scores": [
+        0.17777777777777778,
+        0.2555555555555556,
+        0.041666666666666664,
+        0.2253968253968254
+      ],
+      "std_test_score": 0.08187565572333438
+    },
+    {
+      "mean_test_score": 0.11237373737373738,
+      "params": {
+        "alpha": 0.5
+      },
+      "rank_test_score": 2,
+      "split_scores": [
+        0.03333333333333333,
+        0.16666666666666666,
+        0.05555555555555555,
+        0.19393939393939394
+      ],
+      "std_test_score": 0.06905861596895049
+    },
+    {
+      "mean_test_score": 0.10392385392385392,
+      "params": {
+        "alpha": 1.0
+      },
+      "rank_test_score": 3,
+      "split_scores": [
+        0.030303030303030304,
+        0.1623931623931624,
+        0.06060606060606061,
+        0.1623931623931624
+      ],
+      "std_test_score": 0.05944278121498391
+    }
+  ],
+  "warnings": [],
+  "weighting_applied": true
+}

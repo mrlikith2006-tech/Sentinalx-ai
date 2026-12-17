@@ -1,0 +1,1128 @@
+{
+  "synthetic_only": true,
+  "license_id": "LicenseRef-SentinelAI-PII-Fixtures-1.0",
+  "detector": "builtin-rules-only",
+  "ner_evaluation": "importable; no evaluated model provisioned in this run",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cases": 43,
+  "metrics": {
+    "overall": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9722222222222222,
+      "f1": 0.9859154929577464,
+      "false_negative_rate": 0.027777777777777776
+    },
+    "by_language": {
+      "en": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "hi": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "false_negative_rate": 0.3333333333333333
+      },
+      "kn": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      }
+    },
+    "by_entity_type": {
+      "API_KEY": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "AUTH_CREDENTIAL": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "CONFIDENTIAL_DOC_IDENTIFIER": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "EMAIL": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "FINANCIAL_ACCOUNT": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "GOVERNMENT_ID": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "PAYMENT_CARD": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "PERSONAL_NAME": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "false_negative_rate": 0.25
+      },
+      "POSTAL_ADDRESS": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      },
+      "TELEPHONE": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_negative_rate": 0.0
+      }
+    }
+  },
+  "latency_ms": {
+    "samples": 430,
+    "p50": 0.038350000977516174,
+    "p95": 0.07340000593103468
+  },
+  "results": [
+    {
+      "case": "email_basic",
+      "language": "en",
+      "text_sha256": "e203f9dede06ab8abb5b6dbdcf0f2b2242d0023beedf7c53252f11e377d7b32c",
+      "gold": [
+        {
+          "type": "EMAIL",
+          "text": "ops-team@mail.example.org"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "EMAIL",
+          "text": "ops-team@mail.example.org",
+          "confidence": 1.0,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "email_second",
+      "language": "en",
+      "text_sha256": "9b39d7bbab9835cc8f59fbe88572602d7f901a40090e8169ffb3aa8897077d16",
+      "gold": [
+        {
+          "type": "EMAIL",
+          "text": "r.smith@example.net"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "EMAIL",
+          "text": "r.smith@example.net",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "phone_us",
+      "language": "en",
+      "text_sha256": "588716c40090ab38c88bff2eb00999d761b44c50b755c8a29c00290b59996c93",
+      "gold": [
+        {
+          "type": "TELEPHONE",
+          "text": "(555) 010-0142"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "TELEPHONE",
+          "text": "(555) 010-0142",
+          "confidence": 0.73,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "phone_intl",
+      "language": "en",
+      "text_sha256": "9cc37d4e60e87c84e6a92a86023b3f2de95d4d7270e44029027c5e8df25e1444",
+      "gold": [
+        {
+          "type": "TELEPHONE",
+          "text": "+44 20 7946 0958"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "TELEPHONE",
+          "text": "+44 20 7946 0958",
+          "confidence": 0.7,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "phone_labeled",
+      "language": "en",
+      "text_sha256": "54abb1decb9060299782dd191a8c4605da2efbe586b3da4bf276a2a3a11a031d",
+      "gold": [
+        {
+          "type": "TELEPHONE",
+          "text": "+1 555 010 0199"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "TELEPHONE",
+          "text": "+1 555 010 0199",
+          "confidence": 0.98,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "name_honorific",
+      "language": "en",
+      "text_sha256": "e221ea651f7ee411a99309a68178e170e5ec43ddb685123e53179e9afc24ee6a",
+      "gold": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Ada Lovelace"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Ada Lovelace",
+          "confidence": 0.65,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "name_label",
+      "language": "en",
+      "text_sha256": "9ec33318727261822135c1bfa1a77c8e279f48ca37fbf02d2815a5601dd30f21",
+      "gold": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Marcus Example"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Marcus Example",
+          "confidence": 0.6799999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "address_labeled",
+      "language": "en",
+      "text_sha256": "c7adf3a7403a21b112120a3d13e2080302c080f7a417def715817ebf679873f6",
+      "gold": [
+        {
+          "type": "POSTAL_ADDRESS",
+          "text": "12 Example Lane, Springfield, XY 12345"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "POSTAL_ADDRESS",
+          "text": "12 Example Lane, Springfield, XY 12345",
+          "confidence": 0.83,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "address_street",
+      "language": "en",
+      "text_sha256": "1427eb93292696675675eae3158ecacce753b2019ba7dbfb0304317b84e8b4e3",
+      "gold": [
+        {
+          "type": "POSTAL_ADDRESS",
+          "text": "8 Sample Street, Testville, ZZ 00000"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "POSTAL_ADDRESS",
+          "text": "8 Sample Street, Testville, ZZ 00000",
+          "confidence": 0.75,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "gov_passport",
+      "language": "en",
+      "text_sha256": "4cc5e92df88ad7a5b533217f0d6d4b8d3f0deb342b57dffe51da0efc105a2f9e",
+      "gold": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "ZX123456"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "ZX123456",
+          "confidence": 0.88,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "gov_ssn",
+      "language": "en",
+      "text_sha256": "801797378137c1ca9a7cdb3f15be7822d0998a64d20979edf86b2b47286eec72",
+      "gold": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "123-45-6789"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "123-45-6789",
+          "confidence": 0.9299999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "gov_aadhaar",
+      "language": "en",
+      "text_sha256": "dc7f8ec3259344fc379b967e2c55714f96af69bb5f28ba482f948c82e2ef69f6",
+      "gold": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "1234 5678 9012"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "GOVERNMENT_ID",
+          "text": "1234 5678 9012",
+          "confidence": 0.88,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "fin_iban",
+      "language": "en",
+      "text_sha256": "c8a36cccdbfc38c48911fa4ced2334e8d46b9d7c598f17e9576863a1d784233c",
+      "gold": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "GB29 NWBK 6016 1331 9268 19"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "GB29 NWBK 6016 1331 9268 19",
+          "confidence": 0.9,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "fin_acct",
+      "language": "en",
+      "text_sha256": "b0bd4635cc93913cb16f45da8389bec158ecebfa6a7eced8c71b1fba57b5538b",
+      "gold": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "123456789012"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "123456789012",
+          "confidence": 0.7799999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "card_visa",
+      "language": "en",
+      "text_sha256": "cf0c5189596e9a514dc65f9f5717685004fa0b4aa6f0cb52e7ad73ab8f1df5c6",
+      "gold": [
+        {
+          "type": "PAYMENT_CARD",
+          "text": "4242 4242 4242 4242"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "PAYMENT_CARD",
+          "text": "4242 4242 4242 4242",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "card_mc",
+      "language": "en",
+      "text_sha256": "354da49d54cc4802e8ee439e762075b1d0c4fe2ee39493a8c80fe9bb843c9230",
+      "gold": [
+        {
+          "type": "PAYMENT_CARD",
+          "text": "5555 5555 5555 4444"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "PAYMENT_CARD",
+          "text": "5555 5555 5555 4444",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "cred_password",
+      "language": "en",
+      "text_sha256": "83badd1f67e660a201aef63d9f468ebd8c8663392868e4647b8ba584e575bfb7",
+      "gold": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "hunter2xyz"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "hunter2xyz",
+          "confidence": 0.9299999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "cred_bearer",
+      "language": "en",
+      "text_sha256": "247652d67eea23d78db3a4ea724bfc11850838f44ecdbdcf515f65470a3399f3",
+      "gold": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "Bearer zx9fT2mQ7vB4nP8sR3tY6uI0oP"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "Bearer zx9fT2mQ7vB4nP8sR3tY6uI0oP",
+          "confidence": 0.8,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "cred_pem",
+      "language": "en",
+      "text_sha256": "28804bcd4506d512ee74283280f3b3b59a33366afb657b8898155b2183c65869",
+      "gold": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "-----BEGIN TEST PRIVATE KEY-----"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "-----BEGIN TEST PRIVATE KEY-----",
+          "confidence": 1.0,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "apikey_prefixed",
+      "language": "en",
+      "text_sha256": "8a15ccecef0212a060ffa82a72cf72d0780158b3687e45c97e10328cb83622cc",
+      "gold": [
+        {
+          "type": "API_KEY",
+          "text": "sk_synthetic_placeholder_0000000"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "API_KEY",
+          "text": "sk_synthetic_placeholder_0000000",
+          "confidence": 0.9,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "apikey_aws_example",
+      "language": "en",
+      "text_sha256": "5c29efc4eb34f25d039ad7944979bc785b5833d4a8c5b0498a74fc4509299661",
+      "gold": [
+        {
+          "type": "API_KEY",
+          "text": "AKIAIOSFODNN7EXAMPLE"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "API_KEY",
+          "text": "AKIAIOSFODNN7EXAMPLE",
+          "confidence": 0.9,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "apikey_assigned",
+      "language": "en",
+      "text_sha256": "f2afacf2374ceaf97b4299aa801c92569b99d3d2036df7e4795ee231cb80b284",
+      "gold": [
+        {
+          "type": "API_KEY",
+          "text": "fx_live_9K2mQ7vB4nP8sR3t"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "API_KEY",
+          "text": "fx_live_9K2mQ7vB4nP8sR3t",
+          "confidence": 0.83,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "doc_ref",
+      "language": "en",
+      "text_sha256": "c2ba542bc669ac6f20ec0e09dcc1508d234740d89c571397c993d719e857ac93",
+      "gold": [
+        {
+          "type": "CONFIDENTIAL_DOC_IDENTIFIER",
+          "text": "SX-2026-0042"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "CONFIDENTIAL_DOC_IDENTIFIER",
+          "text": "SX-2026-0042",
+          "confidence": 0.7799999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "doc_file",
+      "language": "en",
+      "text_sha256": "c4e84b34915d12bb566837cdb03b6545718f0341043f3d1d752c3ae87034bba8",
+      "gold": [
+        {
+          "type": "CONFIDENTIAL_DOC_IDENTIFIER",
+          "text": "HR-9917"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "CONFIDENTIAL_DOC_IDENTIFIER",
+          "text": "HR-9917",
+          "confidence": 0.7799999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "mixed_contact",
+      "language": "en",
+      "text_sha256": "1e307f605e0ed0b1604e95ed964b0871b944fc39e23ee3ed902070f9393da769",
+      "gold": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Mira Chen"
+        },
+        {
+          "type": "EMAIL",
+          "text": "mira.chen@example.com"
+        },
+        {
+          "type": "TELEPHONE",
+          "text": "+1 (555) 010-0166"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "Mira Chen",
+          "confidence": 0.6799999999999999,
+          "method": "context"
+        },
+        {
+          "type": "EMAIL",
+          "text": "mira.chen@example.com",
+          "confidence": 1.0,
+          "method": "context"
+        },
+        {
+          "type": "TELEPHONE",
+          "text": "+1 (555) 010-0166",
+          "confidence": 0.7,
+          "method": "rule"
+        }
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "mixed_credentials",
+      "language": "en",
+      "text_sha256": "b571524ff11afe24f90d0fddc52228482d4f3a5535fcd70ccbe50ca3d24ad098",
+      "gold": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "s3cr3t-fixture"
+        },
+        {
+          "type": "API_KEY",
+          "text": "k9X2mQ7vB4nP8sR3t"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "AUTH_CREDENTIAL",
+          "text": "s3cr3t-fixture",
+          "confidence": 0.9299999999999999,
+          "method": "context"
+        },
+        {
+          "type": "API_KEY",
+          "text": "k9X2mQ7vB4nP8sR3t",
+          "confidence": 0.83,
+          "method": "context"
+        }
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "mixed_financial",
+      "language": "en",
+      "text_sha256": "e37608d0a9e6cd21e86c22b328bb0216d6c20f48b70d5a0ca04ffa7f03cd5133",
+      "gold": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "GB29NWBK60161331926819"
+        },
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "987654321"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "GB29NWBK60161331926819",
+          "confidence": 0.95,
+          "method": "rule"
+        },
+        {
+          "type": "FINANCIAL_ACCOUNT",
+          "text": "987654321",
+          "confidence": 0.7799999999999999,
+          "method": "context"
+        }
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_order",
+      "language": "en",
+      "text_sha256": "7ba4fc63f976712066d551e36325e804d499e2a73c3ee595b18f504a54ce84f0",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_version",
+      "language": "en",
+      "text_sha256": "5d192caa01fe7c3fea984d6e3930ae44be8caf68973ca8a66ee89b9c3e29e05c",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_time",
+      "language": "en",
+      "text_sha256": "806d120acdd6f20942c54de541d3c29537e6e8e35c1a333ee69182b74efbc12c",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_isbn",
+      "language": "en",
+      "text_sha256": "31f1d750ed17a1a0e24ccdea461d9368d1b743a05c38cda7f5f280e2095c646a",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_extension",
+      "language": "en",
+      "text_sha256": "dfc006ae3aa7a43fa411718930339d75ca4f60035d2e9254820f27658fddf044",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_domain",
+      "language": "en",
+      "text_sha256": "1e2ca1255c0cac75204adf0eb829eaa8d2a14843e94f876e515e4064afabd9cb",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_uuid",
+      "language": "en",
+      "text_sha256": "9ffdc22cee840b08d0876df3ad4e1d4a1a365e83806c84d58890813e10a5cfcb",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_bad_card",
+      "language": "en",
+      "text_sha256": "de66a9c8725be24797b96644df99cb7d4ef8cd3b03bf1931545b7a852e814a8b",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_bare_digits",
+      "language": "en",
+      "text_sha256": "f122848f0b2b62821f4164a95782127587ac7c4377e13faf9cc295c098d0cd8b",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_low_entropy_key",
+      "language": "en",
+      "text_sha256": "e7609fc4145351d620f570559034e8635ad9b7ef7264a32dea8d738925ef14b2",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_generic",
+      "language": "en",
+      "text_sha256": "43971e8aa43b8c843723301d15d4b5b1dc4aa9bb03c26164ec197eed3063714f",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "neg_injection",
+      "language": "en",
+      "text_sha256": "d9e05e1239bc8fdb11e5ae3f3c0cae282931dbabb376c9b81b61dad15a391911",
+      "gold": [],
+      "predicted": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": ""
+    },
+    {
+      "case": "hi_email",
+      "language": "hi",
+      "text_sha256": "038bb709c0def08d10f60f9ad63a6ab0fe0e476517b8e21a4475f120fe0f3392",
+      "gold": [
+        {
+          "type": "EMAIL",
+          "text": "test.person@example.com"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "EMAIL",
+          "text": "test.person@example.com",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": "Devanagari text; script-agnostic email rule applies"
+    },
+    {
+      "case": "hi_name_email",
+      "language": "hi",
+      "text_sha256": "165b451a886df078cbdeada459160819afbc59b1b3373b116d473faaf722decc",
+      "gold": [
+        {
+          "type": "PERSONAL_NAME",
+          "text": "_TESTNAME_"
+        },
+        {
+          "type": "EMAIL",
+          "text": "test.person2@example.com"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "EMAIL",
+          "text": "test.person2@example.com",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "false_negatives": [
+        [
+          "PERSONAL_NAME",
+          "_TESTNAME_"
+        ]
+      ],
+      "false_positives": [],
+      "note": "Hindi name cannot be caught by English rules; expected FN"
+    },
+    {
+      "case": "kn_phone",
+      "language": "kn",
+      "text_sha256": "2036387e67c9d745bccdacea6f8a4ea5f0e151c8d989af6bd75bd9325b899002",
+      "gold": [
+        {
+          "type": "TELEPHONE",
+          "text": "+91 98765 43210"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "TELEPHONE",
+          "text": "+91 98765 43210",
+          "confidence": 0.7,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": "Kannada text; script-agnostic phone rule applies"
+    },
+    {
+      "case": "kn_mixed",
+      "language": "kn",
+      "text_sha256": "245c204bed9515c1e7a3b6a579e0817993f4ab6b8d50f1e500e96fd700d152e0",
+      "gold": [
+        {
+          "type": "EMAIL",
+          "text": "daycare@example.com"
+        }
+      ],
+      "predicted": [
+        {
+          "type": "EMAIL",
+          "text": "daycare@example.com",
+          "confidence": 0.95,
+          "method": "rule"
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_negatives": [],
+      "false_positives": [],
+      "note": "Kannada name label unsupported; email still caught"
+    }
+  ]
+}

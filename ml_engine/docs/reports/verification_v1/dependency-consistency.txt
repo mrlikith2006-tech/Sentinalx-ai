@@ -1,0 +1,1 @@
+aider-chat 0.86.2 has requirement python-dotenv==1.2.1, but you have python-dotenv 1.2.4.

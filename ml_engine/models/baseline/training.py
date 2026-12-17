@@ -6,6 +6,7 @@ calibration. The test split is not referenced here.
 """
 from __future__ import annotations
 
+import hashlib
 import time
 import tracemalloc
 from collections.abc import Sequence
@@ -17,8 +18,8 @@ from scipy import sparse
 from sklearn.base import BaseEstimator, ClassifierMixin, clone
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import log_loss
-from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import f1_score, log_loss
+from sklearn.model_selection import ParameterGrid
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import SVC
 
@@ -28,7 +29,7 @@ from ml_engine.models.baseline.config import (
     ModelSpec,
 )
 from ml_engine.models.baseline.data import FoldAssignment
-from ml_engine.models.baseline.features import FeatureBundle
+from ml_engine.models.baseline.features import FeatureBundle, build_feature_bundle
 from ml_engine.models.baseline.rules import RuleBasedClassifier
 from ml_engine.training.schema import ProcessedRecord
 
@@ -54,7 +55,7 @@ def balanced_sample_weights(labels: Sequence[str]) -> np.ndarray:
 
 
 class BalancedWeightClassifier(BaseEstimator, ClassifierMixin):
-    """Apply balanced sample weights inside GridSearchCV folds.
+    """Apply balanced sample weights inside one training partition.
 
     The wrapper computes weights from each fold's own labels, so class
     weighting never uses validation or test labels. If an estimator rejects
@@ -138,6 +139,7 @@ class TuningResult:
     search_seconds: float
     cv_results: tuple[dict[str, Any], ...]
     warnings: tuple[str, ...] = ()
+    cv_feature_fits: tuple[dict[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -152,6 +154,7 @@ class TuningResult:
             "search_seconds": self.search_seconds,
             "cv_results": list(self.cv_results),
             "warnings": list(self.warnings),
+            "cv_feature_fits": list(self.cv_feature_fits),
         }
 
 
@@ -167,37 +170,6 @@ def _jsonable(value: Any) -> Any:
     return value
 
 
-def _strip_estimator_prefix(params: dict[str, Any]) -> dict[str, Any]:
-    return {
-        str(key).removeprefix("estimator__"): value
-        for key, value in params.items()
-    }
-
-
-def _cv_rows(search: GridSearchCV) -> tuple[dict[str, Any], ...]:
-    results = search.cv_results_
-    rows: list[dict[str, Any]] = []
-    split_keys = sorted(
-        (key for key in results if key.startswith("split") and key.endswith("_test_score")),
-        key=lambda key: int(key.split("split", 1)[1].split("_", 1)[0]),
-    )
-    for index in range(len(results["params"])):
-        rows.append(
-            {
-                "params": _strip_estimator_prefix(
-                    _jsonable(results["params"][index])
-                ),
-                "mean_test_score": float(results["mean_test_score"][index]),
-                "std_test_score": float(results["std_test_score"][index]),
-                "rank_test_score": int(results["rank_test_score"][index]),
-                "split_scores": [
-                    float(results[key][index]) for key in split_keys
-                ],
-            }
-        )
-    return tuple(rows)
-
-
 def tune_model(
     features: FeatureBundle,
     records: Sequence[ProcessedRecord],
@@ -205,7 +177,12 @@ def tune_model(
     folds: FoldAssignment,
     spec: ModelSpec,
 ) -> TuningResult:
-    """Tune and fit a model using training records and group-aware folds."""
+    """Tune with fold-local preprocessing, then refit on all training records.
+
+    TF-IDF vocabulary/IDF and numeric scaling are learned independently inside
+    each CV training fold. The already-fitted ``features`` bundle is used only
+    for the final selected estimator fit on the complete training split.
+    """
     if spec.family is ModelFamily.RULE_BASED:
         rule = RuleBasedClassifier().fit(records)
         return TuningResult(
@@ -223,59 +200,121 @@ def tune_model(
             warnings=(),
         )
 
-    X = features.transform(records)
     y = np.asarray(labels, dtype=object)
-    wrapper = BalancedWeightClassifier(build_estimator(spec))
-    grid = {f"estimator__{key}": value for key, value in spec.param_grid.items()}
-    search = GridSearchCV(
-        estimator=wrapper,
-        param_grid=grid,
-        cv=folds.as_sklearn(),
-        scoring="f1_macro",
-        refit=True,
-        n_jobs=1,
-        error_score="raise",
-        return_train_score=False,
-        verbose=0,
-    )
+    if not folds.folds:
+        raise TrainingError("at least one group-aware fold is required for tuning")
+
+    candidates = list(ParameterGrid(spec.param_grid))
+    rows: list[dict[str, Any]] = [
+        {"params": _jsonable(params), "split_scores": []} for params in candidates
+    ]
+    feature_fits: list[dict[str, Any]] = []
+    fold_matrices: list[tuple[Any, Any, np.ndarray, np.ndarray]] = []
+    warnings: list[str] = []
     tracemalloc.start()
     start = time.perf_counter()
-    search.fit(X, y)
-    elapsed = time.perf_counter() - start
-    _, peak = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    best = search.best_estimator_
-    if best is None:  # pragma: no cover - refit=True guarantees an estimator
-        raise TrainingError("GridSearchCV did not produce a fitted estimator")
-    estimator = best.estimator_
-    split_scores = tuple(
-        float(item) for item in search.cv_results_.get("mean_test_score", [])
+    try:
+        for fold in folds.folds:
+            fold_train = [records[index] for index in fold.train_indices]
+            fold_validation = [records[index] for index in fold.validation_indices]
+            fold_labels = y[np.asarray(fold.train_indices, dtype=int)]
+            validation_labels = y[np.asarray(fold.validation_indices, dtype=int)]
+            fold_features = build_feature_bundle(
+                features.feature_set, features.config, fold_train
+            )
+            X_train = fold_features.transform(fold_train)
+            X_validation = fold_features.transform(fold_validation)
+            fold_matrices.append(
+                (X_train, X_validation, fold_labels, validation_labels)
+            )
+            feature_fits.append(
+                {
+                    "fold": fold.index,
+                    "training_records": len(fold_train),
+                    "validation_records": len(fold_validation),
+                    "training_groups": len(fold.train_groups),
+                    "validation_groups": len(fold.validation_groups),
+                    "feature_set": fold_features.feature_set.value,
+                    "n_features": fold_features.n_features,
+                    "tfidf_vocabulary_size": fold_features.tfidf_vocabulary_size,
+                    "vocabulary_hash": fold_features.vocabulary_hash,
+                    "fit_record_ids_sha256": hashlib.sha256(
+                        "\n".join(record.record_id for record in fold_train).encode(
+                            "utf-8"
+                        )
+                    ).hexdigest(),
+                }
+            )
+
+        for candidate_index, params in enumerate(candidates):
+            for fold_index, (
+                X_train,
+                X_validation,
+                fold_labels,
+                validation_labels,
+            ) in enumerate(fold_matrices):
+                estimator = build_estimator(spec)
+                estimator.set_params(**params)
+                weighted = BalancedWeightClassifier(estimator).fit(
+                    X_train, fold_labels
+                )
+                if not getattr(weighted, "weighting_applied_", False):
+                    warnings.append(
+                        "estimator rejected sample_weight in at least one CV fold"
+                    )
+                prediction = weighted.predict(X_validation)
+                score = f1_score(
+                    validation_labels, prediction, average="macro", zero_division=0
+                )
+                rows[candidate_index]["split_scores"].append(float(score))
+
+        means: list[float] = []
+        for row in rows:
+            scores = np.asarray(row["split_scores"], dtype=np.float64)
+            row["mean_test_score"] = float(scores.mean())
+            row["std_test_score"] = float(scores.std())
+            means.append(float(scores.mean()))
+        best_index = max(range(len(means)), key=means.__getitem__)
+        ordered_means = sorted(set(means), reverse=True)
+        for row, mean in zip(rows, means, strict=True):
+            row["rank_test_score"] = ordered_means.index(mean) + 1
+
+        X_full = features.transform(records)
+        best_estimator = build_estimator(spec)
+        best_estimator.set_params(**candidates[best_index])
+        refit = BalancedWeightClassifier(best_estimator).fit(X_full, y)
+        if not getattr(refit, "weighting_applied_", False):
+            warnings.append("estimator rejected sample_weight during final refit")
+        elapsed = time.perf_counter() - start
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+
+    chosen = rows[best_index]
+    cv_rows = tuple(
+        {
+            "params": row["params"],
+            "mean_test_score": row["mean_test_score"],
+            "std_test_score": row["std_test_score"],
+            "rank_test_score": row["rank_test_score"],
+            "split_scores": list(row["split_scores"]),
+        }
+        for row in rows
     )
-    warnings: list[str] = []
-    if not getattr(best, "weighting_applied_", False):
-        warnings.append("estimator rejected sample_weight; class weighting was not applied")
-    if len(split_scores) == 0:
-        warnings.append("no cross-validation scores were produced")
     return TuningResult(
-        estimator=estimator,
-        best_params=_strip_estimator_prefix(_jsonable(search.best_params_)),
-        cv_mean=float(search.best_score_) if search.best_score_ is not None else None,
-        cv_std=(
-            float(search.cv_results_["std_test_score"][search.best_index_])
-            if search.best_index_ is not None
-            else None
-        ),
-        cv_scores=tuple(
-            float(search.cv_results_[f"split{index}_test_score"][search.best_index_])
-            for index in range(len(folds.folds))
-        ),
-        n_candidates=len(search.cv_results_["params"]),
+        estimator=refit.estimator_,
+        best_params=dict(candidates[best_index]),
+        cv_mean=means[best_index],
+        cv_std=float(chosen["std_test_score"]),
+        cv_scores=tuple(float(item) for item in chosen["split_scores"]),
+        n_candidates=len(candidates),
         n_splits=len(folds.folds),
-        weighting_applied=bool(getattr(best, "weighting_applied_", False)),
+        weighting_applied=bool(getattr(refit, "weighting_applied_", False)),
         fit_peak_bytes=int(peak),
         search_seconds=elapsed,
-        cv_results=_cv_rows(search),
-        warnings=tuple(warnings),
+        cv_results=cv_rows,
+        warnings=tuple(dict.fromkeys(warnings)),
+        cv_feature_fits=tuple(feature_fits),
     )
 
 

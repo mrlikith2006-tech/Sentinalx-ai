@@ -215,6 +215,30 @@ source's provenance, content controls and licence. A public benchmark must also
 pass `PublicDatasetRegistry.require_usable`; do not treat `--license-id MIT` as
 approval to ingest arbitrary data.
 
+## Phase 3 comparative research evaluation
+
+The comparative evaluation harness is implemented in
+`ml_engine/research_evaluation/`. It runs the ten configured studies against
+synthetic data and the explicitly identified frozen artifacts, then writes
+per-seed records, aggregate tables, statistical comparisons, findings,
+limitations, charts and a hash manifest under
+`ml_engine/docs/reports/research_eval_v1/`.
+
+From the repository root, set the workspace on `PYTHONPATH` and run:
+
+```powershell
+$env:PYTHONPATH="D:\SentinelAI-X"
+python -m ml_engine.research_evaluation
+```
+
+Use `--resume` to reuse completed per-seed records after an interrupted run,
+`--report-only` to regenerate derived reports, `--experiments 1,7` to select
+studies, or `--seeds 101,102` for a reduced smoke run. A smoke run is not
+comparable to the configured full protocol. See the generated `protocol.md` for
+seeds, reduced configurations, metrics and statistical procedures. The frozen
+transformer and hybrid comparisons are single-artifact evidence; they are not
+repeated training trials. All results are synthetic and advisory.
+
 ## Version changes
 
 `bump_version("1.0.0")` returns `1.0.1`; use `part="minor"` or `part="major"`

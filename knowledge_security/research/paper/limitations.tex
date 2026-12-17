@@ -1,0 +1,9 @@
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+\textbf{Construct}: synthetic fixtures may not match real distributions; detector recall bounds privacy claims. \textbf{Internal}: single-machine microbenchmarks. \textbf{External}: English-centric, small samples, no production telemetry, Python 3.11 vs target 3.12. \textbf{Conclusion}: pilot-scale N, multiplicity across 11 RQs. \textbf{Security}: signature-based active-content detection is not exhaustive; steganography/polyglots may pass; pseudonymization is reversible, not anonymization; redaction does not guarantee anonymity. \textbf{Privacy}: OCR accuracy unmeasured; spaCy/Presidio native DLLs blocked in this environment; NER evaluation impossible here. \textbf{Governance}: no legal-compliance or certification claim; DPDP/GDPR mapping is research-oriented.
+
+\section*{Ethical Considerations and Reproducibility}
+Only fictional/reserved-format synthetic data; no real personal identifiers, credentials, or operational attack payloads. Adversarial fixtures are descriptions, not weaponized inputs. All experiments are reproducible via seeded pipelines and JSON artifacts under \texttt{research/results/}; dataset provenance under \texttt{datasets/}.
+
+\section*{AI Assistance Disclosure and Author Contributions}
+This manuscript and implementation were developed with AI-agent assistance (Devin and related coding agents) under human direction. Author names, affiliations, and funding are intentionally omitted pending human completion. The researcher is responsible for verifying all claims, citations, and results before submission; this draft is not submission-ready.

@@ -1,0 +1,281 @@
+{
+  "accuracy": 0.25,
+  "brier_score_multiclass": 0.8085898706481677,
+  "calibration": {
+    "bins": 10,
+    "curve": [
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.0,
+        "mean_confidence": null,
+        "upper": 0.1
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.1,
+        "mean_confidence": null,
+        "upper": 0.2
+      },
+      {
+        "accuracy": 0.25,
+        "count": 4,
+        "lower": 0.2,
+        "mean_confidence": 0.2676883094575643,
+        "upper": 0.30000000000000004
+      },
+      {
+        "accuracy": 0.3333333333333333,
+        "count": 3,
+        "lower": 0.30000000000000004,
+        "mean_confidence": 0.32965429859540973,
+        "upper": 0.4
+      },
+      {
+        "accuracy": 0.0,
+        "count": 3,
+        "lower": 0.4,
+        "mean_confidence": 0.4309163947949893,
+        "upper": 0.5
+      },
+      {
+        "accuracy": 0.0,
+        "count": 1,
+        "lower": 0.5,
+        "mean_confidence": 0.5316047996078226,
+        "upper": 0.6000000000000001
+      },
+      {
+        "accuracy": 1.0,
+        "count": 1,
+        "lower": 0.6000000000000001,
+        "mean_confidence": 0.60008252525363,
+        "upper": 0.7000000000000001
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.7000000000000001,
+        "mean_confidence": null,
+        "upper": 0.8
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.8,
+        "mean_confidence": null,
+        "upper": 0.9
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.9,
+        "mean_confidence": null,
+        "upper": 1.0
+      }
+    ],
+    "ece": 0.19217181673193234,
+    "ece_classwise_macro": 0.1505768659039354,
+    "mce": 0.5316047996078226,
+    "n_samples": 12,
+    "per_class": {
+      "BEHAVIORAL_ANOMALY": 0.14948764989538993,
+      "BENIGN": 0.13320924604814036,
+      "POLICY_VIOLATION": 0.17773916125964434,
+      "PRIVACY_RISK": 0.17889921720109492,
+      "SUSPICIOUS_INPUT": 0.16980545128737337,
+      "UNKNOWN": 0.09432046973196953
+    }
+  },
+  "classes": [
+    "BEHAVIORAL_ANOMALY",
+    "BENIGN",
+    "POLICY_VIOLATION",
+    "PRIVACY_RISK",
+    "SUSPICIOUS_INPUT",
+    "UNKNOWN"
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "BEHAVIORAL_ANOMALY",
+      "BENIGN",
+      "POLICY_VIOLATION",
+      "PRIVACY_RISK",
+      "SUSPICIOUS_INPUT",
+      "UNKNOWN"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "f1_macro": 0.1851851851851852,
+  "f1_weighted": 0.1851851851851852,
+  "false_negative_rate_macro": 0.75,
+  "false_negative_rate_micro": 0.75,
+  "false_positive_rate_macro": 0.15,
+  "false_positive_rate_micro": 0.15,
+  "labels_missing": [],
+  "labels_present": [
+    "BEHAVIORAL_ANOMALY",
+    "BENIGN",
+    "POLICY_VIOLATION",
+    "PRIVACY_RISK",
+    "SUSPICIOUS_INPUT",
+    "UNKNOWN"
+  ],
+  "log_loss": 1.7155890613106262,
+  "n_samples": 12,
+  "per_class": {
+    "BEHAVIORAL_ANOMALY": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 1,
+      "fnr": 1.0,
+      "fpr": 0.1,
+      "pr_auc": 0.30952380952380953,
+      "precision": 0.0,
+      "predicted": 1,
+      "recall": 0.0,
+      "roc_auc": 0.65,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 0
+    },
+    "BENIGN": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 0,
+      "fnr": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.6428571428571428,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0,
+      "roc_auc": 0.75,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 10,
+      "true_positive": 0
+    },
+    "POLICY_VIOLATION": {
+      "f1": 0.4444444444444444,
+      "false_negative": 0,
+      "false_positive": 5,
+      "fnr": 0.0,
+      "fpr": 0.5,
+      "pr_auc": 0.26785714285714285,
+      "precision": 0.2857142857142857,
+      "predicted": 7,
+      "recall": 1.0,
+      "roc_auc": 0.6,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 5,
+      "true_positive": 2
+    },
+    "PRIVACY_RISK": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 2,
+      "fnr": 1.0,
+      "fpr": 0.2,
+      "pr_auc": 0.19090909090909092,
+      "precision": 0.0,
+      "predicted": 2,
+      "recall": 0.0,
+      "roc_auc": 0.35,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 8,
+      "true_positive": 0
+    },
+    "SUSPICIOUS_INPUT": {
+      "f1": 0.0,
+      "false_negative": 2,
+      "false_positive": 1,
+      "fnr": 1.0,
+      "fpr": 0.1,
+      "pr_auc": 0.3666666666666667,
+      "precision": 0.0,
+      "predicted": 1,
+      "recall": 0.0,
+      "roc_auc": 0.75,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 9,
+      "true_positive": 0
+    },
+    "UNKNOWN": {
+      "f1": 0.6666666666666666,
+      "false_negative": 1,
+      "false_positive": 0,
+      "fnr": 0.5,
+      "fpr": 0.0,
+      "pr_auc": 0.6,
+      "precision": 1.0,
+      "predicted": 1,
+      "recall": 0.5,
+      "roc_auc": 0.6,
+      "support": 2,
+      "support_from_sklearn": 2,
+      "true_negative": 10,
+      "true_positive": 1
+    }
+  },
+  "pr_auc_macro": 0.39630230880230877,
+  "precision_macro": 0.21428571428571427,
+  "precision_weighted": 0.21428571428571427,
+  "recall_macro": 0.25,
+  "recall_weighted": 0.25,
+  "roc_auc_macro": 0.6166666666666667,
+  "warnings": []
+}
