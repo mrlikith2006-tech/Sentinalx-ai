@@ -52,13 +52,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check required files and docs
         run: python tests/quality/check_repo.py results/gates
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-repo-config-${{ github.sha }}
@@ -72,8 +72,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install ruff mypy
@@ -151,7 +151,7 @@ jobs:
                   bad.append(d["gate"])
           sys.exit(1 if bad else 0)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-python-quality-${{ github.sha }}
@@ -172,8 +172,8 @@ jobs:
       NEXT_PUBLIC_GATEWAY_WS_URL: ws://localhost:8000/v1/ws
       NEXT_PUBLIC_APP_ENV: test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -230,7 +230,7 @@ jobs:
                   bad.append(d["gate"])
           sys.exit(1 if bad else 0)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-frontend-${{ github.sha }}
@@ -244,11 +244,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Validate manifests and lockfile consistency
@@ -295,7 +295,7 @@ jobs:
           d = json.loads(next(Path("results/gates").glob("G-DEP-CONSISTENCY.json")).read_text())
           sys.exit(0 if d["status"] == "success" else 1)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-deps-${{ github.sha }}
@@ -324,8 +324,8 @@ jobs:
           --health-cmd "pg_isready -U sentinel"
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -365,7 +365,7 @@ jobs:
               --gate "COVRAW-${{ matrix.service }}" --status failure \
               --detail "no coverage.json produced"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-cov-${{ matrix.service }}-${{ github.sha }}
@@ -395,8 +395,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -425,7 +425,7 @@ jobs:
           d = json.loads(next(Path("results/gates").glob("G-COV-FRONTEND.json")).read_text())
           sys.exit(0 if d["status"] == "success" else 1)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-cov-frontend-${{ github.sha }}
@@ -439,8 +439,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -486,7 +486,7 @@ jobs:
                   bad.append(gid)
           sys.exit(1 if bad else 0)
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-results-invariants-${{ github.sha }}
@@ -511,11 +511,11 @@ jobs:
       - mandatory-invariants
     if: always()
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: gate-results-*
           path: results/gates
@@ -530,7 +530,7 @@ jobs:
             --strict
       - name: Upload quality gate report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: quality-gate-report-${{ github.sha }}
           path: |
