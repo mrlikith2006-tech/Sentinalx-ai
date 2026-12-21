@@ -1,7 +1,7 @@
 # Runtime dependencies for the approved synthetic-data pipeline and the
 # experimental baseline models. No external benchmark data is bundled.
-pydantic>=2.7,<3
+pydantic>=2.14.4,<3
 numpy>=1.26,<3
-scipy>=1.11,<2
-scikit-learn>=1.5,<2
+scipy>=1.18.1,<2
+scikit-learn>=1.10.0,<2
 skops>=0.13,<0.14
