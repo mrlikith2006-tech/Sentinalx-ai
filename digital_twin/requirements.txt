@@ -1,8 +1,8 @@
 # Digital twin service runtime dependencies — pinned for reproducibility.
 # Matches versions used in development where available.
-fastapi==0.162.7
-starlette==1.3.1
-uvicorn==0.54.0
-pydantic==2.12.5
-scipy==1.16.3
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn==0.57.0
+pydantic==2.14.4
+scipy==1.18.1
 numpy>=1.26,<3

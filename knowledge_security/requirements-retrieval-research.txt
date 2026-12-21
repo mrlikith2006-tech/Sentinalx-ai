@@ -1,5 +1,5 @@
 # Measured local synthetic research profile; no pretrained model dependency.
 numpy==1.26.4
-scipy==1.15.3
-scikit-learn==1.9.1
-pydantic==2.12.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pydantic==2.14.4
